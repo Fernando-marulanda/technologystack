@@ -1,0 +1,37 @@
+{
+  "id": "worktree",
+  "title": "Git Worktree",
+  "introduction": "Git Worktree permite tener múltiples copias de trabajo del mismo repositorio en diferentes directorios. Aprenderás a crear worktrees para trabajar en varias ramas simultáneamente sin cambiar de rama constantemente.",
+  "sections": [
+    {
+      "title": "Crear un Worktree",
+      "content": "Un worktree crea un directorio de trabajo separado vinculado al mismo repositorio. Puedes trabajar en una rama diferente sin afectar tu trabajo actual.",
+      "code": "git worktree add ../hotfix-branch hotfix/urgent-fix\ncd ../hotfix-branch\n# Ahora estás en la rama hotfix en un directorio separado",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Listar Worktrees",
+      "content": "Puedes ver todos los worktrees activos de tu repositorio. Esto te ayuda a gestionar los diferentes directorios de trabajo.",
+      "code": "git worktree list\n# Salida:\n# /home/usuario/proyecto        abc1234 [main]\n# /home/usuario/hotfix-branch    def5678 [hotfix/urgent-fix]",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear Worktree para un Nuevo Branch",
+      "content": "Puedes crear un worktree directamente con una nueva rama en un solo comando, combinando creación de rama y directorio.",
+      "code": "git worktree add -b feature/nueva ../nueva-feature main\n# Crea el directorio ../nueva-feature con la rama feature/nueva-feature basada en main",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar un Worktree",
+      "content": "Cuando termines de trabajar en un worktree, elimínalo para liberar espacio y mantener la limpieza del proyecto.",
+      "code": "git worktree remove ../hotfix-branch\n# Forzar eliminación si hay cambios sin commitear:\ngit worktree remove --force ../hotfix-branch\n# Limpiar worktrees obsoletos:\ngit worktree prune",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Git Worktree es una alternativa poderosa a stashing y cambiar de rama constantemente. Es ideal para hotfixes, code review y trabajar en múltiples tareas simultáneamente.",
+  "faq": [
+    {"question": "¿Cuál es la ventaja sobre git stash?", "answer": "Worktree te permite trabajar en otra rama sin guardar cambios pendientes. Cada worktree tiene su propio working directory independiente."},
+    {"question": "¿Puedo tener varios worktrees en la misma rama?", "answer": "No, cada rama solo puede estar checkoutada en un worktree a la vez. Puedes tener worktrees en ramas diferentes."},
+    {"question": "¿Los worktrees comparten el historial?", "answer": "Sí, todos los worktrees comparten el mismo repositorio .git, por lo que ven el mismo historial y ramas."}
+  ]
+}

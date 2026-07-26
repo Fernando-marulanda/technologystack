@@ -1,0 +1,46 @@
+{
+  "id": "security-ssl",
+  "title": "Certificados SSL",
+  "introduction": "Los certificados SSL/TLS autentican la identidad del servidor y cifran la comunicación. Aprende a gestionar, instalar y verificar certificados correctamente.",
+  "sections": [
+    {
+      "title": "Generación de certificados autofirmados",
+      "content": "Los certificados autofirmados son útiles para desarrollo pero nunca para producción. Úsalos solo en entornos internos.",
+      "code": "# Generar clave privada RSA de 4096 bits\nopenssl genrsa -out clave_privada.pem 4096\n\n# Generar certificado autofirmado (válido 365 días)\nopenssl req -new -x509 -key clave_privada.pem -out certificado.pem -days 365 \\\n  -subj \"/C=ES/ST=Madrid/L=Madrid/O=Mi Empresa/CN=ejemplo.com\"\n\n# Verificar certificado\nopenssl x509 -in certificado.pem -text -noout\n\n# Generar CSR (Certificate Signing Request)\nopenssl req -new -key clave_privada.pem -out solicitud.csr \\\n  -subj \"/C=ES/ST=Madrid/L=Madrid/O=Mi Empresa/CN=ejemplo.com\"\n\n# Verificar CSR\nopenssl req -in solicitud.csr -text -noout -verify",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Instalación de certificados en servidor",
+      "content": "Instala los certificados en tu servidor web y verifica que funcionen correctamente.",
+      "code": "# Para Nginx - copiar certificados\nsudo mkdir -p /etc/nginx/ssl\ncp clave_privada.pem /etc/nginx/ssl/\ncp certificado.pem /etc/nginx/ssl/\n\n# Establecer permisos seguros\nsudo chmod 600 /etc/nginx/ssl/clave_privada.pem\nsudo chmod 644 /etc/nginx/ssl/certificado.pem\nsudo chown root:root /etc/nginx/ssl/*\n\n# Configurar Nginx para usar los certificados\nsudo tee /etc/nginx/sites-available/ssl << 'EOF'\nserver {\n    listen 443 ssl;\n    server_name ejemplo.com;\n    ssl_certificate /etc/nginx/ssl/certificado.pem;\n    ssl_certificate_key /etc/nginx/ssl/clave_privada.pem;\n    \n    ssl_protocols TLSv1.2 TLSv1.3;\n    ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;\n    ssl_prefer_server_ciphers on;\n    \n    location / {\n        root /var/www/html;\n        index index.html;\n    }\n}\nEOF\n\n# Activar y recargar\nsudo ln -s /etc/nginx/sites-available/ssl /etc/nginx/sites-enabled/\nsudo nginx -t && sudo systemctl reload nginx\n\necho \"Certificado instalado correctamente\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Renovación de certificados",
+      "content": "Renueva certificados antes de que expiren. Automatiza el proceso para evitar interrupciones.",
+      "code": "# Verificar fecha de expiración del certificado actual\nopenssl x509 -in /etc/nginx/ssl/certificado.pem -noout -dates\n\n# Renovar certificado autofirmado\nopenssl x509 -in certificado.pem -x509torekey -out nueva_clave.pem\ngrep -A50 'BEGIN CERTIFICATE' certificado.pem > nuevo_certificado.pem\n\n# Renovar con Let's Encrypt\nsudo certbot renew\n\n# Verificar renovación\nsudo certbot certificates\n\n# Script de verificación de expiración\nsudo tee /usr/local/bin/check-ssl-expiry.sh << 'SCRIPT'\n#!/bin/bash\nDIA=$(date +%d)\nif [ \"$DIA\" = \"01\" ]; then\n    for cert in /etc/letsencrypt/live/*/cert.pem; do\n        EXPIRA=$(openssl x509 -in \"$cert\" -noout -enddate | cut -d= -f2)\n        echo \"Certificado $ expira: $EXPIRA\"\n    done\nfi\nSCRIPT\n\nsudo chmod +x /usr/local/bin/check-ssl-expiry.sh\n\n# Agregar a crontab para verificación mensual\necho \"0 0 1 * * /usr/local/bin/check-ssl-expiry.sh\" | sudo crontab -\n\necho \"Renovación configurada\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Verificación de cadena de certificados",
+      "content": "Verifica que la cadena de certificados esté completa y correctamente configurada.",
+      "code": "# Verificar cadena completa\nopenssl s_client -connect ejemplo.com:443 -servername ejemplo.com 2>/dev/null | \\\n  openssl x509 -noout -subject -issuer -dates\n\n# Verificar que no faltan certificados intermedios\nopenssl s_client -connect ejemplo.com:443 -servername ejemplo.com 2>&1 | \\\n  grep -i \"verify return\"\n\n# Construir cadena completa\ncat certificado.pem intermediate.pem root.pem > cadena_completa.pem\n\n# Verificar cadena\nopenssl verify -CAfile root.pem -untrusted intermediate.pem certificado.pem\n\n# Usar SSL Labs para verificación completa\n# https://www.ssllabs.com/ssltest/\n\necho \"Verificación de cadena completada\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los certificados SSL son esenciales para HTTPS. Usa Let's Encrypt en producción, automa la renovación y verifica la cadena de certificados regularmente.",
+  "faq": [
+    {
+      "question": "¿Cuándo expira mi certificado?",
+      "answer": "Verifica con: openssl x509 -in cert.pem -noout -enddate. Los certificados Let's Encrypt duran 90 días y se renuevan automáticamente con certbot."
+    },
+    {
+      "question": "¿Necesito un certificado wildcard?",
+      "answer": "Solo si tienes múltiples subdominios (*.ejemplo.com). Para la mayoría de casos, un certificado por dominio es suficiente y más seguro."
+    },
+    {
+      "question": "¿Qué hacer si el certificado expira?",
+      "answer": "Renueva inmediatamente con certbot. Los navegadores muestran advertencias fuertes para certificados expirados. Configura alertas para evitar la expiración."
+    }
+  ]
+}

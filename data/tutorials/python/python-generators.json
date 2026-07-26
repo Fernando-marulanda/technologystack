@@ -1,0 +1,52 @@
+{
+  "id": "python-generators",
+  "title": "Generadores en Python",
+  "introduction": "Los generadores producen valores uno a uno usando yield en lugar de return. Son ideales para trabajar con secuencias grandes sin cargar todo en memoria. En este tutorial aprenderás a crear y usar generadores de forma práctica.",
+  "sections": [
+    {
+      "title": "Crear un generador",
+      "content": "Un generador es una función que contiene yield. Cada vez que se llama a yield, el generador pausa y retorna el valor. La ejecución se reanuda en la siguiente llamada.",
+      "code": "def contar_hasta(n):\n    \"\"\"Generador que cuenta del 1 al n.\"\"\"\n    i = 1\n    while i <= n:\n        yield i\n        i += 1\n\n# Usar el generador\nfor numero in contar_hasta(5):\n    print(numero)\n# Salida: 1, 2, 3, 4, 5\n\n# Los generadores son iteradores\ngen = contar_hasta(3)\nprint(next(gen))  # 1\nprint(next(gen))  # 2\nprint(next(gen))  # 3\n# next(gen) generaría StopIteration",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Generador de expresión",
+      "content": "Al igual que las comprensiones de lista, Python tiene expresiones generadoras usando paréntesis. Son más eficientes en memoria para secuencias grandes.",
+      "code": "# Expresión generadora (paréntesis, no corchetes)\ncuadrados = (x ** 2 for x in range(1000000))\n\nprint(type(cuadrados))  # <class 'generator'>\nprint(next(cuadrados))  # 0\nprint(next(cuadrados))  # 1\nprint(next(cuadrados))  # 4\n\n# Ahorra memoria significativamente\nimport sys\n\n# Lista: toda la memoria a la vez\nlista = [x ** 2 for x in range(100000)]\nprint(f'Tamaño lista: {sys.getsizeof(lista):,} bytes')\n\n# Generador: mínimo uso de memoria\ngenerador = (x ** 2 for x in range(100000))\nprint(f'Tamaño generador: {sys.getsizeof(generador):,} bytes')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Generadores infinitos",
+      "content": "Los generadores pueden producir secuencias infinitas ya que solo generan un valor a la vez. Son útiles para algoritmos que necesitan una fuente constante de números.",
+      "code": "def fibonacci():\n    \"\"\"Generador de la secuencia de Fibonacci infinita.\"\"\"\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b\n\n# Usar con take (limitar)\ndef tomar.generador(n, generador):\n    for i, valor in enumerate(generador):\n        if i >= n:\n            break\n        yield valor\n\n# Obtener los primeros 10 números de Fibonacci\nfib = fibonacci()\nprimeros_10 = list(tomar.generador(10, fib))\nprint(f'Fibonacci: {primeros_10}')\n# [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\n\n# Generador de números primos\ndef primos():\n    \"\"\"Generador de números primos infinitos.\"\"\"\n    yield 2\n    candidato = 3\n    while True:\n        es_primo = True\n        for i in range(2, int(candidato ** 0.5) + 1):\n            if candidato % i == 0:\n                es_primo = False\n                break\n        if es_primo:\n            yield candidato\n        candidato += 2",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Generador con yield from",
+      "content": "yield from permite delegar a otro generador, creando generadores compuestos. Esto facilita la composición de generadores para construir pipelines de procesamiento.",
+      "code": "def numeros_pares(n):\n    for i in range(n):\n        if i % 2 == 0:\n            yield i\n\n\ndef numeros_mayores_que(lista, umbral):\n    for num in lista:\n        if num > umbral:\n            yield num\n\n# Componer generadores\ndef pipeline_numeros(n, umbral):\n    \"\"\"Genera números pares mayores que el umbral.\"\"\"\n    pares = numeros_pares(n)\n    yield from numeros_mayores_que(pares, umbral)\n\nresultado = list(pipeline_numeros(20, 10))\nprint(f'Pares > 10: {resultado}')  # [12, 14, 16, 18]\n\n# Generador que lee archivos grandes\nimport os\n\ndef leer_lineas_grandes(ruta_archivo):\n    \"\"\"Lee un archivo línea por línea sin cargar todo en memoria.\"\"\"\n    with open(ruta_archivo, 'r', encoding='utf-8') as f:\n        yield from f\n\n# Contar líneas sin cargar el archivo completo\n# total = sum(1 for _ in leer_lineas_grandes('archivo_grande.txt'))",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Pipelines de generadores",
+      "content": "Los generadores se pueden encadenar para crear pipelines de procesamiento eficientes. Cada generador transforma los datos del anterior sin usar memoria intermedia.",
+      "code": "def leer_archivo(ruta):\n    \"\"\"Lee un archivo y produce líneas.\"\"\"\n    with open(ruta, 'r') as f:\n        for linea in f:\n            yield linea.strip()\n\ndef filtrar_vacias(lineas):\n    \"\"\"Elimina líneas vacías.\"\"\"\n    for linea in lineas:\n        if linea:\n            yield linea\n\ndef convertir_mayusculas(lineas):\n    \"\"\"Convierte a mayúsculas.\"\"\"\n    for linea in lineas:\n        yield linea.upper()\n\ndef buscar_palabra(lineas, palabra):\n    \"\"\"Filtra líneas que contienen la palabra.\"\"\"\n    for linea in lineas:\n        if palabra in linea:\n            yield linea\n\n# Pipeline completo (sin usar memoria extra)\n# lineas = leer_archivo('datos.txt')\n# limpias = filtrar_vacias(lineas)\n# mayusculas = convertir_mayusculas(limpias)\n# resultado = buscar_palabra(mayusculas, 'PYTHON')\n# for linea in resultado:\n#     print(linea)\n\nprint('Pipeline de generadores configurado correctamente')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Los generadores son esenciales para trabajar con datos grandes de forma eficiente en memoria. Ya sabes crear generadores, expresiones generadoras y construir pipelines de procesamiento.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar generador vs lista?",
+      "answer": "Usa generadores para: secuencias grandes o infinitas, pipelines de procesamiento, cuando solo necesitas iterar una vez. Usa listas cuando necesitas acceder múltiples veces o conocer la longitud."
+    },
+    {
+      "question": "¿Por qué yield en lugar de return?",
+      "answer": "return termina la función y retorna un valor. yield produce un valor pero mantiene el estado de la función. En la siguiente llamada, la ejecución continúa donde se quedó."
+    },
+    {
+      "question": "¿Puedo recorrer un generador múltiples veces?",
+      "answer": "No, un generador se agota después de recorrerlo una vez. Para recorrer múltiples veces, convierte a lista con list(mi_generador) o crea una función que retorne un nuevo generador."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "triggers",
+  "title": "Triggers",
+  "introduction": "Los triggers son procedimientos almacenados que se ejecutan automáticamente cuando ocurre un evento de INSERT, UPDATE o DELETE en una tabla. Son útiles para mantener la integridad referencial y registrar cambios en los datos.",
+  "sections": [
+    {
+      "title": "Crear un trigger",
+      "content": "Los triggers se definen con CREATE TRIGGER, especificando cuándo se ejecutan (BEFORE o AFTER) y qué evento los activa (INSERT, UPDATE o DELETE).",
+      "code": "CREATE TRIGGER trg_after_insert_empleado\nAFTER INSERT ON empleados\nFOR EACH ROW\nBEGIN\n    INSERT INTO auditoria_empleados (empleado_id, accion, fecha)\n    VALUES (NEW.id, 'INSERT', NOW());\nEND;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Trigger BEFORE vs AFTER",
+      "content": "BEFORE triggers se ejecutan antes de que la operación se realice, permitiendo validar o modificar datos. AFTER triggers se ejecutan después, siendo ideales para auditoría y registros.",
+      "code": "CREATE TRIGGER trg_before_insert_empleado\nBEFORE INSERT ON empleados\nFOR EACH ROW\nBEGIN\n    SET NEW.fecha_creacion = NOW();\n    SET NEW.estado = COALESCE(NEW.estado, 'activo');\nEND;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Trigger de UPDATE",
+      "content": "Los triggers de UPDATE permiten rastrear cambios en columnas específicas, accediendo tanto a los valores antiguos (OLD) como nuevos (NEW).",
+      "code": "CREATE TRIGGER trg_after_update_salario\nAFTER UPDATE ON empleados\nFOR EACH ROW\nBEGIN\n    IF OLD.salario <> NEW.salario THEN\n        INSERT INTO historial_salarios (empleado_id, salario_anterior, salario_nuevo, fecha)\n        VALUES (NEW.id, OLD.salario, NEW.salario, NOW());\n    END IF;\nEND;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Gestionar triggers",
+      "content": "Los triggers pueden consultarse, modificarse y eliminarse con las sentencias DROP TRIGGER y SHOW TRIGGERS.",
+      "code": "DROP TRIGGER IF EXISTS trg_after_insert_empleado;\n\nSHOW TRIGGERS FROM mi_base_de_datos;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Los triggers son una herramienta poderosa para automatizar procesos de validación, auditoría y mantenimiento de datos, aunque deben usarse con moderación para no afectar el rendimiento.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre BEFORE y AFTER trigger?",
+      "answer": "BEFORE trigger se ejecuta antes de la operación y puede modificar los datos. AFTER trigger se ejecuta después y es ideal para auditoría."
+    },
+    {
+      "question": "¿Pueden los triggers causar problemas de rendimiento?",
+      "answer": "Sí, los triggers se ejecutan en cada fila afectada, por lo que un uso excesivo puede ralentizar significativamente las operaciones de INSERT, UPDATE y DELETE."
+    }
+  ]
+}

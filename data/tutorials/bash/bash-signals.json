@@ -1,0 +1,46 @@
+{
+  "id": "bash-signals",
+  "title": "Señales en Bash",
+  "introduction": "Las señales son notificaciones enviadas a los procesos para informarles de eventos del sistema. En este tutorial aprenderás a manejar señales para controlar el comportamiento de tus scripts.",
+  "sections": [
+    {
+      "title": "Señales comunes en Bash",
+      "content": "Bash maneja varias señales que puedes interceptar y procesar.",
+      "code": "#!/bin/bash\n\n# Listar señales disponibles\nkill -l\n\n# Señales comunes:\n# SIGHUP (1)  - Terminal desconectada\n# SIGINT (2)  - Interrupción (Ctrl+C)\n# SIGQUIT (3) - Quit (Ctrl+\\)\n# SIGTERM (15) - Terminación\n# SIGKILL (9)  - Terminación forzada\n# SIGSTOP (19) - Pausar (Ctrl+Z)\n# SIGCONT (18) - Continuar\n# SIGUSR1 (10) - Señal definida por usuario\n# SIGUSR2 (12) - Señal definida por usuario\n\necho \"Señales disponibles:\"\nkill -l | head -20",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Enviar señales con kill",
+      "content": "El comando kill envía señales a procesos.",
+      "code": "#!/bin/bash\n\n# Iniciar proceso de prueba\nsleep 100 &\nPID=$!\necho \"Proceso iniciado con PID: $PID\"\n\n# Enviar SIGTERM (terminación amigable)\nkill $PID\n\n# Enviar SIGKILL (terminación forzada)\n# kill -9 $PID\n\n# Enviar SIGUSR1 al proceso actual\n# kill -USR1 $$\n\n# Verificar si el proceso está corriendo\nif kill -0 $PID 2>/dev/null; then\n    echo \"Proceso $PID sigue corriendo\"\nelse\n    echo \"Proceso $PID terminó\"\nfi\n\n# Ejemplo práctico: daemon que responde a señales\ncat << 'EOF' > daemon.sh\n#!/bin/bash\n\necho \"Daemon iniciado con PID: $$\"\n\nwhile true; do\n    sleep 5\n    echo \"[$(date)] Daemon trabajando...\"\ndone\nEOF\n\nchmod +x daemon.sh",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ignorar señales",
+      "content": "Puedes configurar tu script para ignorar señales específicas.",
+      "code": "#!/bin/bash\n\n# Ignorar SIGHUP\ntrap '' HUP\n\n# Ignorar SIGINT\ntrap '' INT\n\n# Ejemplo: script que no se interrumpe con Ctrl+C\necho \"Este script no se puede interrumpir con Ctrl+C\"\necho \"Presiona Ctrl+Z para pausar, luego 'kill %1' para terminar\"\n\nwhile true; do\n    echo \"Trabajando... (PID: $$)\"\n    sleep 3\ndone\n\n# Restaurar comportamiento por defecto\ntrap - INT\n\n# Ejemplo práctico: script de instalación resistente\ncat << 'EOF' > instalacion.sh\n#!/bin/bash\n\n# Ignorar señales durante la instalación\ntrap '' HUP INT TERM\n\necho \"Iniciando instalación...\"\necho \"No interrumpa este proceso\"\n\n# Simular instalación larga\nfor i in {1..10}; do\n    echo \"Paso $i de 10...\"\n    sleep 2\ndone\n\necho \"Instalación completada\"\nEOF",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Uso práctico de señales",
+      "content": "Las señales son útiles para crear scripts robustos que respondan a eventos del sistema.",
+      "code": "#!/bin/bash\n\n# Crear directorio temporal\nTMPDIR=$(mktemp -d)\ntrap \"rm -rf $TMPDIR\" EXIT\n\necho \"Directorio temporal: $TMPDIR\"\n\n# Crear archivos de ejemplo\ntouch $TMPDIR/archivo{1..5}.txt\n\n# Limpiar al salir\necho \"Script ejecutándose. Los archivos se eliminarán al salir.\"\necho \"Presiona Ctrl+C para salir\"\n\nwhile true; do\n    echo \"Trabajando en $TMPDIR...\"\n    sleep 3\ndone\n\n# Este código se ejecuta al salir\necho \"Limpiando archivos temporales...\"\n\n# Ejemplo práctico: monitor de logs\ncat << 'EOF' > monitor_logs.sh\n#!/bin/bash\n\nLOG_FILE=\"/var/log/app.log\"\n\n# Función para limpiar al salir\ncleanup() {\n    echo \"Deteniendo monitoreo...\"\n    exit 0\n}\n\n# Capturar señales\ncleanup\ntrap cleanup SIGINT SIGTERM\n\necho \"Monitoreando $LOG_FILE...\"\ntail -f \"$LOG_FILE\"\nEOF",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Las señales son fundamentales para crear scripts robustos y profesionales. Con el manejo correcto de señales, tus scripts pueden limpiar recursos, responder a eventos y manejar interrupciones de forma segura.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre SIGTERM y SIGKILL?",
+      "answer": "SIGTERM permite al proceso limpiar recursos antes de terminar. SIGKILL termina el proceso inmediatamente sin limpieza. Usa SIGTERM primero y SIGKILL solo si es necesario."
+    },
+    {
+      "question": "¿Cómo detecto si un script fue interrumpido?",
+      "answer": "Usa trap para capturar señales y ejecutar código de limpieza. Ejemplo: trap 'echo \"Script interrumpido\"; exit 1' SIGINT SIGTERM"
+    },
+    {
+      "question": "¿Puedo enviar señales a procesos de otro usuario?",
+      "answer": "Solo si eres root o el propietario del proceso. El comando kill requiere permisos para enviar señales a procesos de otros usuarios."
+    }
+  ]
+}

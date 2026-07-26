@@ -1,0 +1,43 @@
+{
+  "id": "delete-user",
+  "title": "Cómo eliminar un usuario",
+  "introduction": "Eliminar usuarios correctamente es importante para mantener la seguridad del sistema y evitar cuentas no utilizadas. En este tutorial aprenderás a eliminar usuarios con userdel y a limpiar todos los recursos asociados.",
+  "sections": [
+    {
+      "title": "Eliminar usuario básico",
+      "content": "El comando userdel elimina una cuenta de usuario del sistema. Sin embargo, por defecto solo elimina la entrada del usuario en /etc/passwd sin borrar su directorio home ni archivos.",
+      "code": "# Eliminar usuario sin eliminar directorio home\nsudo userdel carlos\n\n# Verificar que el usuario fue eliminado\ngrep carlos /etc/passwd\n\n# Verificar que el directorio home aún existe\nls -la /home/carlos",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar usuario y directorio home",
+      "content": "Para eliminar completamente un usuario y todos sus archivos, usa la bandera -r. Esto elimina el directorio home, el correo del usuario y todos sus archivos del sistema.",
+      "code": "# Eliminar usuario y todo su directorio home\nsudo userdel -r carlos\n\n# Verificar que no quedan archivos en el sistema\nfind / -user carlos 2>/dev/null\n\n# Verificar que no quedan archivos en /home\nls /home/",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Verificar procesos del usuario",
+      "content": "Antes de eliminar un usuario, asegúrate de que no tenga procesos activos en el sistema. Si el usuario tiene sesiones abiertas o procesos corriendo, la eliminación puede causar problemas.",
+      "code": "# Verificar procesos activos del usuario\nps aux | grep carlos\n\n# Matar todos los procesos del usuario\nsudo pkill -u carlos\n\n# Alternativa: usar killall\nsudo killall -u carlos\n\n# Verificar que no quedan procesos\nps aux | grep carlos",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar usuario de un grupo",
+      "content": "Si solo necesitas remover un usuario de un grupo sin eliminar la cuenta completa, puedes usar el comando gpasswd o usermod para modificar la membresía.",
+      "code": "# Eliminar usuario de un grupo específico\nsudo gpasswd -d carlos desarrolladores\n\n# Alternativa con usermod\nsudo usermod -G '' carlos\n\n# Verificar los grupos del usuario después del cambio\ngroups carlos",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Limpiar archivos huérfanos",
+      "content": "Después de eliminar un usuario pueden quedar archivos huérfanos en el sistema. Puedes encontrar y limpiar estos archivos para mantener el sistema ordenado.",
+      "code": "# Buscar archivos propiedad del usuario eliminado\nsudo find / -nouser -ls 2>/dev/null\n\n# Buscar archivos con GID huérfano\nsudo find / -nogroup -ls 2>/dev/null\n\n# Eliminar archivos huérfanos en /tmp\nsudo find /tmp -type f -mtime +7 -delete",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Siempre verifica que un usuario no tenga procesos activos antes de eliminarlo. Usa userdel -r para una limpieza completa y revisa archivos huérfanos después de la eliminación.",
+  "faq": [
+    {"question": "¿Puedo eliminar el usuario root?", "answer": "No debes eliminar el usuario root ya que es esencial para el funcionamiento del sistema. El usuario root tiene UID 0 y es necesario para la administración del sistema."},
+    {"question": "¿Qué pasa con los archivos del usuario eliminado?", "answer": "Con userdel sin -r los archivos permanecen en el sistema como huérfanos. Con userdel -r se eliminan el directorio home y el buzón de correo del usuario."},
+    {"question": "¿Cómo recupero un usuario eliminado accidentalmente?", "answer": "Si usaste userdel sin -r, puedes recrear el usuario con useradd -m y copiar los archivos de respaldo. Si usaste -r, necesitarás restaurar desde una copia de seguridad."}
+  ]
+}

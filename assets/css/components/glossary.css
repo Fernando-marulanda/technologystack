@@ -1,0 +1,81 @@
+/**
+ * glossary.css
+ * Estilos para listing y vistas del glosario.
+ */
+
+.glossary-alpha-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.glossary-alpha-btn {
+  min-width: 36px;
+  padding: 4px 8px;
+  font-size: var(--font-size-xs);
+  text-align: center;
+}
+
+.glossary-alpha-btn.active {
+  background-color: var(--color-primary);
+  color: var(--color-text-main);
+  border-color: var(--color-primary);
+}
+
+.glossary-term-header {
+  margin-bottom: var(--space-6);
+}
+
+.glossary-term-header h1 {
+  margin-bottom: var(--space-2);
+}
+
+.glossary-term-full {
+  font-size: var(--font-size-lg);
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+
+.glossary-section {
+  margin-bottom: var(--space-6);
+}
+
+.glossary-section h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.glossary-examples {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.glossary-example-item {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.glossary-example-item .code-block-code {
+  font-size: var(--font-size-sm);
+}
+
+.glossary-related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.glossary-related-list a {
+  display: inline-block;
+}
+
+.glossary-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

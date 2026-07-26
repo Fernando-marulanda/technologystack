@@ -1,0 +1,46 @@
+{
+  "id": "js-promise-any",
+  "title": "Promise.any en JavaScript",
+  "introduction": "Promise.any toma una iterable de Promises y retorna una nueva Promise que se resuelve con el primer valor exitoso. Si todas las Promises fallan, se rechaza con un AggregateError. Es ideal para implementar respaldo y redundancia.",
+  "sections": [
+    {
+      "title": "Concepto básico de Promise.any",
+      "content": "Promise.any es el complemento de Promise.all: mientras all() espera que todas las promesas se resuelvan, any() espera solo la primera resolución exitosa. Es perfecto para implementar estrategias de fallback donde múltiples fuentes pueden proveer el mismo dato.",
+      "code": "// Promise.any resuelve con el primer éxito\nconst promesa1 = new Promise((resolve, reject) => {\n  setTimeout(() => reject('Error 1'), 1000);\n});\n\nconst promesa2 = new Promise((resolve, reject) => {\n  setTimeout(() => resolve('Éxito de fuente 2'), 500);\n});\n\nconst promesa3 = new Promise((resolve, reject) => {\n  setTimeout(() => resolve('Éxito de fuente 3'), 200);\n});\n\nPromise.any([promesa1, promesa2, promesa3])\n  .then(resultado => {\n    console.log('Primer éxito:', resultado); // 'Éxito de fuente 3'\n  })\n  .catch(error => {\n    console.log('Todas fallaron:', error);\n  });\n\n// Ejemplo práctico: URLs de respaldo\nasync function obtenerDatos() {\n  const urls = [\n    'https://api-primaria.ejemplo.com/datos',\n    'https://api-respaldo.ejemplo.com/datos',\n    'https://api-cache.ejemplo.com/datos'\n  ];\n\n  const promesas = urls.map(url =>\n    fetch(url).then(resp => {\n      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);\n      return resp.json();\n    })\n  );\n\n  try {\n    const datos = await Promise.any(promesas);\n    console.log('Datos obtenidos:', datos);\n  } catch (error) {\n    console.log('Todas las APIs fallaron:', error.errors);\n  }\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Manejo de AggregateError",
+      "content": "Cuando todas las Promises fallan, Promise.any rechaza con un AggregateError que contiene todas las razones de fallo. Esto proporciona información completa sobre por qué cada fuente falló, útil para debugging y monitoreo.",
+      "code": "const fuentes = [\n  Promise.reject(new Error('Timeout de base de datos')),\n  Promise.reject(new Error('API rate limit exceeded')),\n  Promise.reject(new Error('Servidor no disponible')),\n  Promise.reject(new Error('Error de autenticación'))\n];\n\nPromise.any(fuentes)\n  .then(valor => console.log('Éxito:', valor))\n  .catch(aggregateError => {\n    console.log('Tipo de error:', aggregateError.constructor.name); // AggregateError\n    console.log('Mensaje:', aggregateError.message); // 'All promises were rejected'\n\n    // Acceder a todos los errores individuales\n    aggregateError.errors.forEach((error, i) => {\n      console.log(`Fuente ${i + 1}:`, error.message);\n    });\n\n    // Crear reporte detallado\n    const reporte = {\n      totalFuentes: aggregateError.errors.length,\n      errores: aggregateError.errors.map((e, i) => ({\n        fuente: `API ${i + 1}`,\n        tipo: e.constructor.name,\n        mensaje: e.message\n      }))\n    };\n\n    console.log('Reporte:', JSON.stringify(reporte, null, 2));\n  });\n\n// AggregateError es iterable\ntry {\n  await Promise.any([\n    Promise.reject('Error A'),\n    Promise.reject('Error B')\n  ]);\n} catch (e) {\n  for (const error of e.errors) {\n    console.log('Error:', error); // 'Error A', 'Error B'\n  }\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Patrones con Promise.any",
+      "content": "Promise.any habilita varios patrones útiles como fallback con timeout, races condicionales y selección de la mejor fuente de datos. Estos patrones son fundamentales para crear aplicaciones resilientes.",
+      "code": "// Patrón: Timeout con Promise.any\nfunction conTimeout(promesa, ms) {\n  const timeout = new Promise((_, reject) => {\n    setTimeout(() => reject(new Error(`Timeout después de ${ms}ms`)), ms);\n  });\n  return Promise.any([promesa, timeout]);\n}\n\n// Uso\nasync function buscarConTimeout() {\n  try {\n    const resultado = await conTimeout(\n      fetch('https://api.lenta.com/datos').then(r => r.json()),\n      5000 // 5 segundos máximo\n    );\n    console.log('Datos:', resultado);\n  } catch (error) {\n    console.log('Búsqueda falló:', error.message);\n  }\n}\n\n// Patrón: Selección de mejor fuente\nasync function mejorFuente(urls) {\n  const promesas = urls.map(async (url) => {\n    const inicio = Date.now();\n    const respuesta = await fetch(url);\n    if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);\n    const datos = await respuesta.json();\n    return { url, datos, latencia: Date.now() - inicio };\n  });\n\n  const resultado = await Promise.any(promesas);\n  console.log(`Fuente más rápida: ${resultado.url} (${resultado.latencia}ms)`);\n  return resultado.datos;\n}\n\n// Patrón: Cache con respaldo\nasync function obtenerConCache(clave) {\n  const cache = caches.open('mi-cache');\n\n  const fuentes = [\n    // Intentar cache primero\n    cache.then(c => c.match(clave)).then(resp => {\n      if (!resp) throw new Error('Cache miss');\n      return resp.json();\n    }),\n    // Si falla, ir a la API\n    fetch(`/api/${clave}`).then(resp => {\n      if (!resp.ok) throw new Error('API error');\n      return resp.json();\n    }),\n    // Si todo falla, datos por defecto\n    Promise.resolve({ datos: 'por defecto', offline: true })\n  ];\n\n  return Promise.any(fuentes);\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Promise.any vs Promise.race",
+      "content": "Promise.any y Promise.race son similares pero tienen diferencias clave. race resuelve/rechaza con el primer resultado que llegue (éxito o error), mientras any solo se resuelve con el primer éxito y espera todas las fallas.",
+      "code": "// Diferencia clave: behavior con errores\nconst fuente1 = Promise.reject('Error 1');\nconst fuente2 = Promise.resolve('Éxito 2');\nconst fuente3 = Promise.reject('Error 3');\n\n// Promise.race: resuelve/rechaza con el PRIMERO que termine\nPromise.race([fuente1, fuente2, fuente3])\n  .then(r => console.log('Race:', r))\n  .catch(e => console.log('Race error:', e)); // 'Error 1' (el primero)\n\n// Promise.any: espera el primer ÉXITO\nPromise.any([fuente1, fuente2, fuente3])\n  .then(r => console.log('Any:', r)) // 'Éxito 2' (el primer éxito)\n  .catch(e => console.log('Any error:', e));\n\n// Caso práctico: retry con backoff\nasync function retry(fn, maxIntentos = 3, delayMs = 1000) {\n  const intentos = [];\n\n  for (let i = 0; i < maxIntentos; i++) {\n    intentos.push(\n      new Promise((resolve) => {\n        setTimeout(() => {\n          fn().then(resolve).catch(() => resolve(null));\n        }, delayMs * Math.pow(2, i)); // Backoff exponencial\n      })\n    );\n  }\n\n  const resultado = await Promise.any(intentos);\n  if (!resultado) throw new Error('Todos los intentos fallaron');\n  return resultado;\n}\n\n// Uso con fallback\nasync function obtenerDatoConFallback() {\n  return Promise.any([\n    fetch('/api/dato-primario').then(r => r.json()),\n    fetch('/api/dato-secundario').then(r => r.json()),\n    new Promise(resolve => {\n      setTimeout(() => resolve({ valor: 'cache', timestamp: Date.now() }), 100);\n    })\n  ]);\n}",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Promise.any es una herramienta poderosa para crear aplicaciones resilientes. Al resolver con el primer éxito, permite implementar fallback automático, selección de la mejor fuente y manejo elegante de múltiples fuentes de datos. Combinado con AggregateError, proporciona información completa para debugging.",
+  "faq": [
+    {
+      "question": "¿Promise.any resuelve con el primer resultado o el más rápido?",
+      "answer": "Promise.any resuelve con el primer resultado EXITOSO que se complete. Si una promesa falla, la ignora y espera la siguiente. No se resuelve con el más rápido en general, sino con el más rápido que tenga éxito."
+    },
+    {
+      "question": "¿Qué pasa si paso un iterable vacío a Promise.any?",
+      "answer": "Promise.any con un iterable vacío retorna una Promise que nunca se resuelve (pending). Esto es diferente a Promise.all que se resuelve inmediatamente con un array vacío."
+    },
+    {
+      "question": "¿Puedo usar Promise.any con valores no-Promise?",
+      "answer": "Sí, pero los valores no-Promise se envuelven automáticamente con Promise.resolve(). Esto significa que Promise.any([42, 'texto']) se resuelve inmediatamente con 42."
+    }
+  ]
+}

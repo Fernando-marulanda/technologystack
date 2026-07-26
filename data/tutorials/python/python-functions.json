@@ -1,0 +1,52 @@
+{
+  "id": "python-functions",
+  "title": "Funciones en Python",
+  "introduction": "Las funciones permiten reutilizar código y organizar programas en bloques lógicos. En este tutorial aprenderás a definir funciones, parámetros, valores de retorno y funcionalidades avanzadas como argumentos variables.",
+  "sections": [
+    {
+      "title": "Definir y llamar funciones",
+      "content": "Las funciones se definen con la palabra clave 'def', seguida del nombre, parámetros entre paréntesis y el cuerpo con indentación.",
+      "code": "def saludar():\n    print('¡Hola! Bienvenido a Python')\n\n# Llamar a la función\nsaludar()\nsaludar()\n\n# Función con parámetro\ndef saludar_a(nombre):\n    print(f'¡Hola, {nombre}!')\n\nsaludar_a('Ana')\nsaludar_a('Carlos')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Valores de retorno",
+      "content": "Las funciones pueden devolver valores con la instrucción 'return'. Si no hay return, la función devuelve None implícitamente.",
+      "code": "def sumar(a, b):\n    return a + b\n\nresultado = sumar(5, 3)\nprint(f'Suma: {resultado}')  # Suma: 8\n\n# Retornar múltiples valores\ndef calcular_estadisticas(numeros):\n    promedio = sum(numeros) / len(numeros)\n    minimo = min(numeros)\n    maximo = max(numeros)\n    return promedio, minimo, maximo\n\nprom, mini, maxi = calcular_estadisticas([10, 20, 30, 40, 50])\nprint(f'Promedio: {prom}, Mín: {mini}, Máx: {maxi}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Parámetros por defecto y argumentos clave",
+      "content": "Python permite definir valores por defecto para parámetros y llamar funciones usando argumentos con nombre para mayor claridad.",
+      "code": "def crear_usuario(nombre, edad, activo=True, rol='usuario'):\n    return {\n        'nombre': nombre,\n        'edad': edad,\n        'activo': activo,\n        'rol': rol\n    }\n\n# Usando valores por defecto\nusuario1 = crear_usuario('Ana', 25)\nprint(usuario1)\n\n# Sobreescribiendo valores por defecto\nusuario2 = crear_usuario('Carlos', 30, rol='admin')\nprint(usuario2)\n\n# Usando argumentos con nombre\nusuario3 = crear_usuario(nombre='Luis', edad=22, activo=False)\nprint(usuario3)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Funciones lambda",
+      "content": "Las funciones lambda son funciones anónimas de una sola expresión. Son útiles para operaciones simples que no requieren una función completa con def.",
+      "code": "# Función lambda básica\nduplicar = lambda x: x * 2\nprint(duplicar(5))  # 10\n\n# Lambda con múltiples parámetros\nsumar = lambda a, b: a + b\nprint(sumar(3, 4))  # 7\n\n# Usar con sorted() y otras funciones de orden superior\nproductos = [\n    {'nombre': 'Laptop', 'precio': 999},\n    {'nombre': 'Mouse', 'precio': 25},\n    {'nombre': 'Teclado', 'precio': 75}\n]\n\nordenados = sorted(productos, key=lambda p: p['precio'])\nfor p in ordenados:\n    print(f\"{p['nombre']}: ${p['precio']}\")",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Argumentos variables",
+      "content": "Python permite definir funciones que aceptan un número variable de argumentos usando *args para positional y **kwargs para keywords.",
+      "code": "def promedio(*numeros):\n    return sum(numeros) / len(numeros)\n\nprint(promedio(10, 20, 30))          # 20.0\nprint(promedio(5, 15, 25, 35, 45))   # 25.0\n\ndef configurar(**opciones):\n    for clave, valor in opciones.items():\n        print(f'{clave}: {valor}')\n\nconfigurar(\n    tema='oscuro',\n    idioma='español',\n    notificaciones=True\n)\n\n# Combinando tipos\ndef funcion_completa(pos1, pos2, *args, **kwargs):\n    print(f'Posicional: {pos1}, {pos2}')\n    print(f'Extra args: {args}')\n    print(f'Kwargs: {kwargs}')\n\nfuncion_completa(1, 2, 3, 4, tema='nuevo')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Las funciones son fundamentales en Python. Ahora sabes crear funciones con parámetros, retornar valores, usar lambdas y manejar argumentos variables. Practica estas técnicas en tus proyectos.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo usar lambda vs def?",
+      "answer": "Usa lambda para funciones simples y cortas, especialmente como argumento de otras funciones (sorted, map, filter). Usa def para funciones más complejas que necesitan múltiples líneas o documentación."
+    },
+    {
+      "question": "¿Qué es el retorno implícito de None?",
+      "answer": "Si una función no tiene sentencia 'return' o tiene 'return' sin valor, automáticamente retorna None. Esto es útil cuando la función realiza una acción pero no necesita devolver un resultado."
+    },
+    {
+      "question": "¿Puedo tener parámetros con valores por defecto al final?",
+      "answer": "Sí, los parámetros con valores por defecto deben ir después de los parámetros obligatorios. Python los procesa de izquierda a derecha."
+    }
+  ]
+}

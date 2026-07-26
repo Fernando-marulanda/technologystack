@@ -1,0 +1,42 @@
+{
+  "id": "ssh-connect",
+  "title": "Cómo conectarse por SSH",
+  "introduction": "SSH permite acceder a un servidor remoto de forma segura a través de la línea de comandos. En este tutorial aprenderás los métodos más comunes de conexión SSH.",
+  "sections": [
+    {
+      "title": "Conexión básica",
+      "content": "La forma más simple de conectarse es con ssh usuario@host. Te solicitará la contraseña del usuario remoto.",
+      "code": "ssh usuario@192.168.1.100",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Especificar un puerto",
+      "content": "Si el servidor SSH usa un puerto personalizado (no el 22), usa la opción -p para indicarlo.",
+      "code": "ssh -p 2222 usuario@192.168.1.100",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Conectar con clave SSH",
+      "content": "Si ya tienes claves SSH configuradas, puedes conectarte especificando la clave privada con -i para autenticarte sin contraseña.",
+      "code": "ssh -i ~/.ssh/mi_clave.pem usuario@192.168.1.100",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ejecutar comandos remotos",
+      "content": "Puedes ejecutar un comando directamente en el servidor sin abrir una sesión interactiva.",
+      "code": "ssh usuario@192.168.1.100 \"df -h && uptime\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar ~/.ssh/config",
+      "content": "Crea un archivo de configuración para simplificar las conexiones frecuentes con nombres alias y opciones predefinidas.",
+      "code": "nano ~/.ssh/config\n# Contenido:\nHost servidor\n    HostName 192.168.1.100\n    User admin\n    Port 2222\n    IdentityFile ~/.ssh/mi_clave",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "SSH es la herramienta más importante para la administración remota. Configura un archivo de configuración para ahorrar tiempo en conexiones frecuentes.",
+  "faq": [
+    {"question": "¿Qué hacer si la conexión es lenta?", "answer": "Prueba a deshabilitar la resolución DNS con -o \"UseDNS=no\" o reduce el handshake con opciones de compresión."},
+    {"question": "¿Cómo verificar la huella digital del servidor?", "answer": "La primera vez que te conectas, SSH muestra la huella digital. Verifícala con el administrador del servidor antes de aceptar."}
+  ]
+}

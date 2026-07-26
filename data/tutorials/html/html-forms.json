@@ -1,0 +1,52 @@
+{
+  "id": "html-forms",
+  "title": "Formularios HTML Completos",
+  "introduction": "Los formularios son la forma principal de capturar datos del usuario en la web. En este tutorial aprenderás a crear formularios robustos con validación, diferentes tipos de entrada y buenas prácticas de accesibilidad.",
+  "sections": [
+    {
+      "title": "Estructura básica de un formulario",
+      "content": "Un formulario se define con la etiqueta <form> y contiene campos de entrada como <input>, <textarea> y <select>. Los atributos action y method determinan a dónde se envían los datos y cómo se transmiten.",
+      "code": "<form action=\"/api/registro\" method=\"POST\">\n  <h2>Formulario de Registro</h2>\n\n  <div>\n    <label for=\"nombre\">Nombre completo:</label>\n    <input type=\"text\" id=\"nombre\" name=\"nombre\" required\n           placeholder=\"Ej: Juan Pérez\">\n  </div>\n\n  <div>\n    <label for=\"email\">Correo electrónico:</label>\n    <input type=\"email\" id=\"email\" name=\"email\" required\n           placeholder=\"juan@ejemplo.com\">\n  </div>\n\n  <div>\n    <label for=\"password\">Contraseña:</label>\n    <input type=\"password\" id=\"password\" name=\"password\" required\n           minlength=\"8\">\n  </div>\n\n  <button type=\"submit\">Registrarse</button>\n</form>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Tipos de entrada modernos",
+      "content": "HTML5 introdujo muchos tipos de entrada especializados que proporcionan validación automática, controles nativos y una mejor experiencia de usuario. Cada tipo tiene un propósito específico y mejora la usabilidad del formulario.",
+      "code": "<form action=\"/api/preferencias\" method=\"POST\">\n  <!-- Campo de fecha -->\n  <label for=\"fecha\">Fecha de nacimiento:</label>\n  <input type=\"date\" id=\"fecha\" name=\"fecha\">\n\n  <!-- Campo de color -->\n  <label for=\"color\">Color favorito:</label>\n  <input type=\"color\" id=\"color\" name=\"color\" value=\"#3498db\">\n\n  <!-- Rango con valor mostrado -->\n  <label for=\"rango\">Nivel de experiencia:</label>\n  <input type=\"range\" id=\"rango\" name=\"experiencia\"\n         min=\"1\" max=\"10\" value=\"5\">\n\n  <!-- Campo numérico -->\n  <label for=\"edad\">Edad:</label>\n  <input type=\"number\" id=\"edad\" name=\"edad\"\n         min=\"18\" max=\"120\" step=\"1\">\n\n  <!-- Búsqueda -->\n  <label for=\"busqueda\">Buscar:</label>\n  <input type=\"search\" id=\"busqueda\" name=\"q\"\n         placeholder=\"Escribe tu búsqueda...\">\n\n  <!-- URL -->\n  <label for=\"sitio\">Tu sitio web:</label>\n  <input type=\"url\" id=\"sitio\" name=\"sitio\"\n         placeholder=\"https://ejemplo.com\">\n\n  <!-- Teléfono -->\n  <label for=\"telefono\">Teléfono:</label>\n  <input type=\"tel\" id=\"telefono\" name=\"telefono\"\n         pattern=\"[0-9]{3}-[0-9]{3}-[0-9]{4}\"\n         placeholder=\"123-456-7890\">\n\n  <button type=\"submit\">Guardar preferencias</button>\n</form>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Validación con atributos nativos",
+      "content": "HTML5 proporciona atributos de validación integrados que permiten verificar los datos antes de enviarlos al servidor. Esto reduce la carga del servidor y ofrece retroalimentación inmediata al usuario.",
+      "code": "<form action=\"/api/contacto\" method=\"POST\" novalidate id=\"contacto\">\n  <h2>Formulario de Contacto</h2>\n\n  <div>\n    <label for=\"asunto\">Asunto (requerido, 5-100 caracteres):</label>\n    <input type=\"text\" id=\"asunto\" name=\"asunto\"\n           required minlength=\"5\" maxlength=\"100\">\n  </div>\n\n  <div>\n    <label for=\"telefono2\">Teléfono (formato: XXX-XXX-XXXX):</label>\n    <input type=\"tel\" id=\"telefono2\" name=\"telefono\"\n           pattern=\"[0-9]{3}-[0-9]{3}-[0-9]{4}\"\n           required>\n  </div>\n\n  <div>\n    <label for=\"website\">Sitio web (URL válida):</label>\n    <input type=\"url\" id=\"website\" name=\"website\"\n           placeholder=\"https://ejemplo.com\">\n  </div>\n\n  <div>\n    <label for=\"mensaje2\">Mensaje (requerido):</label>\n    <textarea id=\"mensaje2\" name=\"mensaje\"\n              required rows=\"5\"\n              placeholder=\"Escribe tu mensaje aquí...\"></textarea>\n  </div>\n\n  <!-- Validación personalizada con patrón de expresión regular -->\n  <div>\n    <label for=\"codigo\">Código promocional (empieza con PR-):</label>\n    <input type=\"text\" id=\"codigo\" name=\"codigo\"\n           pattern=\"PR-[A-Z0-9]{6}\"\n           placeholder=\"PR-ABC123\" required>\n    <small>Formato: PR- seguido de 6 caracteres alfanuméricos</small>\n  </div>\n\n  <button type=\"submit\">Enviar mensaje</button>\n</form>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Agrupación y organizacion de formularios",
+      "content": "Los elementos <fieldset> y <legend> permiten agrupar campos relacionados visualmente y semanticamente. Esto mejora la accesibilidad al proporcionar contexto a los lectores de pantalla sobre el grupo de campos.",
+      "code": "<form action=\"/api/pedido\" method=\"POST\">\n  <h2>Realizar Pedido</h2>\n\n  <!-- Grupo de información personal -->\n  <fieldset>\n    <legend>Información Personal</legend>\n    <div>\n      <label for=\"nombre2\">Nombre:</label>\n      <input type=\"text\" id=\"nombre2\" name=\"nombre\" required>\n    </div>\n    <div>\n      <label for=\"email2\">Email:</label>\n      <input type=\"email\" id=\"email2\" name=\"email\" required>\n    </div>\n  </fieldset>\n\n  <!-- Grupo de dirección de envío -->\n  <fieldset>\n    <legend>Dirección de Envío</legend>\n    <div>\n      <label for=\"direccion\">Dirección:</label>\n      <input type=\"text\" id=\"direccion\" name=\"direccion\" required>\n    </div>\n    <div>\n      <label for=\"ciudad\">Ciudad:</label>\n      <input type=\"text\" id=\"ciudad\" name=\"ciudad\" required>\n    </div>\n    <div>\n      <label for=\"cp\">Código Postal:</label>\n      <input type=\"text\" id=\"cp\" name=\"cp\"\n             pattern=\"[0-9]{5}\" required>\n    </div>\n  </fieldset>\n\n  <!-- Grupo de método de pago -->\n  <fieldset>\n    <legend>Método de Pago</legend>\n    <div>\n      <input type=\"radio\" id=\"tarjeta\" name=\"pago\" value=\"tarjeta\" checked>\n      <label for=\"tarjeta\">Tarjeta de crédito</label>\n    </div>\n    <div>\n      <input type=\"radio\" id=\"paypal\" name=\"pago\" value=\"paypal\">\n      <label for=\"paypal\">PayPal</label>\n    </div>\n    <div>\n      <input type=\"radio\" id=\"transferencia\" name=\"pago\" value=\"transferencia\">\n      <label for=\"transferencia\">Transferencia bancaria</label>\n    </div>\n  </fieldset>\n\n  <div>\n    <input type=\"checkbox\" id=\"terminos\" name=\"terminos\" required>\n    <label for=\"terminos\">Acepto los términos y condiciones</label>\n  </div>\n\n  <button type=\"submit\">Realizar pedido</button>\n</form>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Datalist y autocomplete",
+      "content": "El elemento <datalist> proporciona una lista de opciones predefinidas para campos de entrada de tipo texto, funcionando como un autocomplete nativo. El atributo autocomplete mejora la experiencia al auto-rellenar campos conocidos.",
+      "code": "<form action=\"/api/configuracion\" method=\"POST\">\n  <h2>Configuración del perfil</h2>\n\n  <!-- Autocomplete con datalist -->\n  <div>\n    <label for=\"pais\">País:</label>\n    <input type=\"text\" id=\"pais\" name=\"pais\"\n           list=\"paises\" autocomplete=\"country\">\n    <datalist id=\"paises\">\n      <option value=\"Argentina\">\n      <option value=\"Bolivia\">\n      <option value=\"Brasil\">\n      <option value=\"Chile\">\n      <option value=\"Colombia\">\n      <option value=\"España\">\n      <option value=\"México\">\n      <option value=\"Perú\">\n      <option value=\"Uruguay\">\n      <option value=\"Venezuela\">\n    </datalist>\n  </div>\n\n  <!-- Autocomplete para nombre completo -->\n  <div>\n    <label for=\"nombre_completo\">Nombre completo:</label>\n    <input type=\"text\" id=\"nombre_completo\" name=\"nombre\"\n           autocomplete=\"name\">\n  </div>\n\n  <!-- Autocomplete para dirección -->\n  <div>\n    <label for=\"direccion_auto\">Dirección:</label>\n    <input type=\"text\" id=\"direccion_auto\" name=\"direccion\"\n           autocomplete=\"street-address\">\n  </div>\n\n  <!-- Autocomplete para teléfono -->\n  <div>\n    <label for=\"tel_auto\">Teléfono:</label>\n    <input type=\"tel\" id=\"tel_auto\" name=\"telefono\"\n           autocomplete=\"tel\">\n  </div>\n\n  <!-- Datalist para lenguajes de programación -->\n  <div>\n    <label for=\"lenguaje\">Lenguaje favorito:</label>\n    <input type=\"text\" id=\"lenguaje\" name=\"lenguaje\"\n           list=\"lenguajes\">\n    <datalist id=\"lenguajes\">\n      <option value=\"JavaScript\">\n      <option value=\"Python\">\n      <option value=\"TypeScript\">\n      <option value=\"Rust\">\n      <option value=\"Go\">\n      <option value=\"Java\">\n    </datalist>\n  </div>\n\n  <button type=\"submit\">Guardar configuración</button>\n</form>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "Los formularios HTML5 son mucho más que campos de texto básicos. Con los tipos de entrada modernos, validación nativa y elementos de agrupación, puedes crear experiencias de formulario intuitivas y accesibles sin depender de JavaScript. Siempre incluye etiquetas <label> correctas y utiliza la validación del lado del cliente como primera línea de defensa.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar novalidate en un formulario?",
+      "answer": "El atributo novalidate se usa cuando necesitas implementar validación personalizada con JavaScript. Desactiva la validación nativa del navegador para que puedas controlar completamente el proceso de validación."
+    },
+    {
+      "question": "¿Cómo hacer que un formulario sea accesible?",
+      "answer": "Siempre asocia cada campo con su label usando el atributo for/id. Usa fieldset y legend para agrupar campos relacionados. Incluye mensajes de error descriptivos. Asegúrate de que el formulario sea navegable con teclado y funciona con lectores de pantalla."
+    },
+    {
+      "question": "¿Cuál es la diferencia entre GET y POST?",
+      "answer": "GET envía los datos en la URL, ideal para búsquedas y filtros. POST envía los datos en el cuerpo de la solicitud, seguro para información sensible como contraseñas. Nunca uses GET para datos que modifican el estado del servidor."
+    }
+  ]
+}

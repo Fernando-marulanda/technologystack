@@ -1,0 +1,42 @@
+{
+  "id": "left-join",
+  "title": "LEFT JOIN",
+  "introduction": "LEFT JOIN retorna todas las filas de la tabla izquierda y las filas coincidentes de la tabla derecha. Cuando no hay coincidencia, las columnas de la tabla derecha contienen NULL.",
+  "sections": [
+    {
+      "title": "Sintaxis básica de LEFT JOIN",
+      "content": "LEFT JOIN incluye todos los registros de la tabla izquierda (la primera especificada) y solo los registros de la tabla derecha que cumplan la condición de unión.",
+      "code": "SELECT u.nombre, p.fecha, p.total\nFROM usuarios u\nLEFT JOIN pedidos p ON u.id = p.usuario_id;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Encontrar registros sin coincidencia",
+      "content": "Una de las utilidades más comunes de LEFT JOIN es encontrar registros en una tabla que no tienen registros correspondientes en otra tabla, usando IS NULL.",
+      "code": "SELECT u.nombre, u.email\nFROM usuarios u\nLEFT JOIN pedidos p ON u.id = p.usuario_id\nWHERE p.id IS NULL;\n\n-- Usuarios que NO tienen pedidos\nSELECT u.nombre\nFROM usuarios u\nLEFT JOIN pedidos p ON u.id = p.usuario_id\nWHERE p.usuario_id IS NULL;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "LEFT JOIN con funciones de agregación",
+      "content": "Puedes combinar LEFT JOIN con funciones de agregación para contar, sumar o promediar valores de la tabla derecha, incluyendo ceros cuando no hay coincidencias.",
+      "code": "SELECT u.nombre,\n       COUNT(p.id) AS TotalPedidos,\n       COALESCE(SUM(p.total), 0) AS TotalGastado\nFROM usuarios u\nLEFT JOIN pedidos p ON u.id = p.usuario_id\nGROUP BY u.id, u.nombre;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Múltiples LEFT JOINs",
+      "content": "Puedes encadenar múltiples LEFT JOIN para incluir datos de varias tablas manteniendo siempre todos los registros de la primera tabla.",
+      "code": "SELECT u.nombre,\n       p.fecha,\n       pr.nombre AS Producto,\n       d.cantidad\nFROM usuarios u\nLEFT JOIN pedidos p ON u.id = p.usuario_id\nLEFT JOIN detalles_pedido d ON p.id = d.pedido_id\nLEFT JOIN productos pr ON d.producto_id = pr.id\nWHERE u.estado = 'activo';",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "LEFT JOIN es ideal cuando necesitas todos los registros de una tabla principal y datos opcionales de tablas relacionadas. Es muy útil para encontrar registros sin coincidencias.",
+  "faq": [
+    {
+      "question": "¿Qué diferencia hay entre LEFT JOIN y INNER JOIN?",
+      "answer": "INNER JOIN solo retorna filas con coincidencia en ambas tablas, mientras que LEFT JOIN incluye todas las filas de la tabla izquierda, llenando con NULL donde no hay coincidencia."
+    },
+    {
+      "question": "¿Puedo invertir el orden de las tablas?",
+      "answer": "Sí, cambiar el orden de las tablas en LEFT JOIN cambiará qué tabla se considera izquierda y cuál derecha, alterando completamente los resultados."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "js-ajax",
+  "title": "AJAX",
+  "introduction": "AJAX (Asynchronous JavaScript and XML) permite enviar y recibir datos del servidor sin recargar la página. Es la base de las aplicaciones web modernas y dinámicas.",
+  "sections": [
+    {
+      "title": "¿Qué es AJAX?",
+      "content": "AJAX es una técnica que combina JavaScript con XMLHttpRequest para comunicarse con el servidor de forma asíncrona. Permite actualizar partes de una página sin recargar toda la interfaz.",
+      "code": "// Objeto XMLHttpRequest básico\nconst xhr = new XMLHttpRequest();\n\nxhr.open('GET', 'https://jsonplaceholder.typicode.com/users');\n\nxhr.onreadystatechange = function() {\n  if (xhr.readyState === 4) {\n    if (xhr.status === 200) {\n      const usuarios = JSON.parse(xhr.responseText);\n      console.log('Usuarios:', usuarios);\n    } else {\n      console.error('Error:', xhr.status, xhr.statusText);\n    }\n  }\n};\n\nxhr.onerror = function() {\n  console.error('Error de conexión');\n};\n\nxhr.send();",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Métodos HTTP",
+      "content": "AJAX soporta todos los métodos HTTP: GET para obtener datos, POST para crear, PUT para actualizar y DELETE para eliminar. Cada método tiene un propósito específico.",
+      "code": "// POST - Crear un recurso\nconst xhrPost = new XMLHttpRequest();\nxhrPost.open('POST', 'https://jsonplaceholder.typicode.com/posts');\nxhrPost.setRequestHeader('Content-Type', 'application/json');\n\nxhrPost.onreadystatechange = function() {\n  if (xhrPost.readyState === 4 && xhrPost.status === 201) {\n    const nuevoPost = JSON.parse(xhrPost.responseText);\n    console.log('Post creado:', nuevoPost);\n  }\n};\n\nconst datos = {\n  title: 'Nuevo Post',\n  body: 'Contenido del post',\n  userId: 1\n};\n\nxhrPost.send(JSON.stringify(datos));",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Función reutilizable con Promise",
+      "content": "Para evitar repetir código con XMLHttpRequest, creamos una función reutilizable que retorna una Promise, facilitando el manejo asíncrono con async/await.",
+      "code": "function peticionHTTP(url, opciones = {}) {\n  return new Promise((resolve, reject) => {\n    const xhr = new XMLHttpRequest();\n    const metodo = opciones.metodo || 'GET';\n    const datos = opciones.datos || null;\n    \n    xhr.open(metodo, url);\n    \n    if (datos) {\n      xhr.setRequestHeader('Content-Type', 'application/json');\n    }\n    \n    xhr.onreadystatechange = function() {\n      if (xhr.readyState === 4) {\n        if (xhr.status >= 200 && xhr.status < 300) {\n          resolve(JSON.parse(xhr.responseText));\n        } else {\n          reject({\n            status: xhr.status,\n            mensaje: xhr.statusText\n          });\n        }\n      }\n    };\n    \n    xhr.onerror = () => reject({ mensaje: 'Error de red' });\n    xhr.send(datos ? JSON.stringify(datos) : null);\n  });\n}\n\n// Uso con async/await\nasync function obtenerUsuarios() {\n  try {\n    const usuarios = await peticionHTTP(\n      'https://jsonplaceholder.typicode.com/users'\n    );\n    console.log('Usuarios:', usuarios);\n  } catch (error) {\n    console.error('Error:', error);\n  }\n}\n\nobtenerUsuarios();",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Progreso y abortar peticiones",
+      "content": "XMLHttpRequest permite monitorear el progreso de una carga y abortar peticiones que estén tomando mucho tiempo, mejorando la experiencia del usuario.",
+      "code": "// Monitorear progreso de subida\nconst xhr = new XMLHttpRequest();\nxhr.open('POST', 'https://httpbin.org/post');\n\nxhr.upload.onprogress = function(event) {\n  if (event.lengthComputable) {\n    const porcentaje = (event.loaded / event.total) * 100;\n    console.log(`Progreso: ${porcentaje.toFixed(1)}%`);\n    document.querySelector('#barra-progreso').style.width = \n      `${porcentaje}%`;\n  }\n};\n\nxhr.onload = function() {\n  console.log('Subida completada:', JSON.parse(xhr.responseText));\n};\n\n// Abortar después de 5 segundos\nconst timeout = setTimeout(() => {\n  xhr.abort();\n  console.log('Petición abortada por timeout');\n}, 5000);\n\nxhr.onloadend = () => clearTimeout(timeout);\n\nxhr.send(new FormData());",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "AJAX revolucionó la web permitiendo comunicaciones asíncronas con el servidor. Aunque hoy se prefiere Fetch API o librerías como Axios, entender XMLHttpRequest te da una base sólida sobre cómo funciona la comunicación cliente-servidor.",
+  "faq": [
+    {
+      "question": "¿Debería usar XMLHttpRequest o Fetch API?",
+      "answer": "Fetch API es la forma moderna y recomendada. Es más simple, usa Promesas y tiene una API más limpia. XMLHttpRequest es útil solo si necesitas soporte para navegadores muy antiguos o funcionalidades específicas como monitoreo de progreso."
+    },
+    {
+      "question": "¿Qué es el CORS y por qué causa errores?",
+      "answer": "CORS (Cross-Origin Resource Sharing) es un mecanismo de seguridad del navegador que bloquea peticiones a un dominio diferente al de la página. El servidor debe incluir headers específicos (Access-Control-Allow-Origin) para permitir el acceso."
+    },
+    {
+      "question": "¿Cómo manejar errores en peticiones AJAX?",
+      "answer": "Verifica el status HTTP (2xx es éxito), usa try/catch con Promesas, implementa un timeout para peticiones lentas, y maneja errores de red con onerror. Siempre muestra mensajes de error amigables al usuario."
+    }
+  ]
+}

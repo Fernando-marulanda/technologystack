@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Base64 Encoder / Decoder - Technology Stack</title>
+</head>
+<body>
+  <main>
+    <div class="container mt-8 fade-in">
+      <header class="mb-8">
+        <h1 class="text-gradient">Base64 Encoder / Decoder</h1>
+        <p>Codifica o decodifica cadenas de texto en formato Base64 de forma local.</p>
+      </header>
+
+      <div class="grid gap-6 lg:grid-cols-2">
+        <!-- Entrada -->
+        <div class="glass-panel p-6 flex flex-col">
+          <label class="form-label mb-4">Texto de Entrada</label>
+          <textarea id="b64-input" class="form-control flex-1 mb-4" placeholder="Ingresa texto puro o Base64 aquí..."></textarea>
+          
+          <div class="flex gap-4">
+            <button id="btn-encode" class="btn btn-primary ripple flex-1">Codificar (Encode)</button>
+            <button id="btn-decode" class="btn btn-outline ripple flex-1">Decodificar (Decode)</button>
+          </div>
+        </div>
+
+        <!-- Salida -->
+        <div class="glass-panel p-6 flex flex-col">
+          <div class="flex justify-between items-center mb-4">
+            <label class="form-label mb-0">Resultado</label>
+            <button id="btn-copy-b64" class="btn btn-sm btn-secondary">Copiar</button>
+          </div>
+          <textarea id="b64-output" class="form-control flex-1" readonly placeholder="El resultado aparecerá aquí..."></textarea>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

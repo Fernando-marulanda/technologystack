@@ -1,0 +1,46 @@
+{
+  "id": "js-cookies",
+  "title": "Cookies en JavaScript",
+  "introduction": "Las cookies son pequeños datos que el navegador almacena y envía automáticamente con cada petición HTTP. Son esenciales para autenticación, preferencias de usuario y rastreo (con consentimiento).",
+  "sections": [
+    {
+      "title": "Crear y leer cookies",
+      "content": "Las cookies se manipulan a través de document.cookie. Cada cookie se define como nombre=valor y puede tener atributos como expiración, path y seguridad.",
+      "code": "// Crear cookie básica\nfunction setCookie(nombre, valor, dias) {\n  const fecha = new Date();\n  fecha.setTime(fecha.getTime() + (dias * 24 * 60 * 60 * 1000));\n  const expiracion = `expires=${fecha.toUTCString()}`;\n  document.cookie = `${nombre}=${valor};${expiracion};path=/`;\n}\n\n// Leer cookie\nfunction getCookie(nombre) {\n  const nombreBuscado = `${nombre}=`;\n  const cookies = document.cookie.split(';');\n  \n  for (let cookie of cookies) {\n    cookie = cookie.trim();\n    if (cookie.startsWith(nombreBuscado)) {\n      return cookie.substring(nombreBuscado.length);\n    }\n  }\n  return null;\n}\n\n// Eliminar cookie\nfunction deleteCookie(nombre) {\n  document.cookie = `${nombre}=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/`;\n}\n\n// Uso\nsetCookie('usuario', 'Carlos', 30);\nconsole.log(getCookie('usuario')); // 'Carlos'\ndeleteCookie('usuario');",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Atributos de cookies",
+      "content": "Las cookies tienen varios atributos que controlan su comportamiento: expiración, path, domain, secure y httponly. Estos atributos son cruciales para la seguridad.",
+      "code": "// Cookie con todas las opciones\nfunction setCookieSegura(nombre, valor, dias) {\n  const fecha = new Date();\n  fecha.setTime(fecha.getTime() + (dias * 24 * 60 * 60 * 1000));\n  \n  const opciones = [\n    `expires=${fecha.toUTCString()}`,\n    'path=/',\n    'SameSite=Lax',  // Protección CSRF\n    'Secure'          // Solo HTTPS\n  ].join(';');\n  \n  document.cookie = `${nombre}=${encodeURIComponent(valor)};${opciones}`;\n}\n\n// Cookie de sesión (sin expiración)\nfunction setCookieSesion(nombre, valor) {\n  document.cookie = `${nombre}=${valor};path=/;SameSite=Lax`;\n}\n\n// Cookie HttpOnly - solo accesible por el servidor\n// No se puede establecer desde JavaScript\n// Se establece desde el servidor con el header:\n// Set-Cookie: token=abc123; HttpOnly; Secure; SameSite=Strict\n\n// Leer cookie codificada\nfunction getCookieSegura(nombre) {\n  const valor = getCookie(nombre);\n  return valor ? decodeURIComponent(valor) : null;\n}\n\n// Obtener todas las cookies\nfunction getAllCookies() {\n  const cookies = {};\n  document.cookie.split(';').forEach(cookie => {\n    const [nombre, valor] = cookie.trim().split('=');\n    cookies[nombre] = decodeURIComponent(valor);\n  });\n  return cookies;\n}\n\nconsole.log(getAllCookies());",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Cookies para autenticación",
+      "content": "Las cookies son el mecanismo estándar para mantener sesiones de usuario autenticado. El servidor establece una cookie con un token seguro que se envía automáticamente.",
+      "code": "// Flujo de autenticación con cookies\nasync function iniciarSesion(email, password) {\n  try {\n    const respuesta = await fetch('/api/auth/login', {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      credentials: 'include', // Importante para cookies\n      body: JSON.stringify({ email, password })\n    });\n    \n    if (!respuesta.ok) throw new Error('Credenciales incorrectas');\n    \n    const datos = await respuesta.json();\n    // El servidor establece la cookie HttpOnly\n    return datos.usuario;\n  } catch (error) {\n    console.error('Error de login:', error);\n    throw error;\n  }\n}\n\n// Cerrar sesión\nasync function cerrarSesion() {\n  await fetch('/api/auth/logout', {\n    method: 'POST',\n    credentials: 'include'\n  });\n  window.location.href = '/login';\n}\n\n// Verificar sesión\nasync function verificarSesion() {\n  try {\n    const respuesta = await fetch('/api/auth/me', {\n      credentials: 'include'\n    });\n    if (!respuesta.ok) throw new Error('No autenticado');\n    return await respuesta.json();\n  } catch {\n    return null;\n  }\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Librería de cookies moderna",
+      "content": "Para un manejo más limpio, puedes crear una clase o usar una librería que encapsule la manipulación de cookies con una API moderna.",
+      "code": "class CookieManager {\n  static set(nombre, valor, opciones = {}) {\n    let cookie = `${nombre}=${encodeURIComponent(valor)}`;\n    \n    if (opciones.dias) {\n      const fecha = new Date();\n      fecha.setTime(fecha.getTime() + (opciones.dias * 86400000));\n      cookie += `;expires=${fecha.toUTCString()}`;\n    }\n    \n    cookie += `;path=${opciones.path || '/'}`;\n    \n    if (opciones.sameSite) cookie += `;SameSite=${opciones.sameSite}`;\n    if (opciones.secure) cookie += ';Secure';\n    \n    document.cookie = cookie;\n  }\n  \n  static get(nombre) {\n    const cookies = Object.fromEntries(\n      document.cookie.split(';').map(c => {\n        const [k, v] = c.trim().split('=');\n        return [k, decodeURIComponent(v)];\n      })\n    );\n    return cookies[nombre] ?? null;\n  }\n  \n  static getAll() {\n    return Object.fromEntries(\n      document.cookie.split(';').map(c => {\n        const [k, v] = c.trim().split('=');\n        return [k, decodeURIComponent(v)];\n      })\n    );\n  }\n  \n  static delete(nombre) {\n    this.set(nombre, '', { dias: -1 });\n  }\n}\n\n// Uso\nCookieManager.set('tema', 'oscuro', { dias: 365 });\nconsole.log(CookieManager.get('tema')); // 'oscuro'\nCookieManager.delete('tema');",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Las cookies son fundamentales para la autenticación web. Usa cookies HttpOnly (establecidas por el servidor) para tokens de sesión, cookies con SameSite para protección CSRF, y localStorage/sessionStorage para datos del lado del cliente.",
+  "faq": [
+    {
+      "question": "¿Cookies vs LocalStorage?",
+      "answer": "Las cookies se envían automáticamente con cada petición HTTP (útil para autenticación del servidor). LocalStorage solo es accesible por JavaScript. Las cookies tienen límite de 4KB, LocalStorage de 5MB. Cookies soportan expiración, LocalStorage no."
+    },
+    {
+      "question": "¿Qué es SameSite?",
+      "answer": "SameSite es un atributo de seguridad que controla si las cookies se envían en peticiones cross-site. Strict no las envía nunca, Lax las envía en navegación de nivel superior, None las envía siempre (requiere Secure)."
+    },
+    {
+      "question": "¿Puedo leer cookies HttpOnly con JavaScript?",
+      "answer": "No, las cookies HttpOnly son inaccesibles para JavaScript. Solo el servidor puede leerlas. Esto es una medida de seguridad para proteger tokens de sesión contra ataques XSS."
+    }
+  ]
+}

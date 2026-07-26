@@ -1,0 +1,36 @@
+{
+  "id": "docker-hub",
+  "title": "Docker Hub",
+  "introduction": "Docker Hub es el registro público más grande de imágenes Docker. Es el repositorio por defecto de Docker y contiene miles de imágenes oficiales y comunitarias. En este tutorial aprenderás a usar Docker Hub para almacenar y compartir tus imágenes.",
+  "sections": [
+    {
+      "title": "Crear un repositorio",
+      "content": "En Docker Hub puedes crear repositorios públicos o privados. Los repositorios públicos son ideales para proyectos open source, mientras que los privados son para uso interno.",
+      "code": "docker login\n\n# Crear imagen y etiquetar\ndocker build -t usuario/mi-app:latest .\ndocker push usuario/mi-app:latest",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Organización y equipos",
+      "content": "Docker Hub permite crear organizaciones para gestionar repositorios en equipo. Puedes definir equipos con diferentes permisos: lectura, escritura o administración.",
+      "code": "# docker-compose.yml con imagen de organización\nservices:\n  app:\n    image: mi-organizacion/mi-app:latest\n  db:\n    image: mi-organizacion/mi-db:latest",
+      "codeLanguage": "yaml"
+    },
+    {
+      "title": "Webhooks",
+      "content": "Los webhooks permiten ejecutar acciones automáticas cuando se sube una nueva imagen. Puedes configurar webhooks para despliegues continuos o notificaciones.",
+      "code": "# Ejemplo de payload de webhook de Docker Hub\n{\n  \"repository\": {\n    \"repo_name\": \"usuario/mi-app\",\n    \"status\": \"Active\"\n  },\n  \"push_data\": {\n    \"tag\": \"latest\"\n  }\n}",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Docker Hub CLI",
+      "content": "Docker Hub tiene herramientas de línea de comandos que facilitan la gestión de repositorios, búsquedas y autenticación directamente desde la terminal.",
+      "code": "docker search nginx\ndocker search --filter is-official=true nginx\ndocker search --filter stars=100 nginx\n\n# Ver información de una imagen\ndocker inspect nginx:alpine",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Docker Hub es una plataforma esencial para el ecosistema Docker. Úsala para almacenar tus imágenes, colaborar en equipo y automatizar despliegues.",
+  "faq": [
+    {"question": "¿Cuántos repositorios privados puedo tener gratis?", "answer": "Docker Hub ofrece 1 repositorio privado gratis. Los planes de pago permiten más repositorios privados."},
+    {"question": "¿Cuánto tiempo se conservan las imágenes inactivas?", "answer": "Las imágenes de repositorios gratuitos se eliminan después de 6 meses de inactividad. Los repositorios de pago conservan las imágenes indefinidamente."}
+  ]
+}

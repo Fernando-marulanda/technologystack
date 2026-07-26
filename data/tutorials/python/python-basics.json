@@ -1,0 +1,52 @@
+{
+  "id": "python-basics",
+  "title": "Python básico",
+  "introduction": "Python es conocido por su sintaxis limpia y legible. En este tutorial aprenderás los fundamentos esenciales del lenguaje: imprimir en pantalla, comentarios, indentación y estructura básica de un programa.",
+  "sections": [
+    {
+      "title": "Tu primer programa",
+      "content": "La función print() es la forma más básica de mostrar información en pantalla. Es el punto de partida para aprender cualquier lenguaje de programación.",
+      "code": "print('¡Hola, mundo!')\nprint('Bienvenido a Python')\nprint(2 + 3)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Comentarios en Python",
+      "content": "Los comentarios se utilizan para explicar el código. Python ignora los comentarios durante la ejecución. Usa # para comentarios de una sola línea.",
+      "code": "# Este es un comentario de una línea\nprint('Esto se ejecuta')\n\n# Los comentarios ayudan a documentar el código\n# y son útiles para otros desarrolladores\nnombre = 'Ana'  # También se pueden usar al final de una línea",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Indentación en Python",
+      "content": "A diferencia de otros lenguajes, Python usa la indentación (espacios en blanco) para definir bloques de código. Esto hace que el código sea más legible y obliga a mantener un estilo consistente.",
+      "code": "x = 10\n\nif x > 5:\n    print('x es mayor que 5')\n    print('Esto también pertenece al bloque if')\n\nprint('Esto está fuera del bloque if')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Lectura de datos del usuario",
+      "content": "La función input() permite al usuario introducir datos por teclado. Siempre devuelve una cadena de texto, por lo que necesitas convertir el tipo si necesitas un número.",
+      "code": "nombre = input('¿Cómo te llamas? ')\nedad = int(input('¿Cuántos años tienes? '))\n\nprint(f'Hola {nombre}, tienes {edad} años.')\nprint(f'En 5 años tendrás {edad + 5} años.')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Operadores básicos",
+      "content": "Python soporta operadores aritméticos, de comparación y lógicos que son esenciales para cualquier programa. Aquí tienes una referencia práctica.",
+      "code": "# Operadores aritméticos\nprint(10 + 3)   # Suma: 13\nprint(10 - 3)   # Resta: 7\nprint(10 * 3)   # Multiplicación: 30\nprint(10 / 3)   # División: 3.333...\nprint(10 // 3)  # División entera: 3\nprint(10 % 3)   # Módulo (resto): 1\nprint(10 ** 3)  # Potencia: 1000\n\n# Operadores de comparación\nprint(10 == 10)  # Igual: True\nprint(10 != 5)   # Diferente: True\nprint(10 > 5)    # Mayor que: True\nprint(10 < 5)    # Menor que: False",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Ya conoces los fundamentos de Python: impresión, comentarios, indentación, entrada de datos y operadores básicos. Estos conceptos son la base para todo lo que aprenderás接下来.",
+  "faq": [
+    {
+      "question": "¿Cuántos espacios debo usar para la indentación?",
+      "answer": "La convención estándar en Python es usar 4 espacios por nivel de indentación. La mayoría de editores de código permiten configurar esto automáticamente."
+    },
+    {
+      "question": "¿Python distingue entre mayúsculas y minúsculas?",
+      "answer": "Sí, Python es un lenguaje sensible a mayúsculas (case-sensitive). 'Variable', 'VARIABLE' y 'variable' son tres nombres diferentes."
+    },
+    {
+      "question": "¿Puedo usar tabs en lugar de espacios?",
+      "answer": "Sí, pero la convención oficial de Python (PEP 8) recomienda usar 4 espacios. Mezclar tabs y espacios puede causar errores difíciles de detectar."
+    }
+  ]
+}

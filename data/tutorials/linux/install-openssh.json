@@ -1,0 +1,42 @@
+{
+  "id": "install-openssh",
+  "title": "Cómo instalar OpenSSH",
+  "introduction": "OpenSSH es el protocolo estándar para conexiones seguras remotas en Linux. En este tutorial aprenderás a instalar y configurar tanto el cliente como el servidor SSH.",
+  "sections": [
+    {
+      "title": "Instalar OpenSSH Server",
+      "content": "En Debian/Ubuntu, instala el servidor SSH con apt. En otras distribuciones usa el gestor de paquetes correspondiente.",
+      "code": "sudo apt update\nsudo apt install openssh-server",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Verificar la instalación",
+      "content": "Comprueba que el servicio SSH está activo y funcionando correctamente.",
+      "code": "sudo systemctl status sshd\nsudo systemctl enable sshd",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar sshd_config",
+      "content": "El archivo principal de configuración del servidor SSH es /etc/ssh/sshd_config. Aquí puedes cambiar el puerto, deshabilitar root login y más.",
+      "code": "sudo nano /etc/ssh/sshd_config",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar ssh_config del cliente",
+      "content": "El cliente SSH se configura en /etc/ssh/ssh_config. Puedes definir opciones por defecto como usuario, puerto o identidad de clave.",
+      "code": "sudo nano /etc/ssh/ssh_config",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Reiniciar tras cambios",
+      "content": "Después de modificar la configuración, reinicia el servicio SSH para aplicar los cambios.",
+      "code": "sudo systemctl restart sshd",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "OpenSSH es fundamental para la administración remota de servidores. Configúralo correctamente para garantizar acceso seguro y eficiente.",
+  "faq": [
+    {"question": "¿OpenSSH viene preinstalado?", "answer": "En la mayoría de distribuciones Linux modernas, el cliente SSH viene preinstalado. El servidor puede requerir instalación manual."},
+    {"question": "¿Puedo usar OpenSSH en Windows?", "answer": "Sí, Windows 10+ incluye OpenSSH como componente opcional que se puede habilitar desde Configuración > Aplicaciones."}
+  ]
+}

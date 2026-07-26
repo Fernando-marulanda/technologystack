@@ -1,0 +1,42 @@
+{
+  "id": "order-by",
+  "title": "ORDER BY",
+  "introduction": "ORDER BY ordena los resultados de una consulta según una o más columnas. Es esencial para presentar los datos de forma organizada y facilitar su análisis.",
+  "sections": [
+    {
+      "title": "Orden ascendente y descendente",
+      "content": "ASC ordena de menor a mayor (es el valor por defecto) y DESC ordena de mayor a menor. Puedes aplicar el ordenamiento a cualquier tipo de dato.",
+      "code": "SELECT * FROM productos ORDER BY precio ASC;\nSELECT * FROM productos ORDER BY precio DESC;\nSELECT * FROM usuarios ORDER BY nombre ASC;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Ordenar por múltiples columnas",
+      "content": "Cuando especificas varias columnas, MySQL ordena primero por la primera columna y luego desempata usando la segunda, tercera y así sucesivamente.",
+      "code": "SELECT * FROM productos ORDER BY categoria ASC, precio DESC;\nSELECT * FROM usuarios ORDER BY estado ASC, nombre ASC, fecha_registro DESC;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Ordenar por posición de columna",
+      "content": "Puedes ordenar usando el número de posición de la columna en la cláusula SELECT, lo cual puede hacer las consultas más concisas.",
+      "code": "SELECT nombre, email, fecha_registro FROM usuarios ORDER BY 3 DESC;\nSELECT nombre, email, fecha_registro FROM usuarios ORDER BY 1 ASC, 3 DESC;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "NULLS FIRST y NULLS LAST",
+      "content": "En MySQL 8.0+, puedes controlar dónde aparecen los valores NULL usando la sintaxis NULLS FIRST o NULLS LAST en la cláusula ORDER BY.",
+      "code": "SELECT * FROM usuarios ORDER BY telefono ASC NULLS LAST;\nSELECT * FROM productos ORDER BY descuento DESC NULLS FIRST;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "ORDER BY te permite organizar tus resultados de forma clara y profesional. Es una cláusula que se usa frecuentemente en conjunto con WHERE y LIMIT.",
+  "faq": [
+    {
+      "question": "¿Qué pasa si no especifico ASC ni DESC?",
+      "answer": "MySQL usa ASC (ascendente) por defecto si no se especifica ninguna dirección de ordenamiento."
+    },
+    {
+      "question": "¿Puedo ordenar por columnas que no están en SELECT?",
+      "answer": "Sí, puedes ordenar por columnas que no aparezcan en los resultados, siempre que pertenezcan a la tabla consultada."
+    }
+  ]
+}

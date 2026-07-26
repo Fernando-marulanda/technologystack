@@ -1,0 +1,37 @@
+{
+  "id": "diff",
+  "title": "Git Diff",
+  "introduction": "Git Diff muestra las diferencias entre archivos, commits y ramas. Aprenderás a comparar cambios staged, unstaged, entre ramas y a usar el formato word-diff para revisiones detalladas.",
+  "sections": [
+    {
+      "title": "Diff de Cambios sin Staging",
+      "content": "Sin argumentos, git diff muestra las diferencias entre el working directory y el último commit. Esto incluye cambios que no han sido añadidos al staging.",
+      "code": "git diff\n# Salida muestra líneas agregadas (+) y eliminadas (-)",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Diff de Cambios Staged",
+      "content": "El flag --staged (o --cached) muestra las diferencias entre el staging area y el último commit. Útil antes de hacer commit.",
+      "code": "git diff --staged\ngit diff --cached\n# Ambos son equivalentes",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Diff entre Ramas",
+      "content": "Puedes comparar directamente dos ramas o dos commits para ver todas las diferencias entre ellos.",
+      "code": "git diff main..feature\ngit diff abc1234..def5678\ngit diff HEAD~3 HEAD",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Word-Diff y Estadísticas",
+      "content": "El word-diff muestra cambios a nivel de palabra en lugar de línea. Las estadísticas resumen los archivos modificados y líneas afectadas.",
+      "code": "git diff --word-diff\ngit diff --stat\ngit diff --stat main..feature",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Git Diff es esencial para revisar cambios antes de commit, durante code review y para entender las diferencias entre versiones del código.",
+  "faq": [
+    {"question": "¿Cómo comparo solo un archivo específico?", "answer": "Usa 'git diff -- <archivo>' para ver los cambios solo en ese archivo."},
+    {"question": "¿Cómo veo solo los nombres de archivos modificados?", "answer": "Usa 'git diff --name-only' para listar solo los archivos, sin mostrar los cambios."},
+    {"question": "¿Puedo comparar un archivo entre dos ramas?", "answer": "Sí: 'git diff main..feature -- <archivo>' compara un archivo específico entre dos ramas."}
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "hooks",
+  "title": "Git Hooks",
+  "introduction": "Los hooks de Git son scripts que se ejecutan automáticamente en momentos específicos del ciclo de vida de Git. Aprenderás a configurar hooks de pre-commit, commit-msg y post-receive para automatizar validaciones.",
+  "sections": [
+    {
+      "title": "Estructura de los Hooks",
+      "content": "Los hooks se encuentran en la carpeta .git/hooks/ de tu repositorio. Son scripts ejecutables que Git invoca antes o después de ciertas acciones.",
+      "code": "ls .git/hooks/\n# pre-commit, commit-msg, post-receive, etc.\n# Crear un hook pre-commit:\ncat > .git/hooks/pre-commit << 'EOF'\n#!/bin/bash\necho \"Ejecutando pre-commit hook...\"\nEOF\nchmod +x .git/hooks/pre-commit",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Hook pre-commit",
+      "content": "El hook pre-commit se ejecuta antes de cada commit. Úsalo para ejecutar linting, tests o verificar que no se suban archivos sensibles.",
+      "code": "cat > .git/hooks/pre-commit << 'EOF'\n#!/bin/bash\nejecutar_lint() {\n  echo \"Ejecutando linter...\"\n  npx eslint src/ --quiet\n  if [ $? -ne 0 ]; then\n    echo \"❌ Linter falló. Corrige los errores antes de commit.\"\n    exit 1\n  fi\n}\nejecutar_lint\nEOF\nchmod +x .git/hooks/pre-commit",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Hook commit-msg",
+      "content": "El hook commit-msg valida el formato del mensaje de commit. Asegura que los mensajes sigan la convención del proyecto (Conventional Commits).",
+      "code": "cat > .git/hooks/commit-msg << 'EOF'\n#!/bin/bash\ncommit_msg=$(cat \"$1\")\npattern=\"^(feat|fix|docs|style|refactor|test|chore)(\\(.+\\))?: .+\"\nif ! echo \"$commit_msg\" | grep -qE \"$pattern\"; then\n  echo \"❌ Mensaje de commit inválido.\"\n  echo \"Formato: tipo(alcance): descripción\"\n  exit 1\nfi\nEOF\nchmod +x .git/hooks/commit-msg",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Hooks Compartidos con el Equipo",
+      "content": "Para compartir hooks entre el equipo, guárdalos en una carpeta del repositorio y configura Git para que apunte a esa ubicación.",
+      "code": "mkdir -p .githooks\ncp .git/hooks/pre-commit .githooks/\nchmod +x .githooks/*\ngit config core.hooksPath .githooks\ngit add .githooks/\ngit commit -m \"chore: agrega hooks compartidos del equipo\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los hooks de Git son herramientas de automatización que mejoran la calidad del código. Úsalos para validar, automatizar y estandarizar los flujos de trabajo del equipo.",
+  "faq": [
+    {"question": "¿Cómo desactivo un hook temporalmente?", "answer": "Usa 'git commit --no-verify' para saltar los hooks pre-commit y commit-msg en una ejecución."},
+    {"question": "¿Los hooks se sincronizan con el repositorio?", "answer": "Los hooks en .git/hooks/ NO se sincronizan. Usa core.hooksPath o una carpeta versionada como .githooks/ para compartirlos."},
+    {"question": "¿Qué hooks existen en Git?", "answer": "Los principales son: pre-commit, prepare-commit-msg, commit-msg, post-commit, pre-rebase, post-checkout, y pre-push."}
+  ]
+}

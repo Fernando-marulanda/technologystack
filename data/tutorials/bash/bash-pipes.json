@@ -1,0 +1,52 @@
+{
+  "id": "bash-pipes",
+  "title": "Tuberías (Pipes)",
+  "introduction": "Las tuberías (pipes) permiten conectar comandos para crear flujos de procesamiento de datos. En este tutorial aprenderás a usar pipes para transformar y filtrar datos de forma eficiente.",
+  "sections": [
+    {
+      "title": "Conceptos básicos de pipes",
+      "content": "Una tubería toma la salida de un comando y la envía como entrada al siguiente comando.",
+      "code": "#!/bin/bash\n\n# Pipe básico: mostrar contenido y buscar\ncat /etc/passwd | grep \"root\"\n\n# Contar líneas de un archivo\nls -la | wc -l\n\n# Ordenar archivos por tamaño\nls -lhS | head -10\n\n# Combinar múltiples pipes\ncat /etc/passwd | grep \"/bin/bash\" | wc -l\n\n# Ejemplo práctico: mostrar los 5 procesos que más memoria usan\nps aux | sort -k4 -rn | head -5",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Filtrar datos con pipes",
+      "content": "Las pipes son ideales para filtrar y transformar datos usando comandos como grep, awk y sed.",
+      "code": "#!/bin/bash\n\n# Crear archivo de ejemplo\ncat << 'EOF' > ventas.txt\nProducto,Cantidad,Precio\nLaptop,5,999\nMouse,20,25\nTeclado,15,50\nMonitor,3,300\nUSB,50,10\nEOF\n\n# Filtrar líneas que contienen \"Laptop\"\ncat ventas.txt | grep \"Laptop\"\n\n# Contar productos con precio mayor a 100\ncat ventas.txt | awk -F',' 'NR>1 && $3>100 {print $1}'\n\n# Calcular total de ventas\ncat ventas.txt | awk -F',' 'NR>1 {total+=$2*$3} END {print \"Total: $\" total}'\n\n# Procesar logs\necho -e \"2024-01-15 10:30 INFO Servicio iniciado\\n2024-01-15 10:31 ERROR Fallo de conexión\\n2024-01-15 10:32 INFO Reconectando\" | grep \"ERROR\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Transformar datos con pipes",
+      "content": "Puedes usar pipes para transformar el formato de datos de múltiples maneras.",
+      "code": "#!/bin/bash\n\n# Convertir mayúsculas a minúsculas\necho \"HOLA MUNDO\" | tr '[:upper:]' '[:lower:]'\n\n# Reemplazar espacios por guiones\necho \"Hola Mundo Cruel\" | tr ' ' '-'\n\n# Extraer columnas específicas\nps aux | awk '{print $1, $11}' | head -5\n\n# Formatear salida\necho -e \"Juan\\nMaría\\nCarlos\" | column -t\n\n# Convertir CSV a formato tabular\ncat << 'EOF' | column -t -s','\nNombre,Edad,Ciudad\nJuan,25,Madrid\nMaría,30,Barcelona\nCarlos,28,Valencia\nEOF\n\n# Contar frecuencia de palabras\necho \"uno dos uno tres dos uno\" | tr ' ' '\\n' | sort | uniq -c | sort -rn",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Pipes con comandos de texto",
+      "content": "Combinación de pipes con sed, awk, cut, tr y otros comandos de procesamiento de texto.",
+      "code": "#!/bin/bash\n\n# Crear archivo multi-columna\ncat << 'EOF' > datos.txt\n  Juan   25  Madrid\n  María  30  Barcelona\n  Carlos 28  Valencia\n  Ana    22  Sevilla\nEOF\n\n# Limpiar espacios y extraer datos\ncat datos.txt | sed 's/^[[:space:]]*//' | awk '{print $1, $3}'\n\n# Procesar logs de Apache (ejemplo)\necho '127.0.0.1 - - [15/Jan/2024:10:30:00] \"GET /index.html HTTP/1.1\" 200 1234' | \\\n    awk '{print $1, $7, $9}'\n\n# Pipeline completo de procesamiento\nfunction procesar_ventas() {\n    cat << 'EOF' | \\\n        awk -F',' 'NR>1 {total+=$2*$3; count++} END {print \"Promedio por venta: $\" total/count}'\nProducto,Cantidad,Precio\nLaptop,5,999\nMouse,20,25\nTeclado,15,50\nMonitor,3,300\nEOF\n}\n\nprocesar_ventas",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Pipes avanzados y tee",
+      "content": "El comando tee permite ramificar el flujo de datos, enviándolo a múltiples destinos simultáneamente.",
+      "code": "#!/bin/bash\n\n# tee: mostrar y guardar\necho \"Datos importantes\" | tee salida.txt\n\n# tee con append\nfor i in {1..5}; do\n    echo \"Línea $i\" | tee -a salida.txt\ndone\n\n# Pipe con tee para debugging\nls -la | tee /tmp/lista_completa.txt | grep \".sh\"\n\n# Múltiples destinos con process substitution\necho \"Hola\" | tee >(cat > archivo1.txt) >(cat > archivo2.txt)\n\n# Ejemplo práctico: backup con logging\nfunction backup_con_log() {\n    local origen=$1\n    local destino=$2\n    local log=\"/tmp/backup.log\"\n    \n    echo \"[$(date)] Iniciando backup de $origen\" | tee -a \"$log\"\n    \n    if cp -r \"$origen\" \"$destino\"; then\n        echo \"[$(date)] Backup completado exitosamente\" | tee -a \"$log\"\n    else\n        echo \"[$(date)] Error en el backup\" | tee -a \"$log\"\n        return 1\n    fi\n}\n\nbackup_con_log \"/home/user/docs\" \"/backup/docs\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Las tuberías son una de las características más poderosas de Bash. Con pipes puedes crear flujos de procesamiento de datos eficientes y elegantes, combinando múltiples comandos para resolver problemas complejos.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre | y |&?",
+      "answer": "| redirige solo stdout al siguiente comando. |& (Bash 4+) redirige tanto stdout como stderr. Para versiones anteriores, usa 2>&1 |."
+    },
+    {
+      "question": "¿Cómo puedo guardar tanto stdout como stderr en un archivo con pipes?",
+      "answer": "Usa: comando 2>&1 | tee archivo.log. Esto muestra todo en pantalla y guarda en el archivo."
+    },
+    {
+      "question": "¿Puedo usar pipes con comandos que modifican archivos?",
+      "answer": "Sí, pero ten cuidado. Comandos como sed -i no funcionan directamente con pipes porque stdin es solo lectura. Usa sed -i.bak para crear respaldo, o redirige a un archivo temporal."
+    }
+  ]
+}

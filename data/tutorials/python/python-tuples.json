@@ -1,0 +1,52 @@
+{
+  "id": "python-tuples",
+  "title": "Tuplas en Python",
+  "introduction": "Las tuplas son colecciones ordenadas e inmutables de elementos. Son más rápidas que las listas y se pueden usar como claves de diccionario. En este tutorial aprenderás cuándo y cómo usar tuplas.",
+  "sections": [
+    {
+      "title": "Crear y acceder a tuplas",
+      "content": "Las tuplas se definen con paréntesis () o simplemente con comas. Son inmutables: una vez creadas, no puedes cambiar sus elementos.",
+      "code": "# Crear tuplas\ncoordenadas = (10, 20)\ncolores = ('rojo', 'verde', 'azul')\nsingleton = (42,)  # Coma necesaria para tupla de un elemento\ntupla_vacia = ()\n\n# Acceder por índice\nprint(colores[0])    # rojo\nprint(colores[-1])   # azul\n\n# Slicing\nprint(colores[0:2])  # ('rojo', 'verde')\nprint(colores[::-1]) # ('azul', 'verde', 'rojo')\n\n# ¡Intentar modificar genera error!\n# colores[0] = 'morado'  # TypeError: 'tuple' object does not support item assignment",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Métodos de tuplas",
+      "content": "Debido a su inmutabilidad, las tuplas tienen menos métodos que las listas. Solo admiten count() e index(), pero su simplicidad las hace ideales para datos fijos.",
+      "code": "numeros = (1, 2, 3, 2, 4, 2, 5)\n\n# Contar ocurrencias\nprint(f'El 2 aparece: {numeros.count(2)} veces')  # 3\n\n# Buscar índice\ndebug = ('error', 'warning', 'info')\nprint(f'warning en posición: {debug.index(\"warning\")}')  # 1\n\n# Longitud\nprint(f'Longitud: {len(numeros)}')  # 7\n\n# Verificar existencia\nprint(f'Existe 3: {3 in numeros}')  # True\nprint(f'Existe 9: {9 in numeros}')  # False",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Desempaquetado de tuplas",
+      "content": "El desempaquetado funciona igual que con listas y es una de las funcionalidades más poderosas de las tuplas para retornar múltiples valores de funciones.",
+      "code": "# Desempaquetado básico\npersona = ('Ana', 25, 'Ingeniera')\nnombre, edad, profesion = persona\nprint(f'{nombre} tiene {edad} años y es {profesion}')\n\n# Desempaquetado con asterisco\nnumeros = (1, 2, 3, 4, 5)\nprimero, *medios, ultimo = numeros\nprint(f'Primero: {primero}')\nprint(f'Medios: {medios}')\nprint(f'Último: {ultimo}')\n\n# Retornar múltiples valores\ndef dividir(dividendo, divisor):\n    cociente = dividendo // divisor\n    residuo = dividendo % divisor\n    return cociente, residuo  # Retorna tupla\n\nc, r = dividir(17, 5)\nprint(f'17 ÷ 5 = {c} residual {r}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Tuplas como claves de diccionario",
+      "content": "Debido a su inmutabilidad, las tuplas pueden usarse como claves de diccionario, a diferencia de las listas que no pueden.",
+      "code": "# Tupla como clave de diccionario\nubicaciones = {\n    (40.7128, -74.0060): 'Nueva York',\n    (51.5074, -0.1278): 'Londres',\n    (35.6762, 139.6503): 'Tokio',\n    (48.8566, 2.3522): 'París'\n}\n\n# Buscar por coordenadas\nlat, lon = 51.5074, -0.1278\nif (lat, lon) in ubicaciones:\n    print(f'Ciudad: {ubicaciones[(lat, lon)]}')\n\n# Named tuples para mayor legibilidad\nfrom collections import namedtuple\n\nPunto = namedtuple('Punto', ['x', 'y'])\np1 = Punto(3, 4)\nprint(f'x={p1.x}, y={p1.y}')\nprint(f'Distancia del origen: {(p1.x**2 + p1.y**2)**0.5}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Rendimiento de tuplas vs listas",
+      "content": "Las tuplas son más rápidas que las listas en Python debido a su inmutabilidad. Esto las hace ideales para datos constantes que no cambiarán durante la ejecución del programa.",
+      "code": "import time\n\n# Crear listas y tuplas grandes\nlista = list(range(1000000))\ntupla = tuple(range(1000000))\n\n# Medir tiempo de iteración\nstart = time.time()\nfor _ in lista:\n    pass\ntiempo_lista = time.time() - start\n\nstart = time.time()\nfor _ in tupla:\n    pass\ntiempo_tupla = time.time() - start\n\nprint(f'Tiempo lista: {tiempo_lista:.4f}s')\nprint(f'Tiempo tupla: {tiempo_tupla:.4f}s')\nprint(f'La tupla es {tiempo_lista/tiempo_tulpa:.2f}x más rápida')\n\n# Uso práctico: tupla como registro inmutable\nregistro = ('2024-01-15', 'venta', 1500.00, 'USD')\nprint(f'Fecha: {registro[0]}, Tipo: {registro[1]}, Monto: {registro[3]} {registro[2]}')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Las tuplas son ideales para datos inmutables y constantes. Son más rápidas que las listas y pueden usarse como claves de diccionario. Úsalas cuando los datos no necesiten modificarse después de su creación.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo usar tupla en lugar de lista?",
+      "answer": "Usa tuplas para: coordenadas, registros de base de datos, valores de retorno de funciones, claves de diccionario y cualquier dato que no deba cambiar después de su creación."
+    },
+    {
+      "question": "¿Por qué '(42)' no es una tupla?",
+      "answer": "Python interpreta '(42)' como una expresión entre paréntesis, no como tupla. Para crear una tupla de un elemento, añade una coma: '(42,)'. Sin la coma, es solo un entero."
+    },
+    {
+      "question": "¿Puedo convertir una tupla a lista?",
+      "answer": "Sí, usa list(mi_tupla) para convertir a lista. También puedes usar tuple(mi_lista) para convertir lista a tupla. Esto es útil cuando necesitas modificar temporalmente datos de una tupla."
+    }
+  ]
+}

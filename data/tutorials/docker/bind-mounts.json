@@ -1,0 +1,42 @@
+{
+  "id": "bind-mounts",
+  "title": "Bind Mounts: Montajes de Directorios",
+  "introduction": "Los Bind Mounts permiten montar un directorio o archivo del host directamente dentro de un contenedor Docker. Son ideales para desarrollo ya que los cambios en el host se reflejan inmediatamente en el contenedor. Sin embargo, tienen implicaciones de seguridad y compatibilidad entre sistemas operativos.",
+  "sections": [
+    {
+      "title": "Uso básico de Bind Mounts",
+      "content": "Los Bind Mounts se especifican con la sintaxis -v o --mount en el comando docker run. Puedes montar directorios completos o archivos específicos. Es importante especificar la ruta absoluta del directorio en el host.",
+      "code": "# Montar directorio del host\ndocker run -v /mi/directorio:/app ubuntu\n\n# Montar con --mount (más explícito)\ndocker run --mount type=bind,source=/mi/directorio,target=/app ubuntu\n\n# Montar archivo específico\ndocker run -v /mi/config/nginx.conf:/etc/nginx/nginx.conf:ro nginx\n\n# Montar con permisos de solo lectura\ndocker run -v /mi/directorio:/app:ro ubuntu",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Permisos y propietario",
+      "content": "Cuando montas un directorio del host en un contenedor, los permisos del directorio del host se aplican dentro del contenedor. Esto puede causar problemas si el usuario dentro del contenedor tiene un UID diferente. Puedes usar --user para especificar el usuario y grupo.",
+      "code": "# Montar con usuario específico\ndocker run -v /mi/directorio:/app --user 1000:1000 ubuntu\n\n# Montar con permisos específicos\ndocker run -v /mi/directorio:/app:Z ubuntu\n\n# Verificar permisos dentro del contenedor\ndocker run -v /mi/directorio:/app ubuntu ls -la /app\n\n# Montar directorio con permisos de escritura\ndocker run -v $(pwd)/data:/data ubuntu touch /data/archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Bind Mounts en Docker Compose",
+      "content": "En Docker Compose, los Bind Mounts se definen en la sección de volúmenes del servicio. Son ideales para desarrollo ya que permiten hot-reload y cambios en tiempo real. Puedes especificar opciones de propagación y etiquetas.",
+      "code": "version: '3.8'\nservices:\n  web:\n    image: nginx\n    volumes:\n      - ./html:/usr/share/nginx/html:ro\n      - ./config:/etc/nginx/conf.d\n    ports:\n      - \"80:80\"\n\n  app:\n    image: node:alpine\n    volumes:\n      - ./src:/app/src\n      - /app/node_modules\n    working_dir: /app\n    command: npm run dev\n\n  db:\n    image: mysql:8.0\n    volumes:\n      - ./init-scripts:/docker-entrypoint-initdb.d\n      - db_data:/var/lib/mysql\n\nvolumes:\n  db_data:",
+      "codeLanguage": "yaml"
+    },
+    {
+      "title": "Problemas comunes y soluciones",
+      "content": "Los Bind Mounts pueden causar problemas de compatibilidad entre sistemas operativos, especialmente entre Linux y Windows/macOS. Los permisos de archivos pueden no funcionar como se espera. Usa volúmenes nombrados cuando necesites persistencia de datos real.",
+      "code": "# Problema: Directorios vacíos en macOS/Windows\n# Solución: Usa --mount en lugar de -v\ndocker run --mount type=bind,source=$(pwd)/src,target=/app node:alpine\n\n# Verificar que el mount funciona\ndocker run -v $(pwd)/test:/test ubuntu ls /test\n\n# Montar con opciones de propagación\ndocker run -v /mi/directorio:/app:rw,Z ubuntu\n\n# Para desarrollo en Windows, usa WSL2\n# O usa volúmenes nombrados para datos persistentes",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los Bind Mounts son herramientas poderosas para desarrollo, permitiendo sincronización en tiempo real entre host y contenedor. Sin embargo, ten en cuenta las diferencias de permisos entre sistemas operativos. Para producción, considera usar volúmenes nombrados para mejor portabilidad y seguridad.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre Bind Mounts y Named Volumes?",
+      "answer": "Los Bind Mounts dependen del sistema de archivos del host y tienen problemas de portabilidad. Los Named Volumes son gestionados por Docker y funcionan de manera consistente en todos los sistemas operativos."
+    },
+    {
+      "question": "¿Por qué mis archivos no aparecen en el contenedor?",
+      "answer": "Asegúrate de usar rutas absolutas en el host y verificar que el directorio existe. En macOS/Windows, los Bind Mounts pueden tener problemas de rendimiento, considera usar volúmenes nombrados."
+    }
+  ]
+}

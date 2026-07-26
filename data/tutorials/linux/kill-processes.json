@@ -1,0 +1,42 @@
+{
+  "id": "kill-processes",
+  "title": "Cómo finalizar procesos",
+  "introduction": "A veces es necesario detener procesos que consumen demasiados recursos o que no responden. En este tutorial aprenderás a usar kill, killall y pkill para finalizar procesos de forma segura.",
+  "sections": [
+    {
+      "title": "El comando kill",
+      "content": "El comando kill envía una señal a un proceso por su PID. La señal más común es SIGTERM (15), que solicita la terminación graceful del proceso.",
+      "code": "kill 1234",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Forzar la terminación con kill -9",
+      "content": "Si un proceso no responde a SIGTERM, puedes enviar SIGKILL (-9) para forzar su terminación inmediata. Úsalo solo como último recurso.",
+      "code": "kill -9 1234",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usar killall",
+      "content": "killall finaliza todos los procesos que coincidan con un nombre dado. Es útil cuando no conoces el PID pero sí el nombre del programa.",
+      "code": "killall firefox",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usar pkill",
+      "content": "pkill permite terminar procesos por nombre o patrón. Es más flexible que killall y soporta expresiones regulares.",
+      "code": "pkill -f \"python.*servidor\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Señales disponibles",
+      "content": "Linux ofrece múltiples señales. Las más usadas son: SIGTERM (15) terminación suave, SIGKILL (9) forzada, SIGHUP (1) recarga de configuración, y SIGSTOP (19) pausa.",
+      "code": "kill -l",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Finalizar procesos correctamente evita la pérdida de datos y mantiene el sistema estable. Usa SIGTERM primero y solo recurre a SIGKILL si es necesario.",
+  "faq": [
+    {"question": "¿Qué diferencia hay entre kill y killall?", "answer": "kill requiere el PID del proceso, mientras que killall trabaja con el nombre del programa."},
+    {"question": "¿Es seguro usar kill -9?", "answer": "Kill -9 no permite al proceso limpiar recursos. Solo úsalo cuando el proceso no responde a SIGTERM."}
+  ]
+}

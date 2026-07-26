@@ -1,0 +1,42 @@
+{
+  "id": "check-connectivity",
+  "title": "Cómo comprobar conectividad",
+  "introduction": "Diagnosticar problemas de red requiere múltiples herramientas. En este tutorial aprenderás a usar ping, traceroute, curl y netcat para verificar la conectividad de tu servidor.",
+  "sections": [
+    {
+      "title": "Probar conectividad con ping",
+      "content": "ping envía paquetes ICMP a un host y mide la respuesta. Es la herramienta básica para verificar si un servidor es accesible.",
+      "code": "ping -c 4 google.com\nping -c 4 8.8.8.8",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Seguir la ruta con traceroute",
+      "content": "traceroute muestra el camino que siguen los paquetes hasta el destino, saltos por saltos. Útil para identificar dónde se produce un cuello de botella.",
+      "code": "traceroute google.com\ntraceroute -n 8.8.8.8",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Verificar servicios con curl",
+      "content": "curl puede comprobar si un servicio web está respondiendo y mostrarte los headers de la respuesta.",
+      "code": "curl -I https://google.com\ncurl -v https://example.com",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Probar puertos con netcat",
+      "content": "netcat (nc) permite verificar si un puerto específico está abierto y aceptando conexiones.",
+      "code": "nc -zv 192.168.1.100 22\nnc -zv 192.168.1.100 80 443",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Consultar resolución DNS",
+      "content": "Verifica que la resolución DNS funciona correctamente con nslookup o dig.",
+      "code": "nslookup google.com\ndig google.com",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Cada herramienta de diagnóstico tiene su caso de uso. Empieza con ping, usa traceroute para rutas, curl para servicios web y netcat para puertos.",
+  "faq": [
+    {"question": "¿Ping no funciona pero tengo internet?", "answer": "Algunos servidores bloquean ICMP. Prueba con curl o nc para verificar conectividad real."},
+    {"question": "¿Cómo instalar traceroute?", "answer": "sudo apt install traceroute o sudo yum install traceroute según tu distribución."}
+  ]
+}

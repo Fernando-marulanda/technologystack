@@ -1,0 +1,46 @@
+{
+  "id": "js-event-delegation",
+  "title": "Delegación de eventos",
+  "introduction": "La delegación de eventos es un patrón que aprovecha el bubbling de eventos para manejar eventos de muchos elementos hijos con un solo listener en el padre. Es más eficiente y funciona con elementos dinámicos.",
+  "sections": [
+    {
+      "title": "El problema sin delegación",
+      "content": "Si agregas un event listener a cada elemento de una lista, consumes más memoria y los elementos creados después no tendrán listeners. La delegación resuelve ambos problemas.",
+      "code": "// ❌ MAL: Un listener por cada elemento\nconst items = document.querySelectorAll('.item');\nitems.forEach(item => {\n  item.addEventListener('click', (e) => {\n    console.log('Clicked:', e.target.textContent);\n  });\n});\n\n// ❌ MAL: Elementos nuevos no tienen listener\nfunction agregarItem(texto) {\n  const li = document.createElement('li');\n  li.textContent = texto;\n  li.classList.add('item');\n  document.querySelector('#lista').appendChild(li);\n  // Este li NO tiene event listener\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Delegación de eventos",
+      "content": "Colocas un solo listener en el contenedor padre. Cuando se dispara un evento en un hijo, sube por el bubbling hasta el padre, donde tu listener lo detecta usando event.target.",
+      "code": "const lista = document.querySelector('#lista');\n\n// ✅ BIEN: Un solo listener en el padre\nlista.addEventListener('click', (event) => {\n  // event.target es el elemento clicado\n  const item = event.target.closest('.item');\n  \n  if (item) {\n    console.log('Clicked:', item.textContent);\n    console.log('ID:', item.dataset.id);\n  }\n});\n\n// Función para agregar items dinámicamente\nfunction agregarItem(texto, id) {\n  const li = document.createElement('li');\n  li.classList.add('item');\n  li.dataset.id = id;\n  li.textContent = texto;\n  lista.appendChild(li);\n  // ¡Ya funciona porque el listener está en el padre!\n}\n\nagregarItem('Elemento 1', '1');\nagregarItem('Elemento 2', '2');\nagregarItem('Elemento 3', '3');",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Delegación con dataset",
+      "content": "Los atributos data-* son ideales para la delegación de eventos. Permiten almacenar información en los elementos que tu listener puede leer para personalizar el comportamiento.",
+      "code": "const contenedor = document.querySelector('#contenedor-tarjetas');\n\ncontenedor.addEventListener('click', (event) => {\n  const boton = event.target.closest('[data-action]');\n  \n  if (!boton) return;\n  \n  const action = boton.dataset.action;\n  const id = boton.closest('[data-id]')?.dataset.id;\n  \n  switch (action) {\n    case 'editar':\n      console.log(`Editar elemento ${id}`);\n      break;\n    case 'eliminar':\n      console.log(`Eliminar elemento ${id}`);\n      boton.closest('[data-id]').remove();\n      break;\n    case 'duplicar':\n      console.log(`Duplicar elemento ${id}`);\n      break;\n  }\n});\n\n// HTML dinámico\ncontenedor.innerHTML = `\n  <div class=\"tarjeta\" data-id=\"1\">\n    <h3>Producto A</h3>\n    <button data-action=\"editar\">Editar</button>\n    <button data-action=\"eliminar\">Eliminar</button>\n    <button data-action=\"duplicar\">Duplicar</button>\n  </div>\n`;",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Delegación con teclado",
+      "content": "La delegación de eventos también funciona con eventos de teclado y otros eventos que se propagan. Es útil para atajos de teclado globales y navegación con teclado.",
+      "code": "document.addEventListener('keydown', (event) => {\n  const elementoActivo = document.activeElement;\n  \n  // Atajos solo cuando no estamos en un input\n  if (elementoActivo.tagName === 'INPUT' || \n      elementoActivo.tagName === 'TEXTAREA') {\n    return;\n  }\n  \n  // Navegación con flechas\n  if (event.key === 'ArrowDown') {\n    event.preventDefault();\n    const siguiente = elementoActivo.nextElementSibling;\n    if (siguiente) siguiente.focus();\n  }\n  \n  if (event.key === 'ArrowUp') {\n    event.preventDefault();\n    const anterior = elementoActivo.previousElementSibling;\n    if (anterior) anterior.focus();\n  }\n  \n  // Escape para cerrar modales\n  if (event.key === 'Escape') {\n    const modal = document.querySelector('.modal.abierto');\n    if (modal) modal.classList.remove('abierto');\n  }\n});",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "La delegación de eventos es un patrón esencial para mejorar el rendimiento y manejar elementos dinámicos. Siempre delega el listener al contenedor más cercano que sea estático, y usa event.target.closest() para encontrar el elemento específico.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo usar delegación de eventos?",
+      "answer": "Úsala cuando tengas muchos elementos similares (listas, tablas, tarjetas), cuando los elementos se creen dinámicamente, o cuando quieras reducir el número de listeners para mejorar el rendimiento."
+    },
+    {
+      "question": "¿Qué es event.target vs event.currentTarget?",
+      "answer": "event.target es el elemento que disparó originalmente el evento (el más profundo). event.currentTarget es el elemento al que está adjunto el listener (donde usaste addEventListener). En delegación, target es el hijo y currentTarget es el padre."
+    },
+    {
+      "question": "¿La delegación tiene algún inconveniente?",
+      "answer": "Puede ser menos intuitiva de depurar porque el listener no está en el elemento que recibe el clic. También debes ser cuidadoso con el filtrado usando closest() para asegurar que solo respondas a los elementos deseados."
+    }
+  ]
+}

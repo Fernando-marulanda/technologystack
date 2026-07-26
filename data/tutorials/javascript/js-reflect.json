@@ -1,0 +1,52 @@
+{
+  "id": "js-reflect",
+  "title": "Reflect API en JavaScript",
+  "introduction": "Reflect es una API que proporciona métodos para interceptar operaciones JavaScript de forma segura y consistente. Es el complemento perfecto de Proxy, permitiendo manipular objetos de forma metaprogramática.",
+  "sections": [
+    {
+      "title": "¿Qué es Reflect?",
+      "content": "Reflect es un objeto global que contiene métodos para realizar operaciones fundamentales de JavaScript como crear objetos, definir propiedades, obtener valores y ejecutar funciones. Cada método de Reflect corresponde a una operación interna del lenguaje.",
+      "code": "const persona = { nombre: 'María', edad: 30 };\n\n// Reflect.get - Obtener propiedad\nconst nombre = Reflect.get(persona, 'nombre');\nconsole.log(nombre); // 'María'\n\n// Reflect.set - Establecer propiedad\nReflect.set(persona, 'email', 'maria@ejemplo.com');\nconsole.log(persona.email); // 'maria@ejemplo.com'\n\n// Reflect.has - Verificar si existe una propiedad (similar a 'in')\nconst tieneEdad = Reflect.has(persona, 'edad');\nconsole.log(tieneEdad); // true\n\n// Reflect.deleteProperty - Eliminar propiedad\nReflect.deleteProperty(persona, 'edad');\nconsole.log(persona.edad); // undefined\n\n// Reflect.ownKeys - Obtener todas las claves (propias y symbol)\nconst claves = Reflect.ownKeys(persona);\nconsole.log(claves); // ['nombre', 'email']",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Reflect con constructores y funciones",
+      "content": "Reflect aplicado a la creación de objetos y llamadas de funciones ofrece mayor control. Reflect.construct permite crear instancias con prototipos personalizados, y Reflect.apply ofrece una alternativa limpia a Function.prototype.call/apply.",
+      "code": "class Animal {\n  constructor(tipo, sonido) {\n    this.tipo = tipo;\n    this.sonido = sonido;\n  }\n\n  hablar() {\n    return `${this.tipo} hace ${this.sonido}`;\n  }\n}\n\n// Reflect.construct - Crear instancia personalizada\nconst gato = Reflect.construct(\n  Animal,\n  ['Gato', 'miau'],\n  Animal.prototype // Prototipo a usar\n);\nconsole.log(gato.hablar()); // 'Gato hace miau'\nconsole.log(gato instanceof Animal); // true\n\n// Reflect.construct con prototipo diferente\nclass Mascota extends Animal {\n  constructor(tipo, sonido, dueño) {\n    super(tipo, sonido);\n    this.dueño = dueño;\n  }\n}\n\nconst perro = Reflect.construct(\n  Mascota,\n  ['Perro', 'guau', 'Juan'],\n  Animal.prototype // Usar prototipo de Animal, no de Mascota\n);\nconsole.log(perro.hablar()); // 'Perro hace guau'\nconsole.log(perro instanceof Animal); // true\nconsole.log(perro instanceof Mascota); // false (usó otro prototipo)\n\n// Reflect.apply - Ejecutar función con argumentos\nfunction sumar(a, b, c) {\n  return a + b + c;\n}\n\nconst resultado = Reflect.apply(sumar, null, [10, 20, 30]);\nconsole.log(resultado); // 60\n\n// Obtener argumentos de una función\nfunction obtenerArgumentos() {\n  return Reflect.apply(Object.freeze, null, [arguments]);\n}\n\nconst args = obtenerArgumentos(1, 2, 3);\nconsole.log(args[0], args[1], args[2]); // 1 2 3",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Reflect para definir propiedades",
+      "content": "Los métodos de definición de propiedades de Reflect proporcionan información detallada sobre errores y control preciso sobre configurable, writable y enumerable. Son ideales para crear metaprogramación robusta.",
+      "code": "const configuracion = {};\n\n// Reflect.defineProperty - Definir propiedad con retorno booleano\nconst definido1 = Reflect.defineProperty(\n  configuracion,\n  'tema',\n  {\n    value: 'oscuro',\n    writable: true,\n    enumerable: true,\n    configurable: true\n  }\n);\nconsole.log(definido1); // true\nconsole.log(configuracion.tema); // 'oscuro'\n\n// Intentar redefinir una propiedad no configurable\nReflect.defineProperty(configuracion, 'version', {\n  value: '1.0',\n  writable: false,\n  configurable: false\n});\n\n// Este intento fallará silenciosamente\nconst resultado = Reflect.defineProperty(configuracion, 'version', {\n  value: '2.0'\n});\nconsole.log(resultado); // false\nconsole.log(configuracion.version); // '1.0' (sin cambios)\n\n// Reflect.getOwnPropertyDescriptor\nconst descriptor = Reflect.getOwnPropertyDescriptor(configuracion, 'tema');\nconsole.log(descriptor);\n// { value: 'oscuro', writable: true, enumerable: true, configurable: true }\n\n// Reflect.preventExtensions - Prevenir agregar propiedades\nconst objeto = { id: 1, nombre: 'test' };\nReflect.preventExtensions(objeto);\n\n// Esto fallará en modo estricto\ntry {\n  Reflect.defineProperty(objeto, 'nuevo', { value: 42 });\n  console.log('Propiedad definida');\n} catch (e) {\n  console.log('No se puede definir propiedad:', e.message);\n}\n\nconsole.log(Reflect.isExtensible(objeto)); // false",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Reflect con Proxies",
+      "content": "La principal ventaja de Reflect es su integración con Proxies. Cada trap de Proxy tiene un método Reflect correspondiente, lo que permite interceptar y modificar el comportamiento de las operaciones de forma consistente y segura.",
+      "code": "const validator = {\n  get(obj, prop) {\n    if (!(prop in obj)) {\n      throw new ReferenceError(`Propiedad desconocida: ${prop}`);\n    }\n    return Reflect.get(obj, prop);\n  },\n\n  set(obj, prop, value) {\n    if (typeof value === 'string') {\n      value = value.trim();\n    }\n    if (typeof value === 'number' && value < 0) {\n      throw new RangeError('Los números no pueden ser negativos');\n    }\n    return Reflect.set(obj, prop, value);\n  },\n\n  has(obj, prop) {\n    console.log(`Verificando si existe: ${prop}`);\n    return Reflect.has(obj, prop);\n  }\n};\n\nconst usuario = new Proxy({\n  nombre: '  Carlos  ',\n  edad: 25\n}, validator);\n\nconsole.log(usuario.nombre); // 'Carlos' (trim aplicado)\n\ntry {\n  usuario.edad = -5; // Error: números negativos\n} catch (e) {\n  console.log(e.message); // 'Los números no pueden ser negativos'\n}\n\ntry {\n    const valor = usuario.email; // ReferenceError\n} catch (e) {\n  console.log(e.message); // 'Propiedad desconocida: email'\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Reflexión de prototipos y objetos",
+      "content": "Reflect ofrece métodos para inspeccionar y manipular la estructura de objetos, incluyendo prototipos, extensibilidad y configuración de propiedades. Son herramientas poderosas para bibliotecas y frameworks.",
+      "code": "class Base {\n  constructor() {\n    this.creado = new Date().toISOString();\n  }\n}\n\nclass Modelo extends Base {\n  constructor(nombre) {\n    super();\n    this.nombre = nombre;\n    this.activo = true;\n  }\n}\n\nconst instancia = new Modelo('Producto');\n\n// Reflect.getPrototypeOf\nconst proto = Reflect.getPrototypeOf(instancia);\nconsole.log(proto === Modelo.prototype); // true\n\nconst protoBase = Reflect.getPrototypeOf(proto);\nconsole.log(protoBase === Base.prototype); // true\n\n// Reflect.setPrototypeOf - Cambiar prototipo (usar con precaución)\nconst obj = { a: 1 };\nconst nuevoProto = { b: 2, c: 3 };\nReflect.setPrototypeOf(obj, nuevoProto);\n\nconsole.log(obj.b); // 2\nconsole.log(obj.c); // 3\nconsole.log(obj.a); // 1\n\n// Reflect.isExtensible\nconst objetoFrozen = Object.freeze({ x: 10, y: 20 });\nconsole.log(Reflect.isExtensible(objetoFrozen)); // false\n\n// Crear copia profunda simple con Reflect\nfunction copiaProfunda(objeto) {\n  const copia = {};\n  for (const clave of Reflect.ownKeys(objeto)) {\n    const descriptor = Reflect.getOwnPropertyDescriptor(objeto, clave);\n    if (descriptor && typeof descriptor.value === 'object' && descriptor.value !== null) {\n      copia[clave] = copiaProfunda(descriptor.value);\n    } else {\n      Reflect.defineProperty(copia, clave, descriptor);\n    }\n  }\n  return copia;\n}\n\nconst original = { a: 1, b: { c: 2, d: [3, 4] } };\nconst copia = copiaProfunda(original);\ncopia.b.c = 99;\nconsole.log(original.b.c); // 2 (no afectó al original)\nconsole.log(copia.b.c); // 99",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Reflect API proporciona una interfaz limpia y consistente para metaprogramación en JavaScript. Sus métodos son esenciales cuando trabajas con Proxies, ya que cada trap tiene un método Reflect correspondiente. Usa Reflect para crear validadores, interceptores de propiedades y herramientas de depuración avanzadas.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar Reflect en lugar de operadores nativos?",
+      "answer": "Reflect es especialmente útil dentro de traps de Proxy donde necesitas comportamiento consistente. Fuera de Proxies, los operadores nativos como 'in', '.' y 'new' son más legibles. Reflect es ideal para bibliotecas y frameworks que necesitan metaprogramación robusta."
+    },
+    {
+      "question": "¿Reflect reemplaza a Object.defineProperty?",
+      "answer": "No exactamente. Reflect.defineProperty retorna un booleano indicando éxito/fallo (a diferencia de Object.defineProperty que lanza error). Esto lo hace más seguro en contextos donde no quieres que la operación falle con una excepción."
+    },
+    {
+      "question": "¿Es seguro usar Reflect.setPrototypeOf?",
+      "answer": "Reflect.setPrototypeOf puede causar problemas de rendimiento y es difícil de entender. La mayoría de expertos recomiendan usar Object.create() para establecer el prototipo durante la creación del objeto. Solo úsalo cuando es absolutamente necesario."
+    }
+  ]
+}

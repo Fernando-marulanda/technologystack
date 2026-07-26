@@ -1,0 +1,52 @@
+{
+  "id": "python-context-managers",
+  "title": "Gestores de contexto",
+  "introduction": "Los gestores de contexto garantizan que los recursos se gestionen correctamente, abriendo y cerrándolos automáticamente. El más conocido es 'with' para archivos. En este tutorial aprenderás a crear gestores de contexto personalizados.",
+  "sections": [
+    {
+      "title": "El statement with",
+      "content": "La sentencia 'with' garantiza que los recursos se liberen correctamente incluso si ocurre un error. Se usa comúnmente con archivos, conexiones de base de datos y bloqueos.",
+      "code": "# Sin gestor de contexto (peligroso)\n# archivo = open('datos.txt', 'r')\n# try:\n#     contenido = archivo.read()\n# finally:\n#     archivo.close()\n\n# Con gestor de contexto (seguro)\nwith open('datos.txt', 'w') as archivo:\n    archivo.write('Hola, mundo!')\n# El archivo se cierra automáticamente aquí\n\n# Múltiples gestores en una línea\nwith open('entrada.txt', 'r') as entrada, open('salida.txt', 'w') as salida:\n    for linea in entrada:\n        salida.write(linea.upper())\n\nprint('Archivos procesados correctamente')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Crear gestor con __enter__ y __exit__",
+      "content": "La forma más completa de crear un gestor de contexto es definir una clase con los métodos __enter__ y __exit__. Esto da control total sobre el comportamiento.",
+      "code": "class Timer:\n    \"\"\"Gestor de contexto que mide tiempo de ejecución.\"\"\"\n\n    def __init__(self, nombre='operación'):\n        self.nombre = nombre\n        self.tiempo_inicio = None\n\n    def __enter__(self):\n        import time\n        self.tiempo_inicio = time.time()\n        print(f'Iniciando: {self.nombre}')\n        return self\n\n    def __exit__(self, exc_type, exc_val, exc_tb):\n        import time\n        duracion = time.time() - self.tiempo_inicio\n        print(f'{self.nombre} completada en {duracion:.4f}s')\n        if exc_type is not None:\n            print(f'Error: {exc_val}')\n        return False  # No suprimir excepciones\n\n# Uso\nclass Timer:\n    def __init__(self, nombre='operación'):\n        self.nombre = nombre\n        self.tiempo_inicio = None\n\n    def __enter__(self):\n        import time\n        self.tiempo_inicio = time.time()\n        print(f'Iniciando: {self.nombre}')\n        return self\n\n    def __exit__(self, exc_type, exc_val, exc_tb):\n        import time\n        duracion = time.time() - self.tiempo_inicio\n        print(f'{self.nombre} completada en {duracion:.4f}s')\n        return False\n\nwith Timer('suma grande'):\n    total = sum(range(1000000))\n    print(f'Resultado: {total}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Crear gestor con contextlib",
+      "content": "El módulo contextlib proporciona herramientas para crear gestores de contexto de forma más concisa usando decoradores y generadores.",
+      "code": "from contextlib import contextmanager\n\n@contextmanager\ndef gestionar_archivo(ruta, modo):\n    \"\"\"Gestor de contexto para archivos con manejo de errores.\"\"\"\n    try:\n        archivo = open(ruta, modo)\n        yield archivo\n    except FileNotFoundError:\n        print(f'Archivo no encontrado: {ruta}')\n        yield None\n    finally:\n        if 'archivo' in locals() and archivo:\n            archivo.close()\n            print(f'Archivo {ruta} cerrado')\n\n# Uso\nwith gestionar_archivo('datos.txt', 'w') as f:\n    if f:\n        f.write('Datos guardados')\n\nwith gestionar_archivo('no_existe.txt', 'r') as f:\n    if f:\n        print(f.read())",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Gestores de contexto anidados",
+      "content": "Puedes anidar múltiples gestores de contexto para gestionar varios recursos simultáneamente. Esto es común en aplicaciones que manejan archivos, bases de datos y conexiones.",
+      "code": "from contextlib import contextmanager\nimport tempfile\nimport os\n\n@contextmanager\ndef directorio_temporal():\n    \"\"\"Crea y limpia un directorio temporal.\"\"\"\n    directorio = tempfile.mkdtemp()\n    try:\n        yield directorio\n    finally:\n        import shutil\n        shutil.rmtree(directorio)\n        print(f'Directorio temporal {directorio} eliminado')\n\n@contextmanager\ndef archivo_temporal(contenido=''):\n    \"\"\"Crea un archivo temporal con contenido.\"\"\"\n    ruta = tempfile.mktemp(suffix='.txt')\n    with open(ruta, 'w') as f:\n        f.write(contenido)\n    try:\n        yield ruta\n    finally:\n        if os.path.exists(ruta):\n            os.remove(ruta)\n\n# Uso combinado\nwith directorio_temporal() as tmp_dir:\n    with archivo_temporal('datos de prueba') as tmp_file:\n        print(f'Directorio: {tmp_dir}')\n        print(f'Archivo: {tmp_file}')\n        with open(tmp_file, 'r') as f:\n            print(f'Contenido: {f.read()}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Gestores de contexto para concurrencia",
+      "content": "Los gestores de contexto son esenciales en programación concurrente para gestionar bloqueos, semáforos y otros mecanismos de sincronización.",
+      "code": "import threading\nimport time\n\n# Lock con gestor de contexto\nlock = threading.Lock()\ncontador = 0\n\ndef incrementar_seguro():\n    global contador\n    with lock:  # Garantiza acceso exclusivo\n        valor_actual = contador\n        time.sleep(0.001)  # Simular procesamiento\n        contador = valor_actual + 1\n\n# Crear múltiples hilos\nhilos = []\nfor _ in range(10):\n    hilo = threading.Thread(target=incrementar_seguro)\n    hilos.append(hilo)\n    hilo.start()\n\nfor hilo in hilos:\n    hilo.join()\n\nprint(f'Contador final: {contador}')  # 10 (sin pérdida)\n\n# Semaphore con gestor de contexto\nsemaforo = threading.Semaphore(3)  # Máximo 3 concorrentes\n\ndef acceder_recurso(id_recurso):\n    with semaforo:\n        print(f'Recurso {id_recurso} accedido')\n        time.sleep(1)\n        print(f'Recurso {id_recurso} liberado')\n\n# Lanzar 6 tareas con límite de 3 concurrentes\nfor i in range(6):\n    threading.Thread(target=acceder_recurso, args=(i,)).start()",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Los gestores de contexto son esenciales para la gestión correcta de recursos en Python. Ya sabes usar 'with', crear gestores personalizados y usarlos en escenarios de concurrencia.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo crear mi propio gestor de contexto?",
+      "answer": "Crea uno cuando necesites: inicializar y limpiar recursos (archivos, conexiones, bloqueos), garantizar que se ejecute código al finalizar, o encapsular lógica de apertura/cierre."
+    },
+    {
+      "question": "¿Qué hace __exit__ cuando hay una excepción?",
+      "answer": "Si __exit__ retorna False, la excepción se propaga. Si retorna True, la excepción se suprime. Siempre recibe los detalles de la excepción como parámetros."
+    },
+    {
+      "question": "¿contextmanager es mejor que __enter__/__exit__?",
+      "content": "contextmanager es más conciso para casos simples. Usa __enter__/__exit__ cuando necesites más control o cuando la clase tenga estado que persista entre el contexto."
+    }
+  ]
+}

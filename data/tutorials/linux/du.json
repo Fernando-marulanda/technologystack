@@ -1,0 +1,42 @@
+{
+  "id": "du",
+  "title": "Cómo usar du",
+  "introduction": "El comando du (disk usage) estima el uso de espacio de archivos y directorios. Es ideal para identificar qué consume más disco en tu sistema.",
+  "sections": [
+    {
+      "title": "Resumen de un directorio",
+      "content": "La combinación -sh muestra un resumen (-s) en formato legible (-h) del directorio que indiques.",
+      "code": "du -sh /home\n du -sh /var/log\ndu -sh /home/*",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Explorar subdirectorios con --max-depth",
+      "content": "Controla la profundidad de la salida para ver solo los primeros niveles de directorios.",
+      "code": "du -h --max-depth=1 /\ndu -h --max-depth=2 /var\n du -h --max-depth=1 /home",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ordenar por tamaño",
+      "content": "Combina du con sort para mostrar los directorios más pesados primero.",
+      "code": "du -h --max-depth=1 / | sort -rh\n# Los 10 más grandes:\ndu -ah / | sort -rh | head -10",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Excluir tipos de archivos",
+      "content": "Puedes ignorar archivos por patrón o tipo para enfocarte en lo que realmente te interesa.",
+      "code": "du -sh --exclude='*.log' /var\ndu -sh --exclude='.git' /proyecto\ndu -h --max-depth=1 / --exclude=/proc --exclude=/sys",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Total combinado con -c",
+      "content": "La opción -c agrega una línea de total al final, útil cuando revisas múltiples directorios.",
+      "code": "du -ch /home /var /tmp\n# Total de varios directorios:\ndu -sh /var/log /var/cache /tmp",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "du es la herramienta más precisa para medir el uso de espacio de directorios específicos. Combínalo con sort para encontrar rápidamente los archivos más pesados.",
+  "faq": [
+    {"question": "¿du muestra archivos ocultos?", "answer": "Sí, du incluye archivos ocultos (que empiezan con punto). No hay opción para excluirlos directamente, pero puedes usar --exclude."},
+    {"question": "¿Por qué du y df muestran valores diferentes?", "answer": "df muestra bloques reservados para root, mientras du cuenta el tamaño real de los archivos. La diferencia suele ser de unos pocos bloques."}
+  ]
+}

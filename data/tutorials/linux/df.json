@@ -1,0 +1,42 @@
+{
+  "id": "df",
+  "title": "Cómo usar df",
+  "introduction": "El comando df (disk free) muestra el espacio en disco utilizado y disponible en los sistemas de archivos. Aprenderás a usar sus opciones más útiles para administrar el almacenamiento.",
+  "sections": [
+    {
+      "title": "Uso básico con -h",
+      "content": "La opción -h (human-readable) muestra el tamaño en formato legible: KB, MB, GB en lugar de bloques.",
+      "code": "df -h",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Mostrar tipo de sistema de archivos",
+      "content": "Con -T puedes ver el tipo de filesystem de cada partición (ext4, xfs, tmpfs, etc.).",
+      "code": "df -hT\n# Solo sistemas de archivos ext4:\ndf -hT -t ext4",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Inodos disponibles con -i",
+      "content": "Los inodos representan la cantidad de archivos que puede crear el sistema. Si se agotan, no podrás crear más archivos aunque haya espacio libre.",
+      "code": "df -i\n# Human-readable con inodos:\ndf -ih",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Filtrar por punto de montaje",
+      "content": "Puedes consultar el espacio de un dispositivo o punto de montaje específico directamente.",
+      "code": "df -h /home\ndf -h /dev/sda1\ndf -hT /mnt/datos",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Formatos de salida alternativos",
+      "content": "df soporta diferentes formatos de salida para integrarse con otros scripts y herramientas.",
+      "code": "df -h --output=source,fstype,size,used,avail,pcent\n# Solo sistemas de archivos reales (sin tmpfs):\ndf -h -x tmpfs -x devtmpfs",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "df es la herramienta principal para verificar el espacio en disco. Usa -h para lectura fácil, -T para ver tipos de filesystem y -i para revisar inodos.",
+  "faq": [
+    {"question": "¿Qué significan las columnas de df?", "answer": "Filesystem: dispositivo, Size: total, Used: usado, Avail: disponible, Use%: porcentaje, Mounted on: punto de montaje."},
+    {"question": "¿Por qué veo tmpfs en la salida?", "answer": "tmpfs es un sistema de archivos temporal en memoria RAM. Para verlo, usa df -x tmpfs para excluirlo."}
+  ]
+}

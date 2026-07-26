@@ -1,0 +1,52 @@
+{
+  "id": "python-dataclasses",
+  "title": "Dataclasses",
+  "introduction": "dataclasses simplifican la creacion de clases que solo almacenan datos. Reducen el codigo repetitivo generando automaticamente __init__, __repr__ y __eq__. En este tutorial aprenderas a usarlos de forma efectiva.",
+  "sections": [
+    {
+      "title": "Crear dataclasses",
+      "content": "El decorador @dataclass genera metodos automaticos. Define los campos como anotaciones de tipo y Python hace el resto.",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Persona:\n    nombre: str\n    edad: int\n    email: str\n    activo: bool = True  # Valor por defecto\n\n# Crear instancia (no necesitas __init__)\npersona = Persona('Ana', 25, 'ana@email.com')\nprint(persona)  # Persona(nombre='Ana', edad=25, email='ana@email.com', activo=True)\n\n# Comparacion automatica (no necesitas __eq__)\npersona2 = Persona('Ana', 25, 'ana@email.com')\nprint(persona == persona2)  # True\n\n# Acceso por nombre de campo\nprint(persona.nombre)  # Ana\nprint(persona.edad)    # 25",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Opciones de dataclass",
+      "content": "Puedes personalizar el comportamiento con opciones como frozen (inmutable), order (ordenamiento) y slots (rendimiento).",
+      "code": "from dataclasses import dataclass, field\n\n# Frozen: instancia inmutable\n@dataclass(frozen=True)\nclass Coordenada:\n    lat: float\n    lon: float\n\ncoord = Coordenada(40.7128, -74.0060)\nprint(coord)\n# coord.lat = 50  # AttributeError: frozen instance\n\n# Order: habilitar comparaciones\n@dataclass(order=True)\nclass Producto:\n    nombre: str\n    precio: float\n    stock: int = 0\n\np1 = Producto('Laptop', 999.99)\np2 = Producto('Mouse', 25.50)\nprint(p1 > p2)   # True (compara por precio)\nprint(p1 < p2)   # False\n\n# Slots: mejor rendimiento en memoria\n@dataclass(slots=True)\nclass Punto:\n    x: float\n    y: float\n\np = Punto(3.0, 4.0)\nprint(f'Punto: {p}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Campos con field()",
+      "content": "field() permite configurar campos individuales: valores por defecto, exclusion de comparaciones, metadata personalizada y mas.",
+      "code": "from dataclasses import dataclass, field\nfrom typing import List\n\n@dataclass\nclass Pedido:\n    id_pedido: int\n    cliente: str\n    productos: List[str] = field(default_factory=list)\n    descuento: float = field(default=0.0, compare=False)\n    notas: str = field(default='', repr=False)\n\n    @property\n    def total(self) -> float:\n        return len(self.productos) * 100 * (1 - self.descuento)\n\n# Usar default_factory para mutable defaults\npedido1 = Pedido(1, 'Ana', ['laptop', 'mouse'])\npedido2 = Pedido(2, 'Carlos')\n\nprint(pedido1)  # Pedido(id_pedido=1, cliente='Ana', productos=['laptop', 'mouse'])\nprint(pedido2)  # Pedido(id_pedido=2, cliente='Carlos', productos=[])\nprint(f'Total: ${pedido1.total}')  # Total: $150.0\n\n# compare=False excluye el campo de la comparacion\nprint(pedido1 == Pedido(1, 'Ana', ['laptop', 'mouse'], descuento=0.5))  # True",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Dataclass anidados y herencia",
+      "content": "Las dataclasses pueden anidarse y heredarse, creando estructuras de datos complejas y organizadas.",
+      "code": "from dataclasses import dataclass, field\nfrom typing import List\nfrom datetime import datetime\n\n@dataclass\nclass ItemPedido:\n    producto: str\n    cantidad: int\n    precio_unitario: float\n\n    @property\n    def subtotal(self) -> float:\n        return self.cantidad * self.precio_unitario\n\n@dataclass\nclass Pedido:\n    id_pedido: int\n    cliente: str\n    items: List[ItemPedido] = field(default_factory=list)\n    fecha: datetime = field(default_factory=datetime.now)\n\n    @property\n    def total(self) -> float:\n        return sum(item.subtotal for item in self.items)\n\n    def agregar_item(self, producto: str, cantidad: int, precio: float) -> None:\n        self.items.append(ItemPedido(producto, cantidad, precio))\n\n# Crear pedido complejo\npedido = Pedido(1, 'Ana Garcia')\npedido.agregar_item('Laptop', 1, 999.99)\npedido.agregar_item('Mouse', 2, 25.50)\npedido.agregar_item('Teclado', 1, 75.00)\n\nprint(f'Pedido #{pedido.id_pedido} de {pedido.cliente}')\nprint(f'Fecha: {pedido.fecha}')\nprint(f'Total: ${pedido.total:.2f}')\nfor item in pedido.items:\n    print(f'  {item.producto} x{item.cantidad} = ${item.subtotal:.2f}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Dataclass como schema de API",
+      "content": "Las dataclasses son ideales para definir esquemas de datos en APIs. Puedes convertirlas a dict y JSON facilmente.",
+      "code": "from dataclasses import dataclass, field, asdict\nimport json\nfrom typing import Optional, List\n\n@dataclass\nclass Direccion:\n    calle: str\n    ciudad: str\n    codigo_postal: str\n    pais: str = 'Espana'\n\n@dataclass\nclass Usuario:\n    id: int\n    nombre: str\n    email: str\n    direccion: Optional[Direccion] = None\n    roles: List[str] = field(default_factory=lambda: ['usuario'])\n\n# Crear usuario\nusuario = Usuario(\n    id=1,\n    nombre='Ana Garcia',\n    email='ana@email.com',\n    direccion=Direccion('Calle Mayor 1', 'Madrid', '28001'),\n    roles=['admin', 'usuario']\n)\n\n# Convertir a diccionario\nusuario_dict = asdict(usuario)\nprint(json.dumps(usuario_dict, indent=2, ensure_ascii=False))\n\n# Convertir desde diccionario\ndatos = {\n    'id': 2,\n    'nombre': 'Carlos Lopez',\n    'email': 'carlos@email.com'\n}\nusuario2 = Usuario(**datos)\nprint(usuario2)",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "dataclasses reducen enormemente el codigo repetitivo en Python. Ya sabes crear clases de datos, usar field(), anidar estructuras y convertir a diccionarios. Son esenciales para el desarrollo moderno.",
+  "faq": [
+    {
+      "question": "Dataclass vs NamedTuple?",
+      "answer": "Dataclass es mutable y mas flexible. NamedTuple es inmutable y mas ligero. Usa dataclass para la mayoria de casos, NamedTuple cuando necesites inmutabilidad y rendimiento maximo."
+    },
+    {
+      "question": "Puedo usar dataclass con Pydantic?",
+      "answer": "Si, Pydantic soporta dataclasses nativamente con from pydantic import BaseModel. O puedes usar BaseModel directamente para validacion automatica."
+    },
+    {
+      "question": "Las dataclasses son rapidas?",
+      "answer": "Si, las dataclasses con slots=True son muy eficientes en memoria y velocidad. Son casi tan rapidas como clases manuales optimizadas."
+    }
+  ]
+}

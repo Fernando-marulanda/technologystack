@@ -1,0 +1,52 @@
+{
+  "id": "python-asyncio",
+  "title": "AsyncIO",
+  "introduction": "AsyncIO permite escribir código asíncrono usando async/await. Es ideal para aplicaciones de red que manejan muchas conexiones simultáneas. En este tutorial aprenderás a programar de forma asíncrona en Python.",
+  "sections": [
+    {
+      "title": "Conceptos básicos de async/await",
+      "content": "Las coroutines son funciones asíncronas definidas con async def. Se ejecutan de forma cooperativa, cediendo el control cuando esperan resultados.",
+      "code": "import asyncio\n\nasync def saludar(nombre, delay):\n    await asyncio.sleep(delay)  # Cede el control\n    print(f'Hola, {nombre}!')\n    return f'Saludo enviado a {nombre}'\n\nasync def main():\n    # Ejecutar secuencialmente\n    resultado1 = await saludar('Ana', 2)\n    resultado2 = await saludar('Carlos', 1)\n    print(f'Resultados: {resultado1}, {resultado2}')\n\n# Ejecutar el loop de eventos\nasyncio.run(main())",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Ejecutar múltiples tareas",
+      "content": "asyncio.gather() permite ejecutar múltiples coroutines simultáneamente, maximizando la eficiencia en tareas de E/S.",
+      "code": "import asyncio\nimport time\n\nasync def descargar(url, delay):\n    print(f'Iniciando descarga: {url}')\n    await asyncio.sleep(delay)\n    print(f'Completado: {url}')\n    return f'Datos de {url}'\n\nasync def main():\n    inicio = time.time()\n\n    # Ejecutar en paralelo\n    resultados = await asyncio.gather(\n        descargar('api1.com', 2),\n        descargar('api2.com', 1),\n        descargar('api3.com', 3),\n    )\n\n    duracion = time.time() - inicio\n    print(f'Todos completados en {duracion:.1f}s')\n    print(f'Resultados: {resultados}')\n\nasyncio.run(main())",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Crear tareas con create_task",
+      "content": "create_task() programa una coroutine para ejecutarse en el event loop. Es útil para crear tareas que se ejecutan en segundo plano mientras el código principal continúa.",
+      "code": "import asyncio\n\nasync def monitor(sistema, intervalo):\n    while True:\n        await asyncio.sleep(intervalo)\n        print(f'Monitoreando {sistema}: OK')\n\nasync def tarea_principal():\n    # Crear tareas en segundo plano\n    tarea1 = asyncio.create_task(monitor('CPU', 2))\n    tarea2 = asyncio.create_task(monitor('RAM', 3))\n\n    # Realizar trabajo principal\n    for i in range(5):\n        print(f'Procesando trabajo principal {i + 1}')\n        await asyncio.sleep(1)\n\n    # Cancelar monitores\n    tarea1.cancel()\n    tarea2.cancel()\n\n    try:\n        await tarea1\n    except asyncio.CancelledError:\n        print('Monitor CPU cancelado')\n\n    try:\n        await tarea2\n    except asyncio.CancelledError:\n        print('Monitor RAM cancelado')\n\nasyncio.run(tarea_principal())",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Async Generators y Comprehensions",
+      "content": "Python soporta generadores asíncronos y comprensiones asíncronas para trabajar con secuencias de datos asíncronas de forma elegante.",
+      "code": "import asyncio\n\nasync def generar_datos(cantidad):\n    \"\"\"Generador asíncrono de datos.\"\"\"\n    for i in range(cantidad):\n        await asyncio.sleep(0.1)\n        yield {'id': i, 'valor': i * 10}\n\nasync def filtrar_pares(datos):\n    \"\"\"Filtra solo elementos pares.\"\"\"\n    async for dato in datos:\n        if dato['id'] % 2 == 0:\n            yield dato\n\nasync def main():\n    # Usar generador asíncrono\n    print('Generador asíncrono:')\n    async for dato in generar_datos(5):\n        print(dato)\n\n    # Comprensión asíncrona\n    datos = [dato async for dato in generar_datos(10)]\n    print(f'\\nTodos los datos: {len(datos)} elementos')\n\n    # Con filtro\n    pares = [dato async for dato in generar_datos(10) if dato['id'] % 2 == 0]\n    print(f'Pares: {len(pares)} elementos')\n\n    # Pipeline\n    filtrados = [d async for d in filtrar_pares(generar_datos(10))]\n    print(f'Pipeline: {len(filtrados)} elementos')\n\nasyncio.run(main())",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "AsyncIO con aiohttp",
+      "content": "aiohttp es una librería para peticiones HTTP asíncronas. Permite hacer muchas peticiones simultáneamente de forma eficiente.",
+      "code": "import asyncio\n\n# Ejemplo con aiohttp (requiere pip install aiohttp)\ntry:\n    import aiohttp\n\n    async def fetch(session, url):\n        async with session.get(url) as response:\n            return await response.text()\n\n    async def fetch_todas(urls):\n        async with aiohttp.ClientSession() as session:\n            tareas = [fetch(session, url) for url in urls]\n            resultados = await asyncio.gather(*tareas)\n            return resultados\n\n    #_urls = [\n    #    'https://jsonplaceholder.typicode.com/posts/1',\n    #    'https://jsonplaceholder.typicode.com/posts/2',\n    #    'https://jsonplaceholder.typicode.com/posts/3',\n    #]\n    #resultados = asyncio.run(fetch_todas(urls))\n    print('aiohttp disponible para peticiones HTTP asíncronas')\nexcept ImportError:\n    print('Instala aiohttp: pip install aiohttp')\n\n# Simulación sin aiohttp\nasync def simular_fetch(url, delay):\n    await asyncio.sleep(delay)\n    return f'Datos de {url}'\n\nasync def main():\n    urls = ['api1.com', 'api2.com', 'api3.com']\n    tareas = [simular_fetch(url, 1) for url in urls]\n    resultados = await asyncio.gather(*tareas)\n    for url, resultado in zip(urls, resultados):\n        print(f'{url}: {resultado[:30]}...')\n\nasyncio.run(main())",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "AsyncIO es poderoso para aplicaciones de red y E/S concurrente. Ya sabes crear coroutines, ejecutar múltiples tareas y usar generadores asíncronos. Úsalo para APIs, websockets y scraping.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar asyncio vs threading?",
+      "answer": "Usa asyncio para miles de conexiones de red (websockets, APIs). Usa threading para menos de 100 tareas de E/S que no necesiten el overhead de asyncio."
+    },
+    {
+      "question": "¿Puedo mezclar asyncio con código síncrono?",
+      "answer": "Sí, usa run_in_executor() para ejecutar código síncrono bloqueante en un thread o proceso separado. Esto evita bloquear el event loop."
+    },
+    {
+      "question": "¿AsyncIO es realmente más rápido?",
+      "answer": "Para una sola tarea, no. AsyncIO brilla cuando tienes miles de tareas concurrentes de E/S. Para tareas CPU-bound, usa multiprocessing."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "blame",
+  "title": "Git Blame",
+  "introduction": "Git Blame muestra quién modificó cada línea de un archivo y cuándo. Aprenderás a usarlo para entender la historia del código, revisar rangos de líneas y generar salidas para análisis.",
+  "sections": [
+    {
+      "title": "Blame Básico",
+      "content": "El comando git blame muestra el autor, fecha y hash del commit que modificó cada línea del archivo. Es útil para entender la evolución del código.",
+      "code": "git blame src/auth.js\n# Salida:\n# abc1234 (Juan 2026-03-15) function login() {\n# def5678 (María 2026-04-01)   return validate(input);",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Blame en un Rango de Líneas",
+      "content": "El flag -L permite especificar un rango de líneas para blame. Esto es útil para enfocarse en una sección específica del archivo.",
+      "code": "git blame -L 10,25 src/auth.js\n# Muestra blame solo de las líneas 10 a 25",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Blame con Commits Anteriores",
+      "content": "Puedes ver el blame de un archivo como estaba en un commit anterior. Esto ayuda a entender cómo evolucionó el código con el tiempo.",
+      "code": "git blame abc1234 -- src/auth.js\ngit blame HEAD~5 -- src/auth.js",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Blame en Modo Porcelain",
+      "content": "El modo porcelain genera salida estructurada para ser procesada por herramientas o scripts. Ideal para automatizar análisis del historial.",
+      "code": "git blame --porcelain src/auth.js",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Git Blame es una herramienta invaluable para entender la historia del código. Úsalo con moderación y complementa con git log para obtener el contexto completo.",
+  "faq": [
+    {"question": "¿Git blame muestra cambios posteriores?", "answer": "No, blame muestra quién escribió cada línea en el estado actual del archivo. Para ver cambios posteriores usa 'git log'."},
+    {"question": "¿Cómo veo blame ignorando whitespace?", "answer": "Usa 'git blame -w' para ignorar cambios de espacios en blanco y enfocarte en cambios de contenido."},
+    {"question": "¿Cómo veo el blame de un archivo eliminado?", "answer": "Usa 'git log --follow -- <archivo>' para rastrear el historial de un archivo que fue renombrado o eliminado."}
+  ]
+}

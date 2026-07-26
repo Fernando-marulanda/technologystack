@@ -1,0 +1,46 @@
+{
+  "id": "js-web-workers",
+  "title": "Web Workers",
+  "introduction": "Web Workers permiten ejecutar JavaScript en un thread separado, evitando bloquear la interfaz de usuario. Son ideales para tareas pesadas como procesamiento de datos, cálculos y manipulación de imágenes.",
+  "sections": [
+    {
+      "title": "Crear un Worker",
+      "content": "Un Worker se crea con new Worker('archivo.js') y se comunica con el thread principal mediante postMessage y onmessage.",
+      "code": "// archivo: worker.js\nself.onmessage = function(event) {\n  const { tipo, datos } = event.data;\n  \n  if (tipo === 'calcular') {\n    const resultado = datos.numeros.reduce((sum, n) => sum + n * n, 0);\n    self.postMessage({ tipo: 'resultado', resultado });\n  }\n};\n\n// archivo: principal.js\nconst worker = new Worker('worker.js');\n\n// Enviar datos al worker\nworker.postMessage({\n  tipo: 'calcular',\n  datos: { numeros: [1, 2, 3, 4, 5] }\n});\n\n// Recibir resultado del worker\nworker.onmessage = function(event) {\n  const { tipo, resultado } = event.data;\n  if (tipo === 'resultado') {\n    console.log('Resultado:', resultado); // 55\n  }\n};\n\n// Manejar errores\nworker.onerror = function(error) {\n  console.error('Error en worker:', error.message);\n};",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Procesamiento de datos pesado",
+      "content": "Los Workers son perfectos para tareas que bloquearían la UI: ordenar arrays grandes, procesar imágenes, comprimir datos o cálculos matemáticos complejos.",
+      "code": "// worker.js - Procesamiento de array grande\nself.onmessage = function(event) {\n  const { tipo, datos } = event.data;\n  \n  switch (tipo) {\n    case 'ordenar':\n      const ordenado = [...datos.array].sort((a, b) => a - b);\n      self.postMessage({ tipo: 'ordenado', resultado: ordenado });\n      break;\n    \n    case 'filtrarPrimos':\n      const primos = datos.array.filter(esPrimo);\n      self.postMessage({ tipo: 'primos', resultado: primos });\n      break;\n    \n    case 'procesarImagen':\n      const procesada = procesarPixels(datos.imagenData);\n      self.postMessage({ tipo: 'imagenProcesada', resultado: procesada });\n      break;\n  }\n};\n\nfunction esPrimo(num) {\n  if (num < 2) return false;\n  for (let i = 2; i <= Math.sqrt(num); i++) {\n    if (num % i === 0) return false;\n  }\n  return true;\n}\n\nfunction procesarPixels(imageData) {\n  const data = imageData.data;\n  for (let i = 0; i < data.length; i += 4) {\n    // Escala de grises\n    const avg = (data[i] + data[i + 1] + data[i + 2]) / 3;\n    data[i] = data[i + 1] = data[i + 2] = avg;\n  }\n  return imageData;\n}\n\n// principal.js - Uso\nconst worker = new Worker('worker.js');\nconst arrayGrande = Array.from({ length: 1000000 }, () => \n  Math.floor(Math.random() * 1000000)\n);\n\nconsole.time('ordenar-en-worker');\nworker.postMessage({ tipo: 'ordenar', datos: { array: arrayGrande } });\nworker.onmessage = (e) => {\n  console.timeEnd('ordenar-en-worker');\n  console.log('Array ordenado:', e.data.resultado.slice(0, 10));\n};",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Comunicación con Transferable",
+      "content": "Para datos grandes, usa Transferable para transferir la propiedad del ArrayBuffer al Worker sin copiar datos, mejorando significativamente el rendimiento.",
+      "code": "// Enviar datos grandes sin copiar\nconst buffer = new ArrayBuffer(1024 * 1024); // 1MB\nconst vista = new Uint8Array(buffer);\n\nfor (let i = 0; i < vista.length; i++) {\n  vista[i] = i % 256;\n}\n\n// Sin Transferable (copia los datos)\nworker.postMessage({ datos: buffer }); // Lento\n\n// Con Transferable (transfiere la propiedad)\nworker.postMessage({ datos: buffer }, [buffer]); // Rápido\nconsole.log(buffer.byteLength); // 0 (ya no es dueño)\n\n// Múltiples Transferables\nconst buffer1 = new ArrayBuffer(1024);\nconst buffer2 = new ArrayBuffer(2048);\n\nworker.postMessage({\n  tipo: 'procesar',\n  datos: { audio: buffer1, video: buffer2 }\n}, [buffer1, buffer2]);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Pool de Workers",
+      "content": "En lugar de crear un Worker por tarea, usa un pool de Workers reutilizables para maximizar el rendimiento y controlar el paralelismo.",
+      "code": "class WorkerPool {\n  constructor(numWorkers, workerScript) {\n    this.workers = [];\n    this.tareas = [];\n    this.disponibles = [];\n    \n    for (let i = 0; i < numWorkers; i++) {\n      const worker = new Worker(workerScript);\n      worker.id = i;\n      worker.onmessage = (e) => this.onWorkerMessage(worker, e);\n      this.workers.push(worker);\n      this.disponibles.push(worker);\n    }\n  }\n  \n  ejecutar(datos) {\n    return new Promise((resolve, reject) => {\n      this.tareas.push({ datos, resolve, reject });\n      this.asignarTarea();\n    });\n  }\n  \n  asignarTarea() {\n    while (this.disponibles.length > 0 && this.tareas.length > 0) {\n      const worker = this.disponibles.pop();\n      const tarea = this.tareas.shift();\n      worker.tareaActual = tarea;\n      worker.postMessage(tarea.datos);\n    }\n  }\n  \n  onWorkerMessage(worker, event) {\n    worker.tareaActual.resolve(event.data);\n    worker.tareaActual = null;\n    this.disponibles.push(worker);\n    this.asignarTarea();\n  }\n  \n  terminar() {\n    this.workers.forEach(w => w.terminate());\n  }\n}\n\n// Uso\nconst pool = new WorkerPool(4, 'worker.js');\n\nconst resultados = await Promise.all([\n  pool.ejecutar({ tipo: 'calcular', n: 1000000 }),\n  pool.ejecutar({ tipo: 'calcular', n: 2000000 }),\n  pool.ejecutar({ tipo: 'calcular', n: 3000000 }),\n  pool.ejecutar({ tipo: 'calcular', n: 4000000 })\n]);\n\npool.terminar();",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Web Workers mejoran el rendimiento de las aplicaciones al mover tareas pesadas a threads separados. Usa Transferable para datos grandes, pools de workers para reutilización, y siempre maneja errores y comunicaciones de forma estructurada.",
+  "faq": [
+    {
+      "question": "¿Un Worker puede acceder al DOM?",
+      "answer": "No, los Workers no tienen acceso al DOM. Solo pueden comunicarse con el thread principal mediante postMessage. Esto es intencional para evitar problemas de concurrencia."
+    },
+    {
+      "question": "¿Cuántos Workers puedo crear?",
+      "answer": "Depende de los CPU cores disponibles. Crear más workers que cores puede reducir el rendimiento. Usa navigator.hardwareConcurrency para detectar cores y ajustar el pool."
+    },
+    {
+      "question": "¿Worker vs SharedWorker vs Service Worker?",
+      "answer": "Worker: thread dedicado para una página. SharedWorker: compartido entre múltiples ventanas del mismo origen. Service Worker: proxy entre red y navegador, para caché y offline."
+    }
+  ]
+}

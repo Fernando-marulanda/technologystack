@@ -1,0 +1,36 @@
+{
+  "id": "copy-ssh-keys",
+  "title": "Cómo copiar claves SSH",
+  "introduction": "Una vez que generas claves SSH, necesitas copiar la clave pública al servidor remoto para poder conectarte sin contraseña. En este tutorial aprenderás los métodos disponibles.",
+  "sections": [
+    {
+      "title": "Usar ssh-copy-id",
+      "content": "ssh-copy-id es la forma más fácil y segura de copiar tu clave pública al servidor. Solicita la contraseña una sola vez.",
+      "code": "ssh-copy-id usuario@192.168.1.100",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Copiar con un puerto personalizado",
+      "content": "Si el servidor SSH usa un puerto diferente al 22, especifica el puerto con -p.",
+      "code": "ssh-copy-id -p 2222 usuario@192.168.1.100",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Copia manual con cat",
+      "content": "Si ssh-copy-id no está disponible, puedes copiar manualmente el contenido de la clave pública al archivo authorized_keys del servidor.",
+      "code": "cat ~/.ssh/id_ed25519.pub | ssh usuario@192.168.1.100 \"mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Verificar permisos",
+      "content": "Los permisos correctos son cruciales para que SSH funcione. El directorio .ssh debe tener permisos 700 y authorized_keys 600.",
+      "code": "ssh usuario@192.168.1.100 \"chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "ssh-copy-id simplifica enormemente el proceso de configuración de claves SSH. Siempre verifica los permisos después de copiar la clave.",
+  "faq": [
+    {"question": "¿Puedo copiar varias claves al mismo servidor?", "answer": "Sí, cada línea en authorized_keys representa una clave. Puedes añadir múltiples claves para diferentes usuarios o máquinas."},
+    {"question": "¿Qué hago si el servidor rechaza la conexión por permisos?", "answer": "Verifica que ~/.ssh tiene permisos 700, authorized_keys tiene 600 y el home del usuario no tiene permisos de escritura para otros."}
+  ]
+}

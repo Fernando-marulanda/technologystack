@@ -1,0 +1,36 @@
+{
+  "id": "create-images",
+  "title": "Crear imágenes",
+  "introduction": "Las imágenes Docker son plantillas que contienen todo lo necesario para ejecutar una aplicación. En este tutorial aprenderás a crear imágenes personalizadas usando un Dockerfile y a entender cómo funcionan las capas. Cada imagen se construye a partir de una imagen base.",
+  "sections": [
+    {
+      "title": "Crear una imagen desde un Dockerfile",
+      "content": "El comando docker build construye una imagen a partir de un Dockerfile. El punto (.) indica el contexto de construcción, que es el directorio donde se encuentra el Dockerfile.",
+      "code": "docker build -t mi-aplicacion:1.0 .",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Etiquetar imágenes",
+      "content": "Las etiquetas (tags) permiten versionar tus imágenes. Puedes aplicar múltiples etiquetas a la misma imagen para organizar mejor tu repositorio.",
+      "code": "docker build -t mi-aplicacion:latest .\ndocker build -t mi-aplicacion:1.0 .\ndocker tag mi-aplicacion:1.0 usuario/mi-aplicacion:1.0",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Entender las capas de una imagen",
+      "content": "Cada instrucción en un Dockerfile crea una capa. Las capas se concatenan y se almacenan en caché. Modificar una instrucción invalida todas las capas posteriores, por eso el orden de las instrucciones es importante.",
+      "code": "docker history mi-aplicacion:1.0",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Listar y eliminar imágenes",
+      "content": "Gestiona tus imágenes locales con comandos para listar, inspeccionar y eliminar imágenes que ya no necesites para liberar espacio en disco.",
+      "code": "docker images\ndocker image ls\ndocker rmi mi-aplicacion:1.0\ndocker image prune",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Ahora puedes crear, etiquetar y gestionar tus propias imágenes Docker. Aprender a escribir un Dockerfile eficiente es clave para optimizar el proceso de construcción.",
+  "faq": [
+    {"question": "¿Cuántas capas puede tener una imagen?", "answer": "No hay un límite estricto, pero Docker recomienda minimizar el número de capas para reducir el tamaño de la imagen."},
+    {"question": "¿Qué es el cache de Docker build?", "answer": "Docker almacena en caché las capas de una imagen para acelerar reconstrucciones futuras. Las capas sin cambios se reutilizan automáticamente."}
+  ]
+}

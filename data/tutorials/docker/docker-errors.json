@@ -1,0 +1,42 @@
+{
+  "id": "docker-errors",
+  "title": "Solucionar Errores Comunes de Docker",
+  "introduction": "Docker puede presentar varios errores durante su uso diario. Conocer las causas más comunes y sus soluciones te ayudará a resolver problemas rápidamente y mantener tus contenedores funcionando correctamente. Desde problemas de permisos hasta conflictos de puertos.",
+  "sections": [
+    {
+      "title": "Error: Permission Denied",
+      "content": "Este error ocurre cuando el contenedor no tiene permisos para acceder a archivos o directorios montados. Es común en Linux cuando el UID/GID del contenedor no coincide con el del host. Puedes resolverlo ajustando permisos o usando el flag --user.",
+      "code": "# Error típico: permission denied\n# docker: Error response from daemon: OCI runtime create failed: \n# unable to start container process: exec: \"app\": permission denied\n\n# Solución 1: Ajustar permisos del directorio\nchmod -R 755 /mi/directorio\n\n# Solución 2: Usar --user para especificar usuario\ndocker run -v $(pwd)/data:/data --user 1000:1000 ubuntu\n\n# Solución 3: Montar con opciones de permisos\ndocker run -v $(pwd)/data:/data:Z ubuntu\n\n# Solución 4: Verificar permisos dentro del contenedor\ndocker run -v $(pwd)/data:/data ubuntu ls -la /data",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Error: Port Already in Use",
+      "content": "Este error indica que el puerto que intentas usar ya está siendo utilizado por otro proceso. Puedes identificar qué proceso está usando el puerto y decidir si detenerlo o usar un puerto diferente para tu contenedor.",
+      "code": "# Error típico: port is already allocated\n# Bind for 0.0.0.0:80 failed: port is already allocated\n\n# Solución 1: Encontrar qué proceso usa el puerto\n# En Linux/macOS:\nlsof -i :80\n\n# En Windows:\nnetstat -ano | findstr :80\n\n# Solución 2: Usar puerto diferente\ndocker run -p 8080:80 nginx\n\n# Solución 3: Detener el proceso conflictivo\n# En Linux: sudo fuser -k 80/tcp\n# En Windows: taskkill /PID <PID> /F\n\n# Solución 4: Verificar contenedores usando el puerto\ndocker ps --format '{{.Names}}\t{{.Ports}}' | grep :80",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Error: Out of Memory (OOM)",
+      "content": "Este error ocurre cuando un contenedor excede la memoria asignada. Docker detiene el contenedor automáticamente para proteger el sistema. Puedes ajustar los límites de memoria y monitorear el uso de recursos.",
+      "code": "# Error típico: container killed: OOMKilled\n\n# Solución 1: Verificar uso de memoria\ndocker stats\n\n# Solución 2: Asignar más memoria\ndocker run -m 2g --memory-swap 4g mi_app\n\n# Solución 3: En Docker Compose\nversion: '3.8'\nservices:\n  app:\n    image: mi_app\n    deploy:\n      resources:\n        limits:\n          memory: 2G\n        reservations:\n          memory: 1G\n\n# Solución 4: Optimizar la aplicación\n# - Reducir uso de memoria\n# - Implementar límites en la aplicación\n# - Usar variables de entorno para configurar límites\n\n# Solución 5: Verificar logs del contenedor\ndocker logs mi_contenedor | grep -i memory",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Errores de imagen y construcción",
+      "content": "Los errores durante la construcción de imágenes son comunes. Incluyen problemas con Dockerfile, capas corruptas, archivos faltantes y dependencias. Conoce cómo diagnosticar y resolver estos problemas.",
+      "code": "# Error: manifest unknown\n# Solución: Verificar nombre y tag de la imagen\ndocker pull nginx:latest\n\n# Error: layer already exists\n# Solución: Limpiar caché\ndocker builder prune\n\n# Error: COPY failed\n# Solución: Verificar que el archivo existe en el contexto\ndocker build --no-cache -t mi_app .\n\n# Error: no space left on device\n# Solución: Limpiar espacio\ndocker system prune -a --volumes\n\n# Verificar espacio disponible\ndocker system df\n\n# Verificar espacio del disco\ndf -h",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "La mayoría de los errores de Docker tienen soluciones sencillas. Verifica permisos, puertos disponibles y recursos del sistema antes de ejecutar contenedores. Usa docker logs y docker inspect para diagnosticar problemas. Mantén Docker actualizado y usa las mejores prácticas para evitar errores comunes.",
+  "faq": [
+    {
+      "question": "¿Cómo veo los logs de un contenedor que falló?",
+      "answer": "Usa docker logs nombre_contenedor para ver la salida estándar y errores. Si el contenedor se detuvo, usa docker logs --since 10m nombre_contenedor para ver logs recientes."
+    },
+    {
+      "question": "¿Cómo libero espacio en disco cuando tengo errores de OOM?",
+      "answer": "Ejecuta docker system prune -a --volumes para eliminar todos los recursos no utilizados. También puedes eliminar imágenes y contenedores específicos con docker rm y docker rmi."
+    }
+  ]
+}

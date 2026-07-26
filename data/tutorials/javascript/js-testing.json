@@ -1,0 +1,46 @@
+{
+  "id": "js-testing",
+  "title": "Testing en JavaScript",
+  "introduction": "El testing es esencial para mantener código confiable y prevenir regression bugs. JavaScript ofrece múltiples herramientas y estrategias para probar código, desde unit tests hasta end-to-end testing.",
+  "sections": [
+    {
+      "title": "¿Por qué hacer testing?",
+      "content": "El testing proporciona seguridad al refactoring, documenta el comportamiento esperado, detecta bugs temprano y mejora la calidad del código. Es una inversión que ahorra tiempo a largo plazo.",
+      "code": "// Función a testear\nfunction calcularDescuento(precio, porcentajeDescuento, esMiembro) {\n  if (precio < 0) throw new Error('El precio no puede ser negativo');\n  if (porcentajeDescuento < 0 || porcentajeDescuento > 100) {\n    throw new Error('Descuento inválido');\n  }\n  \n  let descuento = precio * (porcentajeDescuento / 100);\n  \n  // Miembros get 5% extra\n  if (esMiembro) {\n    descuento += precio * 0.05;\n  }\n  \n  const precioFinal = Math.max(0, precio - descuento);\n  return Math.round(precioFinal * 100) / 100;\n}\n\n// Tests manuales (sin framework)\nfunction test(nombre, fn) {\n  try {\n    fn();\n    console.log(`✅ ${nombre}`);\n  } catch (error) {\n    console.error(`❌ ${nombre}: ${error.message}`);\n  }\n}\n\nfunction esperar(condicion, mensaje) {\n  if (!condicion) throw new Error(mensaje);\n}\n\n// Tests\ntest('precio con descuento', () => {\n  const resultado = calcularDescuento(100, 10, false);\n  esperar(resultado === 90, `Esperaba 90, obtuvo ${resultado}`);\n});\n\ntest('descuento con membresía', () => {\n  const resultado = calcularDescuento(100, 10, true);\n  esperar(resultado === 85, `Esperaba 85, obtuvo ${resultado}`);\n});\n\ntest('lanza error con precio negativo', () => {\n  try {\n    calcularDescuento(-100, 10, false);\n    esperar(false, 'Debería haber lanzado error');\n  } catch (error) {\n    esperar(error.message.includes('negativo'), 'Mensaje incorrecto');\n  }\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Tipos de testing",
+      "content": "Existen diferentes niveles de testing: unit tests (funciones individuales), integration tests (múltiples componentes) y end-to-end tests (flujo completo del usuario).",
+      "code": "// Unit Test - función aislada\nfunction esPar(numero) {\n  return numero % 2 === 0;\n}\n\ntest('esPar retorna true para números pares', () => {\n  esperar(esPar(2) === true);\n  esperar(esPar(4) === true);\n  esperar(esPar(0) === true);\n});\n\ntest('esPar retorna false para números impares', () => {\n  esperar(esPar(1) === false);\n  esperar(esPar(3) === false);\n  esperar(esPar(-1) === false);\n});\n\n// Integration Test - componente con dependencias\nasync function procesarPedido(pedido) {\n  const validarPedido = (p) => p.items.length > 0;\n  const calcularTotal = (items) => \n    items.reduce((sum, item) => sum + item.precio * item.cantidad, 0);\n  const guardarPedido = async (p) => ({ ...p, id: Date.now() });\n  \n  if (!validarPedido(pedido)) {\n    throw new Error('Pedido vacío');\n  }\n  \n  const total = calcularTotal(pedido.items);\n  const pedidoGuardado = await guardarPedido({ ...pedido, total });\n  return pedidoGuardado;\n}\n\ntest('procesarPedido crea pedido correctamente', async () => {\n  const pedido = { items: [{ precio: 10, cantidad: 2 }] };\n  const resultado = await procesarPedido(pedido);\n  esperar(resultado.total === 20);\n  esperar(typeof resultado.id === 'number');\n});\n\n// Test asíncrono\nfunction esperarPromise(promesa, tiempo = 1000) {\n  return Promise.race([\n    promesa.then(() => true),\n    new Promise((_, reject) => \n      setTimeout(() => reject(new Error('Timeout')), tiempo)\n    )\n  ]);\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Mocks y stubs",
+      "content": "Mocks y stubs reemplazan dependencias externas (APIs, bases de datos) en tests. Esto permite probar la lógica sin depender de servicios externos.",
+      "code": "// Función con dependencia externa\nasync function obtenerClima(ciudad) {\n  const respuesta = await fetch(`https://api.clima.com/${ciudad}`);\n  const datos = await respuesta.json();\n  return datos.temperatura;\n}\n\n// Mock simple\nclass MockFetch {\n  constructor(respuesta) {\n    this.respuesta = respuesta;\n  }\n  \n  async fetch(url) {\n    return {\n      ok: true,\n      json: async () => this.respuesta\n    };\n  }\n}\n\n// Test con mock\ntest('obtenerClima retorna temperatura', async () => {\n  const mock = new MockFetch({ temperatura: 25 });\n  globalThis.fetch = mock.fetch.bind(mock);\n  \n  const temperatura = await obtenerClima('Madrid');\n  esperar(temperatura === 25);\n});\n\n// Spy - espía llamadas a funciones\nfunction crearSpy(fn) {\n  const spy = function(...args) {\n    spy.llamadas.push(args);\n    spy.ultimoArg = args;\n    return fn(...args);\n  };\n  spy.llamadas = [];\n  spy.ultimoArg = null;\n  spy.fueLlamado = () => spy.llamadas.length > 0;\n  spy.llamadasVeces = () => spy.llamadas.length;\n  return spy;\n}\n\nconst logSpy = crearSpy(console.log);\nlogSpy('mensaje1');\nlogSpy('mensaje2');\nconsole.log('Fue llamado:', logSpy.fueLlamado()); // true\nconsole.log('Veces:', logSpy.llamadasVeces()); // 2",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Estrategias de testing",
+      "content": "Un buena estrategia combina diferentes tipos de tests en una pirámide: muchos unit tests rápidos, algunos integration tests, y pocos E2E tests completos.",
+      "code": "// Estrategia AAA (Arrange, Act, Assert)\ntest('ejemplo AAA', () => {\n  // Arrange - preparar datos y configuración\n  const carrito = new Carrito();\n  const producto = { id: 1, nombre: 'Laptop', precio: 999 };\n  \n  // Act - ejecutar la acción\n  carrito.agregar(producto);\n  const total = carrito.getTotal();\n  \n  // Assert - verificar resultado\n  esperar(total === 999);\n});\n\n// Test de borde (edge cases)\ntest('carrito maneja cantidad cero', () => {\n  const carrito = new Carrito();\n  carrito.agregar({ id: 1, precio: 10 }, 0);\n  esperar(carrito.getTotal() === 0);\n});\n\n// Test de rendimiento\ntest('filter es rápido con 10000 elementos', () => {\n  const inicio = performance.now();\n  const datos = Array.from({ length: 10000 }, (_, i) => ({\n    id: i, activo: i % 2 === 0\n  }));\n  \n  const activos = datos.filter(d => d.activo);\n  const duracion = performance.now() - inicio;\n  \n  esperar(duracion < 100, `Tardó ${duracion}ms`);\n  esperar(activos.length === 5000);\n});\n\n// Coverage - qué porcentaje del código está testeado\n// Herramientas como Istanbul/NYC miden esto\n// Meta recomendada: 80%+ para código crítico",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "El testing es una inversión en calidad y mantenibilidad. Empieza con unit tests para lógica crítica, añade integration tests para componentes, y usa E2E para flujos importantes. Los mocks permiten tests rápidos y confiables sin dependencias externas.",
+  "faq": [
+    {
+      "question": "¿Cuánto código debo testear?",
+      "answer": "Como regla general, 80% de cobertura para código crítico. Prioriza testear funciones puras, lógica de negocio y edge cases. No es necesario testear getters/setters simples o código de presentación."
+    },
+    {
+      "question": "¿Test-Driven Development (TDD) vale la pena?",
+      "answer": "TDD (escribir tests antes del código) ayuda a diseñar mejor la API y previene bugs. Es más lento inicialmente pero reduce bugs en producción. Es especialmente útil para código crítico y bibliotecas."
+    },
+    {
+      "question": "¿Cómo testeo código asíncrono?",
+      "answer": "Usa async/await en tests, mockea timers con jest.useFakeTimers(), y asegúrate de que los tests esperen a que todas las promesas se resuelvan antes de hacer aserciones."
+    }
+  ]
+}

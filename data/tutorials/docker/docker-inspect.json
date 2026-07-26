@@ -1,0 +1,36 @@
+{
+  "id": "docker-inspect",
+  "title": "Docker Inspect",
+  "introduction": "Docker Inspect retorna información detallada de contenedores, imágenes, volúmenes y redes en formato JSON. Es la herramienta fundamental para diagnosticar problemas y entender la configuración interna de tus recursos Docker.",
+  "sections": [
+    {
+      "title": "Inspeccionar contenedores",
+      "content": "docker inspect proporciona toda la información de configuración de un contenedor: estado, red, volúmenes, variables de entorno, y mucho más. Es el primer paso para diagnosticar problemas.",
+      "code": "docker inspect mi-contenedor\ndocker inspect --format='{{json .Config}}' mi-contenedor | jq\ndocker inspect --format='{{.State.Status}}' mi-contenedor",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usar formato Go template",
+      "content": "El flag --format permite usar templates Go para extraer información específica. Esto es mucho más práctico que procesar todo el JSON manualmente.",
+      "code": "docker inspect --format='{{.NetworkSettings.IPAddress}}' mi-contenedor\ndocker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' mi-contenedor\ndocker inspect --format='{{.State.Pid}}' mi-contenedor",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Inspeccionar imágenes y volúmenes",
+      "content": "Docker inspect funciona con todos los recursos Docker: imágenes, volúmenes, redes, etc. Cada tipo de recurso retorna información diferente relevante a su naturaleza.",
+      "code": "docker image inspect nginx:alpine\ndocker volume inspect mi-volumen\ndocker network inspect mi-red\ndocker inspect --format='{{.Size}}' nginx:alpine",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Extraer información con jq",
+      "content": "Para queries complejas, combina docker inspect con jq para filtrar y transformar el JSON de salida. Es más potente que los templates Go para consultas avanzadas.",
+      "code": "docker inspect mi-contenedor | jq '.[0].NetworkSettings'\ndocker inspect mi-contenedor | jq '.[0].Config.Env'\ndocker inspect --format='{{json .Mounts}}' mi-contenedor | jq",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Docker Inspect es tu herramienta de diagnóstico principal. Combina --format con templates Go para extraer información específica de manera eficiente.",
+  "faq": [
+    {"question": "¿Cómo veo las IPs de todos los contenedores?", "answer": "Usa: docker inspect --format='{{.Name}} {{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $(docker ps -q)"},
+    {"question": "¿Puedo inspeccionar múltiples contenedores?", "answer": "Sí, pasa múltiples IDs o nombres: docker inspect contenedor1 contenedor2. El resultado es un array JSON."}
+  ]
+}

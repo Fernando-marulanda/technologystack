@@ -1,0 +1,46 @@
+{
+  "id": "js-import-export",
+  "title": "Import y Export",
+  "introduction": "import y export son las sentencias que permiten compartir código entre archivos JavaScript. Dominar estas sentencias es clave para crear arquitecturas limpias y modulares en tus aplicaciones.",
+  "sections": [
+    {
+      "title": "Exportaciones nombradas",
+      "content": "Las exportaciones nombradas permiten exportar múltiples valores de un archivo. Cada export tiene un nombre que se usa al importar, y deben coincidir exactamente.",
+      "code": "// archivo: utilidades.js\n\n// Exportar función\nexport function formatearMoneda(cantidad, moneda = 'EUR') {\n  return new Intl.NumberFormat('es-ES', {\n    style: 'currency',\n    currency: moneda\n  }).format(cantidad);\n}\n\n// Exportar constante\nexport const MAX_INTENTOS = 3;\nexport const TIMEOUT_MS = 5000;\n\n// Exportar clase\nexport class Validador {\n  constructor(reglas) {\n    this.reglas = reglas;\n  }\n  \n  validar(valor) {\n    return this.reglas.every(regla => regla(valor));\n  }\n}\n\n// Exportar objeto\nexport const configuracion = {\n  apiUrl: 'https://api.example.com',\n  version: 'v1'\n};",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Exportación por defecto",
+      "content": "Un archivo puede tener un solo export por defecto. Se importa sin llaves y puedes ponerle cualquier nombre. Es ideal para la exportación principal de un módulo.",
+      "code": "// archivo: servicio-usuario.js\n\nexport default class ServicioUsuario {\n  constructor(baseUrl) {\n    this.baseUrl = baseUrl;\n  }\n  \n  async obtenerTodos() {\n    const respuesta = await fetch(`${this.baseUrl}/usuarios`);\n    return await respuesta.json();\n  }\n  \n  async obtenerPorId(id) {\n    const respuesta = await fetch(`${this.baseUrl}/usuarios/${id}`);\n    return await respuesta.json();\n  }\n  \n  async crear(usuario) {\n    const respuesta = await fetch(`${this.baseUrl}/usuarios`, {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify(usuario)\n    });\n    return await respuesta.json();\n  }\n}\n\n// archivo: app.js\n// El nombre de importación puede ser cualquier cosa\nimport Servicio from './servicio-usuario.js';\nimport MiServicio from './servicio-usuario.js'; // También válido\n\nconst servicio = new Servicio('https://api.example.com');",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Patrones de importación",
+      "content": "JavaScript ofrece varias formas de importar: completa, nombrada, por defecto, y aliases. Cada patrón es útil en diferentes situaciones.",
+      "code": "// Importar todo el módulo como namespace\nimport * as MathUtils from './math.js';\nconsole.log(MathUtils.sumar(1, 2));\nconsole.log(MathUtils.PI);\n\n// Importar con alias\nimport { sumar as suma, restar as resta } from './math.js';\nconsole.log(suma(5, 3));\n\n// Importar solo el default\nimport Calculadora from './calculadora.js';\n\n// Importar default + nombrados\nimport Calculadora, { MAX_PRECISION } from './calculadora.js';\n\n// Side-effect import (no importa nada, solo ejecuta el módulo)\nimport './inicializar.js';\n\n// Dynamic import con alias\nasync function cargarModulo() {\n  const { default: Modulo } = await import('./modulo-dinamico.js');\n  return new Modulo();\n}\n\n// Import condicional\nconst modulo = condicion \n  ? await import('./opcion-a.js')\n  : await import('./opcion-b.js');",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Re-exportar y barrel files",
+      "content": "Los barrel files (archivos barril) re-exportan elementos de múltiples módulos en un solo punto de entrada, simplificando las importaciones en toda la aplicación.",
+      "code": "// archivo: componentes/index.js (barrel file)\n\n// Re-exportar componentes\nexport { default as Boton } from './Boton.js';\nexport { default as Input } from './Input.js';\nexport { default as Card } from './Card.js';\nexport { default as Modal } from './Modal.js';\n\n// Re-exportar hooks\nexport { useToggle } from './hooks/useToggle.js';\nexport { useFetch } from './hooks/useFetch.js';\nexport { useLocalStorage } from './hooks/useLocalStorage.js';\n\n// Re-exportar tipos (para TypeScript)\nexport type { BotonProps } from './Boton.js';\nexport type { InputProps } from './Input.js';\n\n// archivo: App.js (importación simplificada)\nimport { Boton, Input, Card, useToggle } from './componentes/';\n\n// Sin barrel file necesitarías:\n// import Boton from './componentes/Boton.js';\n// import Input from './componentes/Input.js';\n// import Card from './componentes/Card.js';\n// import { useToggle } from './componentes/hooks/useToggle.js';",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "import y export son fundamentales para organizar código JavaScript. Usa exportaciones nombradas para múltiples valores, default para la exportación principal, y barrel files para simplificar importaciones en proyectos grandes.",
+  "faq": [
+    {
+      "question": "¿Puedo exportar e importar en el mismo archivo?",
+      "answer": "Sí, puedes importar elementos de otros módulos y re-exportarlos, o importar para usar internamente y exportar otros elementos diferentes. Un archivo puede tener múltiples imports y exports."
+    },
+    {
+      "question": "¿Qué es tree shaking?",
+      "answer": "Tree shaking es una técnica de optimización que elimina código no utilizado de los módulos. Funciona mejor con exports nombrados y importaciones estáticas. Los bundlers como Webpack y Rollup lo implementan automáticamente."
+    },
+    {
+      "question": "¿Los imports son asíncronos?",
+      "answer": "Los imports estáticos se resuelven durante la carga del script (antes de la ejecución). Los imports dinámicos (import()) son asíncronos y retornan una Promise. Esto permite lazy loading de módulos."
+    }
+  ]
+}

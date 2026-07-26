@@ -1,0 +1,46 @@
+{
+  "id": "bash-logging",
+  "title": "Logging en Bash",
+  "introduction": "El logging es esencial para monitorear y depurar scripts. En este tutorial aprenderás a implementar sistemas de registro profesional en tus scripts Bash.",
+  "sections": [
+    {
+      "title": "Sistema de logging básico",
+      "content": "Crea un sistema de logging simple con niveles de severidad y formato consistente.",
+      "code": "#!/bin/bash\n\n# Configuración de logging\nLOG_FILE=\"/var/log/mi_script.log\"\nLOG_LEVEL=\"INFO\"\n\n# Función de logging\nlog() {\n    local level=$1\n    shift\n    local mensaje=\"$*\"\n    local timestamp=$(date +\"%Y-%m-%d %H:%M:%S\")\n    \n    echo \"[$timestamp] [$level] $mensaje\" >> \"$LOG_FILE\"\n    echo \"[$timestamp] [$level] $mensaje\"\n}\n\n# Niveles de log\nlog INFO \"Script iniciado\"\nlog WARN \"Advertencia de ejemplo\"\nlog ERROR \"Error de ejemplo\"\nlog DEBUG \"Mensaje de debug\"\n\n# Uso\nlog INFO \"Procesando archivo datos.csv\"\nlog ERROR \"No se pudo abrir el archivo\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Logging con rotación",
+      "content": "Implementa rotación de logs para evitar archivos demasiado grandes.",
+      "code": "#!/bin/bash\n\nLOG_DIR=\"/var/log/mi_app\"\nLOG_FILE=\"$LOG_DIR/app.log\"\nMAX_SIZE=$((10 * 1024 * 1024))  # 10MB\n\n# Crear directorio si no existe\nmkdir -p \"$LOG_DIR\"\n\n# Función para rotar logs\nrotate_log() {\n    if [ -f \"$LOG_FILE\" ]; then\n        local size=$(stat -f%z \"$LOG_FILE\" 2>/dev/null || stat -c%s \"$LOG_FILE\")\n        if [ $size -gt $MAX_SIZE ]; then\n            local timestamp=$(date +\"%Y%m%d_%H%M%S\")\n            mv \"$LOG_FILE\" \"${LOG_FILE}.${timestamp}\"\n            gzip \"${LOG_FILE}.${timestamp}\"\n            log INFO \"Log rotado\"\n        fi\n    fi\n}\n\n# Función de logging\nlog() {\n    local level=$1\n    shift\n    echo \"[$(date +\"%Y-%m-%d %H:%M:%S\")] [$level] $*\" >> \"$LOG_FILE\"\n    rotate_log\n}\n\n# Ejemplo de uso\nfor i in {1..1000}; do\n    log INFO \"Mensaje de prueba $i\"\ndone",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Logging con syslog",
+      "content": "Integra tu script con el sistema de logging del sistema (syslog/rsyslog).",
+      "code": "#!/bin/bash\n\n# Usar logger del sistema\nlogger -t mi_script \"Inicio del script\"\n\n# Logging con prioridad\nlogger -t mi_script -p user.info \"Información general\"\nlogger -t mi_script -p user.warning \"Advertencia\"\nlogger -t mi_script -p user.err \"Error\"\n\n# Logging a archivo específico\nlogger -f /var/log/mi_app.log -t mi_script \"Mensaje personalizado\"\n\n# Función mejorada con logger\nlog_syslog() {\n    local level=$1\n    shift\n    local priority=\"user.$level\"\n    logger -t mi_script -p \"$priority\" \"$*\"\n}\n\n# Uso\nlog_syslog info \"Script iniciado\"\nlog_syslog warning \"Uso de memoria alto\"\nlog_syslog err \"Error de conexión\"\n\n# Ver logs\n# journalctl -t mi_script",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Logging estructurado",
+      "content": "Implementa logging en formato JSON para fácil procesamiento con herramientas externas.",
+      "code": "#!/bin/bash\n\nLOG_FILE=\"/var/log/mi_app.json\"\n\n# Función de logging JSON\nlog_json() {\n    local level=$1\n    local mensaje=$2\n    local timestamp=$(date -u +\"%Y-%m-%dT%H:%M:%SZ\")\n    local pid=$$\n    \n    cat << EOF >> \"$LOG_FILE\"\n{\"timestamp\":\"$timestamp\",\"level\":\"$level\",\"message\":\"$mensaje\",\"pid\":$pid}\nEOF\n}\n\n# Logging con contexto adicional\nlog_json_context() {\n    local level=$1\n    local mensaje=$2\n    local contexto=$3\n    local timestamp=$(date -u +\"%Y-%m-%dT%H:%M:%SZ\")\n    \n    cat << EOF >> \"$LOG_FILE\"\n{\"timestamp\":\"$timestamp\",\"level\":\"$level\",\"message\":\"$mensaje\",\"context\":$contexto,\"pid\":$processid}\nEOF\n}\n\n# Ejemplo de uso\nlog_json \"INFO\" \"Script iniciado\"\nlog_json \"ERROR\" \"Fallo en la conexión\"\n\n# Con contexto\nlog_json_context \"INFO\" \"Procesamiento completado\" '{\"archivos\": 15, \"duracion\": 2.5}'\n\n# Ver logs formateados\n# jq . /var/log/mi_app.json",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Un buen sistema de logging es fundamental para scripts profesionales. Con logging estructurado, rotación e integración con syslog, puedes monitorear y depurar tus scripts de forma efectiva.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar logging a archivo vs syslog?",
+      "answer": "Usa syslog para integración con el sistema de logging del servidor. Usa archivos para aplicaciones específicas que necesitan análisis independiente."
+    },
+    {
+      "question": "¿Cómo configuro la rotación de logs?",
+      "answer": "Usa logrotate para configuración del sistema, o implementa rotación manual en tu script verificando el tamaño del archivo periódicamente."
+    },
+    {
+      "question": "¿Cómo proceso logs JSON en Bash?",
+      "answer": "Usa jq para procesar JSON en Bash: jq '.level' archivo.json o jq 'select(.level==\"ERROR\")' archivo.json"
+    }
+  ]
+}

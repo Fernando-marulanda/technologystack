@@ -1,0 +1,46 @@
+{
+  "id": "js-debugging",
+  "title": "Debugging en JavaScript",
+  "introduction": "Depurar código es una habilidad esencial para todo desarrollador. JavaScript ofrece herramientas poderosas en el navegador y en Node.js para encontrar y resolver errores de forma eficiente.",
+  "sections": [
+    {
+      "title": "Console para debugging",
+      "content": "La consola del navegador es tu primera herramienta de debugging. Ofrece mucho más que console.log: tablas, agrupaciones, tiempos y contadores.",
+      "code": "// Básico\nconsole.log('Mensaje normal');\nconsole.warn('Advertencia');\nconsole.error('Error');\n\n// Tabla de datos\nconst usuarios = [\n  { nombre: 'Ana', edad: 25 },\n  { nombre: 'Luis', edad: 30 },\n  { nombre: 'María', edad: 28 }\n];\nconsole.table(usuarios);\n\n// Agrupación de mensajes\nconsole.group('Procesando pedido');\nconsole.log('Paso 1: Validar datos');\nconsole.log('Paso 2: Calcular total');\nconsole.log('Paso 3: Guardar en BD');\nconsole.groupEnd();\n\n// Medir tiempo\nconsole.time('fetch datos');\nawait fetch('/api/datos');\nconsole.timeEnd('fetch datos');\n// 'fetch datos: 234.56ms'\n\n// Contador\nfor (let i = 0; i < 100; i++) {\n  console.count('iteraciones');\n}\nconsole.countReset('iteraciones');\n\n// Stack trace\nfunction funcionA() { funcionB(); }\nfunction funcionB() { console.trace('Trace aquí'); }\nfuncionA();",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Breakpoints del navegador",
+      "content": "Los breakpoints permiten pausar la ejecución del código en líneas específicas para inspeccionar variables, el call stack y el estado de la aplicación.",
+      "code": "// Debugger statement - pausa automática\nfunction calcularTotal(items) {\n  debugger; // La ejecución se pausará aquí\n  \n  let total = 0;\n  for (const item of items) {\n    total += item.precio * item.cantidad;\n  }\n  \n  return total;\n}\n\n// Tipos de breakpoints en DevTools:\n// 1. Line breakpoint: click en el gutter del código\n// 2. Conditional breakpoint: click derecho > Add conditional\n//    Ejemplo: i === 5 (solo pausa cuando i es 5)\n// 3. DOM breakpoint: click derecho en un elemento del DOM\n// 4. XHR breakpoint: pausar en peticiones a una URL específica\n// 5. Event listener breakpoint: pausar en eventos específicos\n\n// Ejemplo con condición\nconst datos = [1, 2, 3, 4, 5];\ndatos.forEach((num, i) => {\n  // Breakpoint condicional: i === 3\n  console.log(`Procesando ${num}`);\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Network tab y Performance",
+      "content": "Las DevTools del navegador ofrecen pestañas especializadas para diagnosticar problemas de red, rendimiento y memoria.",
+      "code": "// Performance API en JavaScript\n// Marca de inicio\nperformance.mark('inicio-operacion');\n\n// Operación a medir\nconst datos = Array.from({ length: 1000000 }, (_, i) => i * 2);\nconst filtrados = datos.filter(n => n % 3 === 0);\n\n// Marca de fin\nperformance.mark('fin-operacion');\n\n// Medir entre marcas\nperformance.measure(\n  'operacion-filtrado',\n  'inicio-operacion',\n  'fin-operacion'\n);\n\n// Obtener resultados\nconst medidas = performance.getEntriesByName('operacion-filtrado');\nconsole.log(`Duración: ${medidas[0].duration.toFixed(2)}ms`);\n\n// Memory profiling (Chrome DevTools)\n// performance.memory.usedJSHeapSize\n// performance.memory.totalJSHeapSize\n\n// Forzar garbage collection (solo en DevTools)\n// window.gc() con flag --js-flags='--expose-gc'\n\n// Resource Timing\nconst recursos = performance.getEntriesByType('resource');\nrecursos.forEach(r => {\n  console.log(`${r.name}: ${(r.duration).toFixed(2)}ms`);\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Debugging con Node.js",
+      "content": "Node.js ofrece debugging remoto y herramientas integradas para encontrar errores en código backend.",
+      "code": "// Inspección con Node.js\n// Ejecutar con inspect: node --inspect archivo.js\n// Ejecutar y pausar: node --inspect-brk archivo.js\n\n// Debugger remoto\ndebugger; // Pausa aquí\n\n// Depurar con console\nfunction procesarPedido(pedido) {\n  console.log('Pedido recibido:', JSON.stringify(pedido, null, 2));\n  console.log('Items:', pedido.items.length);\n  console.log('Total:', pedido.items.reduce((sum, i) => sum + i.precio, 0));\n}\n\n// Node.js inspector API\nconst inspector = require('inspector');\n\nif (inspector.url()) {\n  console.log('Debugger conectado en:', inspector.url());\n}\n\n// Utilizar Chrome DevTools con Node.js\n// 1. node --inspect-brk archivo.js\n// 2. Abrir chrome://inspect en Chrome\n// 3. Click en 'inspect' bajo 'Remote Target'\n\n// Logging condicional para debugging\nconst DEBUG = process.env.DEBUG === 'true';\n\nfunction debugLog(...args) {\n  if (DEBUG) {\n    console.log('[DEBUG]', new Date().toISOString(), ...args);\n  }\n}\n\nfunction procesar(dato) {\n  debugLog('Procesando:', dato);\n  const resultado = dato * 2;\n  debugLog('Resultado:', resultado);\n  return resultado;\n}",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Debugging es una habilidad que se mejora con la práctica. Dominar las DevTools del navegador, usar console de forma estratégica, y entender los breakpoints te hará encontrar errores mucho más rápido.",
+  "faq": [
+    {
+      "question": "¿Cuál es la forma más rápida de encontrar un bug?",
+      "answer": "Lee el mensaje de error cuidadosamente, busca la línea que indica el stack trace, reproduce el bug consistentemente, y usa console.log estratégicamente para entender el estado. Los breakpoints son más eficientes que muchos console.log."
+    },
+    {
+      "question": "¿Qué es un memory leak?",
+      "answer": "Un memory leak ocurre cuando JavaScript mantiene referencias a objetos que ya no necesita, impidiendo que el garbage collector los elimine. Causas comunes: event listeners no removidos, closures que retienen referencias, y timers no limpiados."
+    },
+    {
+      "question": "¿Cómo depurar código en producción?",
+      "answer": "Usa sourcemaps para rastrear errores a código fuente, implementa logging estructurado, usa herramientas de monitoreo como Sentry, y mantén logs de errores con contexto del usuario y la operación."
+    }
+  ]
+}

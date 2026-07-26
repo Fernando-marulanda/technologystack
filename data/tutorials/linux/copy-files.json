@@ -1,0 +1,43 @@
+{
+  "id": "copy-files",
+  "title": "Cómo copiar archivos",
+  "introduction": "Copiar archivos es una operación diaria en Linux. En este tutorial aprenderás a usar cp para copiar archivos y directorios, preservar atributos y utilizar rsync para copias eficientes y sincronizaciones.",
+  "sections": [
+    {
+      "title": "Copiar archivos básicamente",
+      "content": "El comando cp es la herramienta principal para copiar archivos en Linux. Puedes copiar un archivo a otro archivo, un archivo a un directorio o múltiples archivos a un directorio.",
+      "code": "# Copiar un archivo a otro archivo\ncp archivo.txt copia.txt\n\n# Copiar archivo a un directorio\ncp archivo.txt /home/carlos/documentos/\n\n# Copiar múltiples archivos a un directorio\ncp archivo1.txt archivo2.txt archivo3.txt /backup/\n\n# Copiar usando comodín\ncp *.jpg /fotos/",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Copiar directorios recursivamente",
+      "content": "Para copiar directorios y todo su contenido usa la bandera -r (recursive). Sin esta bandera cp no puede copiar directorios. Puedes usar -a para preservar todos los atributos.",
+      "code": "# Copiar directorio y su contenido\ncp -r /var/www/html /backup/html\n\n# Copiar preservando permisos, fechas y ownership\ncp -a /var/www/html /backup/html\n\n# Copiar directorio manteniendo estructura\ncp -rp /origen/* /destino/",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Preservar atributos al copiar",
+      "content": "Las banderas -p y -a permiten preservar los atributos originales como permisos, fechas de modificación y propietario al copiar archivos. Esto es fundamental para copias de seguridad.",
+      "code": "# Preservar permisos y fechas\ncp -p archivo.txt /backup/\n\n# Preservar todos los atributos (equivale a -dR --preserve=all)\ncp -a directorio/ /backup/directorio/\n\n# Verificar que los atributos se preservaron\nls -la /backup/archivo.txt\nstat /backup/archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Copiar con rsync",
+      "content": "rsync es una herramienta más potente que cp para copiar archivos grandes o sincronizar directorios. Solo copia las diferencias, es más eficiente en red y maneja mejor los errores.",
+      "code": "# Copiar directorio con rsync\nrsync -av /origen/ /destino/\n\n# Copiar por red SSH\nrsync -avz -e ssh /local/dir/ usuario@servidor:/remote/dir/\n\n# Sincronizar y eliminar archivos que ya no existen\nrsync -av --delete /origen/ /destino/\n\n# Mostrar progreso de la copia\nrsync -avP /archivo_grande.iso /backup/",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Copiar con confirmación",
+      "content": "Cuando copias archivos existentes, cp sobrescribe por defecto. Puedes configurar cp para que pida confirmación antes de sobrescribir archivos, evitando pérdidas accidentales.",
+      "code": "# Preguntar antes de sobrescribir\ncp -i archivo.txt /backup/\n\n# No sobrescribir si ya existe\ncp -n archivo.txt /backup/\n\n# Hacer backup antes de sobrescribir\ncp -b archivo.txt /backup/\n\n# Sobrescribir siempre sin preguntar (cuidado)\ncp -f archivo.txt /backup/",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "cp es suficiente para la mayoría de copias locales, pero rsync es superior para sincronizaciones, copias por red y archivos grandes. Siempre preserva atributos con -a cuando copies directorios importantes.",
+  "faq": [
+    {"question": "¿Cuál es la diferencia entre cp -r y cp -a?", "answer": "cp -r solo copia recursivamente pero puede perder atributos. cp -a equivale a -dR --preserve=all y preserva permisos, fechas, ownership y enlaces simbólicos. Usa -a siempre que copies directorios importantes."},
+    {"question": "¿Cómo copio archivos manteniendo la estructura de directorios?", "answer": "Usa rsync -av que preserva la estructura completa. Con cp, necesitas especificar el directorio destino exacto para mantener la estructura."},
+    {"question": "¿Por qué rsync es mejor que cp para copias grandes?", "answer": "rsync solo transfiere las diferencias entre archivos (delta transfer), es más eficiente en uso de ancho de banda por red, puede retomar copias interrumpidas y ofrece mejor reporte de progreso."}
+  ]
+}

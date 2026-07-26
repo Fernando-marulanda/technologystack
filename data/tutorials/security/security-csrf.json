@@ -1,0 +1,46 @@
+{
+  "id": "security-csrf",
+  "title": "Protección CSRF",
+  "introduction": "CSRF (Cross-Site Request Forgery) engaña al navegador para que envíe peticiones no autorizadas. Es una de las vulnerabilidades web más comunes. Aprende a implementar protección CSRF con tokens en JavaScript.",
+  "sections": [
+    {
+      "title": "Generación y validación de tokens CSRF",
+      "content": "El patrón más común es usar tokens sincronizados. El servidor genera un token único que el cliente debe enviar en cada petición state-changing.",
+      "code": "const crypto = require('crypto');\nconst express = require('express');\nconst app = express();\n\napp.use(express.urlencoded({ extended: true }));\napp.use(express.json());\n\n// Almacén de tokens CSRF (en producción usa Redis)\nconst csrfTokens = new Map();\n\n// Middleware para generar token CSRF\nfunction generarCSRFToken(req, res, next) {\n  const sessionId = req.headers['x-session-id'] || 'default';\n  const token = crypto.randomBytes(32).toString('hex');\n  csrfTokens.set(sessionId, {\n    token,\n    expira: Date.now() + 3600000 // 1 hora\n  });\n  res.locals.csrfToken = token;\n  next();\n}\n\n// Middleware para verificar token CSRF\nfunction verificarCSRF(req, res, next) {\n  const sessionId = req.headers['x-session-id'] || 'default';\n  const tokenEnviado = req.headers['x-csrf-token'] || req.body._csrf;\n  \n  if (!tokenEnviado) {\n    return res.status(403).json({ error: 'Token CSRF no proporcionado' });\n  }\n  \n  const registro = csrfTokens.get(sessionId);\n  if (!registro) {\n    return res.status(403).json({ error: 'Sesión no encontrada' });\n  }\n  \n  if (Date.now() > registro.expira) {\n    csrfTokens.delete(sessionId);\n    return res.status(403).json({ error: 'Token CSRF expirado' });\n  }\n  \n  if (!crypto.timingSafeEqual(Buffer.from(tokenEnviado), Buffer.from(registro.token))) {\n    return res.status(403).json({ error: 'Token CSRF inválido' });\n  }\n  \n  next();\n}\n\n// Ruta que genera el token\napp.get('/api/formulario', generarCSRFToken, (req, res) => {\n  res.json({ csrfToken: res.locals.csrfToken });\n});\n\n// Ruta protegida contra CSRF\napp.post('/api/transferencia', verificarCSRF, (req, res) => {\n  res.json({ mensaje: 'Transferencia procesada', datos: req.body });\n});\n\napp.listen(3000);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Triple Submit Cookie",
+      "content": "Este patrón envía el token en una cookie y en el body/header. El servidor verifica que ambos coincidan, protegiendo contra ataques CSRF incluso sin SameSite.",
+      "code": "const crypto = require('crypto');\nconst express = require('express');\nconst app = express();\n\napp.use(express.urlencoded({ extended: true }));\napp.use(express.json());\n\n// Generar token y enviarlo como cookie\napp.get('/api/csrf-triple', (req, res) => {\n  const token = crypto.randomBytes(32).toString('hex');\n  \n  // Cookie con token\n  res.cookie('csrf-token', token, {\n    httpOnly: false, // El JS del cliente necesita leerla\n    secure: true,\n    sameSite: 'strict',\n    maxAge: 3600000\n  });\n  \n  res.json({ csrfToken: token });\n});\n\n// Verificación triple\napp.post('/api/accion-segura', (req, res) => {\n  const tokenCookie = req.cookies['csrf-token'];\n  const tokenBody = req.body._csrf || req.headers['x-csrf-token'];\n  \n  if (!tokenCookie || !tokenBody) {\n    return res.status(403).json({ error: 'Tokens CSRF incompletos' });\n  }\n  \n  // Timing-safe comparison\n  const tokenCookieBuf = Buffer.from(tokenCookie);\n  const tokenBodyBuf = Buffer.from(tokenBody);\n  \n  if (tokenCookieBuf.length !== tokenBodyBuf.length ||\n      !crypto.timingSafeEqual(tokenCookieBuf, tokenBodyBuf)) {\n    return res.status(403).json({ error: 'Tokens CSRF no coinciden' });\n  }\n  \n  res.json({ mensaje: 'Acción procesada de forma segura' });\n});\n\napp.listen(3001);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Protección CSRF con SameSite cookies",
+      "content": "Las cookies SameSite proporcionan protección inherente contra CSRF. Úsalas como primera línea de defensa junto con tokens.",
+      "code": "const express = require('express');\nconst cookieParser = require('cookie-parser');\nconst app = express();\n\napp.use(cookieParser());\napp.use(express.json());\n\n// Configuración de cookies con SameSite\napp.post('/api/login', (req, res) => {\n  const { usuario, password } = req.body;\n  \n  // Verificar credenciales...\n  const tokenSesion = 'token-de-sesion-seguro';\n  \n  // Cookie con SameSite=Strict (máxima protección CSRF)\n  res.cookie('sesion', tokenSesion, {\n    httpOnly: true,    // No accesible por JavaScript\n    secure: true,      // Solo HTTPS\n    sameSite: 'strict', // Bloquea peticiones cross-site\n    maxAge: 86400000,   // 24 horas\n    path: '/',\n    domain: '.ejemplo.com'\n  });\n  \n  res.json({ mensaje: 'Login exitoso' });\n});\n\n// Para APIs que necesitan ser llamadas desde otros dominios\napp.post('/api/webhook', (req, res) => {\n  res.cookie('webhook-sesion', 'token', {\n    httpOnly: true,\n    secure: true,\n    sameSite: 'lax', // Permite GETs cross-site pero no POSTs\n    maxAge: 3600000\n  });\n  res.json({ ok: true });\n});\n\napp.listen(3002);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Middleware CSRF para Express",
+      "content": "Implementa un middleware completo que proteja todas las rutas state-changing automáticamente.",
+      "code": "const crypto = require('crypto');\n\nfunction csrfProtection(options = {}) {\n  const {\n    cookieName = '_csrf',\n    headerName = 'x-csrf-token',\n    ignoredMethods = ['GET', 'HEAD', 'OPTIONS'],\n    ignoredRoutes = [],\n    saltLength = 32\n  } = options;\n  \n  return (req, res, next) => {\n    // Ignorar métodos seguros\n    if (ignoredMethods.includes(req.method)) {\n      return next();\n    }\n    \n    // Ignorar rutas específicas\n    if (ignoredRoutes.some(route => req.path.startsWith(route))) {\n      return next();\n    }\n    \n    const tokenCookie = req.cookies[cookieName];\n    const tokenHeader = req.headers[headerName];\n    \n    // Verificar que ambos tokens existen\n    if (!tokenCookie || !tokenHeader) {\n      return res.status(403).json({\n        error: 'CSRF token missing',\n        code: 'CSRF_MISSING'\n      });\n    }\n    \n    // Verificar que coincidan (timing-safe)\n    try {\n      const buf1 = Buffer.from(tokenCookie);\n      const buf2 = Buffer.from(tokenHeader);\n      \n      if (buf1.length !== buf2.length || !crypto.timingSafeEqual(buf1, buf2)) {\n        return res.status(403).json({\n          error: 'CSRF token mismatch',\n          code: 'CSRF_MISMATCH'\n        });\n      }\n    } catch (e) {\n      return res.status(403).json({ error: 'CSRF validation error' });\n    }\n    \n    next();\n  };\n}\n\n// Generar token CSRF\nfunction generateCSRFToken() {\n  return crypto.randomBytes(32).toString('hex');\n}\n\n// Ejemplo de uso\nconst express = require('express');\nconst cookieParser = require('cookie-parser');\nconst app = express();\n\napp.use(cookieParser());\napp.use(express.json());\n\napp.get('/api/csrf-token', (req, res) => {\n  const token = generateCSRFToken();\n  res.cookie('_csrf', token, { httpOnly: false, secure: true, sameSite: 'strict' });\n  res.json({ csrfToken: token });\n});\n\napp.post('/api/datos', csrfProtection(), (req, res) => {\n  res.json({ mensaje: 'Protegido contra CSRF', datos: req.body });\n});\n\napp.listen(3003);",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Protege todas las peticiones state-changing con tokens CSRF. Usa SameSite cookies como primera línea de defensa y tokens como segunda capa. Implementa timing-safe comparisons para prevenir ataques de timing.",
+  "faq": [
+    {
+      "question": "¿Las APIs REST necesitan protección CSRF?",
+      "answer": "Las APIs que usan JWT en headers no necesitan CSRF, pero si usan cookies para autenticación, sí. Las cookies se envían automáticamente, lo que las hace vulnerables a CSRF."
+    },
+    {
+      "question": "¿SameSite=Strict es suficiente contra CSRF?",
+      "answer": "Proporciona buena protección, pero no completa. Los navegadores antiguos pueden no soportarla. Usa SameSite como primera capa y tokens CSRF como segunda capa."
+    },
+    {
+      "question": "¿Cómo protejo peticiones AJAX contra CSRF?",
+      "answer": "Envía el token CSRF en un header personalizado (ej: X-CSRF-Token). Las peticiones AJAX no envían headers personalizados en cross-origin sin CORS explícito."
+    }
+  ]
+}

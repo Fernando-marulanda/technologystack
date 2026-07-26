@@ -1,0 +1,64 @@
+{
+  "id": "md5-vs-sha256",
+  "title": "MD5 vs SHA256",
+  "category": "Security",
+  "summary": "MD5 genera 128 bits, SHA256 genera 256 bits. MD5 es vulnerable a colisiones; SHA256 es criptograficamente seguro.",
+  "a": {
+    "name": "MD5",
+    "description": "Message Digest 5 - algoritmo de hash de 128 bits creado en 1991.",
+    "advantages": [
+      "Rapido de calcular",
+      "Salida compacta (32 caracteres hexadecimales)",
+      "Amplio soporte en lenguajes y herramientas",
+      "Util para checksums no criticos"
+    ],
+    "disadvantages": [
+      "Vulnerable a ataques de colision (dos inputs con mismo hash)",
+      "No recomendado para fines de seguridad",
+      "Deprecado en estandares como NIST",
+      "Preimage attack mas factible que en SHA-256"
+    ]
+  },
+  "b": {
+    "name": "SHA256",
+    "description": "Secure Hash Algorithm 256-bit - miembro de la familia SHA-2 diseñado por la NSA.",
+    "advantages": [
+      "Criptograficamente seguro contra colisiones",
+      "256 bits de entropia (64 caracteres hex)",
+      "Estándar NIST y ampliamente auditado",
+      "Usado en Bitcoin, TLS, y seguridad moderna"
+    ],
+    "disadvantages": [
+      "Mas lento que MD5",
+      "Salida mas larga (64 vs 32 caracteres)",
+      "Consumo computacional mayor en dispositivos limitados",
+      "SHA-3 puede ser preferible en algunos escenarios"
+    ]
+  },
+  "items": [
+    {"aspect": "Tamano del hash", "a": "128 bits (32 hex)", "b": "256 bits (64 hex)"},
+    {"aspect": "Velocidad", "a": "Mas rapido", "b": "Mas lento"},
+    {"aspect": "Seguridad", "a": "Vulnerable a colisiones", "b": "Seguro contra colisiones"},
+    {"aspect": "Uso recomendado", "a": "Checksums, deduplication", "b": "Firmas digitales, passwords, blockchain"},
+    {"aspect": "Estandar", "a": "Deprecado (NIST)", "b": "Estándar NIST FIPS 180-4"},
+    {"aspect": "Complejidad", "a": "64 rondas", "b": "64 rondas (pero mas complejas)"},
+    {"aspect": "Ejemplo hash", "a": "d41d8cd98f00b204e9800998ecf8427e", "b": "e3b0c44298fc1c149afbf4c8996fb924..."}
+  ],
+  "whenToUseA": "Checksums para detectar errores no maliciosos, deduplication de archivos, comparacion rapida de datos, aplicaciones legacy que no requieren seguridad criptografica.",
+  "whenToUseB": "Firmas digitales, almacenamiento seguro de passwords (con salting), integridad de datos en transacciones, blockchain y proof-of-work, validacion de certificados TLS.",
+  "examples": [
+    {"title": "MD5 en Python", "code": "import hashlib\n\nmessage = b'Hola Mundo'\nmd5_hash = hashlib.md5(message).hexdigest()\nprint(md5_hash)\n# 8f14e45fceea167a5a36dedd4bea2543"},
+    {"title": "SHA256 en Python", "code": "import hashlib\n\nmessage = b'Hola Mundo'\nsha256_hash = hashlib.sha256(message).hexdigest()\nprint(sha256_hash)\n# a591a6d80bf42740f538004beeb7a36b..."}
+  ],
+  "faq": [
+    {"question": "MD5 es completamente inseguro?", "answer": "Para fines criptograficos, si. Un atacante puede generar colisiones en segundos. Sin embargo, sigue siendo util para checksums no criticos como detectar descargas corrompidas."},
+    {"question": "SHA256 se puede romper?", "answer": "Con computacion actual no es factible. Un ataque de fuerza bruta requeriria 2^256 operaciones. Sin embargo, SHA-3 ofrece mayor margen de seguridad futura."},
+    {"question": "Que debo usar para passwords?", "answer": "Ninguno de los dos directamente. Usa algoritmos de hashing lentos como bcrypt, scrypt o Argon2, que incluyen salting y son resistente a GPU cracking."}
+  ],
+  "tags": ["hashing", "security", "integrity", "cryptographic"],
+  "relatedGlossary": ["hash"],
+  "relatedTools": ["hash-generator"],
+  "relatedTutorials": [],
+  "relatedCheatsheets": [],
+  "relatedPlaygrounds": []
+}

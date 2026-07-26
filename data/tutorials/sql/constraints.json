@@ -1,0 +1,48 @@
+{
+  "id": "constraints",
+  "title": "Restricciones",
+  "introduction": "Las restricciones son reglas aplicadas a las columnas de una tabla para garantizar la integridad y precisión de los datos. Son fundamentales para mantener la calidad de la información almacenada.",
+  "sections": [
+    {
+      "title": "UNIQUE",
+      "content": "UNIQUE garantiza que todos los valores en una columna (o grupo de columnas) sean distintos. A diferencia de PRIMARY KEY, una tabla puede tener múltiples restricciones UNIQUE y permite valores NULL.",
+      "code": "CREATE TABLE usuarios (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    email VARCHAR(150) NOT NULL UNIQUE,\n    telefono VARCHAR(20) UNIQUE,\n    documento VARCHAR(20) UNIQUE\n);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "CHECK",
+      "content": "CHECK valida que los valores de una columna cumplan una condición específica antes de permitir la inserción o actualización. MySQL 8.0.16+ soporta completamente las restricciones CHECK.",
+      "code": "CREATE TABLE productos (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    nombre VARCHAR(200) NOT NULL,\n    precio DECIMAL(10, 2) CHECK (precio > 0),\n    stock INT CHECK (stock >= 0),\n    descuento DECIMAL(5, 2) CHECK (descuento >= 0 AND descuento <= 100)\n);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "DEFAULT",
+      "content": "DEFAULT asigna automáticamente un valor a una columna cuando no se especifica uno en la inserción. Es útil para campos que suelen tener un valor constante.",
+      "code": "CREATE TABLE pedidos (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    usuario_id INT NOT NULL,\n    estado VARCHAR(20) DEFAULT 'pendiente',\n    fecha DATE DEFAULT (CURRENT_DATE),\n    total DECIMAL(10, 2) DEFAULT 0.00,\n    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)\n);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "NOT NULL y combinación de restricciones",
+      "content": "NOT NULL impide que una columna contenga valores NULL. Las restricciones se pueden combinar para crear reglas más robustas que garanticen datos consistentes y válidos.",
+      "code": "CREATE TABLE empleados (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    nombre VARCHAR(100) NOT NULL,\n    email VARCHAR(150) NOT NULL UNIQUE,\n    salario DECIMAL(10, 2) NOT NULL CHECK (salario > 0),\n    departamento VARCHAR(50) NOT NULL DEFAULT 'General',\n    activo BOOLEAN NOT NULL DEFAULT TRUE,\n    fecha_contratacion DATE NOT NULL DEFAULT (CURRENT_DATE)\n);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Agregar restricciones a tablas existentes",
+      "content": "Puedes agregar restricciones a tablas ya creadas usando ALTER TABLE. Es importante verificar que los datos existentes cumplan la nueva restricción antes de aplicarla.",
+      "code": "ALTER TABLE usuarios\nADD CONSTRAINT uq_email UNIQUE (email);\n\nALTER TABLE productos\nADD CONSTRAINT chk_precio CHECK (precio > 0);\n\nALTER TABLE pedidos\nALTER COLUMN estado SET DEFAULT 'pendiente';\n\n-- Eliminar restricciones\nALTER TABLE usuarios DROP INDEX uq_email;\nALTER TABLE productos DROP CHECK chk_precio;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Las restricciones son la primera línea de defensa para la integridad de los datos. Combínalas adecuadamente para crear tablas robustas que prevengan datos inconsistentes o inválidos.",
+  "faq": [
+    {
+      "question": "¿Puedo tener múltiples restricciones en una columna?",
+      "answer": "Sí, puedes combinar NOT NULL, UNIQUE, CHECK y DEFAULT en la misma columna para crear reglas de validación más estrictas."
+    },
+    {
+      "question": "¿CHECK funciona en versiones anteriores a MySQL 8.0.16?",
+      "answer": "MySQL acepta la sintaxis CHECK pero no la aplica en versiones anteriores a 8.0.16. Se recomienda actualizar a una versión reciente para que las restricciones CHECK funcionen."
+    }
+  ]
+}

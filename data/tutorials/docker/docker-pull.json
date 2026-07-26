@@ -1,0 +1,36 @@
+{
+  "id": "docker-pull",
+  "title": "Docker Pull",
+  "introduction": "Docker Pull descarga imágenes de un registro de contenedores a tu máquina local. Aunque docker run ejecuta pull automáticamente,了解 cómo usar pull te permite pre-descargar imágenes y controlar versiones específicas.",
+  "sections": [
+    {
+      "title": "Descargar imágenes",
+      "content": "El comando docker pull descarga una imagen sin ejecutarla. Es útil para pre-cachear imágenes grandes antes de necesitarlas, reduciendo tiempos de arranque.",
+      "code": "docker pull nginx\ndocker pull nginx:alpine\ndocker pull node:18-alpine\npython:3.11-slim",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Pull de múltiples plataformas",
+      "content": "Docker soporta imágenes multi-plataforma. Puedes especificar la plataforma al hacer pull para descargar la versión correcta para tu arquitectura.",
+      "code": "docker pull --platform linux/amd64 nginx\ndocker pull --platform linux/arm64 node:18\ndocker pull --platform linux/arm/v7 alpine",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Pull de registros privados",
+      "content": "Para descargar imágenes de registros privados, primero debes autenticarte. Luego haz pull como harías con cualquier imagen pública.",
+      "code": "docker login registry.empresa.com\ndocker pull registry.empresa.com/mi-app:latest\ndocker pull ghcr.io/usuario/mi-app:v1.0",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Gestionar imágenes descargadas",
+      "content": "Puedes inspeccionar las imágenes locales, ver su tamaño y eliminar las que ya no necesitas para liberar espacio en disco.",
+      "code": "docker images\ndocker image inspect nginx:alpine\ndocker image prune\ndocker system df",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Docker Pull es fundamental para gestionar tus imágenes. Descarga las versiones correctas para tu plataforma y mantén tus imágenes actualizadas.",
+  "faq": [
+    {"question": "¿Qué pasa si no especifico una tag?", "answer": "Docker asume la tag 'latest' por defecto. Es recomendable siempre especificar una versión específica para mayor reproducibilidad."},
+    {"question": "¿Cómo actualizo una imagen descargada?", "answer": "Ejecuta docker pull nuevamente. Docker descargará solo las capas que hayan cambiado."}
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "css-flexbox",
+  "title": "Flexbox",
+  "introduction": "Flexbox (Flexible Box Layout) es un sistema de diseño unidimensional que facilita alinear, distribuir y organizar elementos dentro de un contenedor, incluso cuando su tamaño es desconocido o dinámico.",
+  "sections": [
+    {
+      "title": "Activar Flexbox en el contenedor",
+      "content": "Para usar Flexbox, necesitas establecer display: flex en el elemento padre (contenedor flex). Esto convierte todos los hijos directos en elementos flexibles que se comportan según las propiedades del contenedor.",
+      "code": "/* Activar Flexbox */\n.contenedor-flex {\n  display: flex;\n  gap: 1rem;             /* espacio entre elementos flexibles */\n}\n\n/* Flexbox inline */\n.flex-inline {\n  display: inline-flex;\n}\n\n/* Ejemplo práctico: barra de navegación */\n.navbar {\n  display: flex;\n  align-items: center;    /* centrado vertical */\n  justify-content: space-between;  /* distribución horizontal */\n  padding: 0.75rem 2rem;\n  background-color: #2c3e50;\n  color: white;\n}\n\n.navbar .logo {\n  font-size: 1.5rem;\n  font-weight: bold;\n}\n\n.navbar .menu {\n  display: flex;\n  gap: 1.5rem;\n  list-style: none;\n}\n\n.navbar .menu a {\n  color: white;\n  text-decoration: none;\n  transition: opacity 0.3s;\n}\n\n.navbar .menu a:hover {\n  opacity: 0.8;\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Eje principal y eje cruzado",
+      "content": "Flexbox trabaja con dos ejes: el eje principal (por defecto horizontal) y el eje cruzado (por defecto vertical). justify-content alinea en el eje principal, align-items en el eje cruzado. Puedes invertir los ejes con flex-direction.",
+      "code": "/* Eje principal: dirección y distribución */\n.eje-principal {\n  display: flex;\n  flex-direction: row;          /* default: horizontal */\n  justify-content: flex-start;  /* alinear al inicio */\n}\n\n.distribuir-espacio {\n  display: flex;\n  justify-content: space-between;  /* espacio entre elementos */\n}\n\n.distribuir-centro {\n  display: flex;\n  justify-content: center;     /* centrar horizontalmente */\n}\n\n/* Eje cruzado */\n.eje-cruzado {\n  display: flex;\n  align-items: center;         /* centrar verticalmente */\n  min-height: 300px;\n  background: #ecf0f1;\n}\n\n/* Valores de justify-content */\n.justify-start     { justify-content: flex-start; }\n.justify-end       { justify-content: flex-end; }\n.justify-center    { justify-content: center; }\n.justify-between   { justify-content: space-between; }\n.justify-around    { justify-content: space-around; }\n.justify-evenly    { justify-content: space-evenly; }\n\n/* Valores de align-items */\n.align-start       { align-items: flex-start; }\n.align-end         { align-items: flex-end; }\n.align-center      { align-items: center; }\n.align-stretch     { align-items: stretch; }\n.align-baseline    { align-items: baseline; }\n\n/* Centrado perfecto */\n.centro-perfecto {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Propiedades de los elementos hijos",
+      "content": "Los elementos flexibles pueden crecer (flex-grow), encogerse (flex-shrink) y tener una base de tamaño (flex-basis). La propiedad shorthand flex combina estas tres propiedades. Las más usadas son flex: 1 (crecer) y flex: 0 (no crecer).",
+      "code": "/*flex shorthand: grow shrink basis */\n.itemo-flex {\n  flex: 1;               /* crece para llenar espacio disponible */\n}\n\n.itemo-fijo {\n  flex: 0 0 200px;       /* no crece, no encoge, ancho fijo 200px */\n}\n\n/* Distribución en tarjetas de galería */\n.galeria {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n\n.galeria .tarjeta {\n  flex: 1 1 250px;       /* crece y encoge, base 250px */\n  padding: 1.5rem;\n  background: white;\n  border-radius: 8px;\n  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);\n}\n\n/* Alineación individual */\n.elemento-especial {\n  align-self: flex-end;  /* se alinea diferente a los demás */\n}\n\n/* Orden visual */\n.primer-visualmente {\n  order: -1;             /* aparece primero visualmente */\n}\n\n/* Flex wrap para múltiples líneas */\n.flex-wrap {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n\n/* Flex grow diferenciado */\n.layout-dashboard {\n  display: flex;\n  gap: 1rem;\n}\n\n.layout-dashboard .sidebar {\n  flex: 0 0 250px;       /* fijo */\n}\n\n.layout-dashboard .contenido {\n  flex: 3;               /* crece 3 veces más que otros */\n}\n\n.layout-dashboard .panel-derecha {\n  flex: 1;               /* crece normalmente */\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Patrones comunes con Flexbox",
+      "content": "Flexbox resuelve muchos problemas comunes de layout de forma elegante. Desde pies de página pegajos hasta tarjetas de producto con contenido variable, Flexbox es una herramienta versátil para resolver problemas de diseño diarios.",
+      "code": "/* Pie de página pegajos */\nbody {\n  display: flex;\n  flex-direction: column;\n  min-height: 100vh;\n}\n\nmain {\n  flex: 1;               /* ocupa todo el espacio restante */\n}\n\n/* Tarjetas con footer alineado */\n.lista-tarjetas {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1.5rem;\n}\n\n.tarjeta {\n  display: flex;\n  flex-direction: column;\n  width: 300px;\n  background: white;\n  border-radius: 8px;\n  overflow: hidden;\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);\n}\n\n.tarjeta .cuerpo {\n  flex: 1;               /* crece para igualar alturas */\n  padding: 1.5rem;\n}\n\n.tarjeta .footer {\n  padding: 1rem 1.5rem;\n  border-top: 1px solid #eee;\n  background: #f8f9fa;\n}\n\n/* Centrado de contenido */\n.contenido-centrado {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  min-height: 400px;\n  text-align: center;\n}\n\n/* Barra de progreso */\n.barra-progreso {\n  display: flex;\n  align-items: center;\n  gap: 1rem;\n}\n\n.barra-progreso .track {\n  flex: 1;\n  height: 8px;\n  background: #e0e0e0;\n  border-radius: 4px;\n  overflow: hidden;\n}\n\n.barra-progreso .track .relleno {\n  width: 70%;\n  height: 100%;\n  background: #3498db;\n  border-radius: 4px;\n}\n\n/* Espaciado uniforme entre elementos */\n.navegacion-tabs {\n  display: flex;\n  gap: 0;\n  border-bottom: 2px solid #ddd;\n}\n\n.navegacion-tabs .tab {\n  padding: 0.75rem 1.5rem;\n  border-bottom: 2px solid transparent;\n  margin-bottom: -2px;\n  cursor: pointer;\n}\n\n.navegacion-tabs .tab.activo {\n  border-bottom-color: #3498db;\n  color: #3498db;\n}\n\n/* Alternar alineación */\n.fila-flex {\n  display: flex;\n  align-items: flex-start;\n}\n\n.fila-flex .texto {\n  flex: 1;\n}\n\n.fila-flex .imagen {\n  flex: 0 0 auto;\n  margin-left: 1.5rem;\n}",
+      "codeLanguage": "css"
+    }
+  ],
+  "conclusion": "Flexbox es una herramienta esencial para layouts modernos. Con prácticamente una sola propiedad display: flex, puedes resolver problemas de alineación, distribución y distribución del espacio que antes requerían hacks complicados con float y position.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar Flexbox vs Grid?",
+      "answer": "Flexbox es ideal para layouts en una dimensión (una fila o una columna) y para alinear elementos dentro de un componente. CSS Grid es mejor para layouts en dos dimensiones (filas y columnas simultáneamente) como páginas completas o cuadrículas."
+    },
+    {
+      "question": "¿Qué hace flex: 1 exactamente?",
+      "answer": "flex: 1 es un shorthand que equivale a flex-grow: 1, flex-shrink: 1, flex-basis: 0%. Esto significa que el elemento crecerá para ocupar el espacio disponible, se encogerá si es necesario, y su tamaño base es cero (no tiene un ancho predeterminado)."
+    },
+    {
+      "question": "¿Cómo evito que un elemento flex se encogca?",
+      "answer": "Usa flex-shrink: 0 o el shorthand flex: 0 0 auto. Esto evita que el elemento se reduzca de tamaño cuando el contenedor no tiene suficiente espacio para todos los elementos."
+    }
+  ]
+}

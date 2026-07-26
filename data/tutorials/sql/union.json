@@ -1,0 +1,42 @@
+{
+  "id": "union",
+  "title": "UNION",
+  "introduction": "UNION combina los resultados de dos o más consultas SELECT en un solo conjunto de resultados. Es útil cuando necesitas unir datos de tablas con estructura similar pero que están separadas.",
+  "sections": [
+    {
+      "title": "UNION vs UNION ALL",
+      "content": "UNION elimina duplicados automáticamente, mientras que UNION ALL mantiene todos los registros incluyendo duplicados. UNION ALL es más rápido porque no necesita comparar duplicados.",
+      "code": "-- UNION: elimina duplicados\nSELECT nombre, email FROM usuarios_nuevos\nUNION\nSELECT nombre, email FROM usuarios_antiguos;\n\n-- UNION ALL: mantiene todos los registros\nSELECT nombre, email FROM usuarios_nuevos\nUNION ALL\nSELECT nombre, email FROM usuarios_antiguos;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "UNION con columnas diferentes",
+      "content": "Las consultas unidas con UNION deben tener el mismo número de columnas y tipos de datos compatibles. No es necesario que los nombres de las columnas coincidan, solo el orden y tipo.",
+      "code": "SELECT nombre, email FROM usuarios\nUNION\nSELECT titulo AS nombre, url AS email FROM productos\nUNION\nSELECT nombre_completo AS nombre, correo AS email FROM contactos;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "UNION con ORDER BY",
+      "content": "Cuando usas ORDER BY con UNION, debe ir al final de toda la sentencia y aplicarse al resultado combinado, no a cada consulta individual.",
+      "code": "(SELECT nombre, email, 'nuevo' AS tipo FROM usuarios_nuevos)\nUNION\n(SELECT nombre, email, 'antiguo' AS tipo FROM usuarios_antiguos)\nORDER BY nombre ASC;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Reglas importantes de UNION",
+      "content": "Cada consulta SELECT debe tener el mismo número de columnas. Los tipos de datos de cada posición deben ser compatibles. El ORDER BY solo puede aplicarse al final.",
+      "code": "-- Cada SELECT debe tener misma cantidad de columnas\nSELECT id, nombre, email FROM usuarios\nUNION ALL\nSELECT id, titulo AS nombre, url AS email FROM productos\nUNION ALL\nSELECT id, nombre, '' AS email FROM proveedores\nORDER BY nombre;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "UNION es una herramienta poderosa para combinar resultados de múltiples consultas. Recuerda que UNION ALL es más eficiente cuando no necesitas eliminar duplicados.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar UNION y cuándo UNION ALL?",
+      "answer": "Usa UNION cuando necesites eliminar duplicados entre las consultas. Usa UNION ALL cuando quieras todos los registros sin importar si hay duplicados, ya que es más rápido."
+    },
+    {
+      "question": "¿Puedo hacer UNION con tablas de diferentes bases de datos?",
+      "answer": "Sí, siempre que tengas permisos de acceso y las tablas tengan estructura compatible. Usa la notación base_datos.tabla para referenciar tablas de otras bases de datos."
+    }
+  ]
+}

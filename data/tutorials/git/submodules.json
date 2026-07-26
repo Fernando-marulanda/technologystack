@@ -1,0 +1,37 @@
+{
+  "id": "submodules",
+  "title": "Git Submodules",
+  "introduction": "Los submodules permiten incluir repositorios externos dentro de tu proyecto. Aprenderés a agregar, actualizar e inicializar submodules para gestionar dependencias de código fuente.",
+  "sections": [
+    {
+      "title": "Agregar un Submodule",
+      "content": "Un submodule es un repositorio Git incrustado dentro de otro. Se agrega con git submodule add especificando la URL y la ruta destino.",
+      "code": "git submodule add https://github.com/usuario/libreria.git vendor/libreria\ngit commit -m \"chore: agrega librería como submodule\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Clonar un Repositorio con Submodules",
+      "content": "Al clonar un repositorio con submodules, necesitas inicializarlos. Usa --recursive para clonar e inicializar todo en un solo comando.",
+      "code": "git clone --recursive https://github.com/usuario/proyecto.git\n# O si ya clonaste sin --recursive:\ngit submodule init\ngit submodule update",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Actualizar Submodules",
+      "content": "Para actualizar todos los submodules a las últimas versiones, usa git submodule update con --remote para traer los últimos cambios del upstream.",
+      "code": "git submodule update --remote --merge\n# Actualizar un submodule específico:\ncd vendor/libreria\ngit pull origin main\ncd ../..\ngit add vendor/libreria\ngit commit -m \"chore: actualiza submodule librería\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar un Submodule",
+      "content": "Eliminar un submodule requiere varios pasos: quitar la entrada, eliminar la carpeta y limpiar la configuración de Git.",
+      "code": "git submodule deinit -f vendor/libreria\ngit rm -f vendor/libreria\nrm -rf .git/modules/vendor/libreria\ngit commit -m \"chore: elimina submodule librería\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los submodules son útiles para incluir dependencias de código fuente y bibliotecas compartidas. Mantén los submodules actualizados para evitar incompatibilidades.",
+  "faq": [
+    {"question": "¿Cuándo usar submodules vs dependencias normales?", "answer": "Usa submodules cuando necesites control de versiones específico de código fuente externo. Para paquetes, usa el gestor de dependencias del lenguaje."},
+    {"question": "¿Cómo veo la versión actual de un submodule?", "answer": "Ejecuta 'git submodule status' para ver el commit actual al que apunta cada submodule."},
+    {"question": "¿Por qué mis submodules aparecen como modificados?", "answer": "Cada submodule apunta a un commit específico. Si el submodule no está en ese commit exacto, Git lo muestra como modificado."}
+  ]
+}

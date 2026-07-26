@@ -1,0 +1,47 @@
+{
+  "id": "security-sql-injection",
+  "title": "Prevención de SQL Injection",
+  "introduction": "SQL Injection permite a atacantes manipular consultas SQL para acceder, modificar o eliminar datos. Es una de las vulnerabilidades más peligrosas. Aprende a prevenirlo con consultas parametrizadas y validación en Python.",
+  "sections": [
+    {
+      "title": "Consultas parametrizadas con SQLite",
+      "content": "Las consultas parametrizadas separan el código SQL de los datos, eliminando la posibilidad de inyección SQL. Siempre usa parámetros nunca concatenes strings.",
+      "code": "import sqlite3\n\n# Conectar a base de datos\nconn = sqlite3.connect('ejemplo.db')\ncursor = conn.cursor()\n\n# Crear tabla de ejemplo\ncursor.execute('''\n    CREATE TABLE IF NOT EXISTS usuarios (\n        id INTEGER PRIMARY KEY,\n        username TEXT,\n        email TEXT,\n        password_hash TEXT\n    )\n''')\n\n# INSERTAR - USAR PARAMETROS (SEGURO)\ncursor.execute(\n    'INSERT INTO usuarios (username, email, password_hash) VALUES (?, ?, ?)',\n    ('carlos', 'carlos@ejemplo.com', 'hash_seguro')\n)\n\n# CONSULTA PARAMETRIZADA (SEGURO)\ncursor.execute('SELECT * FROM usuarios WHERE username = ?', ('carlos',))\nusuario = cursor.fetchone()\nprint(f'Usuario encontrado: {usuario}')\n\n# INYECCION PREVENIDA\ninput_usuario = \"admin' OR '1'='1\"  # Intento de ataque\ncursor.execute('SELECT * FROM usuarios WHERE username = ?', (input_usuario,))\nresultado = cursor.fetchone()\nprint(f'Resultado con inyección: {resultado}')  # None - seguro\n\nconn.commit()\nconn.close()",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "SQL Injection con SQLAlchemy ORM",
+      "content": "Los ORMs previenen SQL Injection por defecto al usar parámetros internamente. SQLAlchemy es la opción más popular en Python.",
+      "code": "from sqlalchemy import create_engine, Column, Integer, String\nfrom sqlalchemy.orm import declarative_base, Session\n\nBase = declarative_base()\n\n# Definir modelo\nclass Usuario(Base):\n    __tablename__ = 'usuarios'\n    id = Column(Integer, primary_key=True)\n    username = Column(String(50), unique=True)\n    email = Column(String(100))\n    password_hash = Column(String(255))\n\n# Crear engine y sesión\nengine = create_engine('sqlite:///ejemplo_orm.db')\nBase.metadata.create_all(engine)\nsession = Session(engine)\n\n# INSERTAR - SEGURO\nnuevo_usuario = Usuario(\n    username='maria',\n    email='maria@ejemplo.com',\n    password_hash='hash_seguro_2'\n)\nsession.add(nuevo_usuario)\nsession.commit()\n\n# CONSULTA CON FILTRO - SEGURO\ninput_usuario = \"admin' OR '1'='1\"  # Ataque SQLi\nusuario = session.query(Usuario).filter(Usuario.username == input_usuario).first()\nprint(f'Resultado: {usuario}')  # None - seguro\n\n# CONSULTA CON LIKE - SEGURO\ninput_busqueda = \"admin%\"\nresultados = session.query(Usuario).filter(Usuario.username.like(input_busqueda)).all()\nprint(f'Búsqueda: {resultados}')\n\n# USAR TEXT() CON PARAMETROS - SEGURO\nfrom sqlalchemy import text\nquery = text('SELECT * FROM usuarios WHERE username = :username')\nresultado = session.execute(query, {'username': 'maria'}).fetchone()\nprint(f'Con text(): {resultado}')\n\nsession.close()",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Validación y sanitización de inputs SQL",
+      "content": "Aunque uses parámetros, valida los inputs del usuario. Rechaza entradas que contengan caracteres o patrones sospechosos.",
+      "content": "Implementa validación de inputs como capa adicional de protección.",
+      "code": "import re\nfrom typing import Optional\n\nclass ValidadorSQL:\n    \"\"\"Validador de inputs para prevenir SQL Injection\"\"\"\n    \n    PATRONES_PELIGROSOS = [\n        r\"(;\\s*(DROP|DELETE|UPDATE|INSERT|ALTER|CREATE))\",\n        r\"(--\\s*$)\",\n        r\"(/\\*.*\\*/)\",\n        r\"(\\b(OR|AND)\\b\\s+\\d+\\s*=\\s*\\d+)\",\n        r\"('\\s*(OR|AND)\\s*')\",\n        r\"(CHAR\\()\",\n        r\"(CONCAT\\()\",\n        r\"(0x[0-9a-fA-F]+)\",\n    ]\n    \n    @staticmethod\n    def es_seguro(valor: str) -> bool:\n        \"\"\"Verifica si un valor es seguro para usar en consultas\"\"\"\n        if not isinstance(valor, str):\n            return True\n        \n        # Verificar longitud\n        if len(valor) > 1000:\n            return False\n        \n        # Verificar patrones peligrosos\n        for patron in ValidadorSQL.PATRONES_PELIGROSOS:\n            if re.search(patron, valor, re.IGNORECASE):\n                return False\n        \n        return True\n    \n    @staticmethod\n    def limpiar(valor: str) -> str:\n        \"\"\"Limpia un valor de caracteres peligrosos\"\"\"\n        # Eliminar comentarios SQL\n        valor = re.sub(r'--.*$', '', valor, flags=re.MULTILINE)\n        valor = re.sub(r'/\\*.*?\\*/', '', valor, flags=re.DOTALL)\n        # Eliminar bytes nulos\n        valor = valor.replace('\\x00', '')\n        return valor.strip()\n    \n    @staticmethod\n    def validar_entero(valor: str) -> Optional[int]:\n        \"\"\"Valida y convierte a entero\"\"\"\n        try:\n            num = int(valor)\n            if num < 0 or num > 1000000:\n                return None\n            return num\n        except (ValueError, TypeError):\n            return None\n\n# Ejemplo de uso\nvalidador = ValidadorSQL()\n\n# Inputs normales\nprint(validador.es_seguro('carlos'))        # True\nprint(validador.es_seguro('maria@ej.com'))  # True\n\n# Inputs maliciosos\nprint(validador.es_seguro(\"admin' OR '1'='1\"))  # False\nprint(validador.es_seguro('1; DROP TABLE users'))  # False\nprint(validador.es_seguro(\"admin'--\"))  # False",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Protección con stored procedures",
+      "content": "Los stored procedures encapsulan la lógica de acceso a datos en la base de datos, proporcionando una capa adicional de seguridad.",
+      "code": "import sqlite3\n\n# Crear stored procedure (función en SQLite)\nconn = sqlite3.connect('ejemplo_sp.db')\ncursor = conn.cursor()\n\n# Crear tabla\ncursor.execute('''\n    CREATE TABLE IF NOT EXISTS productos (\n        id INTEGER PRIMARY KEY,\n        nombre TEXT,\n        precio REAL,\n        stock INTEGER\n    )\n''')\n\n# Crear función de búsqueda segura\ncursor.execute('''\n    CREATE VIEW IF NOT EXISTS buscar_productos AS\n    SELECT * FROM productos\n''')\n\n# Insertar datos de ejemplo\ncursor.executemany(\n    'INSERT INTO productos (nombre, precio, stock) VALUES (?, ?, ?)',\n    [('Laptop', 999.99, 50), ('Mouse', 29.99, 200), ('Teclado', 79.99, 100)]\n)\n\n# Función segura de búsqueda\ndef buscar_producto(nombre: str):\n    \"\"\"Búsqueda parametrizada segura\"\"\"\n    cursor.execute(\n        'SELECT * FROM productos WHERE nombre LIKE ?',\n        (f'%{nombre}%',)\n    )\n    return cursor.fetchall()\n\n# Función segura de actualización\ndef actualizar_stock(producto_id: int, cantidad: int):\n    \"\"\"Actualización parametrizada segura\"\"\"\n    if not isinstance(producto_id, int) or not isinstance(cantidad, int):\n        raise ValueError('Parámetros deben ser enteros')\n    \n    cursor.execute(\n        'UPDATE productos SET stock = stock + ? WHERE id = ?',\n        (cantidad, producto_id)\n    )\n    conn.commit()\n    return cursor.rowcount > 0\n\n# Uso seguro\nprint('Búsqueda:', buscar_producto('Lap'))\nactualizar_stock(1, -5)\nprint('Stock actualizado')\n\nconn.close()",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "SQL Injection se previene con consultas parametrizadas, ORM, validación de inputs y stored procedures. Nunca concatenes strings en consultas SQL. Siempre valida y sanitiza los datos del usuario.",
+  "faq": [
+    {
+      "question": "¿Los ORM previenen SQL Injection completamente?",
+      "answer": "La mayoría de ORMs previenen SQL Injection en consultas normales, pero queries raw o text() pueden ser vulnerables si no usas parámetros. Siempre usa parámetros incluso con ORMs."
+    },
+    {
+      "question": "¿Cómo detecto SQL Injection en mi aplicación?",
+      "answer": "Usa herramientas como SQLMap, revisa logs de base de datos para consultas sospechosas, implementa WAF y haz pruebas de penetración. El encoding de errores también puede revelar vulnerabilidades."
+    },
+    {
+      "question": "¿Es suficiente con escapar las comillas simples?",
+      "answer": "No. El escaping manual es propenso a errores. Siempre usa consultas parametrizadas. El escaping no protege contra todos los vectores de ataque."
+    }
+  ]
+}

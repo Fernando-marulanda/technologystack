@@ -1,0 +1,109 @@
+/**
+ * main.css
+ * Entry point del CSS que agrupa los estilos y componentes.
+ */
+
+/* 1. Design Tokens y Base */
+@import url('./variables.css');
+@import url('./reset.css');
+@import url('./layout.css');
+@import url('./animations.css');
+
+/* 2. Componentes UI */
+@import url('./components/buttons.css');
+@import url('./components/cards.css');
+@import url('./components/forms.css');
+@import url('./components/modals.css');
+@import url('./components/search.css');
+@import url('./components/code-blocks.css');
+
+/* 3. Layout Estructural */
+@import url('./components/header.css');
+@import url('./components/footer.css');
+@import url('./components/sidebar.css');
+
+/* 4. Modulos Nuevos */
+@import url('./components/cheatsheets.css');
+@import url('./components/tutorials.css');
+@import url('./components/glossary.css');
+@import url('./components/comparisons.css');
+@import url('./components/playgrounds.css');
+
+/* ==========================================================================
+   TIPOGRAFÍA GLOBAL
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text-main);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  margin: var(--space-4) 0;
+  letter-spacing: -0.025em;
+}
+
+h1 { font-size: var(--font-size-4xl); }
+h2 { font-size: var(--font-size-3xl); }
+h3 { font-size: var(--font-size-2xl); }
+h4 { font-size: var(--font-size-xl); }
+h5 { font-size: var(--font-size-lg); }
+
+p {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+/* ==========================================================================
+   GLASSMORPHISM UTILITIES
+   ========================================================================== */
+.glass-panel {
+  background: var(--color-bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-glass);
+  border-radius: var(--radius-lg);
+}
+
+/* ==========================================================================
+   ACCESORIOS VISUALES
+   ========================================================================== */
+.text-highlight {
+  color: var(--color-text-main);
+  font-weight: var(--font-weight-medium);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Ancho de la barra */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+/* Fondo de la pista */
+::-webkit-scrollbar-track {
+  border-radius: 5px;
+}
+
+/* El deslizador */
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 5px;
+}
+
+/* Al pasar el mouse */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-hover);
+}

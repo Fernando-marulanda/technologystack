@@ -1,0 +1,42 @@
+{
+  "id": "install-mysql",
+  "title": "Instalar MySQL",
+  "introduction": "MySQL es uno de los sistemas de gestión de bases de datos relacionales más populares del mundo. En este tutorial aprenderás a instalarlo en diferentes sistemas operativos y verificar que funciona correctamente.",
+  "sections": [
+    {
+      "title": "Instalación en Linux (Debian/Ubuntu)",
+      "content": "En distribuciones basadas en Debian como Ubuntu, puedes instalar MySQL Server directamente desde los repositorios del sistema usando el gestor de paquetes apt.",
+      "code": "sudo apt update\nsudo apt install mysql-server\nsudo systemctl start mysql\nsudo systemctl enable mysql",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Instalación en macOS (Homebrew)",
+      "content": "En macOS, la forma más sencilla de instalar MySQL es utilizando Homebrew, el gestor de paquetes más popular para esta plataforma.",
+      "code": "brew install mysql\nbrew services start mysql\nsudo mysql_secure_installation",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Instalación con Docker",
+      "content": "Docker permite ejecutar MySQL en un contenedor aislado sin instalarlo directamente en tu sistema operativo. Es ideal para desarrollo y pruebas.",
+      "code": "docker run --name mysql-container -e MYSQL_ROOT_PASSWORD=mipassword -p 3306:3306 -d mysql:8.0\ndocker exec -it mysql-container mysql -u root -p",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Verificar la instalación",
+      "content": "Una vez instalado MySQL, puedes verificar que el servicio está corriendo correctamente ejecutando el cliente de MySQL y revisando la versión instalada.",
+      "code": "mysql --version\nmysql -u root -p\nSELECT VERSION();",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Ya tienes MySQL instalado y funcionando. En el siguiente tutorial aprenderás a crear tu primera base de datos.",
+  "faq": [
+    {
+      "question": "¿Cuál es la contraseña por defecto de MySQL?",
+      "answer": "MySQL no tiene contraseña por defecto. Durante la instalación se te solicita configurar una contraseña para el usuario root."
+    },
+    {
+      "question": "¿Puedo instalar varias versiones de MySQL?",
+      "answer": "Es posible pero requiere configuración avanzada. Se recomienda usar Docker para ejecutar múltiples versiones simultáneamente."
+    }
+  ]
+}

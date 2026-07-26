@@ -1,0 +1,52 @@
+{
+  "id": "audio-video",
+  "title": "Audio y vídeo",
+  "introduction": "HTML5 incluye elementos nativos para reproducir audio y vídeo sin necesidad de plugins externos como Flash. Aprenderás a incrustar contenido multimedia de forma estándar y a ofrecer múltiples formatos para máxima compatibilidad entre navegadores.",
+  "sections": [
+    {
+      "title": "Reproductor de vídeo básico",
+      "content": "La etiqueta <video> incrusta un reproductor de vídeo nativo del navegador. Los atributos controls, autoplay, loop y muted ofrecen opciones de reproducción. El navegador elige automáticamente el formato que mejor soporte, como WebM o MP4.",
+      "code": "<!-- Vídeo con controles -->\n<video src=\"video.mp4\" controls width=\"800\" height=\"450\">\n  Tu navegador no soporta el elemento de vídeo.\n</video>\n\n<!-- Vídeo con opciones de reproducción -->\n<video controls autoplay muted loop\n       poster=\"miniatura.jpg\"\n       width=\"800\" height=\"450\">\n  <source src=\"video.mp4\" type=\"video/mp4\">\n  <source src=\"video.webm\" type=\"video/webm\">\n  Tu navegador no soporta vídeo HTML5.\n</video>\n\n<!-- Vídeo con múltiples fuentes -->\n<video controls width=\"800\">\n  <source src=\"pelicula.mp4\" type=\"video/mp4\">\n  <source src=\"pelicula.webm\" type=\"video/webm\">\n  <source src=\"pelicula.ogv\" type=\"video/ogg\">\n  <track kind=\"subtitles\" src=\"subtitulos-es.vtt\" srclang=\"es\" label=\"Español\" default>\n  <track kind=\"subtitles\" src=\"subtitulos-en.vtt\" srclang=\"en\" label=\"English\">\n  <p>Tu navegador no soporta vídeo HTML5. <a href=\"video.mp4\">Descarga el vídeo</a>.</p>\n</video>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Reproductor de audio",
+      "content": "La etiqueta <audio> funciona similar a <video> pero sin área de visualización visible. Es ideal para podcasts, música y efectos de sonido. Los mismos atributos de control se aplican: controls, autoplay, loop y muted.",
+      "code": "<!-- Audio con controles -->\n<audio controls>\n  <source src=\"cancion.mp3\" type=\"audio/mpeg\">\n  <source src=\"cancion.ogg\" type=\"audio/ogg\">\n  <source src=\"cancion.wav\" type=\"audio/wav\">\n  Tu navegador no soporta audio HTML5.\n</audio>\n\n<!-- Audio con opciones -->\n<audio controls loop preload=\"metadata\">\n  <source src=\"podcast-episodio1.mp3\" type=\"audio/mpeg\">\n  <source src=\"podcast-episodio1.ogg\" type=\"audio/ogg\">\n  <p>Escucha el <a href=\"podcast-episodio1.mp3\">episodio 1</a> del podcast.</p>\n</audio>\n\n<!-- Audio simple con src -->\n<audio src=\"notificacion.mp3\" controls></audio>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Atributos de video y audio",
+      "content": "Los elementos multimedia soportan atributos importantes. Preload controla la precarga (none, metadata, auto). El atributo poster en video establece una imagen miniatura antes de la reproducción. El atributo crossorigin es necesario para cargar recursos de otros dominios con CORS.",
+      "code": "<!-- Vídeo con precarga mínima -->\n<video controls preload=\"none\" poster=\"poster.jpg\">\n  <source src=\"video-grande.mp4\" type=\"video/mp4\">\n</video>\n\n<!-- Vídeo con solo metadata precargada -->\n<video controls preload=\"metadata\" poster=\"preview.jpg\"\n       crossorigin=\"anonymous\">\n  <source src=\"https://cdn.ejemplo.com/video.mp4\" type=\"video/mp4\">\n</video>\n\n<!-- Vídeo con atributos de accesibilidad -->\n<video controls aria-label=\"Tutorial de programación\">\n  <source src=\"tutorial.mp4\" type=\"video/mp4\">\n  <track kind=\"captions\" src=\"captions-es.vtt\" srclang=\"es\" label=\"Español\">\n  <track kind=\"descriptions\" src=\"desc-es.vtt\" srclang=\"es\" label=\"Descripciones\">\n</video>\n\n<!-- Autoplay requiere muted -->\n<video autoplay muted loop playsinline\n       poster=\"fondo.jpg\" width=\"100%\">\n  <source src=\"video-fondo.mp4\" type=\"video/mp4\">\n</video>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Subtítulos y pistas de texto",
+      "content": "El elemento <track> añade subtítulos, descripciones y otras pistas de texto a los vídeos. Los formatos soportados son VTT (WebVTT) y SRT. Cada track puede tener un kind diferente: subtitles para traducciones, captions para transcripciones y descriptions para usuarios con discapacidad visual.",
+      "code": "<video controls width=\"800\">\n  <source src=\"pelicula.mp4\" type=\"video/mp4\">\n\n  <!-- Subtítulos traducidos -->\n  <track kind=\"subtitles\" src=\"subs-es.vtt\"\n         srclang=\"es\" label=\"Español\" default>\n  <track kind=\"subtitles\" src=\"subs-en.vtt\"\n         srclang=\"en\" label=\"English\">\n  <track kind=\"subtitles\" src=\"subs-fr.vtt\"\n         srclang=\"fr\" label=\"Français\">\n\n  <!-- Transcripción completa (captions) -->\n  <track kind=\"captions\" src=\"captions-es.vtt\"\n         srclang=\"es\" label=\"Español (transcripción)\">\n\n  <!-- Descripciones de audio para videntes -->\n  <track kind=\"descriptions\" src=\"desc-es.vtt\"\n         srclang=\"es\" label=\"Descripciones\">\n\n  <!-- Capítulo -->\n  <track kind=\"chapters\" src=\"capitulos.vtt\"\n         srclang=\"es\" label=\"Capítulos\">\n</video>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Incrustar contenido multimedia externo",
+      "content": "El elemento <iframe> permite incrustar contenido de plataformas externas como YouTube, Vimeo o SoundCloud. A diferencia de video/audio nativos, los iframes cargan el reproductor de la plataforma externa con sus propios controles y opciones de calidad.",
+      "code": "<!-- YouTube -->\n<iframe width=\"560\" height=\"315\"\n        src=\"https://www.youtube.com/embed/VIDEO_ID\"\n        title=\"Tutorial de HTML5\"\n        frameborder=\"0\"\n        allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\"\n        allowfullscreen>\n</iframe>\n\n<!-- Vimeo -->\n<iframe src=\"https://player.vimeo.com/video/VIDEO_ID\"\n        width=\"640\" height=\"360\"\n        frameborder=\"0\"\n        allow=\"autoplay; fullscreen; picture-in-picture\"\n        allowfullscreen>\n</iframe>\n\n<!-- SoundCloud -->\n<iframe width=\"100%\" height=\"166\"\n        scrolling=\"no\"\n        frameborder=\"no\"\n        allow=\"autoplay\"\n        src=\"https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/TRACK_ID\">\n</iframe>\n\n<!-- Mapa de Google -->\n<iframe width=\"600\" height=\"450\"\n        style=\"border:0\"\n        loading=\"lazy\"\n        allowfullscreen\n        src=\"https://www.google.com/maps/embed?pb=...\">\n</iframe>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "Los elementos multimedia de HTML5 simplifican enormemente la incrustación de audio y vídeo. Ofrece siempre múltiples formatos para compatibilidad, usa tracks para subtítulos y accesibilidad, y prefiere controles nativos sobre soluciones de terceros cuando sea posible.",
+  "faq": [
+    {
+      "question": "¿Por qué debo ofrecer múltiples formatos de vídeo?",
+      "answer": "Diferentes navegadores soportan diferentes formatos. MP4 (H.264) tiene la mayor compatibilidad, WebM es una alternativa open-source excelente, y OGG funciona bien en Firefox. Ofrecer múltiples formatos asegura que el vídeo funcione en todos los navegadores."
+    },
+    {
+      "question": "¿Cómo hago que un vídeo se reproduzca automáticamente?",
+      "answer": "Agrega el atributo autoplay, pero ten en cuenta que la mayoría de navegadores requieren que el vídeo esté en muted para permitir el autoplay, debido a políticas de experiencia de usuario."
+    },
+    {
+      "question": "¿Cuál es la diferencia entre subtitles y captions?",
+      "answer": "Subtitles traducen el diálogo para usuarios que no hablan el idioma del vídeo. Captions incluyen tanto el diálogo como descripciones de sonidos importantes (música, efectos) para usuarios con discapacidad auditiva."
+    }
+  ]
+}

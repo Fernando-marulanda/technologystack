@@ -1,0 +1,52 @@
+{
+  "id": "bash-sed",
+  "title": "Sed",
+  "introduction": "Sed (Stream Editor) es una herramienta de procesamiento de texto para realizar ediciones no interactivas. En este tutorial aprenderás a buscar, reemplazar y transformar texto de forma potente y eficiente.",
+  "sections": [
+    {
+      "title": "Uso básico de sed",
+      "content": "Sed procesa el texto línea por línea, aplicando comandos de edición.",
+      "code": "#!/bin/bash\n\n# Crear archivo de ejemplo\ncat << 'EOF' > ejemplo.txt\nHola Mundo\nBash es genial\nLinux es potente\nSed es útil\nEOF\n\n# Mostrar líneas específicas\nsed -n '1p' ejemplo.txt  # Primera línea\nsed -n '2,3p' ejemplo.txt  # Líneas 2 a 3\nsed -n '$p' ejemplo.txt  # Última línea\n\n# Eliminar líneas\nsed '2d' ejemplo.txt  # Eliminar segunda línea\nsed '1,3d' ejemplo.txt  # Eliminar líneas 1-3\n\n# Insertar texto\nsed '2\\Nueva línea insertada' ejemplo.txt\nsed '1\\Primera línea' ejemplo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Reemplazar texto con sed",
+      "content": "El comando s (substitute) permite reemplazar patrones de texto.",
+      "code": "#!/bin/bash\n\n# Reemplazar primera ocurrencia en cada línea\nsed 's/Hola/Adiós/' ejemplo.txt\n\n# Reemplazar todas las ocurrencias\nsed 's/Hola/Adiós/g' ejemplo.txt\n\n# Reemplazar con ignore case\nsed 's/hola/Adiós/gI' ejemplo.txt\n\n# Reemplazar y mostrar solo líneas modificadas\nsed -n 's/Hola/Adiós/gp' ejemplo.txt\n\n# Reemplazar en línea específica\nsed '3s/Linux/Unix/' ejemplo.txt\n\n# Reemplazar con caracteres especiales\nsed 's|/home|/var|g' archivo.txt  # Usar | como delimitador\n\n# Ejemplo práctico: modificar configuración\nsed -i 's/^debug=false/debug=true/' config.ini\nsed -i 's/^port=8080/port=3000/' config.ini",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ediciones complejas con sed",
+      "content": "Sed permite ediciones más complejas usando direcciones y múltiples comandos.",
+      "code": "#!/bin/bash\n\n# Crear archivo multi-línea\ncat << 'EOF' > config.txt\n# Configuración del servidor\nhost=localhost\nport=8080\n\n# Base de datos\ndb_host=localhost\ndb_port=5432\n\n# Logging\nlog_level=info\nlog_file=/var/log/app.log\nEOF\n\n# Eliminar líneas de comentario\nsed '/^#/d' config.txt\n\n# Eliminar líneas vacías\nsed '/^$/d' config.txt\n\n# Eliminar comentarios y líneas vacías\nsed '/^#/d; /^$/d' config.txt\n\n# Extraer sección específica\nsed -n '/^# Base de datos/,/^$/p' config.txt\n\n# Agregar texto después de un patrón\nsed '/^host=/a # Este es el host del servidor' config.txt\n\n# Agregar texto antes de un patrón\nsed '/^host=/i # Configuración del servidor' config.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "sed con expresiones regulares",
+      "content": "Sed soporta expresiones regulares para patrones de búsqueda más complejos.",
+      "code": "#!/bin/bash\n\n# Crear archivo de ejemplo\ncat << 'EOF' > datos.txt\nJuan García 25\nMaría López 30\nCarlos Ruiz 28\nAna Martínez 22\nPedro Sánchez 35\nEOF\n\n# Buscar líneas con patrón regex\nsed -n '/^[A-Z]/p' datos.txt  # Líneas que empiezan con mayúscula\n\n# Reemplazar con grupos de captura\nsed 's/\\([A-Z][a-z]*\\) \\([A-Z][a-z]*\\)/\\2, \\1/' datos.txt\n\n# Reemplazar dígitos\nsed 's/[0-9]/*/g' datos.txt  # Reemplazar dígitos con *\n\n# Validar formato de email\necho \"test@email.com\" | sed -n '/^[a-zA-Z0-9._%+-]*@[a-zA-Z0-9.-]*\\.[a-zA-Z]*$/p'\n\n# Ejemplo práctico: formatear fechas\necho \"2024-01-15\" | sed 's/\\([0-9]*\\)-\\([0-9]*\\)-\\([0-9]*\\)/\\3\\/\\2\\/\\1/'\n\n# Limpiar espacios extra\necho \"Hola    Mundo    Cruel\" | sed 's/  */ /g'",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "sed en scripts y con archivos",
+      "content": "Usa sed de forma efectiva en scripts, editando archivos in-place y procesando múltiples archivos.",
+      "code": "#!/bin/bash\n\n# Editar archivo in-place (con respaldo)\nsed -i.bak 's/old/new/g' archivo.txt\n\n# Editar sin respaldo (Bash 4+)\nsed -i 's/old/new/g' archivo.txt\n\n# Editar múltiples archivos\nfind . -name \"*.txt\" -exec sed -i 's/texto_viejo/texto_nuevo/g' {} +\n\n# Función para commentar/descomentar líneas\nfunction commentar() {\n    sed -i \"s/^/#/\" \"$1\"\n}\n\nfunction descomentar() {\n    sed -i 's/^#//' \"$1\"\n}\n\n# Ejemplo: generar script de instalación\ncat << 'EOF' > instalar.sh\n#!/bin/bash\napt update\napt install nginx\nsystemctl enable nginx\nsystemctl start nginx\nEOF\n\n# Comentar líneas específicas\nsed -i '3,4s/^/#/' instalar.sh\ncat instalar.sh",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Sed es una herramienta imprescindible para el procesamiento de texto en Bash. Con sus capacidades de búsqueda, reemplazo y edición, puedes automatizar transformaciones de texto de forma potente y eficiente.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar sed vs awk?",
+      "answer": "Sed es ideal para ediciones simples de texto línea por línea. Awk es mejor para procesamiento de datos estructurados (columnas, campos) y cálculos. Para reemplazos simples, sed es más conciso."
+    },
+    {
+      "question": "¿Cómo evito sed in-place en archivos importantes?",
+      "answer": "Primero prueba sin -i para ver los cambios. Luego usa -i.bak para crear respaldo. También puedes redirigir a un archivo temporal: sed 's/old/new/g' archivo.txt > temporal && mv temporal archivo.txt"
+    },
+    {
+      "question": "¿Cómo reemplazo saltos de línea con sed?",
+      "answer": "Sed procesa línea por línea, así que no puede reemplazar saltos directamente. Usa tr o perl: tr '\\n' ' ' < archivo.txt o perl -pe 'chomp if eof'"
+    }
+  ]
+}

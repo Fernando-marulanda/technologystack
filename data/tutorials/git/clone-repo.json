@@ -1,0 +1,42 @@
+{
+  "id": "clone-repo",
+  "title": "Clonar un repositorio",
+  "introduction": "Clonar un repositorio crea una copia completa de un repositorio remoto en tu máquina local. Incluye todo el historial de commits, las ramas y los archivos del proyecto.",
+  "sections": [
+    {
+      "title": "Clonar por HTTPS",
+      "content": "La forma más común de clonar un repositorio es usando HTTPS. Es sencilla pero requiere autenticación cada vez que haces push.",
+      "code": "git clone https://github.com/usuario/repositorio.git",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Clonar por SSH",
+      "content": "El clonado por SSH es más seguro y no requiere ingresar credenciales cada vez que interactúas con el remoto. Necesitas configurar tu clave SSH previamente.",
+      "code": "git clone git@github.com:usuario/repositorio.git",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Clonar en un directorio específico",
+      "content": "Puedes especificar el nombre del directorio donde se clonará el repositorio añadiendo un segundo argumento al comando.",
+      "code": "git clone https://github.com/usuario/repositorio.git mi-carpeta",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Clonado superficial (shallow clone)",
+      "content": "Si solo necesitas la última versión del código y no el historial completo, puedes hacer un clonado superficial limitando la profundidad con --depth.",
+      "code": "git clone --depth 1 https://github.com/usuario/repositorio.git",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Ya sabes clonar repositorios usando diferentes métodos. El clonado superficial es especialmente útil para CI/CD donde solo necesitas el código más reciente.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre HTTPS y SSH?",
+      "answer": "HTTPS es más fácil de configurar pero requiere autenticación frecuente. SSH es más seguro y no pide credenciales tras la configuración inicial."
+    },
+    {
+      "question": "¿Puedo clonar solo una rama específica?",
+      "answer": "Sí, usa 'git clone -b nombre-rama URL' para clonar solo esa rama específica."
+    }
+  ]
+}

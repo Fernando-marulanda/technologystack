@@ -1,0 +1,11 @@
+{
+  "name": "Technology Stack",
+  "short_name": "TechStack",
+  "description": "Herramientas gratuitas para desarrolladores y administradores de sistemas.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
+  "orientation": "portrait",
+  "lang": "es"
+}

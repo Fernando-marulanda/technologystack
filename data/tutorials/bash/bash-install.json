@@ -1,0 +1,52 @@
+{
+  "id": "bash-install",
+  "title": "Instalar Bash",
+  "introduction": "Bash es el intérprete de comandos más utilizado en sistemas Unix/Linux. En este tutorial aprenderás a instalar Bash en diferentes sistemas operativos y a configurarlo correctamente.",
+  "sections": [
+    {
+      "title": "Verificar si Bash está instalado",
+      "content": "Antes de instalar, verifica si ya tienes Bash en tu sistema. La mayoría de distribuciones Linux ya vienen con Bash preinstalado.",
+      "code": "# Verificar versión de Bash\necho $BASH_VERSION\n\n# Alternativamente\nbash --version",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Instalar Bash en Linux (Debian/Ubuntu)",
+      "content": "En sistemas Debian o Ubuntu, puedes instalar Bash usando el gestor de paquetes apt.",
+      "code": "# Actualizar repositorios\nsudo apt update\n\n# Instalar Bash\nsudo apt install bash\n\n# Verificar instalación\nwhich bash",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Instalar Bash en macOS",
+      "content": "macOS incluye Bash, pero es una versión antigua. Para instalar una versión más reciente, usa Homebrew.",
+      "code": "# Instalar Homebrew (si no lo tienes)\n/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"\n\n# Instalar Bash actualizado\nbrew install bash\n\n# Verificar nueva versión\n/opt/homebrew/bin/bash --version",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Instalar Bash en Windows",
+      "content": "En Windows puedes usar WSL (Windows Subsystem for Linux) para obtener Bash nativo, o Git Bash que viene con Git para Windows.",
+      "code": "# Instalar WSL desde PowerShell (como administrador)\nwsl --install\n\n# O instalar Git Bash descargando Git for Windows\n# https://git-scm.com/download/win\n\n# Verificar Bash en WSL\nwsl bash --version",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar Bash como shell por defecto",
+      "content": "Puedes cambiar tu shell por defecto a Bash en sistemas Unix/Linux.",
+      "code": "# Cambiar shell por defecto a Bash\ncat /etc/shells  # Ver shells disponibles\nchsh -s /bin/bash  # Cambiar a Bash\n\n# Verificar shell actual\necho $SHELL",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Ya tienes Bash instalado y configurado. En el siguiente tutorial aprenderemos los fundamentos de Bash para empezar a escribir comandos y scripts.",
+  "faq": [
+    {
+      "question": "¿Es necesario instalar Bash en Linux?",
+      "answer": "La mayoría de distribuciones Linux ya incluyen Bash como shell por defecto. Sin embargo, si necesitas una versión específica o tu sistema usa otro shell como zsh o fish, puedes instalarlo manualmente."
+    },
+    {
+      "question": "¿Cuál es la diferencia entre WSL y Git Bash en Windows?",
+      "answer": "WSL proporciona un entorno Linux completo donde puedes ejecutar Bash y programas Linux nativos. Git Bash es más ligero y está diseñado principalmente para usar comandos de Git y herramientas básicas de Unix en Windows."
+    },
+    {
+      "question": "¿Cómo actualizo Bash a la última versión?",
+      "answer": "En Linux usa el gestor de paquetes (apt update && apt upgrade bash). En macOS con Homebrew ejecuta brew upgrade bash. En Windows con WSL, actualiza tu distribución Linux."
+    }
+  ]
+}

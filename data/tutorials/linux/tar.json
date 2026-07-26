@@ -1,0 +1,43 @@
+{
+  "id": "tar",
+  "title": "Cómo comprimir archivos con tar",
+  "introduction": "tar es la herramienta estándar en Linux para crear y extraer archivos comprimidos. En este tutorial aprenderás a usar tar con diferentes compresiones para crear backups, distribuir software y almacenar archivos eficientemente.",
+  "sections": [
+    {
+      "title": "Crear archivo comprimido con gzip",
+      "content": "La combinación más común es tar con gzip (-z) que ofrece buena velocidad de compresión y es compatible con la mayoría de sistemas. Es ideal para backups diarios y distribución de software.",
+      "code": "# Crear archivo comprimido con gzip\ntar -czf backup.tar.gz /home/carlos/\n\n# Crear archivo con verbose (mostrar progreso)\ntar -czvf backup.tar.gz /home/carlos/\n\n# Comprimir solo archivos .txt\ntar -czf textos.tar.gz /documentos/*.txt\n\n# Ver contenido del archivo sin extraer\ntar -tzf backup.tar.gz",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear archivo con bzip2",
+      "content": "bzip2 ofrece mejor compresión que gzip pero es más lento. Es ideal cuando el espacio en disco es más importante que la velocidad de compresión.",
+      "code": "# Crear archivo comprimido con bzip2\ntar -cjf backup.tar.bz2 /home/carlos/\n\n# Crear con compresión máxima bzip2\ntar -cjf backup_max.tar.bz2 -I 'bzip2 -9' /home/carlos/\n\n# Ver contenido\ntar -tjf backup.tar.bz2\n\n# Extraer archivo bzip2\ntar -xjf backup.tar.bz2",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear archivo con xz (máxima compresión)",
+      "content": "xz ofrece la mejor compresión disponible pero es el más lento. Es ideal para archivos que se distribuyen por red o cuando el espacio es muy limitado.",
+      "code": "# Crear archivo comprimido con xz\ntar -cJf backup.tar.xz /home/carlos/\n\n# Crear con compresión máxima xz\ntar -cJf backup.tar.xz -I 'xz -9e' /home/carlos/\n\n# Ver contenido\ntar -tJf backup.tar.xz\n\n# Extraer archivo xz\ntar -xJf backup.tar.xz",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Extraer archivos comprimidos",
+      "content": "La extracción automática detecta el tipo de compresión con las banderas -z (gzip), -j (bzip2) y -J (xz). Puedes extraer a un directorio específico con -C.",
+      "code": "# Extraer archivo gzip\ntar -xzf backup.tar.gz\n\n# Extraer archivo bzip2\ntar -xjf backup.tar.bz2\n\n# Extraer archivo xz\ntar -xJf backup.tar.xz\n\n# Extraer a un directorio específico\ntar -xzf backup.tar.gz -C /home/otro_usuario/\n\n# Extraer solo archivos específicos\ntar -xzf backup.tar.gz home/carlos/archivo.txt\n\n# Extraer con verbose\ntar -xzvf backup.tar.gz",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Banderas comunes y atajos",
+      "content": "tar tiene muchas banderas útiles para personalizar la creación y extracción de archivos. Conoce las más importantes para trabajar de forma eficiente con archivos comprimidos.",
+      "code": "# Excluir archivos del backup\ntar -czf backup.tar.gz --exclude='*.log' /var/www/\n\n# Excluir directorios\ntar -czf backup.tar.gz --exclude='node_modules' /proyecto/\n\n# Comprimir desde stdin (para tuberías)\ncat archivo.txt | gzip > archivo.txt.gz\n\n# Extraer solo un archivo específico\ntar -xzf backup.tar.gz home/carlos/importante.txt\n\n# Listar sin extraer\ntar -tf backup.tar.gz | head -20",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "tar es la herramienta versátil para backups y distribución de archivos en Linux. Usa gzip para velocidad, bzip2 para equilibrio y xz para máxima compresión según tus necesidades.",
+  "faq": [
+    {"question": "¿Cuál es la diferencia entre tar.gz, tar.bz2 y tar.xz?", "answer": "tar.gz (gzip) es rápido pero menos compacto. tar.bz2 (bzip2) es más lento pero comprime mejor. tar.xz (xz) ofrece la máxima compresión pero es el más lento. Elige según priorices velocidad o espacio."},
+    {"question": "¿Puedo extraer un archivo tar.gz en Windows?", "answer": "Sí, programas como 7-Zip, WinRAR y PeaZip pueden extraer archivos tar.gz en Windows. También puedes usar WSL (Windows Subsystem for Linux) para usar tar directamente."},
+    {"question": "¿Cómo comprimo solo archivos modificados hoy?", "content": "Usa find para buscar archivos por fecha y pipe a tar. Ejemplo: find /var/www -type f -mtime -1 -print0 | tar -czf cambios_hoy.tar.gz --null -T -"}
+  ]
+}

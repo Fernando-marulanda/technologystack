@@ -1,0 +1,43 @@
+{
+  "id": "update-linux",
+  "title": "Cómo actualizar Linux",
+  "introduction": "Mantener tu sistema Linux actualizado es esencial para la seguridad y el rendimiento. En este tutorial aprenderás los comandos para actualizar diferentes distribuciones y gestionar paquetes de forma eficiente.",
+  "sections": [
+    {
+      "title": "Actualizar índice de paquetes",
+      "content": "El primer paso en cualquier actualización es sincronizar el índice de paquetes con los repositorios. Esto descarga la información más reciente sobre versiones disponibles sin instalar nada aún.",
+      "code": "# Debian/Ubuntu - Actualizar índice de paquetes\nsudo apt update\n\n# CentOS/RHEL/Fedora - Limpiar caché y重建\nsudo dnf clean all && sudo dnf check-update\n\n# Arch Linux - Sincronizar base de datos\nsudo pacman -Sy",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Instalar actualizaciones",
+      "content": "Una vez actualizado el índice, puedes instalar las actualizaciones disponibles. Es recomendable hacer esto periódicamente para mantener parches de seguridad y correcciones de bugs.",
+      "code": "# Debian/Ubuntu - Instalar todas las actualizaciones\nsudo apt upgrade -y\n\n# Debian/Ubuntu - Actualización completa (incluye cambios de dependencias)\nsudo apt full-upgrade -y\n\n# CentOS/RHEL/Fedora\nsudo dnf upgrade -y\n\n# Arch Linux\nsudo pacman -Syu",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Limpiar paquetes innecesarios",
+      "content": "Con el tiempo el sistema acumula paquetes que ya no son necesarios. Limpiar estos paquetes libera espacio en disco y mantiene el sistema ordenado.",
+      "code": "# Debian/Ubuntu - Eliminar paquetes huérfanos\nsudo apt autoremove -y\n\n# Debian/Ubuntu - Limpiar caché de descargas\nsudo apt clean\n\n# Debian/Ubuntu - Eliminar paquetes viejos de la caché\nsudo apt autoclean\n\n# CentOS/RHEL/Fedora\nsudo dnf autoremove\nsudo dnf clean all",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Actualizar solo un paquete específico",
+      "content": "A veces solo necesitas actualizar un paquete específico sin actualizar todo el sistema. Esto es útil cuando necesitas una versión particular de una aplicación.",
+      "code": "# Debian/Ubuntu - Actualizar un paquete específico\nsudo apt install --only-upgrade nginx\n\n# Verificar si hay actualizaciones disponibles para un paquete\napt list --upgradable | grep nginx\n\n# CentOS/RHEL/Fedora - Actualizar paquete específico\nsudo dnf upgrade nginx",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar actualizaciones automáticas",
+      "content": "Para servidores es recomendable configurar actualizaciones automáticas de seguridad. Esto asegura que el sistema reciba parches críticos sin intervención manual.",
+      "code": "# Instalar actualizaciones automáticas en Debian/Ubuntu\nsudo apt install -y unattended-upgrades\nsudo dpkg-reconfigure -plow unattended-upgrades\n\n# Verificar configuración\ncat /etc/apt/apt.conf.d/20auto-upgrades\n\n# Configurar solo actualizaciones de seguridad\necho 'APT::Periodic::Unattended-Upgrade \"1\";' | sudo tee /etc/apt/apt.conf.d/20auto-upgrades",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Mantener Linux actualizado es fundamental para la seguridad del sistema. Realiza actualizaciones periódicas, limpia paquetes innecesarios y considera automatizar las actualizaciones de seguridad en servidores.",
+  "faq": [
+    {"question": "¿apt update y apt upgrade hacen lo mismo?", "answer": "No. apt update solo actualiza la lista de paquetes disponibles, mientras que apt upgrade instala las versiones más recientes de los paquetes que ya tienes. Debes ejecutar update antes de upgrade."},
+    {"question": "¿Es seguro usar apt full-upgrade?", "answer": "apt full-upgrade puede eliminar paquetes instalados si es necesario para resolver dependencias. En servidores de producción úsalo con precaución y revisa los cambios antes de confirmar."},
+    {"question": "¿Qué pasa si interrumpo una actualización?", "answer": "Si interrumpes una actualización a mitad, el sistema puede quedar en un estado inconsistente. Ejecuta sudo dpkg --configure -a para reparar y luego vuelve a intentar la actualización."}
+  ]
+}

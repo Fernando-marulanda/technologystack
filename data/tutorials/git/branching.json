@@ -1,0 +1,36 @@
+{
+  "id": "git-branching",
+  "title": "Guia Completa de Ramas en Git",
+  "introduction": "Las ramas en Git son uno de los conceptos mas poderosos del sistema de control de versiones. Una rama es una linea de desarrollo independiente que permite trabajar en features, fixes o experimentos sin afectar el codigo principal.",
+  "sections": [
+    {
+      "title": "Que es una rama en Git?",
+      "content": "Una rama en Git es simplemente un puntero movil a un commit. Cuando creas una rama, Git solo crea un nuevo puntero. Las ramas son copias virtuales del codigo.",
+      "code": "git branch mi-rama",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear y cambiar a una rama",
+      "content": "Puedes crear una rama nueva y cambiarte a ella en un solo comando.",
+      "code": "git checkout -b mi-rama\n# o con git switch (Git 2.23+)\ngit switch -c mi-rama",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Fusionar ramas (Merge)",
+      "content": "El merge combina los cambios de una rama en otra.",
+      "code": "git checkout main\ngit merge mi-rama",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Rebase",
+      "content": "Rebase reescribe el historial moviendo los commits de una rama al final de otra. Crea un historial lineal mas limpio.",
+      "code": "git checkout mi-rama\ngit rebase main",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Las ramas son fundamentales para un flujo de trabajo Git profesional. Usa merge para ramas compartidas y rebase para mantener el historial limpio.",
+  "faq": [
+    {"question": "Cuando crear una rama?", "answer": "Siempre que trabajes en una nueva feature, bug fix o experimento."},
+    {"question": "Merge o Rebase?", "answer": "Merge para ramas publicadas, rebase para ramas locales personales."}
+  ]
+}

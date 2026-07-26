@@ -1,0 +1,42 @@
+{
+  "id": "sql-best-practices",
+  "title": "Buenas prácticas SQL",
+  "introduction": "Seguir buenas prácticas en SQL mejora la mantenibilidad, rendimiento y seguridad de las bases de datos. Estas convenciones facilitan el trabajo en equipo y previenen problemas comunes en producción.",
+  "sections": [
+    {
+      "title": "Convenciones de nomenclatura",
+      "content": "Usar nombres consistentes y descriptivos para tablas, columnas y constraints. Evitar palabras reservadas y usar snake_case para identificadores.",
+      "code": "-- Buena nomenclatura\nCREATE TABLE empleados (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    nombre_completo VARCHAR(200) NOT NULL,\n    correo_electronico VARCHAR(100) UNIQUE,\n    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n    CONSTRAINT fk_empleado_departamento FOREIGN KEY (departamento_id) REFERENCES departamentos(id)\n);\n\n-- Evitar nombres como \"table1\", \"col1\", \"data\"",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Creación de índices estratégicos",
+      "content": "Crear índices basados en las consultas más frecuentes. Evitar índices innecesarios que ralentizan las escrituras.",
+      "code": "-- Índice compuesto para consultas frecuentes\nCREATE INDEX idx_ventas_fecha_cliente ON ventas(fecha, cliente_id);\n\n-- Índice para búsquedas por rango\nCREATE INDEX idx_empleados_salario ON empleados(salario);\n\n-- Evitar índices en columnas con baja cardinalidad\n-- (como 'genero' o 'estado' con pocos valores únicos)",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Consultas eficientes",
+      "content": "Escribir consultas que aprovechen los índices, eviten operaciones costosas y sean fáciles de entender y mantener.",
+      "code": "-- Evitar SELECT *\nSELECT id, nombre, apellido FROM empleados WHERE departamento_id = 5;\n\n-- Usar EXISTS en lugar de IN para subconsultas grandes\nSELECT * FROM clientes c\nWHERE EXISTS (SELECT 1 FROM pedidos p WHERE p.cliente_id = c.id);\n\n-- Evitar funciones en columnas en WHERE\n-- Malo: WHERE YEAR(fecha) = 2025\n-- Bueno: WHERE fecha >= '2025-01-01' AND fecha < '2026-01-01'",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Seguridad en SQL",
+      "content": "Nunca concatenar datos del usuario directamente en consultas SQL. Usar siempre consultas parametrizadas para prevenir inyección SQL.",
+      "code": "-- PELIGROSO: Inyección SQL\n-- SELECT * FROM usuarios WHERE email = 'VALOR_USUARIO';\n\n-- SEGURO: Consulta parametrizada\nPREPARE stmt FROM 'SELECT * FROM usuarios WHERE email = ?';\nSET @email = 'usuario@ejemplo.com';\nEXECUTE stmt USING @email;\nDEALLOCATE PREPARE stmt;\n\n-- Principio de mínimo privilegio\nGRANT SELECT, INSERT ON mi_base_de_datos.* TO 'app_usuario'@'localhost';",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Adoptar buenas prácticas SQL desde el inicio del desarrollo reduce significativamente los problemas de rendimiento, seguridad y mantenimiento a largo plazo.",
+  "faq": [
+    {
+      "question": "¿Cuál es la práctica más importante de SQL?",
+      "answer": "Usar consultas parametrizadas para prevenir inyección SQL, ya que es una de las vulnerabilidades de seguridad más comunes y peligrosas en aplicaciones web."
+    },
+    {
+      "question": "¿Cómo sé si mis consultas son eficientes?",
+      "answer": "Usa EXPLAIN para analizar el plan de ejecución de tus consultas. Busca type: ALL (escaneos completos) y crea índices apropiados para mejorar el rendimiento."
+    }
+  ]
+}

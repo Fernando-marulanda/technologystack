@@ -1,0 +1,48 @@
+{
+  "id": "ssh-config",
+  "title": "Configurar SSH para Git",
+  "introduction": "La configuración SSH te permite conectarte a repositorios remotos de forma segura sin ingresar credenciales cada vez. Es el método recomendado para trabajar con GitHub, GitLab y otros servicios.",
+  "sections": [
+    {
+      "title": "Generar una clave SSH",
+      "content": "El primer paso es generar un par de claves pública y privada. La clave privada se mantiene en tu máquina y la pública se agrega a tu cuenta de GitHub o GitLab.",
+      "code": "ssh-keygen -t ed25519 -C \"tu@email.com\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Agregar la clave al agente SSH",
+      "content": "El agente SSH gestiona tus claves y evita tener que ingresar la contraseña de la clave cada vez. Inicia el agente y agrega tu clave nueva.",
+      "code": "eval \"$(ssh-agent -s)\"\nssh-add ~/.ssh/id_ed25519",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Copiar la clave pública",
+      "content": "Necesitas copiar tu clave pública para agregarla a tu cuenta en GitHub u otro servicio. Puedes usar clip en Windows o pbcopy en macOS.",
+      "code": "clip < ~/.ssh/id_ed25519.pub",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar el archivo SSH config",
+      "content": "El archivo de configuración SSH te permite definir alias, claves específicas por host y otros ajustes para simplificar la conexión a múltiples servidores.",
+      "code": "Host github.com\n  HostName github.com\n  User git\n  IdentityFile ~/.ssh/id_ed25519",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Probar la conexión",
+      "content": "Una vez configurado todo, puedes verificar que la conexión SSH funciona correctamente con GitHub u otro servicio.",
+      "code": "ssh -T git@github.com",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Con SSH configurado, puedes clonar, hacer push y pull de repositorios sin necesidad de ingresar credenciales. Es más seguro y cómodo para el trabajo diario.",
+  "faq": [
+    {
+      "question": "¿Qué tipo de clave debo generar?",
+      "answer": "Ed25519 es la recomendada actualmente por su seguridad y rendimiento. RSA de 4096 bits también es válido."
+    },
+    {
+      "question": "¿Puedo tener múltiples claves SSH?",
+      "answer": "Sí, puedes configurar diferentes claves para diferentes servidores en el archivo ~/.ssh/config."
+    }
+  ]
+}

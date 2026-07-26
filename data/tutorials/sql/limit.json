@@ -1,0 +1,42 @@
+{
+  "id": "limit",
+  "title": "LIMIT",
+  "introduction": "La cláusula LIMIT controla el número de registros que retorna una consulta. Es fundamental para paginación de resultados y para evitar transferir más datos de los necesarios.",
+  "sections": [
+    {
+      "title": "LIMIT básico",
+      "content": "LIMIT restringe la cantidad de filas que retorna una consulta. Es útil cuando solo necesitas ver una muestra de datos o los primeros resultados.",
+      "code": "SELECT * FROM usuarios LIMIT 10;\nSELECT * FROM productos ORDER BY precio DESC LIMIT 5;\nSELECT * FROM usuarios WHERE estado = 'activo' LIMIT 20;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "LIMIT con OFFSET",
+      "content": "OFFSET permite saltar un número específico de filas antes de comenzar a retornar resultados. Esto es la base de la paginación de datos.",
+      "code": "SELECT * FROM usuarios LIMIT 10 OFFSET 20;\nSELECT * FROM productos ORDER BY precio DESC LIMIT 10 OFFSET 10;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Paginación completa",
+      "content": "Para implementar paginación en aplicaciones, calculas el OFFSET según el número de página y el tamaño de página. La fórmula es OFFSET = (página - 1) * tamaño_página.",
+      "code": "-- Página 1: primeros 10 registros\nSELECT * FROM productos ORDER BY id LIMIT 10 OFFSET 0;\n\n-- Página 2: siguientes 10 registros\nSELECT * FROM productos ORDER BY id LIMIT 10 OFFSET 10;\n\n-- Página 5: registros del 41 al 50\nSELECT * FROM productos ORDER BY id LIMIT 10 OFFSET 40;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "LIMIT alternativo",
+      "content": "MySQL también soporta la sintaxis alternativa con LIMIT offset, count, que es equivalente a usar OFFSET. Puedes combinarlo con ORDER BY para resultados consistentes.",
+      "code": "-- Sintaxis alternativa (MySQL)\nSELECT * FROM productos ORDER BY id LIMIT 40, 10;\n\n-- Siempre ordena antes de limitar para resultados predecibles\nSELECT * FROM usuarios ORDER BY id LIMIT 5;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "LIMIT es una herramienta esencial para controlar el volumen de datos retornados y para implementar paginación. Siempre úsalo junto con ORDER BY para obtener resultados predecibles.",
+  "faq": [
+    {
+      "question": "¿Qué pasa si no uso ORDER BY con LIMIT?",
+      "answer": "Los resultados pueden variar entre ejecuciones ya que MySQL no tiene un orden garantizado. Siempre ordena antes de limitar para obtener resultados consistentes."
+    },
+    {
+      "question": "¿Cuál es el límite máximo de LIMIT?",
+      "answer": "No hay un límite técnico, pero usar números muy grandes afecta el rendimiento. Es mejor paginar en bloques razonables como 20, 50 o 100 registros."
+    }
+  ]
+}

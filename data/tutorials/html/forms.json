@@ -1,0 +1,52 @@
+{
+  "id": "forms",
+  "title": "Formularios",
+  "introduction": "Los formularios son la principal forma de interacción entre el usuario y el servidor web. Aprenderás a crear formularios completos con diferentes métodos de envío, agrupación de campos y buenas prácticas de accesibilidad.",
+  "sections": [
+    {
+      "title": "Estructura básica de un formulario",
+      "content": "El elemento <form> es el contenedor de todos los campos de entrada. Los atributos action define la URL que procesará los datos, method especifica el método HTTP (GET para datos en URL, POST para datos en el cuerpo), y enctype determina el tipo de codificación de los datos enviados.",
+      "code": "<form action=\"/procesar-datos\" method=\"POST\" enctype=\"application/x-www-form-urlencoded\">\n  <label for=\"nombre\">Nombre:</label>\n  <input type=\"text\" id=\"nombre\" name=\"nombre\" required>\n\n  <label for=\"email\">Email:</label>\n  <input type=\"email\" id=\"email\" name=\"email\" required>\n\n  <button type=\"submit\">Enviar</button>\n  <button type=\"reset\">Limpiar</button>\n</form>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Agrupación con fieldset y legend",
+      "content": "Los elementos <fieldset> agrupan campos relacionados visual y semánticamente. El <legend> proporciona un título descriptivo para el grupo. Los lectores de pantalla anuncian el legend antes de cada campo del grupo, mejorando la experiencia para usuarios con discapacidad visual.",
+      "code": "<form action=\"/registro\" method=\"POST\">\n  <fieldset>\n    <legend>Datos Personales</legend>\n\n    <label for=\"nombre\">Nombre:</label>\n    <input type=\"text\" id=\"nombre\" name=\"nombre\" required>\n\n    <label for=\"apellidos\">Apellidos:</label>\n    <input type=\"text\" id=\"apellidos\" name=\"apellidos\" required>\n\n    <label for=\"nacimiento\">Fecha de nacimiento:</label>\n    <input type=\"date\" id=\"nacimiento\" name=\"nacimiento\">\n  </fieldset>\n\n  <fieldset>\n    <legend>Dirección</legend>\n\n    <label for=\"calle\">Calle:</label>\n    <input type=\"text\" id=\"calle\" name=\"calle\">\n\n    <label for=\"ciudad\">Ciudad:</label>\n    <input type=\"text\" id=\"ciudad\" name=\"ciudad\">\n\n    <label for=\"cp\">Código Postal:</label>\n    <input type=\"text\" id=\"cp\" name=\"cp\" pattern=\"[0-9]{5}\">\n  </fieldset>\n\n  <button type=\"submit\">Registrarse</button>\n</form>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Métodos GET y POST",
+      "content": "GET adjunta los datos a la URL como parámetros de consulta, ideal para búsquedas y filtros que no modifican datos. POST envía los datos en el cuerpo de la petición, más seguro y adecuado para enviar información sensible, subir archivos o modificar datos en el servidor.",
+      "code": "<!-- Formulario de búsqueda con GET -->\n<form action=\"/buscar\" method=\"GET\">\n  <label for=\"busqueda\">Buscar:</label>\n  <input type=\"search\" id=\"busqueda\" name=\"q\" placeholder=\"Escribe tu búsqueda...\">\n  <button type=\"submit\">Buscar</button>\n</form>\n<!-- URL resultante: /buscar?q=término+de+búsqueda -->\n\n<!-- Formulario de contacto con POST -->\n<form action=\"/api/contacto\" method=\"POST\" enctype=\"multipart/form-data\">\n  <label for=\"asunto\">Asunto:</label>\n  <input type=\"text\" id=\"asunto\" name=\"asunto\" required>\n\n  <label for=\"mensaje\">Mensaje:</label>\n  <textarea id=\"mensaje\" name=\"mensaje\" rows=\"5\" required></textarea>\n\n  <label for=\"archivo\">Adjuntar archivo:</label>\n  <input type=\"file\" id=\"archivo\" name=\"archivo\">\n\n  <button type=\"submit\">Enviar mensaje</button>\n</form>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Formulario de login completo",
+      "content": "Un formulario de inicio de sesión típico incluye campos de usuario y contraseña, opciones de recordar sesión y enlace de recuperación. Es un ejemplo perfecto de la combinación de varios elementos de formulario con validación y accesibilidad.",
+      "code": "<form action=\"/login\" method=\"POST\" class=\"formulario-login\">\n  <h2>Iniciar Sesión</h2>\n\n  <div class=\"campo\">\n    <label for=\"usuario\">Usuario o Email</label>\n    <input type=\"text\"\n           id=\"usuario\"\n           name=\"usuario\"\n           autocomplete=\"username\"\n           required\n           aria-describedby=\"ayuda-usuario\">\n    <small id=\"ayuda-usuario\">Puede ser tu email o nombre de usuario</small>\n  </div>\n\n  <div class=\"campo\">\n    <label for=\"contrasena\">Contraseña</label>\n    <input type=\"password\"\n           id=\"contrasena\"\n           name=\"contrasena\"\n           autocomplete=\"current-password\"\n           required\n           minlength=\"8\">\n  </div>\n\n  <div class=\"campo\">\n    <input type=\"checkbox\" id=\"recordar\" name=\"recordar\">\n    <label for=\"recordar\">Recordar mi sesión</label>\n  </div>\n\n  <button type=\"submit\">Entrar</button>\n\n  <p><a href=\"/recuperar-contrasena\">¿Olvidaste tu contraseña?</a></p>\n  <p>¿No tienes cuenta? <a href=\"/registro\">Regístrate aquí</a></p>\n</form>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Formulario de contacto completo",
+      "content": "Un formulario de contacto bien diseñado incluye diferentes tipos de campos, validación, y una experiencia de usuario clara. Usa fieldset para agrupar secciones y proporciona retroalimentación al usuario con elementos de ayuda.",
+      "code": "<form action=\"/api/contacto\" method=\"POST\">\n  <h2>Formulario de Contacto</h2>\n\n  <fieldset>\n    <legend>Tu información</legend>\n\n    <label for=\"nombre-completo\">Nombre completo *</label>\n    <input type=\"text\" id=\"nombre-completo\" name=\"nombre\" required\n           placeholder=\"Ej: María García López\">\n\n    <label for=\"email-contacto\">Email *</label>\n    <input type=\"email\" id=\"email-contacto\" name=\"email\" required\n           placeholder=\"ejemplo@correo.com\">\n\n    <label for=\"telefono\">Teléfono</label>\n    <input type=\"tel\" id=\"telefono\" name=\"telefono\"\n           pattern=\"[+]?[0-9]{9,12}\"\n           placeholder=\"612 345 678\">\n  </fieldset>\n\n  <fieldset>\n    <legend>Mensaje</legend>\n\n    <label for=\"asunto\">Asunto *</label>\n    <select id=\"asunto\" name=\"asunto\" required>\n      <option value=\"\">Selecciona un asunto</option>\n      <option value=\"consulta\">Consulta general</option>\n      <option value=\"soporte\">Soporte técnico</option>\n      <option value=\"presupuesto\">Solicitar presupuesto</option>\n      <option value=\"otro\">Otro</option>\n    </select>\n\n    <label for=\"mensaje-contacto\">Mensaje *</label>\n    <textarea id=\"mensaje-contacto\" name=\"mensaje\" rows=\"6\" required\n              placeholder=\"Escribe tu mensaje aquí...\"></textarea>\n\n    <label>\n      <input type=\"checkbox\" name=\"acepto-privacidad\" required>\n      Acepto la <a href=\"/privacidad\">política de privacidad</a>\n    </label>\n  </fieldset>\n\n  <button type=\"submit\">Enviar Mensaje</button>\n</form>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "Los formularios son fundamentales para la interacción web. Siempre asocia labels con inputs usando for/id, usa fieldset/legend para agrupar campos relacionados, y valida tanto en cliente como en servidor.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre GET y POST?",
+      "answer": "GET envía los datos en la URL, es visible y tiene límite de tamaño. POST envía los datos en el cuerpo de la petición, es más seguro y no tiene límite de tamaño. Usa GET para búsquedas y POST para enviar datos sensibles."
+    },
+    {
+      "question": "¿Por qué debo usar label con los campos de formulario?",
+      "answer": "Los labels asocian texto descriptivo con cada campo, mejorando la accesibilidad para lectores de pantalla y facilitando la interacción. Los usuarios pueden hacer clic en el label para enfocar el campo."
+    },
+    {
+      "question": "¿Cómo envío archivos a través de un formulario?",
+      "answer": "Usa input type='file' y establece enctype='multipart/form-data' en el formulario. Esto permite enviar archivos binarios junto con los datos del formulario."
+    }
+  ]
+}

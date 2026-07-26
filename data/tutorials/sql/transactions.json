@@ -1,0 +1,42 @@
+{
+  "id": "transactions",
+  "title": "Transacciones",
+  "introduction": "Las transacciones son secuencias de operaciones SQL que se ejecutan como una unidad indivisible. Garantizan que todas las operaciones se completen exitosamente o no se ejecute ninguna, manteniendo la consistencia de los datos.",
+  "sections": [
+    {
+      "title": "Iniciar una transacción",
+      "content": "Una transacción comienza con START TRANSACTION o BEGIN. Todas las operaciones posteriores se ejecutan hasta que se confirme o revierta la transacción.",
+      "code": "START TRANSACTION;\n\nUPDATE cuentas SET saldo = saldo - 500 WHERE id = 1;\nUPDATE cuentas SET saldo = saldo + 500 WHERE id = 2;\n\nCOMMIT;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Propiedades ACID",
+      "content": "ACID son las propiedades fundamentales: Atomicidad (todo o nada), Consistencia (validación de reglas), Aislamiento (transacciones concurrentes) y Durabilidad (persistencia tras COMMIT).",
+      "code": "START TRANSACTION;\n\nINSERT INTO pedidos (cliente_id, fecha, total) VALUES (10, CURDATE(), 250.00);\nINSERT INTO detalle_pedido (pedido_id, producto_id, cantidad, precio) VALUES (LAST_INSERT_ID(), 5, 2, 125.00);\n\nCOMMIT;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Desactivar autocommit",
+      "content": "Por defecto, MySQL ejecuta cada sentencia como una transacción individual. Se puede desactivar el autocommit para agrupar múltiples operaciones.",
+      "code": "SET autocommit = 0;\n\nUPDATE inventario SET cantidad = cantidad - 10 WHERE producto_id = 101;\nUPDATE ventas SET estado = 'completada' WHERE venta_id = 5001;\n\nCOMMIT;\nSET autocommit = 1;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Manejo de errores en transacciones",
+      "content": "Se pueden usar DECLARE EXIT HANDLER para manejar errores y realizar rollback automáticamente cuando ocurre un problema en la transacción.",
+      "code": "DELIMITER //\nCREATE PROCEDURE transferir_fondos(\n    IN cuenta_origen INT,\n    IN cuenta_destino INT,\n    IN monto DECIMAL(10,2)\n)\nBEGIN\n    DECLARE EXIT HANDLER FOR SQLEXCEPTION\n    BEGIN\n        ROLLBACK;\n        RESIGNAL;\n    END;\n\n    START TRANSACTION;\n    UPDATE cuentas SET saldo = saldo - monto WHERE id = cuenta_origen;\n    UPDATE cuentas SET saldo = saldo + monto WHERE id = cuenta_destino;\n    COMMIT;\nEND //\nDELIMITER;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Las transacciones son fundamentales para mantener la integridad de los datos en operaciones que involucran múltiples pasos, garantizando que los datos siempre estén en un estado consistente.",
+  "faq": [
+    {
+      "question": "¿Qué sucede si un servidor falla durante una transacción?",
+      "answer": "La transacción se revierte automáticamente al reiniciar el servidor, ya que no se había confirmado con COMMIT, manteniendo la consistencia de los datos."
+    },
+    {
+      "question": "¿Cuál es el rendimiento de las transacciones?",
+      "answer": "Las transacciones tienen un costo de rendimiento por el bloqueo de registros, pero son esenciales para la integridad de datos. Se deben mantener lo más cortas posible."
+    }
+  ]
+}

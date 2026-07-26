@@ -1,0 +1,52 @@
+{
+  "id": "canvas",
+  "title": "Canvas",
+  "introduction": "El elemento canvas de HTML5 proporciona un lienzo para dibujar gráficos dinámicos mediante JavaScript. Es ideal para visualizaciones de datos, juegos, animaciones y manipulación de imágenes. Aprenderás a dibujar formas, texto y a crear animaciones con el contexto 2D.",
+  "sections": [
+    {
+      "title": "Elemento canvas básico",
+      "content": "El elemento <canvas> define un área rectangular en la página donde JavaScript puede dibujar contenido. Sus atributos width y height establecen las dimensiones en píxeles. Para dibujar, necesitas obtener el contexto de renderizado con getContext('2d'). El canvas tiene un fallback para navegadores antiguos.",
+      "code": "<!-- Canvas básico con fallback -->\n<canvas id=\"miCanvas\" width=\"800\" height=\"600\">\n  <p>Tu navegador no soporta Canvas.\n     <a href=\"https://www.google.com/chrome\">Actualiza tu navegador</a>.</p>\n</canvas>\n\n<canvas id=\"canvas-responsive\" width=\"400\" height=\"300\"></canvas>\n\n<script>\nconst canvas = document.getElementById('miCanvas');\nconst ctx = canvas.getContext('2d');\n\n// Dibujar un rectángulo azul\nctx.fillStyle = '#3498db';\nctx.fillRect(50, 50, 200, 100);\n\n// Dibujar un borde rojo\nctx.strokeStyle = '#e74c3c';\nctx.lineWidth = 3;\nctx.strokeRect(50, 50, 200, 100);\n</script>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Formas básicas: rectángulos, círculos y líneas",
+      "content": "El contexto 2D ofrece métodos para dibujar rectángulos (fillRect, strokeRect), círculos (arc) y líneas (lineTo, moveTo). El beginPath inicia una nueva ruta, closePath cierra la figura, fill la rellena y stroke dibuja el contorno. Los colores se definen con fillStyle y strokeStyle.",
+      "code": "<canvas id=\"formas\" width=\"600\" height=\"400\"></canvas>\n\n<script>\nconst canvas = document.getElementById('formas');\nconst ctx = canvas.getContext('2d');\n\n// Rectángulo relleno\nctx.fillStyle = '#3498db';\nctx.fillRect(20, 20, 150, 80);\n\n// Rectángulo con borde\nctx.strokeStyle = '#2c3e50';\nctx.lineWidth = 2;\nctx.strokeRect(200, 20, 150, 80);\n\n// Círculo\nctx.beginPath();\nctx.arc(450, 60, 40, 0, Math.PI * 2);\nctx.fillStyle = '#e74c3c';\nctx.fill();\nctx.stroke();\n\n// Línea\nctx.beginPath();\nctx.moveTo(20, 150);\nctx.lineTo(580, 150);\nctx.strokeStyle = '#27ae60';\nctx.lineWidth = 3;\nctx.stroke();\n\n// Triángulo\nctx.beginPath();\nctx.moveTo(100, 200);\nctx.lineTo(200, 350);\nctx.lineTo(0, 350);\nctx.closePath();\nctx.fillStyle = '#f39c12';\nctx.fill();\n\n// Arco semicircular\nctx.beginPath();\nctx.arc(400, 280, 60, 0, Math.PI);\nctx.fillStyle = '#9b59b6';\nctx.fill();\n</script>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Texto y estilos en canvas",
+      "content": "El contexto 2D permite dibujar texto con fillText y strokeText. Puedes configurar la fuente, tamaño, alineación y estilo con las propiedades font, textAlign, textBaseline y textOverflow. El texto en canvas es útil para etiquetas, puntuaciones y mensajes personalizados.",
+      "code": "<canvas id=\"texto\" width=\"600\" height=\"300\"></canvas>\n\n<script>\nconst canvas = document.getElementById('texto');\nconst ctx = canvas.getContext('2d');\n\n// Fondo oscuro\nctx.fillStyle = '#2c3e50';\nctx.fillRect(0, 0, 600, 300);\n\n// Texto con estilo\nctx.font = 'bold 36px Arial';\nctx.fillStyle = '#ecf0f1';\nctx.textAlign = 'center';\nctx.textBaseline = 'middle';\nctx.fillText('Canvas y Texto', 300, 60);\n\n// Texto con borde\nctx.font = '24px Georgia';\nctx.strokeStyle = '#f39c12';\nctx.lineWidth = 2;\nctx.strokeText('Texto con contorno', 300, 120);\n\n// Diferentes alineaciones\nctx.font = '16px Arial';\nctx.textAlign = 'left';\nctx.fillText('Alineado a la izquierda', 20, 180);\n\nctx.textAlign = 'right';\nctx.fillText('Alineado a la derecha', 580, 200);\n\nctx.textAlign = 'center';\nctx.fillText('Centrado horizontalmente', 300, 220);\n\n// Texto con degradado\nconst gradiente = ctx.createLinearGradient(0, 250, 600, 250);\ngradiente.addColorStop(0, '#e74c3c');\ngradiente.addColorStop(0.5, '#f39c12');\ngradiente.addColorStop(1, '#27ae60');\nctx.font = 'bold 28px Arial';\nctx.fillStyle = gradiente;\nctx.fillText('Texto con degradado de colores', 300, 270);\n</script>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Animación con requestAnimationFrame",
+      "content": "requestAnimationFrame crea animaciones fluidas optimizadas para el rendimiento del navegador. Se ejecuta a 60fps cuando la pestaña está activa. La función de callback recibe un timestamp que permite calcular la posición de los elementos en cada cuadro, creando movimientos suaves.",
+      "code": "<canvas id=\"animacion\" width=\"600\" height=\"400\"></canvas>\n\n<script>\nconst canvas = document.getElementById('animacion');\nconst ctx = canvas.getContext('2d');\n\nlet x = 0;\nlet y = 200;\nlet velocidadX = 3;\nlet velocidadY = 2;\nlet color = '#3498db';\nlet angulo = 0;\n\nfunction animar(timestamp) {\n  // Limpiar canvas\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n  // Mover pelota\n  x += velocidadX;\n  y += velocidadY;\n\n  // Rebote en bordes\n  if (x + 30 > canvas.width || x < 0) velocidadX *= -1;\n  if (y + 30 > canvas.height || y < 0) velocidadY *= -1;\n\n  // Dibujar pelota con sombra\n  ctx.shadowColor = 'rgba(0,0,0,0.3)';\n  ctx.shadowBlur = 10;\n  ctx.shadowOffsetX = 5;\n  ctx.shadowOffsetY = 5;\n\n  ctx.beginPath();\n  ctx.arc(x, y, 30, 0, Math.PI * 2);\n  ctx.fillStyle = color;\n  ctx.fill();\n\n  // Resetear sombra\n  ctx.shadowColor = 'transparent';\n\n  // Rotar cuadrado\n  angulo += 0.02;\n  ctx.save();\n  ctx.translate(300, 200);\n  ctx.rotate(angulo);\n  ctx.fillStyle = '#e74c3c';\n  ctx.fillRect(-40, -40, 80, 80);\n  ctx.restore();\n\n  requestAnimationFrame(animar);\n}\n\nrequestAnimationFrame(animar);\n</script>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Manipulación de imágenes con canvas",
+      "content": "Canvas puede cargar, manipular y exportar imágenes. Con drawImage se renderiza una imagen en el lienzo, y con getImageData/putImageData se accede a los píxeles individuales para aplicar filtros, efectos y transformaciones a nivel de pixel.",
+      "code": "<canvas id=\"imagen-canvas\" width=\"600\" height=\"400\"></canvas>\n<button id=\"btn-filtro\">Aplicar Filtro Gris</button>\n<button id=\"btn-original\">Original</button>\n\n<script>\nconst canvas = document.getElementById('imagen-canvas');\nconst ctx = canvas.getContext('2d');\nconst img = new Image();\n\nimg.onload = function() {\n  ctx.drawImage(img, 0, 0, 600, 400);\n};\nimg.src = 'imagen-ejemplo.jpg';\n\n// Filtro escala de grises\nfunction aplicarFiltroGris() {\n  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);\n  const data = imageData.data;\n\n  for (let i = 0; i < data.length; i += 4) {\n    const promedio = (data[i] + data[i + 1] + data[i + 2]) / 3;\n    data[i] = promedio;     // Rojo\n    data[i + 1] = promedio; // Verde\n    data[i + 2] = promedio; // Azul\n  }\n\n  ctx.putImageData(imageData, 0, 0);\n}\n\n// Filtro invertir colores\nfunction invertirColores() {\n  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);\n  const data = imageData.data;\n\n  for (let i = 0; i < data.length; i += 4) {\n    data[i] = 255 - data[i];\n    data[i + 1] = 255 - data[i + 1];\n    data[i + 2] = 255 - data[i + 2];\n  }\n\n  ctx.putImageData(imageData, 0, 0);\n}\n\n// Exportar canvas como imagen\nfunction descargarCanvas() {\n  const link = document.createElement('a');\n  link.download = 'imagen-editada.png';\n  link.href = canvas.toDataURL('image/png');\n  link.click();\n}\n</script>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "El canvas es una herramienta poderosa para gráficos dinámicos en la web. Domina las formas básicas, el manejo de texto y las animaciones con requestAnimationFrame antes de avanzar a bibliotecas como Paper.js o Three.js para proyectos más complejos.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar canvas en lugar de SVG?",
+      "answer": "Canvas es ideal para gráficos pixelados, animaciones complejas, juegos y manipulación de imágenes. SVG es mejor para gráficos vectoriales que necesitan escalarse sin perder calidad, como iconos y gráficos interactivos."
+    },
+    {
+      "question": "¿Cómo hago que el canvas sea responsive?",
+      "content": "Usa CSS para ajustar el tamaño visual del canvas y JavaScript para ajustar sus atributos width/height al tamaño del contenedor. Mantén la proporción de aspecto recalculando las dimensiones en el evento resize."
+    },
+    {
+      "question": "¿Puedo exportar el contenido del canvas?",
+      "answer": "Sí, el método toDataURL() convierte el canvas en una imagen PNG (u otro formato). También puedes usar toBlob() para obtener un Blob directamente, que es más eficiente para subir al servidor."
+    }
+  ]
+}

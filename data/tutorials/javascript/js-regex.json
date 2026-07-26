@@ -1,0 +1,46 @@
+{
+  "id": "js-regex",
+  "title": "Expresiones regulares",
+  "introduction": "Las expresiones regulares (regex) son patrones que se usan para buscar, validar y manipular texto. Son una herramienta poderosa para validación de formularios, parsing de datos y búsqueda de patrones.",
+  "sections": [
+    {
+      "title": "Crear expresiones regulares",
+      "content": "Puedes crear regex con literales /patrón/ o con el constructor new RegExp(). Los literales son más concisos y se evalúan en tiempo de compilación.",
+      "code": "// Con literal (recomendado)\nconst regex = /hola/i;\n\n// Con constructor\nconst regex2 = new RegExp('hola', 'i');\n\n// Flags comunes\n// i - case insensitive (no distingue mayúsculas)\n// g - global (todas las ocurrencias)\n// m - multiline (^ y $ matchean por línea)\n// s - dotAll (. matchea saltos de línea)\n\nconst texto = 'Hola mundo, hola JavaScript';\n\n// test() - retorna true/false\nconsole.log(/hola/i.test(texto)); // true\n\n// match() - retorna array de coincidencias\nconsole.log(texto.match(/hola/gi)); // ['Hola', 'hola']\n\n// search() - retorna índice de primera coincidencia\nconsole.log(texto.search(/mundo/)); // 6",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Patrones y metacaracteres",
+      "content": "Las regex usan metacaracteres para definir patrones flexibles. Cada carácter tiene un significado especial que permite buscar patrones complejos.",
+      "code": "// Caracteres especiales\n// . - cualquier carácter (excepto salto de línea)\n// \\d - dígito [0-9]\n// \\w - palabra [a-zA-Z0-9_]\n// \\s - espacio en blanco\n// \\b - límite de palabra\n\nconst email = 'usuario@email.com';\nconsole.log(/\\w+@\\w+\\.\\w+/.test(email)); // true\n\n// Cuantificadores\n// * - cero o más\n// + - uno o más\n// ? - cero o uno\n// {n} - exactamente n\n// {n,m} - entre n y m\n\nconst telefono = '123-456-7890';\nconsole.log(/\\d{3}-\\d{3}-\\d{4}/.test(telefono)); // true\n\n// Anclas\n// ^ - inicio de línea\n// $ - fin de línea\n\nconst password = 'MiPass123!';\nconst esSegura = /^(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%]).{8,}$/.test(password);\nconsole.log('Contraseña segura:', esSegura); // true",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Grupos y captura",
+      "content": "Los paréntesis crean grupos de captura que permiten extraer partes específicas de una coincidencia. Los grupos con nombre son más legibles.",
+      "code": "const fecha = '2024-12-25';\n\n// Grupo de captura con paréntesis\nconst matchFecha = fecha.match(/(\\d{4})-(\\d{2})-(\\d{2})/);\nconsole.log(matchFecha[1]); // '2024' (año)\nconsole.log(matchFecha[2]); // '12' (mes)\nconsole.log(matchFecha[3]); // '25' (día)\n\n// Grupos con nombre\nconst regex = /(?<año>\\d{4})-(?<mes>\\d{2})-(?<día>\\d{2})/;\nconst match = fecha.match(regex);\nconsole.log(match.groups.año); // '2024'\nconsole.log(match.groups.mes); // '12'\n\n// Reemplazo con grupos\nconst nombreCompleto = 'Carlos García López';\nconst inicial = nombreCompleto.replace(/(\\w+)\\s(\\w+).*/, '$2, $1');\nconsole.log(inicial); // 'García, Carlos'\n\n// Lookahead y Lookbehind\nconst texto2 = '100€ 200$ 300€';\nconst conEuro = texto2.match(/\\d+€(?=\\s|$)/g);\nconsole.log(conEuro); // ['100€', '300€']",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Validación con regex",
+      "content": "Las regex son ideales para validar formatos de datos como emails, teléfonos, contraseñas y otros campos de formulario.",
+      "code": "// Validar email\nfunction esEmailValido(email) {\n  const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/;\n  return regex.test(email);\n}\n\nconsole.log(esEmailValido('test@email.com')); // true\nconsole.log(esEmailValido('invalido@'));      // false\n\n// Validar teléfono (formato internacional)\nfunction esTelefonoValido(telefono) {\n  const regex = /^\\+?[1-9]\\d{1,14}$/;\n  return regex.test(telefono);\n}\n\nconsole.log(esTelefonoValido('+34612345678')); // true\nconsole.log(esTelefonoValido('12345'));        // false\n\n// Validar URL\nfunction esURLValida(url) {\n  const regex = /^(https?:\\/\\/)?([\\w.-]+)\\.([a-zA-Z]{2,})(\\/\\S*)?$/;\n  return regex.test(url);\n}\n\n// Validar contraseña fuerte\nfunction esContrasenaFuerte(pass) {\n  return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$/.test(pass);\n}\n\nconsole.log(esContrasenaFuerte('MiPass123!')); // true",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Las expresiones regulares son herramientas poderosas para manipular texto. Aunque tienen una curva de aprendizaje, son invaluables para validación, parsing y búsqueda de patrones. Practica con casos reales para dominar su sintaxis.",
+  "faq": [
+    {
+      "question": "¿Las regex son lentas?",
+      "answer": "Depende de la complejidad y el tamaño del texto. Regex simples son muy rápidas. Las complejas o mal escritas pueden causar 'catastrophic backtracking'. Siempre prueba con textos grandes y optimiza patrones innecesarios."
+    },
+    {
+      "question": "¿Debo memorizar toda la sintaxis?",
+      "answer": "No, nadie memoriza todo. Los patrones más comunes (email, teléfono, URL) se buscan en línea. Lo importante es entender los conceptos básicos: cuantificadores, grupos, anclas y caracteres especiales."
+    },
+    {
+      "question": "¿Cómo depurar una regex?",
+      "answer": "Usa herramientas como regex101.com que explican cada parte del patrón, muestran coincidencias en tiempo real y permiten probar con diferentes textos."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "templates",
+  "title": "Templates",
+  "introduction": "El elemento <template> de HTML5 permite definir fragmentos de HTML que no se renderizan ni cargan inmediatamente, pero están disponibles para usarlos con JavaScript. Es ideal para crear contenido dinámico sin duplicar código HTML y sin cargar elementos innecesarios en el DOM.",
+  "sections": [
+    {
+      "title": "Elemento template básico",
+      "content": "El <template> contiene HTML que se parsea y valida pero no se muestra en la página. El contenido se accede a través de la propiedad content, que retorna un DocumentFragment. Los scripts dentro del template no se ejecutan y las imágenes no se cargan hasta que se inserten en el DOM.",
+      "code": "<!-- Template para tarjeta de usuario -->\n<template id=\"template-tarjeta\">\n  <div class=\"tarjeta-usuario\">\n    <img src=\"\" alt=\"\" class=\"avatar\">\n    <h3 class=\"nombre\"></h3>\n    <p class=\"email\"></p>\n    <span class=\"rol\"></span>\n  </div>\n</template>\n\n<!-- Container donde se insertarán las tarjetas -->\n<div id=\"lista-usuarios\"></div>\n\n<script>\nconst template = document.getElementById('template-tarjeta');\nconst container = document.getElementById('lista-usuarios');\n\nconst usuarios = [\n  { nombre: 'Ana García', email: 'ana@email.com', rol: 'Admin', avatar: 'ana.jpg' },\n  { nombre: 'Carlos López', email: 'carlos@email.com', rol: 'Usuario', avatar: 'carlos.jpg' },\n  { nombre: 'María Ruiz', email: 'maria@email.com', rol: 'Editor', avatar: 'maria.jpg' }\n];\n\nusuarios.forEach(usuario => {\n  const clone = template.content.cloneNode(true);\n  clone.querySelector('.nombre').textContent = usuario.nombre;\n  clone.querySelector('.email').textContent = usuario.email;\n  clone.querySelector('.rol').textContent = usuario.rol;\n  clone.querySelector('.avatar').src = usuario.avatar;\n  clone.querySelector('.avatar').alt = `Foto de ${usuario.nombre}`;\n  container.appendChild(clone);\n});\n</script>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Template con slot y atributos dinámicos",
+      "content": "Los templates son especialmente poderosos cuando se combinan con datos dinámicos. Puedes establecer atributos como href, src, class y data-* directamente al clonar el template. Esto permite crear plantillas reutilizables para diferentes tipos de contenido.",
+      "code": "<!-- Template para enlace de navegación -->\n<template id=\"template-nav-item\">\n  <li>\n    <a href=\"\">\n      <span class=\"icono\"></span>\n      <span class=\"texto\"></span>\n    </a>\n  </li>\n</template>\n\n<nav>\n  <ul id=\"nav-dinamica\"></ul>\n</nav>\n\n<script>\nconst templateNav = document.getElementById('template-nav-item');\nconst navList = document.getElementById('nav-dinamica');\n\nconst enlaces = [\n  { href: '/', texto: 'Inicio', icono: '🏠' },\n  { href: '/blog', texto: 'Blog', icono: '📝' },\n  { href: '/productos', texto: 'Productos', icono: '📦' },\n  { href: '/contacto', texto: 'Contacto', icono: '📧' }\n];\n\nenlaces.forEach(enlace => {\n  const clone = templateNav.content.cloneNode(true);\n  const anchor = clone.querySelector('a');\n  anchor.href = enlace.href;\n  anchor.classList.add('nav-link');\n  clone.querySelector('.icono').textContent = enlace.icono;\n  clone.querySelector('.texto').textContent = enlace.texto;\n  navList.appendChild(clone);\n});\n</script>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Template con lógica condicional",
+      "content": "Puedes usar templates para crear diferentes variantes de contenido basándote en condiciones. Al clonar el template, modifica las clases, contenido y atributos según los datos que recibas. Esto es útil para listas con diferentes estados, tarjetas con badges o formularios condicionales.",
+      "code": "<!-- Template para notificación -->\n<template id=\"template-notificacion\">\n  <div class=\"notificacion\">\n    <span class=\"icono-tipo\"></span>\n    <div class=\"contenido\">\n      <h4 class=\"titulo\"></h4>\n      <p class=\"mensaje\"></p>\n      <time class=\"tiempo\"></time>\n    </div>\n    <button class=\"cerrar\" aria-label=\"Cerrar notificación\">&times;</button>\n  </div>\n</template>\n\n<div id=\"contenedor-notificaciones\"></div>\n\n<script>\nconst templateNotif = document.getElementById('template-notificacion');\nconst contenedor = document.getElementById('contenedor-notificaciones');\n\nconst notificaciones = [\n  {\n    tipo: 'exito',\n    titulo: 'Operación exitosa',\n    mensaje: 'Tu perfil ha sido actualizado correctamente.',\n    tiempo: 'Hace 2 minutos'\n  },\n  {\n    tipo: 'error',\n    titulo: 'Error al guardar',\n    mensaje: 'No se pudo conectar con el servidor. Inténtalo de nuevo.',\n    tiempo: 'Hace 5 minutos'\n  },\n  {\n    tipo: 'info',\n    titulo: 'Nueva actualización',\n    mensaje: 'Hay una nueva versión disponible.',\n    tiempo: 'Hace 1 hora'\n  }\n];\n\nconst iconos = {\n  exito: '✅',\n  error: '❌',\n  info: 'ℹ️'\n};\n\nnotificaciones.forEach(notif => {\n  const clone = templateNotif.content.cloneNode(true);\n  const div = clone.querySelector('.notificacion');\n  div.classList.add(`notificacion-${notif.tipo}`);\n  clone.querySelector('.icono-tipo').textContent = iconos[notif.tipo];\n  clone.querySelector('.titulo').textContent = notif.titulo;\n  clone.querySelector('.mensaje').textContent = notif.mensaje;\n  clone.querySelector('.tiempo').textContent = notif.tiempo;\n\n  // Evento para cerrar\n  clone.querySelector('.cerrar').addEventListener('click', function() {\n    this.closest('.notificacion').remove();\n  });\n\n  contenedor.appendChild(clone);\n});\n</script>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Template como fallback de Web Components",
+      "content": "Los templates son la base de los Web Components. Se usan como plantillas dentro de custom elements, definiendo la estructura HTML que se inyecta en el shadow DOM. Esto permite crear componentes reutilizables con encapsulamiento completo de estilos y comportamiento.",
+      "code": "<!-- Template para Web Component -->\n<template id=\"template-tarjeta-producto\">\n  <style>\n    .producto-card {\n      border: 1px solid #ddd;\n      border-radius: 8px;\n      padding: 16px;\n      max-width: 300px;\n      font-family: Arial, sans-serif;\n    }\n    .producto-card img {\n      width: 100%;\n      border-radius: 4px;\n    }\n    .producto-card h3 {\n      margin: 8px 0;\n      color: #2c3e50;\n    }\n    .producto-card .precio {\n      font-size: 1.5em;\n      color: #e74c3c;\n      font-weight: bold;\n    }\n  </style>\n  <div class=\"producto-card\">\n    <img src=\"\" alt=\"\">\n    <h3 class=\"nombre\"></h3>\n    <p class=\"descripcion\"></p>\n    <span class=\"precio\"></span>\n  </div>\n</template>\n\n<!-- Uso del template en un componente -->\n<script>\nclass ProductoCard extends HTMLElement {\n  constructor() {\n    super();\n    const template = document.getElementById('template-tarjeta-producto');\n    const clone = template.content.cloneNode(true);\n    this.attachShadow({ mode: 'open' });\n    this.shadowRoot.appendChild(clone);\n  }\n\n  connectedCallback() {\n    const imagen = this.shadowRoot.querySelector('img');\n    imagen.src = this.getAttribute('imagen');\n    imagen.alt = this.getAttribute('nombre');\n    this.shadowRoot.querySelector('.nombre').textContent = this.getAttribute('nombre');\n    this.shadowRoot.querySelector('.descripcion').textContent = this.getAttribute('descripcion');\n    this.shadowRoot.querySelector('.precio').textContent = this.getAttribute('precio');\n  }\n}\n\ncustomElements.define('producto-card', ProductoCard);\n</script>\n\n<!-- Uso del componente -->\n<producto-card\n  nombre=\"Portátil Pro\"\n  descripcion=\"Potente portátil para desarrollo\"\n  precio=\"1.299€\"\n  imagen=\"portatil.jpg\">\n</producto-card>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "El elemento template es fundamental para el contenido dinámico y los Web Components. Permite definir HTML reutilizable sin cargarlo en el DOM innecesariamente. Combínalo con JavaScript para crear interfaces de usuario modulares y mantenibles.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre template y un div oculto?",
+      "answer": "El contenido del template no se carga ni renderiza: las imágenes no descargan, los scripts no ejecutan y los estilos no aplican. Un div oculto con display:none sí se carga y parsea completamente, desperdiciando recursos."
+    },
+    {
+      "question": "¿Los templates funcionan en todos los navegadores modernos?",
+      "answer": "Sí, el elemento template es soportado por todos los navegadores modernos desde 2013. Solo necesitas polyfills si debes soportar IE11 o navegadores muy antiguos."
+    },
+    {
+      "question": "¿Puedo usar templates dentro de Shadow DOM?",
+      "answer": "Sí, los templates son ideales para Shadow DOM. De hecho, los Web Components estándar usan templates como base para definir la estructura de los custom elements con encapsulamiento de estilos."
+    }
+  ]
+}

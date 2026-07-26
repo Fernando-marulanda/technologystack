@@ -1,0 +1,48 @@
+{
+  "id": "named-volumes",
+  "title": "Named Volumes: Volúmenes Nombrados",
+  "introduction": "Los Named Volumes son la forma recomendada de persistir datos en Docker. A diferencia de los Bind Mounts, son gestionados completamente por Docker y funcionan de manera consistente en todos los sistemas operativos. Son ideales para bases de datos, archivos de configuración y cualquier dato que deba persistir entre reinicios de contenedores.",
+  "sections": [
+    {
+      "title": "Crear y usar volúmenes nombrados",
+      "content": "Puedes crear volúmenes con el comando docker volume create o automáticamente al usar docker run con -v nombre_volumen:/ruta. Docker gestiona el almacenamiento del volumen en su directorio interno, lo que garantiza portabilidad y consistencia.",
+      "code": "# Crear volumen manualmente\ndocker volume create mi_volumen\n\n# Usar volumen con docker run\ndocker run -v mi_volumen:/app/data ubuntu\n\n# Crear y usar con --mount\ndocker run --mount type=volume,source=mi_volumen,target=/app/data ubuntu\n\n# Listar volúmenes\ndocker volume ls\n\n# Inspeccionar volumen\ndocker volume inspect mi_volumen",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Inspect y metadatos",
+      "content": "El comando docker volume inspect proporciona información detallada sobre un volumen, incluyendo su ubicación en el sistema de archivos del host, el driver utilizado y las opciones de montaje. Esto es útil para debugging y administración.",
+      "code": "# Inspeccionar volumen\ndocker volume inspect mi_volumen\n\n# Inspeccionar con formato JSON\ndocker volume inspect --format '{{ .Mountpoint }}' mi_volumen\n\n# Verificar tamaño del volumen\ndocker system df -v\n\n# Inspeccionar todos los volúmenes\ndocker volume ls -q | xargs docker volume inspect",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Backup de volúmenes",
+      "content": "Realizar backups de volúmenes Docker es crucial para la recuperación de datos. Puedes usar un contenedor temporal para copiar los datos del volumen a un archivo en el host. Este método funciona con cualquier tipo de volumen.",
+      "code": "# Backup de volumen usando contenedor temporal\ndocker run --rm \\\n  -v mi_volumen:/datos:ro \\\n  -v $(pwd):/backup \\\n  ubuntu tar czf /backup/mi_volumen_backup.tar.gz -C /datos .\n\n# Backup con fecha\ndocker run --rm \\\n  -v mi_volumen:/datos:ro \\\n  -v $(pwd):/backup \\\n  ubuntu tar czf /backup/backup_$(date +%Y%m%d).tar.gz -C /datos .\n\n# Verificar backup\nls -la *.tar.gz\n\n# Backup de múltiples volúmenes\ndocker run --rm \\\n  -v vol1:/datos1:ro \\\n  -v vol2:/datos2:ro \\\n  -v $(pwd):/backup \\\n  ubuntu tar czf /backup/multi_backup.tar.gz -C / datos1 datos2",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Restaurar volúmenes",
+      "content": "Para restaurar un volumen desde un backup, primero crea un volumen vacío y luego extrae el contenido del archivo de backup en él. Es importante verificar que el volumen destino esté vacío antes de restaurar.",
+      "code": "# Crear volumen destino\ndocker volume create mi_volumen_restaurado\n\n# Restaurar desde backup\ndocker run --rm \\\n  -v mi_volumen_restaurado:/datos \\\n  -v $(pwd):/backup \\\n  ubuntu bash -c \"cd /datos && tar xzf /backup/mi_volumen_backup.tar.gz\"\n\n# Verificar restauración\ndocker run --rm -v mi_volumen_restaurado:/datos ubuntu ls -la /datos\n\n# Restaurar con eliminación de datos existentes\ndocker volume rm mi_volumen_restaurado\ndocker volume create mi_volumen_restaurado\ndocker run --rm \\\n  -v mi_volumen_restaurado:/datos \\\n  -v $(pwd):/backup \\\n  ubuntu bash -c \"cd /datos && tar xzf /backup/mi_volumen_backup.tar.gz\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Volúmenes en Docker Compose",
+      "content": "En Docker Compose, puedes definir volúmenes a nivel de servicio y a nivel de raíz. Los volúmenes definidos en la raíz son compartidos entre servicios. Puedes especificar el driver, opciones y etiquetas para un control más fino.",
+      "code": "version: '3.8'\nservices:\n  db:\n    image: postgres:14\n    volumes:\n      - postgres_data:/var/lib/postgresql/data\n      - ./init-scripts:/docker-entrypoint-initdb.d\n    environment:\n      POSTGRES_PASSWORD: mi_password\n\n  app:\n    image: mi_app\n    volumes:\n      - app_data:/app/data\n      - shared_data:/shared\n\nvolumes:\n  postgres_data:\n    driver: local\n  app_data:\n  shared_data:\n\n# Crear volumen con opciones\ndocker volume create --driver local \\\n  --opt type=none \\\n  --opt device=/path/to/data \\\n  --opt o=bind mi_volumen_local",
+      "codeLanguage": "yaml"
+    }
+  ],
+  "conclusion": "Los Named Volumes son la forma más segura y portátil de persistir datos en Docker. Siempre úsalos para bases de datos, archivos de configuración y cualquier dato que deba sobrevivir a la eliminación de contenedores. Recuerda implementar una estrategia de backup regular para tus volúmenes.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo usar Named Volumes vs Bind Mounts?",
+      "answer": "Usa Named Volumes para datos que necesitan persistir y portabilidad. Usa Bind Mounts para desarrollo cuando necesites sincronización en tiempo real entre host y contenedor."
+    },
+    {
+      "question": "¿Cómo elimino un volumen que ya no necesito?",
+      "answer": "Usa docker volume rm nombre_volumen para eliminar un volumen específico. Para eliminar todos los volúmenes no utilizados, usa docker volume prune. Verifica antes con docker volume ls."
+    }
+  ]
+}

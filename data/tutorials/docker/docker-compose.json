@@ -1,0 +1,36 @@
+{
+  "id": "docker-compose",
+  "title": "Docker Compose",
+  "introduction": "Docker Compose es una herramienta para definir y ejecutar aplicaciones multi-contenedor usando un archivo YAML. En este tutorial aprenderás a crear servicios, redes y volúmenes en un solo archivo de configuración. Ideal para entornos de desarrollo.",
+  "sections": [
+    {
+      "title": "Archivo docker-compose.yml básico",
+      "content": "Un archivo docker-compose define servicios, redes y volúmenes. Cada servicio representa un contenedor. Este es el estructura mínima para una aplicación con dos servicios.",
+      "code": "version: '3.8'\nservices:\n  web:\n    image: nginx:alpine\n    ports:\n      - \"80:80\"\n  db:\n    image: postgres:15\n    environment:\n      POSTGRES_PASSWORD: secreto",
+      "codeLanguage": "yaml"
+    },
+    {
+      "title": "Construir imágenes personalizadas",
+      "content": "En lugar de usar imágenes preexistentes, puedes construir desde un Dockerfile usando la instrucción build. Docker Compose se encargará de construir la imagen automáticamente.",
+      "code": "services:\n  app:\n    build: .\n    ports:\n      - \"3000:3000\"\n    volumes:\n      - ./src:/app/src",
+      "codeLanguage": "yaml"
+    },
+    {
+      "title": "Configurar redes y volúmenes",
+      "content": "Las redes permiten la comunicación entre servicios. Los volúmenes persisten datos. Puedes definir redes personalizadas y volúmenes nombrados en tu archivo de configuración.",
+      "code": "services:\n  db:\n    image: postgres:15\n    volumes:\n      - db-data:/var/lib/postgresql/data\n  app:\n    depends_on:\n      - db\n    networks:\n      - backend\nnetworks:\n  backend:\nvolumes:\n  db-data:",
+      "codeLanguage": "yaml"
+    },
+    {
+      "title": "Gestionar servicios con docker compose",
+      "content": "Los comandos de Docker Compose permiten levantar, detener y ver el estado de todos los servicios definidos en tu archivo de configuración.",
+      "code": "docker compose up -d\ndocker compose down\ndocker compose ps\ndocker compose logs -f app\ndocker compose exec app sh",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Docker Compose simplifica enormemente la gestión de aplicaciones multi-contenedor. Usa un solo archivo para definir todo tu entorno de desarrollo y levántalo con un solo comando.",
+  "faq": [
+    {"question": "¿Cuál es la diferencia entre docker-compose y docker compose?", "answer": "docker-compose (con guion) es la versión v1. docker compose (sin guion) es el plugin v2 recomendado actualmente."},
+    {"question": "¿Cómo sobreescribo variables en desarrollo?", "answer": "Crea un archivo docker-compose.override.yml que se cargará automáticamente con docker compose up."}
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "docker-php",
+  "title": "Docker con PHP: Desarrollo de Aplicaciones",
+  "introduction": "PHP es uno de los lenguajes de backend más utilizados para desarrollo web. Docker proporciona imágenes oficiales de PHP con diferentes configuraciones (CLI, FPM, Apache integrado) que facilitan el desarrollo y despliegue de aplicaciones PHP modernas con Composer y extensiones personalizadas.",
+  "sections": [
+    {
+      "title": "PHP-FPM en Docker",
+      "content": "PHP-FPM (FastCGI Process Manager) es la forma recomendada de ejecutar PHP en producción. Proporciona un rendimiento superior a mod_php y es ideal para usar con servidores web como Nginx o Apache como proxy reverso.",
+      "code": "# Ejecutar PHP-FPM\ndocker run --name mi_php -d php:8.2-fpm\n\n# Ejecutar con Composer\ndocker run --rm \\\n  -v $(pwd)/mi_app:/app \\\n  -w /app \\\n  composer:latest install\n\n# Ejecutar comandos PHP\ndocker exec mi_php php -v\ndocker exec mi_php php artisan --version\n\n# Docker Compose con PHP-FPM y Nginx\nversion: '3.8'\nservices:\n  php:\n    image: php:8.2-fpm\n    volumes:\n      - ./src:/var/www/html\n    working_dir: /var/www/html\n\n  nginx:\n    image: nginx\n    ports:\n      - \"80:80\"\n    volumes:\n      - ./src:/var/www/html\n      - ./nginx.conf:/etc/nginx/nginx.conf\n    depends_on:\n      - php",
+      "codeLanguage": "yaml"
+    },
+    {
+      "title": "Extensiones de PHP",
+      "content": "PHP funciona con múltiples extensiones que agregan funcionalidades como bases de datos, imagen, PDF y más. Docker te permite instalar extensiones personalizadas según las necesidades de tu aplicación. Puedes usar docker-php-ext-install dentro del contenedor.",
+      "code": "# Instalar extensiones en contenedor existente\ndocker exec mi_php docker-php-ext-install pdo_mysql\ndocker exec mi_php docker-php-ext-install mbstring\ndocker exec mi_php docker-php-ext-install zip\n\n# Crear Dockerfile con extensiones\n# FROM php:8.2-fpm\n# RUN apt-get update && apt-get install -y \\n#     libpng-dev \\n#     libjpeg-dev \\n#     libfreetype6-dev \\n#     && docker-php-ext-configure gd --with-freetype --with-jpeg \\n#     && docker-php-ext-install gd pdo_mysql mbstring\n\n# Verificar extensiones\ndocker exec mi_php php -m",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Composer en Docker",
+      "content": "Composer es el gestor de dependencias de PHP. Puedes ejecutarlo directamente en Docker para instalar, actualizar y gestionar las dependencias de tu proyecto. La imagen oficial de Composer te permite ejecutar comandos sin instalar Composer en tu máquina local.",
+      "code": "# Instalar dependencias\ndocker run --rm \\\n  -v $(pwd):/app \\\n  -w /app \\\n  composer:latest install\n\n# Actualizar dependencias\ndocker run --rm \\\n  -v $(pwd):/app \\\n  -w /app \\\n  composer:latest update\n\n# Agregar nueva dependencia\ndocker run --rm \\\n  -v $(pwd):/app \\\n  -w /app \\\n  composer:latest require vendor/package\n\n# Ejecutar scripts de Composer\ndocker run --rm \\\n  -v $(pwd):/app \\\n  -w /app \\\n  composer:latest run-script post-install-cmd\n\n# Verificar composer.json\ndocker run --rm \\\n  -v $(pwd):/app \\\n  -w /app \\\n  composer:latest validate",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Desarrollo con hot-reload",
+      "content": "Para desarrollo, puedes configurar PHP-FPM con volúmenes para hot-reload. Esto permite que los cambios en el código se reflejen inmediatamente en el navegador. Es ideal para un flujo de desarrollo rápido y eficiente.",
+      "code": "# Docker Compose para desarrollo\ndocker-compose up -d\n\n# Ver logs en tiempo real\ndocker-compose logs -f php\n\n# Ejecutar comandos artisan\ndocker-compose exec php php artisan migrate\n\ndocker-compose exec php php artisan tinker\n\n# Instalar dependencias con Composer\ndocker-compose run --rm composer install\n\n# Ejecutar tests\ndocker-compose exec php php vendor/bin/phpunit",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Docker proporciona un entorno de desarrollo PHP moderno y consistente. Usa PHP-FPM para producción, Composer para dependencias, y extensiones personalizadas según tus necesidades. Docker Compose simplifica la orquestación de servicios PHP con bases de datos y servidores web.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre php:cli, php:fpm y php:apache?",
+      "answer": "php:cli es para línea de comandos, php:fpm es para servidores web con FastCGI (recomendado para producción), y php:apache incluye Apache integrado para una configuración más sencilla."
+    },
+    {
+      "question": "¿Cómo instalo una extensión de PHP que no está en la imagen oficial?",
+      "answer": "Crea un Dockerfile basado en la imagen oficial y usa docker-php-ext-install o pecl install. Para extensiones personalizadas, puedes compilar desde fuente en el Dockerfile."
+    }
+  ]
+}

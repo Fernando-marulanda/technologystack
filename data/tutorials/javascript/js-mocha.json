@@ -1,0 +1,46 @@
+{
+  "id": "js-mocha",
+  "title": "Mocha",
+  "introduction": "Mocha es un framework de testing flexible para JavaScript que funciona tanto en Node.js como en el navegador. Ofrece soporte para múltiples estilos de reportes y se complementa con librerías de aserción como Chai.",
+  "sections": [
+    {
+      "title": "Configurar Mocha",
+      "content": "Mocha se instala como devDependency y se ejecuta con el comando mocha. Se configura con un archivo .mocharc.yml o con flags en línea de comandos.",
+      "code": "// Instalación\n// npm install --save-dev mocha chai\n\n// package.json\n{\n  \"scripts\": {\n    \"test\": \"mocha\",\n    \"test:watch\": \"mocha --watch\",\n    \"test:reporter\": \"mocha --reporter spec\"\n  }\n}\n\n// .mocharc.yml\nspec: 'test/**/*.test.js'\nrequire:\n  - '@babel/register'\ntimeout: 5000\nrecursive: true\n\n// Primer test: test/suma.test.js\nconst { expect } = require('chai');\nconst { sumar } = require('../src/math');\n\ndescribe('Función sumar', () => {\n  it('suma dos números positivos', () => {\n    expect(sumar(1, 2)).to.equal(3);\n  });\n  \n  it('maneja números negativos', () => {\n    expect(sumar(-1, -2)).to.equal(-3);\n  });\n  \n  it('retorna 0 cuando ambos son 0', () => {\n    expect(sumar(0, 0)).to.equal(0);\n  });\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Estilo BDD con Chai",
+      "content": "Chai ofrece tres estilos de aserción: expect (BDD), assert y should. El estilo expect es el más popular y legible.",
+      "code": "const { expect, assert } = require('chai');\n\n// Estilo Expect (BDD)\ndescribe('Estilo Expect', () => {\n  it('comparaciones', () => {\n    expect(42).to.equal(42);\n    expect('hola').to.be.a('string');\n    expect([1, 2, 3]).to.have.lengthOf(3);\n    expect({ a: 1 }).to.have.property('a');\n    expect(true).to.be.true;\n    expect(null).to.be.null;\n    expect(undefined).to.be.undefined;\n  });\n  \n  it('objetos profundos', () => {\n    expect({ nombre: 'Ana', edad: 25 })\n      .to.deep.equal({ nombre: 'Ana', edad: 25 });\n  });\n  \n  it('strings', () => {\n    expect('Hola mundo').to.include('mundo');\n    expect('test@email.com').to.match(/@/);\n  });\n  \n  it('errores', () => {\n    expect(() => { throw new Error('test'); })\n      .to.throw('test');\n  });\n});\n\n// Estilo Assert\ndescribe('Estilo Assert', () => {\n  it('ejemplo', () => {\n    assert.equal(sumar(1, 2), 3);\n    assert.typeOf('hola', 'string');\n    assert.deepEqual({ a: 1 }, { a: 1 });\n  });\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Hooks de lifecycle",
+      "content": "Mocha ofrece hooks para configurar y limpiar tests: before, after, beforeEach y afterEach. Son esenciales para tests aislados y configuración compartida.",
+      "code": "const { expect } = require('chai');\n\n// Datos de prueba compartidos\nlet baseDatos;\n\nbefore(function() {\n  // Se ejecuta una vez antes de todos los tests\n  console.log('Inicializando suite de tests');\n});\n\nafter(function() {\n  // Se ejecuta una vez después de todos los tests\n  console.log('Limpiando después de todos los tests');\n});\n\ndescribe('Operaciones CRUD', function() {\n  beforeEach(function() {\n    // Se ejecuta antes de cada test\n    baseDatos = {\n      usuarios: [],\n      siguienteId: 1\n    };\n  });\n  \n  afterEach(function() {\n    // Se ejecuta después de cada test\n    baseDatos = null;\n  });\n  \n  it('crea un usuario', function() {\n    const usuario = { nombre: 'Ana', email: 'ana@test.com' };\n    baseDatos.usuarios.push({ ...usuario, id: baseDatos.siguienteId++ });\n    \n    expect(baseDatos.usuarios).to.have.lengthOf(1);\n    expect(baseDatos.usuarios[0].nombre).to.equal('Ana');\n  });\n  \n  it('elimina un usuario', function() {\n    baseDatos.usuarios = [\n      { id: 1, nombre: 'Ana' },\n      { id: 2, nombre: 'Luis' }\n    ];\n    \n    baseDatos.usuarios = baseDatos.usuarios.filter(u => u.id !== 1);\n    \n    expect(baseDatos.usuarios).to.have.lengthOf(1);\n    expect(baseDatos.usuarios[0].nombre).to.equal('Luis');\n  });\n});\n\n// Tests asíncronos\ndescribe('Operaciones asíncronas', function() {\n  it('espera una Promise', function() {\n    return new Promise((resolve) => {\n      setTimeout(() => {\n        expect(true).to.be.true;\n        resolve();\n      }, 100);\n    });\n  });\n  \n  it('async/await', async function() {\n    const resultado = await Promise.resolve(42);\n    expect(resultado).to.equal(42);\n  });\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Stubs, spies y mocks con Sinon",
+      "content": "Sinon.js se integra perfectamente con Mocha para crear mocks, stubs y spies. Proporciona herramientas más completas que los mocks nativos.",
+      "code": "const sinon = require('sinon');\nconst { expect } = require('chai');\n\ndescribe('Con Sinon', function() {\n  let sandbox;\n  \n  beforeEach(function() {\n    sandbox = sinon.createSandbox();\n  });\n  \n  afterEach(function() {\n    sandbox.restore();\n  });\n  \n  it('stub de función', function() {\n    const servicio = {\n      obtenerUsuario: (id) => ({ id, nombre: 'Real' })\n    };\n    \n    sandbox.stub(servicio, 'obtenerUsuario').returns({\n      id: 1, nombre: 'Mock User'\n    });\n    \n    const usuario = servicio.obtenerUsuario(1);\n    expect(usuario.nombre).to.equal('Mock User');\n    expect(servicio.obtenerUsuario.calledOnce).to.be.true;\n  });\n  \n  it('spy en método', function() {\n    const logger = {\n      log: (msg) => console.log(msg)\n    };\n    \n    const spy = sandbox.spy(logger, 'log');\n    logger.log('test');\n    logger.log('test2');\n    \n    expect(spy.calledTwice).to.be.true;\n    expect(spy.firstCall.args[0]).to.equal('test');\n  });\n  \n  it('mock de API', async function() {\n    const mock = sandbox.mock();\n    mock.expects('fetch')\n      .once()\n      .resolves({ ok: true, json: () => Promise.resolve({ id: 1 }) });\n    \n    const resultado = await mock.fetch('/api/1');\n    expect(resultado.ok).to.be.true;\n    mock.verify();\n  });\n});",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Mocha es un framework flexible que se adapta a tu estilo de testing. Combínalo con Chai para aserciones expresivas y Sinon para mocks/stubs. Es ideal para proyectos que necesitan configuración personalizada o testing en múltiples entornos.",
+  "faq": [
+    {
+      "question": "¿Mocha vs Jest?",
+      "answer": "Mocha es más flexible pero requiere más configuración. Jest viene con todo incluido (assertions, mocks, coverage). Jest es más fácil de empezar, Mocha más personalizable. Mocha es popular en proyectos Node.js existentes."
+    },
+    {
+      "question": "¿Qué es BDD en testing?",
+      "answer": "BDD (Behavior Driven Development) es un estilo de testing que describe el comportamiento del sistema en lenguaje natural: 'describe qué hace', 'it debería...'. Chai implementa BDD con su API expect/should."
+    },
+    {
+      "question": "¿Cómo ejecuto tests en paralelo con Mocha?",
+      "answer": "Usa el flag --parallel o configura parallel: true en .mocharc.yml. Mocha ejecutará los archivos de test en workers separados. Asegúrate de que los tests no compartan estado."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "accessibility",
+  "title": "Accesibilidad",
+  "introduction": "La accesibilidad web garantiza que todas las personas, incluyendo aquellas con discapacidades, puedan usar tu sitio. Aprenderás a implementar atributos ARIA, roles, etiquetas para campos de formulario y navegación por teclado para crear experiencias inclusivas.",
+  "sections": [
+    {
+      "title": "Principios de accesibilidad (POUR)",
+      "content": "La accesibilidad web se basa en cuatro principios: Perceptible (el contenido debe poder percibirse), Operable (la interfaz debe poder operarse), Comprensible (la información y operación deben ser comprensibles) y Robusto (el contenido debe ser interpretado por tecnologías asistivas). Estos principios guían todas las decisiones de diseño y desarrollo.",
+      "code": "<!-- Ejemplo de página accesible básica -->\n<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Página Accesible - Mi Empresa</title>\n</head>\n<body>\n  <!-- Skip link: enlace para saltar al contenido principal -->\n  <a href=\"#contenido-principal\" class=\"skip-link\">\n    Saltar al contenido principal\n  </a>\n\n  <header>\n    <nav aria-label=\"Navegación principal\">\n      <ul>\n        <li><a href=\"/\">Inicio</a></li>\n        <li><a href=\"/about\">Acerca de</a></li>\n        <li><a href=\"/contact\">Contacto</a></li>\n      </ul>\n    </nav>\n  </header>\n\n  <main id=\"contenido-principal\" tabindex=\"-1\">\n    <h1>Título principal de la página</h1>\n    <p>Contenido principal aquí...</p>\n  </main>\n</body>\n</html>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Atributos ARIA (roles, states, properties)",
+      "content": "ARIA (Accessible Rich Internet Applications) añade atributos que mejoran la accesibilidad de elementos personalizados. Los roles indican el tipo de widget, los states describen su estado actual (expanded, selected) y las properties proporcionan información adicional. Solo úsalos cuando el HTML nativo no sea suficiente.",
+      "code": "<!-- Roles de widget -->\n<div role=\"alert\" aria-live=\"assertive\">\n  Mensaje importante que se anuncia automáticamente\n</div>\n\n<!-- Tabs accesibles -->\n<div role=\"tablist\" aria-label=\"Categorías de productos\">\n  <button role=\"tab\" aria-selected=\"true\" aria-controls=\"panel-1\" id=\"tab-1\">\n    Electrónica\n  </button>\n  <button role=\"tab\" aria-selected=\"false\" aria-controls=\"panel-2\" id=\"tab-2\" tabindex=\"-1\">\n    Ropa\n  </button>\n  <button role=\"tab\" aria-selected=\"false\" aria-controls=\"panel-3\" id=\"tab-3\" tabindex=\"-1\">\n    Hogar\n  </button>\n</div>\n\n<div role=\"tabpanel\" id=\"panel-1\" aria-labelledby=\"tab-1\">\n  <p>Contenido de electrónica...</p>\n</div>\n\n<!-- Región expandible -->\n<h3>\n  <button aria-expanded=\"false\" aria-controls=\"seccion-contenido\">\n    Ver más detalles\n  </button>\n</h3>\n<div id=\"seccion-contenido\" hidden>\n  <p>Contenido expandible aquí...</p>\n</div>\n\n<!-- Indicador de carga -->\n<div role=\"status\" aria-live=\"polite\">\n  <p>Cargando resultados, por favor espera...</p>\n</div>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Labels, descripciones y asociaciones",
+      "content": "Cada campo de formulario necesita una etiqueta accesible asociada. Los labels se conectan con los inputs usando el atributo for/id. Las descripciones adicionales se vinculan con aria-describedby. Los campos obligatorios se indican con aria-required o el atributo required.",
+      "code": "<form action=\"/registro\" method=\"POST\">\n  <!-- Label asociado correctamente -->\n  <label for=\"nombre-completo\">Nombre completo *</label>\n  <input type=\"text\" id=\"nombre-completo\" name=\"nombre\"\n         required aria-required=\"true\"\n         aria-describedby=\"ayuda-nombre\">\n  <small id=\"ayuda-nombre\">Nombre y apellidos como aparecen en tu documento oficial</small>\n\n  <!-- Label implícito con fieldset/legend -->\n  <fieldset>\n    <legend>Tipo de cuenta *</legend>\n    <label>\n      <input type=\"radio\" name=\"tipo-cuenta\" value=\"personal\" required>\n      Personal\n    </label>\n    <label>\n      <input type=\"radio\" name=\"tipo-cuenta\" value=\"empresa\">\n      Empresa\n    </label>\n  </fieldset>\n\n  <!-- Mensaje de error asociado -->\n  <label for=\"email-acc\">Email *</label>\n  <input type=\"email\" id=\"email-acc\" name=\"email\"\n         required aria-invalid=\"true\" aria-describedby=\"error-email\">\n  <span id=\"error-email\" role=\"alert\" class=\"error\">\n    Por favor, introduce una dirección de email válida\n  </span>\n\n  <!-- Deshabilitado accesible -->\n  <label for=\"codigo-promo\">Código de descuento</label>\n  <input type=\"text\" id=\"codigo-promo\" name=\"promo\"\n         disabled aria-disabled=\"true\"\n         value=\"Solo disponible para miembros premium\">\n</form>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Navegación por teclado",
+      "content": "Todos los elementos interactivos deben ser accesibles con el teclado. El tabindex controla el orden de tabulación: 0 incluye en el flujo natural, -1 es enfocable solo con JavaScript, y valores positivos están deprecated. Los atajos de teclado deben documentarse y no interferir con los del navegador.",
+      "code": "<!-- Skip link con estilos -->\n<style>\n.skip-link {\n  position: absolute;\n  top: -40px;\n  left: 0;\n  padding: 8px;\n  background: #000;\n  color: #fff;\n  z-index: 100;\n}\n.skip-link:focus {\n  top: 0;\n}\n</style>\n\n<a href=\"#main\" class=\"skip-link\">Saltar al contenido principal</a>\n\n<!-- Elementos focusables -->\n<button type=\"button\" aria-label=\"Cerrar modal\">\n  <span aria-hidden=\"true\">&times;</span>\n</button>\n\n<!-- Menú con navegación por teclado -->\n<nav aria-label=\"Menú de usuario\">\n  <ul>\n    <li><a href=\"/perfil\" tabindex=\"0\">Mi perfil</a></li>\n    <li><a href=\"/config\" tabindex=\"0\">Configuración</a></li>\n    <li><a href=\"/logout\" tabindex=\"0\">Cerrar sesión</a></li>\n  </ul>\n</nav>\n\n<!-- Indicador de foco visible -->\n<style>\n:focus-visible {\n  outline: 3px solid #0066cc;\n  outline-offset: 2px;\n}\n\n/* Evitar outline solo para clicks del ratón */\n:focus:not(:focus-visible) {\n  outline: none;\n}\n</style>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Contraste, texto alternativo y estructura",
+      "content": "El contraste adecuado entre texto y fondo es esencial para usuarios con baja visión. El ratio mínimo recomendado es 4.5:1 para texto normal y 3:1 para texto grande. Las imágenes decorativas deben tener alt vacío, y los elementos informativos necesitan descripciones precisas.",
+      "code": "<!-- Imágenes con niveles de alt apropiados -->\n<img src=\"logo-empresa.png\" alt=\"Logo de TechCorp\">\n\n<img src=\"infografia-ventas.png\"\n     alt=\"Gráfico circular mostrando distribución de ventas: 40% América, 35% Europa, 25% Asia\">\n\n<img src=\"decoration.svg\" alt=\"\" role=\"presentation\">\n\n<!-- Tabla accesible con resumen -->\n<table aria-label=\"Tabla de precios\">\n  <caption>Precios de los planes de suscripción</caption>\n  <thead>\n    <tr>\n      <th scope=\"col\">Plan</th>\n      <th scope=\"col\">Precio mensual</th>\n      <th scope=\"col\">Usuarios</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th scope=\"row\">Básico</th>\n      <td>9€</td>\n      <td>1</td>\n    </tr>\n    <tr>\n      <th scope=\"row\">Profesional</th>\n      <td>29€</td>\n      <td>10</td>\n    </tr>\n    <tr>\n      <th scope=\"row\">Empresa</th>\n      <td>99€</td>\n      <td>Ilimitados</td>\n    </tr>\n  </tbody>\n</table>\n\n<!-- Indicador de idioma en contenido mixto -->\n<p>El framework se llama <span lang=\"en\">React</span> y es muy popular.</p>\n<p>La palabra <span lang=\"fr\">savoir-faire</span> se usa en español también.</p>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "La accesibilidad no es opcional, es una necesidad. Comienza con HTML semántico nativo antes de recurrir a ARIA. Siempre asocia labels con inputs, proporciona alt text descriptivo, asegura navegación por teclado y mantén contraste adecuado. Testea con lectores de pantalla y herramientas de auditoría.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo usar atributos ARIA?",
+      "answer": "La regla de oro es: si puedes usar un elemento HTML nativo con el comportamiento y semántica que necesitas, úsalo en lugar de ARIA. ARIA es un complemento, no un sustituto del HTML semántico. Úsalo solo cuando el HTML nativo no sea suficiente."
+    },
+    {
+      "question": "¿Cómo verifico la accesibilidad de mi sitio?",
+      "answer": "Usa herramientas como Lighthouse de Chrome DevTools, axe DevTools, WAVE, o NVDA/VoiceOver para probar con lectores de pantalla. También prueba la navegación completa solo con teclado (Tab, Enter, Espacio, flechas)."
+    },
+    {
+      "question": "¿Qué es un skip link y por qué es importante?",
+      "answer": "Un skip link es un enlace invisible que aparece al principio de la página y permite a usuarios de teclado y lectores de pantalla saltar directamente al contenido principal, evitando tener que navegar por todos los enlaces del menú cada vez."
+    }
+  ]
+}

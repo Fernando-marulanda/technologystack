@@ -1,0 +1,42 @@
+{
+  "id": "commit-rollback",
+  "title": "COMMIT y ROLLBACK",
+  "introduction": "COMMIT y ROLLBACK son los comandos fundamentales para controlar el flujo de las transacciones. COMMIT confirma los cambios realizados, mientras que ROLLBACK los revierte, restaurando los datos a su estado anterior.",
+  "sections": [
+    {
+      "title": "Confirmar transacciones con COMMIT",
+      "content": "COMMIT guarda permanentemente todos los cambios realizados desde el último COMMIT o ROLLBACK en la base de datos.",
+      "code": "START TRANSACTION;\n\nUPDATE productos SET precio = precio * 1.10 WHERE categoria = 'electronica';\nUPDATE productos SET precio = precio * 1.05 WHERE categoria = 'ropa';\n\nCOMMIT;\n\n-- Los cambios ya son permanentes\nSELECT * FROM productos WHERE categoria = 'electronica';",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Revertir cambios con ROLLBACK",
+      "content": "ROLLBACK deshace todos los cambios realizados desde el último COMMIT o ROLLBACK, restaurando la base de datos al estado anterior.",
+      "code": "START TRANSACTION;\n\nDELETE FROM productos WHERE stock = 0;\nDELETE FROM categorias WHERE producto_count = 0;\n\n-- Operación peligrosa detectada\nROLLBACK;\n\n-- Los datos siguen intactos\nSELECT COUNT(*) FROM productos WHERE stock = 0;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Usar SAVEPOINT para puntos de control",
+      "content": "SAVEPOINT crea puntos de control dentro de una transacción, permitiendo revertir solo hasta ese punto específico sin perder todos los cambios.",
+      "code": "START TRANSACTION;\n\nINSERT INTO pedidos (cliente_id, fecha) VALUES (1, NOW());\nSAVEPOINT punto_pedido;\n\nINSERT INTO detalle_pedido (pedido_id, producto_id, cantidad) VALUES (LAST_INSERT_ID(), 1, 5);\nINSERT INTO detalle_pedido (pedido_id, producto_id, cantidad) VALUES (LAST_INSERT_ID(), 2, 3);\n\n-- Error al insertar detalles\nROLLBACK TO SAVEPOINT punto_pedido;\n\n-- El pedido se mantiene, los detalles se revirtieron\nCOMMIT;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "RELEASE SAVEPOINT y gestión de puntos de control",
+      "content": "RELEASE SAVEPOINT elimina un punto de control, haciendo que el ROLLBACK no pueda revertir hasta ese punto.",
+      "code": "START TRANSACTION;\n\nUPDATE inventario SET cantidad = 100 WHERE producto_id = 1;\nSAVEPOINT punto_inventario;\n\nUPDATE inventario SET cantidad = 200 WHERE producto_id = 2;\nRELEASE SAVEPOINT punto_inventario;\n\n-- Ya no se puede hacer ROLLBACK TO SAVEPOINT punto_inventario\nROLLBACK;\n\n-- Se revierte todo, incluyendo el cambio en producto_id = 1",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Dominar COMMIT, ROLLBACK y SAVEPOINT es esencial para manejar transacciones de forma segura, permitiendo un control granular sobre los cambios en la base de datos.",
+  "faq": [
+    {
+      "question": "¿Qué diferencia hay entre ROLLBACK y ROLLBACK TO SAVEPOINT?",
+      "answer": "ROLLBACK revierte toda la transacción desde el inicio. ROLLBACK TO SAVEPOINT solo revierte los cambios realizados después de ese punto específico."
+    },
+    {
+      "question": "¿Se pueden hacer ROLLBACK después de COMMIT?",
+      "answer": "No, una vez ejecutado COMMIT, los cambios son permanentes y no se pueden revertir con ROLLBACK. Se necesita una nueva transacción para deshacer los cambios."
+    }
+  ]
+}

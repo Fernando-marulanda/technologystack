@@ -1,0 +1,46 @@
+{
+  "id": "js-weakset",
+  "title": "WeakSet en JavaScript",
+  "introduction": "WeakSet es una colección de objetos donde las referencias son débiles, permitiendo que el garbage collector elimine los objetos cuando ya no se referencia en otro lugar. Es ideal para rastrear objetos sin crear fugas de memoria.",
+  "sections": [
+    {
+      "title": "Conceptos básicos de WeakSet",
+      "content": "WeakSet es similar a Set pero con restricciones: solo puede contener objetos (no primitivos), no es iterable, y no tiene propiedades size. Las referencias a los elementos son débiles, lo que permite la limpieza automática por garbage collector.",
+      "code": "const weakset = new WeakSet();\n\nconst obj1 = { id: 1, nombre: 'Objeto 1' };\nconst obj2 = { id: 2, nombre: 'Objeto 2' };\nconst obj3 = { id: 3, nombre: 'Objeto 3' };\n\n// Agregar objetos\nweakset.add(obj1);\nweakset.add(obj2);\n\n// Verificar existencia\nconsole.log(weakset.has(obj1)); // true\nconsole.log(weakset.has(obj3)); // false\n\n// Eliminar\nweakset.delete(obj1);\nconsole.log(weakset.has(obj1)); // false\n\n// ¡No puede contener primitivos!\ntry {\n  weakset.add('string');\n} catch (e) {\n  console.log(e.message); // Invalid value used as weak set key\n}\n\ntry {\n  weakset.add(42);\n} catch (e) {\n  console.log(e.message); // Invalid value used as weak set key\n}\n\n// No es iterable\nconsole.log(weakset.size); // undefined\nconsole.log([...weakset]); // TypeError: weakset is not iterable",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Marcado y rastreo de objetos",
+      "content": "WeakSet es perfecto para marcar objetos como procesados, activos o en un estado particular sin modificar los objetos originales. Esto es útil para evitar procesamiento duplicado y rastrear el ciclo de vida de objetos.",
+      "code": "const objetosProcesados = new WeakSet();\nconst objetosActivos = new WeakSet();\n\nfunction procesarObjeto(objeto) {\n  if (objetosProcesados.has(objeto)) {\n    console.log(`Objeto ya procesado: ${objeto.id}`);\n    return null;\n  }\n\n  // Marcar como procesado\n  objetosProcesados.add(objeto);\n  objetosActivos.add(objeto);\n\n  // Procesamiento\n  const resultado = {\n    id: objeto.id,\n    datos: objeto.datos,\n    procesado: true,\n    timestamp: Date.now()\n  };\n\n  return resultado;\n}\n\n// Uso\nconst items = [\n  { id: 1, datos: 'info 1' },\n  { id: 2, datos: 'info 2' },\n  { id: 3, datos: 'info 3' }\n];\n\nitems.forEach(item => {\n  const resultado = procesarObjeto(item);\n  if (resultado) console.log('Procesado:', resultado.id);\n});\n\n// Intentar procesar de nuevo\nprocesarObjeto(items[0]); // 'Objeto ya procesado: 1'\n\n// Verificar objetos activos\nconsole.log(objetosActivos.has(items[0])); // true\nconsole.log(objetosActivos.has(items[1])); // true\n\n// Cuando un objeto se elimina, WeakSet lo libera\nitems[0] = null;\n// items[0] será eliminado del WeakSet por garbage collector\n\n// Rastreador de suscripciones\nclass EventManager {\n  constructor() {\n    this.suscriptores = new WeakSet();\n    this.conteo = new WeakMap();\n  }\n\n  suscribir(objeto, evento) {\n    this.suscriptores.add(objeto);\n    const actual = this.conteo.get(objeto) || 0;\n    this.conteo.set(objeto, actual + 1);\n  }\n\n  desuscribir(objeto) {\n    this.suscriptores.delete(objeto);\n    this.conteo.delete(objeto);\n  }\n\n  estaSuscrito(objeto) {\n    return this.suscriptores.has(objeto);\n  }\n\n  contarSuscripciones(objeto) {\n    return this.conteo.get(objeto) || 0;\n  }\n}\n\nconst manager = new EventManager();\nconst suscriptor1 = { nombre: 'CLI-1' };\nconst suscriptor2 = { nombre: 'CLI-2' };\n\nmanager.suscribir(suscriptor1, 'mensaje');\nmanager.suscribir(suscriptor1, 'conexion');\nconsole.log(manager.contarSuscripciones(suscriptor1)); // 2\n\nmanager.suscribir(suscriptor2, 'mensaje');\nconsole.log(manager.estaSuscrito(suscriptor2)); // true",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Validación y control de acceso",
+      "content": "WeakSet permite implementar sistemas de validación y control de acceso donde solo ciertos objetos 'autorizados' pueden realizar acciones. Las credenciales se mantienen débilmente referenciadas.",
+      "code": "const objetosAutorizados = new WeakSet();\nconst tokensValidos = new WeakMap();\n\nclass SesionSegura {\n  constructor(usuario) {\n    this.usuario = usuario;\n    this.token = crypto.randomUUID();\n    this.fechaCreacion = new Date();\n\n    // Autorizar esta sesión\n    objetosAutorizados.add(this);\n    tokensValidos.set(this, this.token);\n  }\n\n  static verificarSesion(sesion) {\n    return objetosAutorizados.has(sesion);\n  }\n\n  static obtenerToken(sesion) {\n    return tokensValidos.get(sesion);\n  }\n\n  cerrar() {\n    objetosAutorizados.delete(this);\n    tokensValidos.delete(this);\n  }\n}\n\n// Ejemplo de uso\nclass API {\n  constructor() {\n    this.sesiones = new WeakSet();\n  }\n\n  login(usuario) {\n    const sesion = new SesionSegura(usuario);\n    this.sesiones.add(sesion);\n    return sesion;\n  }\n\n  accederRecurso(sesion, recurso) {\n    if (!SesionSegura.verificarSesion(sesion)) {\n      throw new Error('Sesión no autorizada');\n    }\n\n    const token = SesionSegura.obtenerToken(sesion);\n    console.log(`Accediendo a ${recurso} con token: ${token.substring(0, 8)}...`);\n    return { recurso, datos: 'Información sensible' };\n  }\n}\n\nconst api = new API();\nconst sesion = api.login('maria@test.com');\n\nconsole.log(api.accederRecurso(sesion, '/usuarios')); // Funciona\n\nsesion.cerrar();\n\ntry {\n  api.accederRecurso(sesion, '/usuarios'); // Error\n} catch (e) {\n  console.log(e.message); // 'Sesión no autorizada'\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "WeakSet con Proxy para validación",
+      "content": "Combinando WeakSet con Proxy, se pueden crear sistemas de validación robustos que interceptan operaciones en objetos y verifican autorización de forma transparente.",
+      "code": "const objetosValidados = new WeakSet();\nconst reglasValidacion = new WeakMap();\n\nfunction crearObjetoValidado(objeto, reglas) {\n  reglasValidacion.set(objeto, reglas);\n\n  return new Proxy(objeto, {\n    set(target, prop, value) {\n      const regla = reglas[prop];\n\n      if (regla) {\n        if (regla.tipo === 'string' && typeof value !== 'string') {\n          throw new TypeError(`${prop} debe ser un string`);\n        }\n        if (regla.tipo === 'number' && typeof value !== 'number') {\n          throw new TypeError(`${prop} debe ser un número`);\n        }\n        if (regla.min && value < regla.min) {\n          throw new RangeError(`${prop} debe ser >= ${regla.min}`);\n        }\n        if (regla.max && value > regla.max) {\n          throw new RangeError(`${prop} debe ser <= ${regla.max}`);\n        }\n        if (regla.requerido && !value) {\n          throw new Error(`${prop} es requerido`);\n        }\n      }\n\n      return Reflect.set(target, prop, value);\n    },\n\n    get(target, prop) {\n      if (prop === '_reglas') return reglasValidacion.get(target);\n      return Reflect.get(target, prop);\n    }\n  });\n}\n\n// Ejemplo de uso\nconst reglasUsuario = {\n  nombre: { tipo: 'string', requerido: true },\n  edad: { tipo: 'number', min: 0, max: 150 },\n  email: { tipo: 'string', requerido: true }\n};\n\nconst usuario = crearObjetoValidado({}, reglasUsuario);\n\ntry {\n  usuario.nombre = 'María'; // OK\n  usuario.edad = 30; // OK\n  usuario.email = 'maria@test.com'; // OK\n\n  console.log(usuario); // { nombre: 'María', edad: 30, email: 'maria@test.com' }\n\n  usuario.edad = -5; // Error: RangeError\n} catch (e) {\n  console.log(e.message); // 'edad debe ser >= 0'\n}\n\ntry {\n  usuario.edad = 'treinta'; // Error: TypeError\n} catch (e) {\n  console.log(e.message); // 'edad debe ser un número'\n}\n\nconsole.log(usuario._reglas); // Reglas de validación",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "WeakSet es una herramienta valiosa para rastrear objetos sin crear fugas de memoria. Sus casos de uso principales incluyen marcar objetos como procesados, implementar sistemas de autorización y crear validadores robustos. Combinado con WeakMap y Proxy, permite construir sistemas de metaprogramación seguros y eficientes.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar WeakSet en lugar de Set?",
+      "answer": "Usa WeakSet cuando solo necesitas verificar si un objeto está en la colección, cuando los objetos pueden eliminarse y quieres liberar memoria automáticamente, o cuando no necesitas iterar. Usa Set cuando necesitas iterar, obtener el tamaño, o trabajar con primitivos."
+    },
+    {
+      "question": "¿WeakSet puede contener null o undefined?",
+      "answer": "No. WeakSet solo acepta objetos (incluyendo arrays, funciones y objetos de tipo object). null y undefined son primitivos y no son permitidos como elementos en WeakSet."
+    },
+    {
+      "question": "¿Cómo verifico si un WeakSet está vacío?",
+      "answer": "No hay forma directa. WeakSet no tiene propiedad size ni es iterable. La única forma es mantener un seguimiento por separado de los elementos agregados, o usar WeakMap complementario con un contador."
+    }
+  ]
+}

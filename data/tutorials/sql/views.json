@@ -1,0 +1,42 @@
+{
+  "id": "views",
+  "title": "Vistas",
+  "introduction": "Las vistas son objetos de base de datos que almacenan consultas de forma estructurada, permitiendo simplificar consultas complejas y mejorar la seguridad. Actúan como tablas virtuales que no almacenan datos físicos, sino definiciones de consultas.",
+  "sections": [
+    {
+      "title": "Crear una vista",
+      "content": "Las vistas se crean con la instrucción CREATE VIEW, definiendo una consulta SELECT que sirve como base para la vista.",
+      "code": "CREATE VIEW vista_empleados AS\nSELECT e.nombre, e.apellido, d.nombre AS departamento\nFROM empleados e\nINNER JOIN departamentos d ON e.departamento_id = d.id;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Ventajas de las vistas",
+      "content": "Las vistas ofrecen múltiples beneficios: simplifican consultas complejas, mejoran la seguridad al ocultar columnas sensibles, permiten reutilizar lógica y proporcionan una capa de abstracción sobre los datos subyacentes.",
+      "code": "SELECT * FROM vista_empleados WHERE departamento = 'Ventas';",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Modificar una vista",
+      "content": "Para modificar una vista existente se utiliza CREATE OR REPLACE VIEW, lo que permite actualizar la definición sin eliminar y recrear la vista.",
+      "code": "CREATE OR REPLACE VIEW vista_empleados AS\nSELECT e.nombre, e.apellido, e.salario, d.nombre AS departamento\nFROM empleados e\nINNER JOIN departamentos d ON e.departamento_id = d.id\nWHERE e.estado = 'activo';",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Eliminar una vista",
+      "content": "Las vistas se eliminan con DROP VIEW, lo que elimina permanentemente la definición de la vista de la base de datos.",
+      "code": "DROP VIEW IF EXISTS vista_empleados;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Las vistas son herramientas fundamentales para simplificar el acceso a datos, mejorar la seguridad y mantener la integridad de las consultas en bases de datos complejas.",
+  "faq": [
+    {
+      "question": "¿Las vistas almacenan datos?",
+      "answer": "No, las vistas son tablas virtuales que almacenan únicamente la definición de la consulta SQL, no datos físicos."
+    },
+    {
+      "question": "¿Se pueden modificar datos a través de una vista?",
+      "answer": "Sí, en muchas bases de datos se pueden actualizar datos simples a través de vistas, siempre que la vista esté basada en una sola tabla sin funciones de agregación."
+    }
+  ]
+}

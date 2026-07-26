@@ -1,0 +1,42 @@
+{
+  "id": "normalization",
+  "title": "Normalización",
+  "introduction": "La normalización es el proceso de organizar las tablas de una base de datos para reducir la redundancia y mejorar la integridad de los datos. Se aplica mediante formas normales que definen reglas progresivas.",
+  "sections": [
+    {
+      "title": "Primera Forma Normal (1NF)",
+      "content": "1NF requiere que cada columna contenga valores atómicos (indivisibles) y que no haya grupos de columnas repetidos dentro de una tabla.",
+      "code": "-- Sin 1NF (columnas repetidas)\nCREATE TABLE pedidos_mal (\n    id INT PRIMARY KEY,\n    cliente VARCHAR(100),\n    producto1 VARCHAR(100),\n    producto2 VARCHAR(100),\n    producto3 VARCHAR(100)\n);\n\n-- Con 1NF (valores atómicos)\nCREATE TABLE pedidos (\n    id INT PRIMARY KEY,\n    cliente_id INT,\n    FOREIGN KEY (cliente_id) REFERENCES clientes(id)\n);\n\nCREATE TABLE detalle_pedidos (\n    id INT PRIMARY KEY,\n    pedido_id INT,\n    producto_id INT,\n    cantidad INT,\n    FOREIGN KEY (pedido_id) REFERENCES pedidos(id)\n);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Segunda Forma Normal (2NF)",
+      "content": "2NF requiere que la tabla esté en 1NF y que todas las columnas no clave dependan completamente de la clave primaria, eliminando dependencias parciales.",
+      "code": "-- Sin 2NF (dependencia parcial)\nCREATE TABLE detalles_mal (\n    pedido_id INT,\n    producto_id INT,\n    cantidad INT,\n    producto_nombre VARCHAR(100),\n    PRIMARY KEY (pedido_id, producto_id)\n);\n\n-- Con 2NF\nCREATE TABLE productos (\n    id INT PRIMARY KEY,\n    nombre VARCHAR(100),\n    precio DECIMAL(10,2)\n);\n\nCREATE TABLE detalles_pedido (\n    pedido_id INT,\n    producto_id INT,\n    cantidad INT,\n    PRIMARY KEY (pedido_id, producto_id),\n    FOREIGN KEY (producto_id) REFERENCES productos(id)\n);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Tercera Forma Normal (3NF)",
+      "content": "3NF requiere que la tabla esté en 2NF y que no haya dependencias transitivas, donde una columna dependa de otra que no es clave primaria.",
+      "code": "-- Sin 3NF (dependencia transitiva)\nCREATE TABLE empleados_mal (\n    id INT PRIMARY KEY,\n    nombre VARCHAR(100),\n    departamento_id INT,\n    departamento_nombre VARCHAR(100),\n    departamento_ubicacion VARCHAR(100)\n);\n\n-- Con 3NF\nCREATE TABLE departamentos (\n    id INT PRIMARY KEY,\n    nombre VARCHAR(100),\n    ubicacion VARCHAR(100)\n);\n\nCREATE TABLE empleados (\n    id INT PRIMARY KEY,\n    nombre VARCHAR(100),\n    departamento_id INT,\n    FOREIGN KEY (departamento_id) REFERENCES departamentos(id)\n);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Forma Normal de Boyce-Codd (BCNF)",
+      "content": "BCNF es una versión estricta de 3NF que requiere que cada determinante sea una clave candidata, eliminando excepciones que 3NF puede permitir.",
+      "code": "-- Ejemplo de tabla que cumple BCNF\nCREATE TABLE inscripciones (\n    estudiante_id INT,\n    curso_id INT,\n    profesor_id INT,\n    PRIMARY KEY (estudiante_id, curso_id),\n    FOREIGN KEY (estudiante_id) REFERENCES estudiantes(id),\n    FOREIGN KEY (curso_id) REFERENCES cursos(id),\n    FOREIGN KEY (profesor_id) REFERENCES profesores(id)\n);\n\n-- Cada determinante (estudiante_id, curso_id) es clave candidata",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "La normalización reduce la redundancia y mejora la integridad de los datos, aunque en algunos casos se puede desnormalizar deliberadamente para mejorar el rendimiento de lecturas.",
+  "faq": [
+    {
+      "question": "¿Siempre debo normalizar mi base de datos?",
+      "answer": "No siempre. La normalización es ideal para bases de datos transaccionales (OLTP). Para bases de datos analíticas (OLAP), a veces se desnormaliza para mejorar el rendimiento de consultas complejas."
+    },
+    {
+      "question": "¿Cuál es la forma normal más utilizada?",
+      "answer": "La 3NF es la más común en el diseño de bases de datos relationales, ya que elimina la mayoría de redundancias sin complejizar demasiado el diseño."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "bash-error-handling",
+  "title": "Manejo de errores",
+  "introduction": "El manejo adecuado de errores es crucial para scripts robustos. En este tutorial aprenderás a detectar, manejar y reportar errores de forma profesional.",
+  "sections": [
+    {
+      "title": "Códigos de salida",
+      "content": "Cada comando retorna un código de salida que indica éxito (0) o error (no 0).",
+      "code": "#!/bin/bash\n\n# Verificar código de salida del último comando\necho \"Hola\"\necho \"Código de salida: $?\"\n\n# Ejemplo de comando exitoso\ngrep \"root\" /etc/passwd\necho \"grep exitoso: $?\"\n\n# Ejemplo de comando fallido\ngrep \"texto_que_no_existe\" /etc/passwd\necho \"grep fallido: $?\"\n\n# Usar en condicionales\nif ls /etc/passwd > /dev/null 2>&1; then\n    echo \"Archivo encontrado\"\nelse\n    echo \"Archivo no encontrado\"\nfi",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "set -e y set -o pipefail",
+      "content": "Estas opciones hacen que el script termine automáticamente ante errores.",
+      "code": "#!/bin/bash\n\n# Terminar si cualquier comando falla\nset -e\n\n# Terminar si falla un comando en una tubería\nset -o pipefail\n\n# Ejemplo de uso\nmkdir /tmp/test_dir\ncd /tmp/test_dir\n\necho \"Este comando se ejecuta\"\nls /ruta/que/no/existe  # El script termina aquí\necho \"Este comando NO se ejecuta\"\n\n# Ejemplo con pipe\nset -o pipefail\nfalse | echo \"Este pipe falla\" | true\n# El script termina porque false retorna error",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Funciones de manejo de errores",
+      "content": "Crea funciones personalizadas para manejar errores de forma consistente.",
+      "code": "#!/bin/bash\n\n# Función para manejar errores\nhandle_error() {\n    local exit_code=$?\n    local line_number=$1\n    echo \"Error en línea $line_number con código de salida: $exit_code\" >&2\n    exit $exit_code\n}\n\n# Configurar trap para errores\ntrap 'handle_error $LINENO' ERR\n\n# Función con verificación de errores\nfunction ejecutar_con_verificacion() {\n    local cmd=\"$1\"\n    \n    if ! eval \"$cmd\"; then\n        echo \"Error ejecutando: $cmd\" >&2\n        return 1\n    fi\n    return 0\n}\n\n# Ejemplo de uso\nejecutar_con_verificacion \"ls /etc/passwd\" && echo \"Éxito\"\nejecutar_con_verificacion \"ls /ruta/no/existe\" || echo \"Falló\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Validación de entrada",
+      "content": "Valida los argumentos y entradas de tu script antes de procesarlos.",
+      "code": "#!/bin/bash\n\n# Validar argumentos\nif [ $# -eq 0 ]; then\n    echo \"Uso: $0 <archivo>\" >&2\n    exit 1\nfi\n\nARCHIVO=$1\n\n# Validar que el archivo existe\nif [ ! -f \"$ARCHIVO\" ]; then\n    echo \"Error: El archivo $ARCHIVO no existe\" >&2\n    exit 1\nfi\n\n# Validar que el archivo es legible\nif [ ! -r \"$ARCHIVO\" ]; then\n    echo \"Error: No se puede leer $ARCHIVO\" >&2\n    exit 1\nfi\n\n# Validar variables de entorno\nif [ -z \"$HOME\" ]; then\n    echo \"Error: Variable HOME no definida\" >&2\n    exit 1\nfi\n\n# Función de validación reutilizable\nvalidate_required() {\n    local var_name=$1\n    local var_value=$2\n    \n    if [ -z \"$var_value\" ]; then\n        echo \"Error: Variable $var_name es requerida\" >&2\n        return 1\n    fi\n    return 0\n}\n\n# Uso\nvalidate_required \"USUARIO\" \"$USUARIO\" || exit 1\nvalidate_required \"ARCHIVO\" \"$ARCHIVO\" || exit 1",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Reintentos y manejo robusto",
+      "content": "Implementa lógica de reintentos para operaciones que pueden fallar temporalmente.",
+      "code": "#!/bin/bash\n\n# Función con reintentos\nretry() {\n    local max_attempts=$1\n    local delay=$2\n    shift 2\n    local cmd=\"$@\"\n    local attempt=1\n    \n    while [ $attempt -le $max_attempts ]; do\n        if eval \"$cmd\"; then\n            return 0\n        fi\n        \n        echo \"Intento $attempt falló. Reintentando en $delay segundos...\"\n        sleep $delay\n        ((attempt++))\n    done\n    \n    echo \"Todos los intentos fallaron\" >&2\n    return 1\n}\n\n# Uso\nretry 3 5 \"curl -s http://ejemplo.com/api\"\n\n# Manejo de errores con logging\nlog_error() {\n    local mensaje=$1\n    echo \"[$(date +\"%Y-%m-%d %H:%M:%S\")] ERROR: $mensaje\" >&2\n}\n\n# Ejemplo de script robusto\nset -euo pipefail\ntrap 'log_error \"Script falló en línea $LINENO\"' ERR\n\necho \"Iniciando script...\"\n# Tu código aquí\necho \"Script completado exitosamente\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Un buen manejo de errores hace tus scripts más confiables y fáciles de depurar. Con códigos de salida, traps, validación y reintentos, puedes crear scripts profesionales y robustos.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar set -e vs trap?",
+      "answer": "set -e termina el script ante cualquier error. trap permite ejecutar código de limpieza antes de terminar. Usa ambos para scripts robustos: set -e para terminar y trap para limpiar."
+    },
+    {
+      "question": "¿Cómo manejo errores en pipes?",
+      "answer": "Usa set -o pipefail para que el pipe falle si cualquier comando falla. Sin esto, solo se verifica el último comando del pipe."
+    },
+    {
+      "question": "¿Cómo reporto errores sin terminar el script?",
+      "answer": "Usa || para manejar errores condicionalmente: comando_fallido || echo \"Error manejado\". O verifica $? después de cada comando."
+    }
+  ]
+}

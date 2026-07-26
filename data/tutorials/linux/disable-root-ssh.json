@@ -1,0 +1,42 @@
+{
+  "id": "disable-root-ssh",
+  "title": "Cómo deshabilitar acceso root por SSH",
+  "introduction": "El acceso directo de root por SSH es un riesgo de seguridad importante. En este tutorial aprenderás a deshabilitarlo y a configurar autenticación segura por claves.",
+  "sections": [
+    {
+      "title": "Editar sshd_config",
+      "content": "Abre el archivo de configuración del servidor SSH para modificar las opciones de seguridad.",
+      "code": "sudo nano /etc/ssh/sshd_config",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Deshabilitar login de root",
+      "content": "Cambia la directiva PermitRootLogin a no para impedir que root se conecte directamente por SSH.",
+      "code": "PermitRootLogin no",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Deshabilitar autenticación por contraseña",
+      "content": "Para máxima seguridad, deshabilita la autenticación por contraseña y obliga a usar claves SSH.",
+      "code": "PasswordAuthentication no\nChallengeResponseAuthentication no\nUsePAM no",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Reiniciar el servicio SSH",
+      "content": "Después de los cambios, reinicia el servicio SSH para aplicar la nueva configuración. Asegúrate de tener otro acceso antes de cerrar la sesión.",
+      "code": "sudo systemctl restart sshd",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear usuario con privilegios sudo",
+      "content": "Antes de deshabilitar root, asegúrate de tener un usuario con permisos sudo para administrar el servidor.",
+      "code": "sudo adduser nuevo_usuario\nsudo usermod -aG sudo nuevo_usuario",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Deshabilitar el acceso root por SSH es una medida de seguridad fundamental. Siempre crea un usuario alternativo con sudo antes de hacer el cambio.",
+  "faq": [
+    {"question": "¿Qué hago si me bloqueo del servidor?", "answer": "Si tienes acceso físico o por consola de la nube, puedes revertir los cambios desde ahí. Por eso es importante probar en una nueva sesión antes de cerrar la actual."},
+    {"question": "¿Puedo permitir root solo con claves?", "answer": "Sí, puedes usar PermitRootLogin prohibit-password para permitir root solo con autenticación por claves."}
+  ]
+}

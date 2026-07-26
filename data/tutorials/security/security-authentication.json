@@ -1,0 +1,46 @@
+{
+  "id": "security-authentication",
+  "title": "Autenticación de usuarios",
+  "introduction": "La autenticación verifica la identidad de los usuarios antes de permitir el acceso. Aprende a implementar un sistema de autenticación completo con registro, login y manejo de sesiones en JavaScript.",
+  "sections": [
+    {
+      "title": "Registro de usuarios con validación",
+      "content": "El registro seguro comienza con validación de datos en el servidor. Nunca confíes solo en la validación del cliente.",
+      "code": "const express = require('express');\nconst bcrypt = require('bcrypt');\nconst app = express();\n\napp.use(express.json());\n\nconst usuarios = [];\n\napp.post('/api/registro', async (req, res) => {\n  const { username, email, password } = req.body;\n  \n  // Validaciones del servidor\n  if (!username || username.length < 3) {\n    return res.status(400).json({ error: 'Nombre de usuario muy corto' });\n  }\n  if (!email || !email.includes('@')) {\n    return res.status(400).json({ error: 'Email inválido' });\n  }\n  if (!password || password.length < 12) {\n    return res.status(400).json({ error: 'Contraseña muy débil' });\n  }\n  \n  // Verificar usuario existente\n  if (usuarios.find(u => u.email === email)) {\n    return res.status(409).json({ error: 'Email ya registrado' });\n  }\n  \n  // Hash de contraseña\n  const salt = await bcrypt.genSalt(12);\n  const hash = await bcrypt.hash(password, salt);\n  \n  usuarios.push({ username, email, passwordHash: hash });\n  res.status(201).json({ mensaje: 'Usuario registrado exitosamente' });\n});\n\napp.listen(3000, () => console.log('Servidor en puerto 3000'));",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Inicio de sesión con verificación",
+      "content": "El login debe verificar la contraseña de forma segura y generar un token o sesión para el usuario autenticado.",
+      "code": "const express = require('express');\nconst bcrypt = require('bcrypt');\nconst jwt = require('jsonwebtoken');\nconst app = express();\n\napp.use(express.json());\n\nconst SECRET_KEY = process.env.JWT_SECRET || 'clave-secreta-ultra-segura-cambiar-en-produccion';\nconst usuarios = []; // Simular base de datos\n\napp.post('/api/login', async (req, res) => {\n  const { email, password } = req.body;\n  \n  if (!email || !password) {\n    return res.status(400).json({ error: 'Email y contraseña requeridos' });\n  }\n  \n  const usuario = usuarios.find(u => u.email === email);\n  if (!usuario) {\n    return res.status(401).json({ error: 'Credenciales inválidas' });\n  }\n  \n  const passwordValido = await bcrypt.compare(password, usuario.passwordHash);\n  if (!passwordValido) {\n    return res.status(401).json({ error: 'Credenciales inválidas' });\n  }\n  \n  // Generar JWT\n  const token = jwt.sign(\n    { id: usuario.id, email: usuario.email },\n    SECRET_KEY,\n    { expiresIn: '1h' }\n  );\n  \n  res.json({ token, mensaje: 'Login exitoso' });\n});\n\napp.listen(3000);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Middleware de autenticación",
+      "content": "Los middlewares protegen rutas que requieren autenticación. Verifican el token antes de permitir el acceso a recursos.",
+      "code": "const jwt = require('jsonwebtoken');\nconst SECRET_KEY = process.env.JWT_SECRET || 'clave-secreta-ultra-segura';\n\n// Middleware de autenticación\nfunction autenticar(req, res, next) {\n  const authHeader = req.headers.authorization;\n  \n  if (!authHeader || !authHeader.startsWith('Bearer ')) {\n    return res.status(401).json({ error: 'Token no proporcionado' });\n  }\n  \n  const token = authHeader.split(' ')[1];\n  \n  try {\n    const decodificado = jwt.verify(token, SECRET_KEY);\n    req.usuario = decodificado;\n    next();\n  } catch (error) {\n    if (error.name === 'TokenExpiredError') {\n      return res.status(401).json({ error: 'Token expirado' });\n    }\n    return res.status(403).json({ error: 'Token inválido' });\n  }\n}\n\n// Ruta protegida\napp.get('/api/perfil', autenticar, (req, res) => {\n  res.json({ usuario: req.usuario, mensaje: 'Acceso autorizado' });\n});\n\n// Ruta admin protegida\nfunction autorizarRoles(...roles) {\n  return (req, res, next) => {\n    if (!roles.includes(req.usuario.rol)) {\n      return res.status(403).json({ error: 'Acceso denegado' });\n    }\n    next();\n  };\n}\n\napp.get('/api/admin', autenticar, autorizarRoles('admin'), (req, res) => {\n  res.json({ mensaje: 'Panel de administración' });\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Protección contra enumeración de usuarios",
+      "content": "Los mensajes de error genéricos evitan que los atacantes descubran qué usuarios existen en el sistema.",
+      "code": "// MAL: Mensajes específicos que revelan información\napp.post('/api/login-inseguro', async (req, res) => {\n  const { email, password } = req.body;\n  const usuario = usuarios.find(u => u.email === email);\n  \n  if (!usuario) {\n    return res.status(401).json({ error: 'Usuario no encontrado' });\n    // El atacante ahora sabe que este email no existe\n  }\n  \n  const valido = await bcrypt.compare(password, usuario.passwordHash);\n  if (!valido) {\n    return res.status(401).json({ error: 'Contraseña incorrecta' });\n    // El atacante sabe que el usuario existe pero la contraseña no\n  }\n});\n\n// BIEN: Mensaje genérico siempre igual\napp.post('/api/login-seguro', async (req, res) => {\n  const { email, password } = req.body;\n  const MENSAJE_ERROR = 'Credenciales inválidas';\n  \n  const usuario = usuarios.find(u => u.email === email);\n  \n  if (!usuario) {\n    return res.status(401).json({ error: MENSAJE_ERROR });\n  }\n  \n  const valido = await bcrypt.compare(password, usuario.passwordHash);\n  if (!valido) {\n    return res.status(401).json({ error: MENSAJE_ERROR });\n  }\n  \n  // Login exitoso - generar token...\n});",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Una autenticación segura requiere validación del servidor, hashing de contraseñas, tokens JWT y mensajes de error genéricos. Siempre protege las rutas sensibles con middlewares de autenticación.",
+  "faq": [
+    {
+      "question": "¿Debo permitir el inicio de sesión con username o email?",
+      "answer": "Email es preferible porque es único por usuario y más difícil de adivinar. Si usas username, asegúrate de que los mensajes de error no revelen si el usuario existe."
+    },
+    {
+      "question": "¿Cómo prevenir ataques de fuerza bruta en login?",
+      "answer": "Implementa rate limiting (máximo 5 intentos por minuto), bloqueo temporal de cuentas después de 5-10 intentos fallidos, y CAPTCHA después de 3 intentos fallidos."
+    },
+    {
+      "question": "¿Es seguro guardar el token en localStorage?",
+      "answer": "localStorage es vulnerable a XSS. Para aplicaciones web, usa cookies HttpOnly con flag Secure. Para APIs, localStorage puede ser aceptable si mitigas XSS."
+    }
+  ]
+}

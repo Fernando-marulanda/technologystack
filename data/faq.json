@@ -1,0 +1,6 @@
+[
+  {"question":"¿Qué tipo de herramientas incluye el sitio?","answer":"Incluye herramientas para desarrolladores, administradores de sistemas, DevOps y ciberseguridad, desde generadores de UUID hasta validadores de JSON y utilidades de red."},
+  {"question":"¿Las herramientas funcionan completamente en el navegador?","answer":"Sí. Todas las utilidades están pensadas para ejecutarse del lado del cliente sin dependencias externas ni backend."},
+  {"question":"¿Puedo guardar favoritos o usar el historial local?","answer":"Sí. El sitio guarda preferencias, favoritos e historial en LocalStorage para ofrecer una experiencia más fluida."},
+  {"question":"¿El sitio es responsive?","answer":"Sí. El diseño está preparado para pantallas pequeñas, medianas, grandes y 4K."}
+]

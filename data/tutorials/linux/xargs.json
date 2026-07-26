@@ -1,0 +1,42 @@
+{
+  "id": "xargs",
+  "title": "xargs",
+  "introduction": "xargs construye y ejecuta comandos a partir de la entrada estándar. Es el puente entre comandos que producen texto y comandos que necesitan argumentos.",
+  "sections": [
+    {
+      "title": "Uso básico",
+      "content": "xargs toma la entrada estándar y la convierte en argumentos para otro comando. Por defecto maneja espacios y saltos de línea.",
+      "code": "echo 'archivo1.txt' | xargs cat\nfind . -name '*.log' | xargs rm\nls *.txt | xargs wc -l",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Placeholder con -I{}",
+      "content": "Con -I{} puedes controlar dónde se insertan los argumentos en el comando, en lugar de agregarlos al final.",
+      "code": "find . -name '*.bak' | xargs -I{} mv {} /backup/\nls *.txt | xargs -I{} cp {} /tmp/\necho -e 'a.txt\nb.txt' | xargs -I{} echo 'Procesando: {}'",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ejecución en paralelo con -P",
+      "content": "La opción -P ejecuta múltiples instancias del comando en paralelo, acelerando tareas que son independientes entre sí.",
+      "code": "find . -name '*.gz' | xargs -P 4 -I{} gunzip {}\nls *.txt | xargs -P 2 -I{} gzip {}\nseq 10 | xargs -P 5 -I{} sleep 1",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Delimitador nulo con -0",
+      "content": "Cuando los nombres de archivos contienen espacios o caracteres especiales, usa -0 junto con find -print0 para manejarlos correctamente.",
+      "code": "find . -name '*.txt' -print0 | xargs -0 rm\nfind . -type f -print0 | xargs -0 -I{} echo '{}'\nfind . -name '*.log' -print0 | xargs -0 -P 4 gzip",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Limitar argumentos con -n y -L",
+      "content": "-n limita el número de argumentos por ejecución. -L ejecuta el comando cada N líneas.",
+      "code": "echo -e 'a\nb\nc\nd' | xargs -n 2 echo\nseq 100 | xargs -n 10 echo\nseq 5 | xargs -L 1 echo 'Linea:'",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "xargs conecta comandos que producen texto con comandos que necesitan argumentos. Usa -I{} para control, -P para paralelismo y -0 para nombres con espacios.",
+  "faq": [
+    {"question": "¿Cuándo usar xargs en lugar de un bucle for?", "answer": "xargs es más eficiente en memoria y rápido para listas grandes. Los bucles son más flexibles para lógica compleja."},
+    {"question": "¿Qué hace -print0 con -0?", "answer": "find -print0 separa archivos con un byte nulo en lugar de saltos de línea. xargs -0 lee ese delimitador, evitando problemas con nombres que tienen espacios."}
+  ]
+}

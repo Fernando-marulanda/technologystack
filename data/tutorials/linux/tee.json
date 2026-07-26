@@ -1,0 +1,42 @@
+{
+  "id": "tee",
+  "title": "tee",
+  "introduction": "tee lee de la entrada estándar y escribe tanto en la salida estándar como en un archivo simultáneamente. Es como una bifurcación T en tuberías de datos.",
+  "sections": [
+    {
+      "title": "Uso básico: escribir en archivo y pantalla",
+      "content": "tee escribe la entrada en un archivo y también la muestra en pantalla, permitiendo ver los datos mientras se guardan.",
+      "code": "echo 'Hola mundo' | tee salida.txt\ndate | tee fecha.txt\nls | tee archivos.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Agregar con -a",
+      "content": "Por defecto tee sobrescribe el archivo. Con -a agrega al final sin borrar el contenido existente.",
+      "code": "echo 'Primera línea' | tee archivo.txt\n echo 'Segunda línea' | tee -a archivo.txt\n echo 'Tercera línea' | tee -a archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Múltiples archivos",
+      "content": "tee puede escribir en múltiples archivos simultáneamente, útil para logging o crear copias.",
+      "code": "echo 'datos' | tee archivo1.txt archivo2.txt archivo3.txt\nls | tee lista_completa.txt lista_bak.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Uso en pipes para debugging",
+      "content": "Inserta tee en medio de un pipeline para inspeccionar los datos sin interrumpir el flujo.",
+      "code": "cat datos.csv | tee debug.txt | awk -F',' '{print $1}'\ndf -h | tee espacio.txt | grep '/dev'\nfind . -name '*.txt' | tee archivos_encontrados.txt | wc -l",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Redirigir errores y salida",
+      "content": "Combina tee con redirecciones para guardar tanto stdout como stderr en archivos separados.",
+      "code": "comando 2>&1 | tee todo.txt\ncomando 2>&1 | tee salida.txt > /dev/null\ncomando | tee stdout.txt | tee stderr.txt > /dev/null",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "tee es una herramienta simple pero poderosa para duplicar flujos de datos. Úsala para logging, debugging y crear copias de pipelines.",
+  "faq": [
+    {"question": "¿Por qué se llama tee?", "answer": "Por su forma de funcionar como una tubería en T (tee en inglés): la entrada se bifurca hacia dos destinos."},
+    {"question": "¿Cómo guardar solo errores?", "answer": "comando 2>&1 1>/dev/null | tee errores.txt guarda solo stderr. Primero redirige stdout a /dev/null, luego captura stderr."}
+  ]
+}

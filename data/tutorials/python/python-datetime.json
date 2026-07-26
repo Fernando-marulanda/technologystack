@@ -1,0 +1,52 @@
+{
+  "id": "python-datetime",
+  "title": "Fecha y hora",
+  "introduction": "Trabajar con fechas y horas es esencial en muchos programas. Python incluye el módulo datetime para manejar fechas, horas, intervalos y zonas horarias. En este tutorial aprenderás a manipular fechas de forma práctica.",
+  "sections": [
+    {
+      "title": "Crear objetos de fecha y hora",
+      "content": "El módulo datetime ofrece varias clases para representar fechas y horas. La más común es datetime que combina ambas.",
+      "code": "from datetime import datetime, date, time\n\n# Fecha y hora actual\nahora = datetime.now()\nprint(f'Ahora: {ahora}')\nprint(f'Solo fecha: {ahora.date()}')\nprint(f'Solo hora: {ahora.time()}')\n\n# Crear fecha específica\nnavidad = date(2024, 12, 25)\nprint(f'Navidad: {navidad}')\nprint(f'Día de la semana: {navidad.strftime(\"%A\")}')\n\n# Crear hora específica\nhora_inicio = time(9, 30, 0)\nprint(f'Hora de inicio: {hora_inicio}')\n\n# Crear datetime completo\nevento = datetime(2024, 6, 15, 14, 30, 0)\nprint(f'Evento: {evento}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Formatear fechas",
+      "content": "El método strftime() convierte fechas a strings con formato personalizado. Es útil para mostrar fechas al usuario o escribirlas en archivos.",
+      "code": "from datetime import datetime\n\nahora = datetime.now()\n\n# Formatos comunes\nprint(ahora.strftime('%d/%m/%Y'))      # 24/07/2026\nprint(ahora.strftime('%Y-%m-%d'))      # 2026-07-24\nprint(ahora.strftime('%d de %B de %Y')) # 24 de July de 2026\nprint(ahora.strftime('%H:%M:%S'))      # 14:30:00\nprint(ahora.strftime('%A, %d de %B'))  # Thursday, 24 de July\n\n# Códigos de formato más usados\n# %Y - año (4 dígitos)\n# %m - mes (01-12)\n# %d - día (01-31)\n# %H - hora (00-23)\n# %M - minutos (00-59)\n# %S - segundos (00-59)\n# %A - nombre del día completo\n# %B - nombre del mes completo\n\n# Formato ISO 8601\nprint(f'ISO: {ahora.isoformat()}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Parsear fechas",
+      "content": "El método strptime() convierte strings a objetos datetime. Es esencial para leer fechas de archivos o bases de datos.",
+      "code": "from datetime import datetime\n\n# Parsear diferentes formatos\nfecha_str = '15/06/2024'\nfecha = datetime.strptime(fecha_str, '%d/%m/%Y').date()\nprint(f'Fecha parseada: {fecha}')\n\nfecha_iso = '2024-06-15T14:30:00'\ndatetime_obj = datetime.fromisoformat(fecha_iso)\nprint(f'Desde ISO: {datetime_obj}')\n\n# Manejar formatos ambiguos\ntexto = 'Fecha: 25-12-2024 Hora: 08:30'\nparte_fecha = texto.split('Fecha: ')[1].split(' ')[0]\nparte_hora = texto.split('Hora: ')[1]\n\nfecha = datetime.strptime(parte_fecha, '%d-%m-%Y')\nhora = datetime.strptime(parte_hora, '%H:%M').time()\n\ncompleto = datetime.combine(fecha, hora)\nprint(f'Completo: {completo}')\n\n# Intentar parsear con múltiples formatos\ndef parsear_fechaFlexible(texto):\n    formatos = ['%d/%m/%Y', '%Y-%m-%d', '%d-%m-%Y', '%B %d, %Y']\n    for formato in formatos:\n        try:\n            return datetime.strptime(texto, formato).date()\n        except ValueError:\n            continue\n    raise ValueError(f'No se pudo parsear: {texto}')\n\nprint(parsear_fechaFlexible('25/12/2024'))",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Operaciones con fechas",
+      "content": "Puedes restar fechas para obtener diferencias y usar timedelta para sumar o restar tiempo. Esto es útil para calcular plazos y períodos.",
+      "code": "from datetime import datetime, timedelta\n\nhoy = datetime.now()\n\n# Sumar y restar días\nmanana = hoy + timedelta(days=1)\nsemana_pasada = hoy - timedelta(weeks=1)\n\nprint(f'Hoy: {hoy.strftime(\"%Y-%m-%d\")}')\nprint(f'Mañana: {manana.strftime(\"%Y-%m-%d\")}')\nprint(f'Semana pasada: {semana_pasada.strftime(\"%Y-%m-%d\")}')\n\n# Calcular diferencia entre fechas\nfecha_nacimiento = datetime(1990, 5, 15)\ndiferencia = hoy - fecha_nacimiento\nprint(f'Días vividos: {diferencia.days}')\nprint(f'Años aproximados: {diferencia.days // 365}')\n\n# Calcular próximo cumpleaños\nprox_cumple = datetime(hoy.year, 5, 15)\nif prox_cumple < hoy:\n    prox_cumple = datetime(hoy.year + 1, 5, 15)\n    dias_para_cumple = (prox_cumple - hoy).days\n    print(f'Faltan {dias_para_cumple} días para tu cumpleaños')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Zonas horarias con zoneinfo",
+      "content": "Python 3.9+ incluye el módulo zoneinfo para manejar zonas horarias de forma estándar. Es esencial para aplicaciones que trabajan con usuarios de diferentes países.",
+      "code": "from datetime import datetime\nfrom zoneinfo import ZoneInfo\n\n# Hora actual en diferentes zonas\nutc = datetime.now(ZoneInfo('UTC'))\nmadrid = datetime.now(ZoneInfo('Europe/Madrid'))\nnew_york = datetime.now(ZoneInfo('America/New_York'))\n\ntokyo = datetime.now(ZoneInfo('Asia/Tokyo'))\n\nprint(f'UTC: {utc.strftime(\"%H:%M\")}')\nprint(f'Madrid: {madrid.strftime(\"%H:%M\")}')\nprint(f'New York: {new_york.strftime(\"%H:%M\")}')\nprint(f'Tokio: {tokyo.strftime(\"%H:%M\")}')\n\n# Convertir entre zonas\nlondon_time = datetime.now(ZoneInfo('Europe/London'))\nmadrid_time = london_time.astimezone(ZoneInfo('Europe/Madrid'))\nprint(f'London: {london_time.strftime(\"%H:%M\")} -> Madrid: {madrid_time.strftime(\"%H:%M\")}')\n\n# Lista de zonas horarias disponibles\nimport zoneinfo\nzonas = sorted(zoneinfo.available_timezones())\nprint(f'Total zonas disponibles: {len(zonas)}')\nprint(f'Ejemplos: {zonas[:5]}')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "El manejo de fechas y horas es fundamental en Python. Ya sabes crear, formatear, parsear y operar con fechas, además de manejar zonas horarias. Practica con casos reales de tu aplicación.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar datetime vs date?",
+      "answer": "Usa date cuando solo necesitas la fecha (cumpleaños, feriados). Usa datetime cuando necesites fecha y hora (eventos, timestamps). La decisión depende de la precisión que necesites."
+    },
+    {
+      "question": "¿Cómo almaceno fechas en bases de datos?",
+      "answer": "Usa el formato ISO 8601 (YYYY-MM-DD HH:MM:SS) que es universal. Las bases de datos modernas soportan este formato nativamente y permite comparaciones y ordenamiento."
+    },
+    {
+      "question": "¿Cómo evito problemas de zona horaria?",
+      "answer": "Almacena siempre en UTC y convierte a la zona del usuario solo al mostrar. Usa timezone-aware objects en lugar de naive datetimes para evitar ambigüedades con horario de verano."
+    }
+  ]
+}

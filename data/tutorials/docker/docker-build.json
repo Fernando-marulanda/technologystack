@@ -1,0 +1,36 @@
+{
+  "id": "docker-build",
+  "title": "Docker Build",
+  "introduction": "Docker Build es el proceso de construir imágenes a partir de un Dockerfile. Comprender el contexto de construcción, el archivo .dockerignore y la caché de construcción es esencial para crear imágenes eficientes y seguras.",
+  "sections": [
+    {
+      "title": "El contexto de construcción",
+      "content": "El contexto de construcción es el directorio que envías al daemon de Docker. Todos los archivos en ese directorio están disponibles para el Dockerfile durante la construcción. Usa un directorio específico para evitar enviar archivos innecesarios.",
+      "code": "docker build -t mi-app .\ndocker build -t mi-app -f Dockerfile.prod .\ndocker build -t mi-app -t mi-app:v2 .",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "El archivo .dockerignore",
+      "content": "El archivo .dockerignore excluye archivos y directorios del contexto de construcción. Reduce el tamaño de la imagen y evita exponer archivos sensibles como .env o node_modules.",
+      "code": "# .dockerignore\nnode_modules\n.git\n.env\n*.log\nDockerfile\ndocker-compose.yml\nREADME.md\n.DS_Store",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Construcción con caché",
+      "content": "Docker almacena en caché cada capa de la imagen. Las capas que no cambian se reutilizan, acelerando las reconstrucciones. Coloca las instrucciones menos cambiantes al inicio del Dockerfile.",
+      "code": "docker build --no-cache -t mi-app .\ndocker build --cache-from mi-app:latest -t mi-app:latest .",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Argumentos de construcción",
+      "content": "Los argumentos ARG permiten pasar valores durante la construcción sin que persistan en la imagen final. Son útiles para versionar dependencias o configurar opciones de build.",
+      "code": "FROM node:18-alpine\nARG NODE_ENV=production\nENV NODE_ENV=$NODE_ENV\nARG VERSION=1.0.0\nLABEL version=$VERSION\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --only=$NODE_ENV",
+      "codeLanguage": "dockerfile"
+    }
+  ],
+  "conclusion": "Un buen uso del contexto de construcción, .dockerignore y la caché puede reducir significativamente el tiempo de build y el tamaño de las imágenes.",
+  "faq": [
+    {"question": "¿Cómo reduzco el tiempo de construcción?", "answer": "Organiza el Dockerfile poniendo las capas menos cambiantes primero. Usa .dockerignore para excluir archivos innecesarios y aprovecha la caché."},
+    {"question": "¿Qué es docker buildx?", "answer": "Docker Buildx es una extensión que soporta builds multi-plataforma, caché avanzada y múltiples backends de construcción."}
+  ]
+}

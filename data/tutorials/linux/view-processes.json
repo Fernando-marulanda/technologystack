@@ -1,0 +1,36 @@
+{
+  "id": "view-processes",
+  "title": "Cómo ver procesos",
+  "introduction": "En Linux, los procesos son instancias de programas en ejecución. Conocer cómo listar y monitorear procesos es esencial para administrar el sistema. En este tutorial aprenderás a usar comandos como ps, top y htop.",
+  "sections": [
+    {
+      "title": "Usar ps aux",
+      "content": "El comando ps aux muestra todos los procesos en ejecución con detalles como el usuario, el porcentaje de CPU y memoria, y el comando que los originó.",
+      "code": "ps aux",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usar ps -ef",
+      "content": "La opción -ef muestra todos los procesos del sistema en formato completo, incluyendo el PID del padre (PPID). Es útil para identificar relaciones entre procesos.",
+      "code": "ps -ef",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Filtrar procesos con grep",
+      "content": "Puedes combinar ps con grep para buscar un proceso específico por nombre.",
+      "code": "ps aux | grep nginx",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usar pidof",
+      "content": "El comando pidof retorna directamente el PID de un proceso por su nombre. Es rápido y útil en scripts.",
+      "code": "pidof nginx",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Ver procesos es una habilidad fundamental en Linux. Practica con estos comandos para familiarizarte con la salida y los filtros disponibles.",
+  "faq": [
+    {"question": "¿Cuál es la diferencia entre ps y top?", "answer": "ps muestra un snapshot estático de los procesos, mientras que top actualiza la información en tiempo real."},
+    {"question": "¿Cómo buscar procesos de un usuario específico?", "answer": "Usa: ps -u nombre_usuario"}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "python-packages",
+  "title": "Paquetes en Python",
+  "introduction": "Los paquetes te permiten distribuir tu código como una librería reutilizable. En este tutorial aprenderás a crear paquetes profesionales con estructura estándar, configuración y publicación.",
+  "sections": [
+    {
+      "title": "Estructura de un paquete",
+      "content": "Un paquete profesional tiene una estructura estándar que facilita la instalación, distribución y mantenimiento del código.",
+      "code": "# Estructura típica de un paquete:\n# mi_paquete/\n#     src/\n#         mi_paquete/\n#             __init__.py\n#             core.py\n#             utils.py\n#     tests/\n#         __init__.py\n#         test_core.py\n#     pyproject.toml\n#     README.md\n#     LICENSE\n\n# src/mi_paquete/__init__.py\n__version__ = '1.0.0'\n\ndef saludar():\n    return '¡Hola desde mi_paquete!'",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "pyproject.toml",
+      "content": "El archivo pyproject.toml es la configuración moderna para paquetes Python. Reemplaza a setup.py y setup.cfg, proporcionando un formato unificado y legible.",
+      "code": "# pyproject.toml\n# [build-system]\n# requires = [\"setuptools>=68.0\", \"wheel\"]\n# build-backend = \"setuptools.build_meta\"\n\n# [project]\n# name = \"mi-paquete\"\n# version = \"1.0.0\"\n# description = \"Un paquete de ejemplo\"\n# readme = \"README.md\"\n# license = {text = \"MIT\"}\n# requires-python = \">=3.8\"\n# authors = [\n#     {name = \"Tu Nombre\", email = \"tu@email.com\"}\n# ]\n# dependencies = [\n#     \"requests>=2.28.0\",\n#     \"pydantic>=2.0.0\",\n# ]\n\n# [project.optional-dependencies]\n# dev = [\"pytest>=7.0\", \"black\"]\n\nprint('Configuración de paquete leída correctamente')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Namespace packages",
+      "content": "Los paquetes de namespace permiten dividir un paquete en múltiples distribuciones. Esto es útil para organizaciones grandes que quieren mantener subpaquetes independientes.",
+      "content": "Los paquetes de namespace permiten dividir un paquete en múltiples distribuciones. Esto es útil para organizaciones que mantienen subpaquetes independientes.",
+      "code": "# Estructura con namespace:\n# empresa-utilidades/\n#     src/\n#         empresa/\n#             __init__.py  # vacío o con __path__\n#             base_datos/\n#                 __init__.py\n#                 consultas.py\n#             auth/\n#                 __init__.py\n#                 tokens.py\n\n# empresa/__init__.py\n# __path__ = __import__('pkgutil').extend_path(__path__, __name__)\n\n# Uso:\n# from empresa.base_datos import consultas\n# from empresa.auth import tokens\n\nprint('Namespace packages permiten organizar código grande')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Gestión de versiones semántica",
+      "content": "El versionado semántico (semver) usa el formato MAJOR.MINOR.PATCH para comunicar cambios. MAJOR para cambios incompatibles, MINOR para funcionalidad nueva, PATCH para correcciones.",
+      "code": "from packaging import version\n\n# Comparar versiones\nv1 = version.parse('1.0.0')\nv2 = version.parse('2.1.3')\n\nprint(f'{v2} > {v1}: {v2 > v1}')  # True\n\n# En tu __init__.py, define la versión\n__version__ = '1.2.3'\n__version_info__ = tuple(__version__.split('.'))\n\n# Validar formato de versión\nimport re\npattern = r'^\\d+\\.\\d+\\.\\d+(-\\w+)?$'\nprint(bool(re.match(pattern, '1.0.0')))    # True\nprint(bool(re.match(pattern, '1.0.0-beta'))) # True\nprint(bool(re.match(pattern, 'invalid')))     # False",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Distribuir tu paquete",
+      "content": "Una vez creado tu paquete, puedes distribuirlo a través de PyPI o instalarlo localmente. El proceso incluye compilar, empaquetar y subir.",
+      "code": "# Compilar el paquete\n# python -m build\n\n# Instalar localmente en modo desarrollo\n# pip install -e .\n\n# Verificar que se instaló correctamente\n# python -c \"import mi_paquete; print(mi_paquete.__version__)\"\n\n# Subir a TestPyPI (para probar)\n# twine upload --repository testpypi dist/*\n\n# Subir a PyPI (producción)\n# twine upload dist/*\n\n# Instalar desde PyPI\n# pip install mi-paquete\n\nprint('Pasos para distribuir un paquete:')\nprint('1. python -m build')\nprint('2. twine check dist/*')\nprint('3. twine upload dist/*')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Ya sabes crear paquetes Python profesionales con estructura adecuada, configuración moderna y proceso de distribución. Esto te permite compartir tu código con otros desarrolladores.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre paquete y módulo?",
+      "answer": "Un módulo es un archivo .py. Un paquete es un directorio que contiene módulos y un __init__.py. Los paquetes pueden contener subpaquetes, creando jerarquías de código organizado."
+    },
+    {
+      "question": "¿Debo publicar mi paquete en PyPI?",
+      "answer": "No necesariamente. Puedes instalar paquetes directamente desde Git con 'pip install git+https://...'. Publica en PyPI solo si quieres que sea accesible públicamente."
+    },
+    {
+      "question": "¿Cómo actualizo la versión de mi paquete?",
+      "answer": "Actualiza el valor de __version__ en __init__.py y en pyproject.toml. Usa el versionado semántico para comunicar los cambios claramente a tus usuarios."
+    }
+  ]
+}

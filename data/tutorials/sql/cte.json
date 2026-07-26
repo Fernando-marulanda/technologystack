@@ -1,0 +1,42 @@
+{
+  "id": "cte",
+  "title": "CTE (Common Table Expressions)",
+  "introduction": "Las CTE (expresiones de tabla comunes) se definen con la cláusula WITH y permiten crear bloques de consulta temporales que mejoran la legibilidad y facilitan consultas recursivas y complejas.",
+  "sections": [
+    {
+      "title": "CTE básica",
+      "content": "Una CTE se define antes de la consulta principal con WITH, creando una tabla temporal con nombre que se puede referenciar múltiples veces.",
+      "code": "WITH departamentos_con_empleados AS (\n    SELECT \n        d.id,\n        d.nombre AS departamento,\n        COUNT(e.id) AS total_empleados,\n        AVG(e.salario) AS salario_promedio\n    FROM departamentos d\n    LEFT JOIN empleados e ON d.id = e.departamento_id\n    GROUP BY d.id, d.nombre\n)\nSELECT *\nFROM departamentos_con_empleados\nWHERE total_empleados > 5\nORDER BY salario_promedio DESC;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Múltiples CTEs",
+      "content": "Se pueden definir varias CTEs encadenando cláusulas WITH, permitiendo construir consultas modulares donde cada CTE alimenta a la siguiente.",
+      "code": "WITH \ntop_ventas AS (\n    SELECT cliente_id, SUM(monto) AS total_compras\n    FROM pedidos\n    WHERE YEAR(fecha) = 2025\n    GROUP BY cliente_id\n),\nclientes_frecuentes AS (\n    SELECT cliente_id\n    FROM top_ventas\n    WHERE total_compras > 10000\n)\nSELECT c.nombre, c.email, tv.total_compras\nFROM clientes c\nINNER JOIN clientes_frecuentes cf ON c.id = cf.cliente_id\nINNER JOIN top_ventas tv ON c.id = tv.cliente_id\nORDER BY tv.total_compras DESC;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "CTE recursiva",
+      "content": "Las CTE recursivas se auto-referencian para traversar estructuras jerárquicas como organigramas, categorías o relaciones padre-hijo.",
+      "code": "WITH RECURSIVE jerarquia_empleados AS (\n    SELECT id, nombre, apellido, jefe_id, 1 AS nivel\n    FROM empleados\n    WHERE jefe_id IS NULL\n    \n    UNION ALL\n    \n    SELECT e.id, e.nombre, e.apellido, e.jefe_id, je.nivel + 1\n    FROM empleados e\n    INNER JOIN jerarquia_empleados je ON e.jefe_id = je.id\n)\nSELECT \n    CONCAT(REPEAT('  ', nivel - 1), nombre, ' ', apellido) AS empleado,\n    nivel\nFROM jerarquia_empleados\nORDER BY nivel, apellido;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "CTE para eliminación masiva",
+      "content": "Las CTEs se pueden usar en sentencias DELETE para identificar y eliminar registros de forma clara y mantenible.",
+      "code": "WITH clientes_inactivos AS (\n    SELECT c.id\n    FROM clientes c\n    LEFT JOIN pedidos p ON c.id = p.cliente_id\n    WHERE p.id IS NULL OR p.fecha < DATE_SUB(CURDATE(), INTERVAL 2 YEAR)\n)\nDELETE FROM clientes\nWHERE id IN (SELECT id FROM clientes_inactivos);",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Las CTEs son una herramienta poderosa para escribir consultas SQL más legibles, modulares y mantenibles, especialmente para consultas jerárquicas y complejas.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre CTE y subconsulta?",
+      "answer": "Las CTEs son más legibles, se pueden reutilizar múltiples veces en la misma consulta y soportan recursión, mientras que las subconsultas son más difíciles de leer y no se pueden reutilizar."
+    },
+    {
+      "question": "¿Las CTEs mejoran el rendimiento?",
+      "answer": "Las CTEs no mejoran directamente el rendimiento, ya que el optimizador puede convertirlas en subconsultas. Su principal ventaja es la legibilidad y mantenibilidad del código."
+    }
+  ]
+}

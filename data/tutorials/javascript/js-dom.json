@@ -1,0 +1,46 @@
+{
+  "id": "js-dom",
+  "title": "Manipulación del DOM",
+  "introduction": "El DOM (Document Object Model) es una representación del documento HTML que JavaScript puede modificar. Manipular el DOM te permite cambiar el contenido, estilo y estructura de una página web de forma dinámica.",
+  "sections": [
+    {
+      "title": "Seleccionar elementos",
+      "content": "Antes de manipular un elemento, debes seleccionarlo. JavaScript ofrece varias formas de encontrar elementos en el DOM: getElementById, querySelector y querySelectorAll.",
+      "code": "// Por ID (retorna un elemento)\nconst titulo = document.getElementById('titulo');\n\n// querySelector (retorna el primer elemento que coincida)\nconst primerParrafo = document.querySelector('.contenido p');\nconst boton = document.querySelector('#mi-boton');\nconst elementoClase = document.querySelector('[data-id=\"5\"]');\n\n// querySelectorAll (retorna NodeList de todos los elementos)\nconst todosParrafos = document.querySelectorAll('p');\ntodosParrafos.forEach(p => {\n  console.log(p.textContent);\n});\n\n// Por clase\nconst items = document.getElementsByClassName('item');\n\n// Por etiqueta\nconst divs = document.getElementsByTagName('div');",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Modificar contenido",
+      "content": "Puedes cambiar el contenido de un elemento usando textContent, innerHTML o métodos modernos como append y prepend.",
+      "code": "const elemento = document.querySelector('#mensaje');\n\n// textContent - texto plano (seguro)\nelemento.textContent = 'Nuevo texto seguro';\n\n// innerHTML - HTML completo (peligroso con datos del usuario)\nelemento.innerHTML = '<strong>Texto en negrita</strong>';\n\n// insertAdjacentHTML - insertar HTML en posiciones específicas\nelemento.insertAdjacentHTML('beforeend', '<p>Nuevo párrafo</p>');\n\n// Manipulación moderna con ChildNode API\nconst nuevoElemento = document.createElement('div');\nnuevoElemento.textContent = 'Elemento nuevo';\n\n// append - agrega al final\nelemento.append(nuevoElemento, ' y otro texto');\n\n// prepend - agrega al inicio\nelemento.prepend('Inicio: ');\n\n// remove - eliminar elemento\nnuevoElemento.remove();",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Modificar estilos y clases",
+      "content": "Puedes cambiar estilos directamente con style o manipular clases CSS, que es la práctica recomendada para mantener la separación entre presentación y comportamiento.",
+      "code": "const caja = document.querySelector('#caja');\n\n// Estilo directo (inline)\ncaja.style.backgroundColor = 'blue';\ncaja.style.color = 'white';\ncaja.style.padding = '20px';\n\n// Usar setAttribute para estilos complejos\ncaja.setAttribute('style', 'background: blue; color: white; padding: 20px');\n\n// Manipular clases (recomendado)\ncaja.classList.add('activa');\ncaja.classList.remove('inactiva');\ncaja.classList.toggle('visible');\ncaja.classList.contains('activa'); // true\n\n// Dataset (atributos data-*)\ncaja.dataset.id = '42';\ncaja.dataset.usuario = 'admin';\nconsole.log(caja.dataset.id); // '42'",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Crear y agregar elementos",
+      "content": "Puedes crear nuevos elementos desde cero, configurarlos y agregarlos al DOM dinámicamente, lo cual es esencial para interfaces interactivas.",
+      "code": "function crearTarjeta(titulo, descripcion, imagen) {\n  const tarjeta = document.createElement('article');\n  tarjeta.classList.add('tarjeta');\n  \n  const img = document.createElement('img');\n  img.src = imagen;\n  img.alt = titulo;\n  \n  const h3 = document.createElement('h3');\n  h3.textContent = titulo;\n  \n  const p = document.createElement('p');\n  p.textContent = descripcion;\n  \n  const boton = document.createElement('button');\n  boton.textContent = 'Ver más';\n  boton.addEventListener('click', () => {\n    alert(`Clicked en: ${titulo}`);\n  });\n  \n  tarjeta.append(img, h3, p, boton);\n  return tarjeta;\n}\n\n// Uso\nconst contenedor = document.querySelector('#grid-tarjetas');\ntarjeta1 = crearTarjeta(\n  'JavaScript',\n  'Aprende los fundamentos de JS',\n  '/img/js.jpg'\n);\ntarjeta2 = crearTarjeta(\n  'React',\n  'Construye interfaces modernas',\n  '/img/react.jpg'\n);\ncontenedor.append(tarjeta1, tarjeta2);",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Manipular el DOM es una habilidad esencial para crear páginas web interactivas. Usa querySelector para seleccionar elementos, textContent para texto seguro, y clases CSS para estilos. Siempre evita innerHTML con datos del usuario para prevenir ataques XSS.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre textContent e innerHTML?",
+      "answer": "textContent establece solo texto plano (seguro contra XSS). innerHTML interpreta HTML, lo que puede ser útil pero peligroso si el contenido viene de fuentes no confiables. Preferir textContent por defecto."
+    },
+    {
+      "question": "¿Qué es el DOM y por qué existe?",
+      "answer": "El DOM es una API que representa el documento HTML como un árbol de nodos. Existe para permitir que JavaScript interactúe con el contenido HTML, manipulando su estructura, estilos y comportamiento de forma programática."
+    },
+    {
+      "question": "¿Es mejor crear elementos con createElement o innerHTML?",
+      "answer": "createElement es más seguro y eficiente para agregar elementos uno por uno. innerHTML puede ser útil para insertar fragmentos HTML grandes, pero siempre sanitiza el contenido para evitar inyección de código malicioso."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "js-local-storage",
+  "title": "LocalStorage",
+  "introduction": "LocalStorage permite almacenar datos en el navegador de forma persistente, sin fecha de expiración. Es ideal para preferencias de usuario, caché de datos y estado de la aplicación.",
+  "sections": [
+    {
+      "title": "Operaciones básicas",
+      "content": "LocalStorage ofrece tres métodos simples: setItem para guardar, getItem para leer y removeItem para eliminar. Los datos se almacenan como strings.",
+      "code": "// Guardar datos\nlocalStorage.setItem('nombre', 'Carlos');\nlocalStorage.setItem('edad', '30');\nlocalStorage.setItem('activo', 'true');\n\n// Leer datos\nconst nombre = localStorage.getItem('nombre');\nconsole.log(nombre); // 'Carlos'\n\n// Verificar si existe\nconsole.log(localStorage.getItem('inexistente')); // null\n\n// Eliminar un item\nlocalStorage.removeItem('edad');\n\n// Eliminar todo\nlocalStorage.clear();\n\n// Obtener cantidad de items\nconsole.log(localStorage.length);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Almacenar objetos y arrays",
+      "content": "LocalStorage solo almacena strings. Para guardar objetos y arrays, necesitas serializarlos con JSON.stringify y deserializarlos con JSON.parse.",
+      "code": "// Guardar objeto\nconst usuario = {\n  nombre: 'Ana',\n  edad: 25,\n  preferencias: {\n    tema: 'oscuro',\n    idioma: 'es'\n  }\n};\n\nlocalStorage.setItem('usuario', JSON.stringify(usuario));\n\n// Leer objeto\nconst datosGuardados = localStorage.getItem('usuario');\nconst usuarioRecuperado = JSON.parse(datosGuardados);\nconsole.log(usuarioRecuperado.nombre); // 'Ana'\nconsole.log(usuarioRecuperado.preferencias.tema); // 'oscuro'\n\n// Guardar array\nconst historial = ['pagina1', 'pagina2', 'pagina3'];\nlocalStorage.setItem('historial', JSON.stringify(historial));\n\n// Función helper segura\nfunction guardarJSON(clave, valor) {\n  try {\n    localStorage.setItem(clave, JSON.stringify(valor));\n    return true;\n  } catch (error) {\n    console.error('Error al guardar:', error);\n    return false;\n  }\n}\n\nfunction obtenerJSON(clave, valorPorDefecto = null) {\n  try {\n    const datos = localStorage.getItem(clave);\n    return datos ? JSON.parse(datos) : valorPorDefecto;\n  } catch (error) {\n    return valorPorDefecto;\n  }\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Preferencias de usuario",
+      "content": "Un caso de uso común es almacenar preferencias del usuario como tema, tamaño de fuente o configuración de la interfaz.",
+      "code": "function inicializarPreferencias() {\n  const defaultConfig = {\n    tema: 'claro',\n    idioma: 'es',\n    fontSize: 16,\n    notificaciones: true,\n    sidebar: 'izquierda'\n  };\n  \n  // Cargar configuración guardada o usar defaults\n  const config = obtenerJSON('preferencias', defaultConfig);\n  \n  // Aplicar configuración\n  document.body.classList.add(`tema-${config.tema}`);\n  document.documentElement.style.fontSize = `${config.fontSize}px`;\n  \n  return config;\n}\n\nfunction actualizarPreferencia(clave, valor) {\n  const config = obtenerJSON('preferencias', {});\n  config[clave] = valor;\n  guardarJSON('preferencias', config);\n  \n  // Aplicar cambio en tiempo real\n  switch (clave) {\n    case 'tema':\n      document.body.className = `tema-${valor}`;\n      break;\n    case 'fontSize':\n      document.documentElement.style.fontSize = `${valor}px`;\n      break;\n  }\n}\n\n// Uso\nactualizarPreferencia('tema', 'oscuro');\nactualizarPreferencia('fontSize', 18);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Eventos de storage",
+      "content": "LocalStorage dispara eventos cuando cambia en otra pestaña o ventana. Esto permite sincronizar datos entre pestañas sin polling.",
+      "code": "// Escuchar cambios en otras pestañas\nwindow.addEventListener('storage', (event) => {\n  console.log('Clave cambiada:', event.key);\n  console.log('Valor anterior:', event.oldValue);\n  console.log('Valor nuevo:', event.newValue);\n  console.log('URL de la pestaña:', event.url);\n  \n  // Reactuar al cambio\n  if (event.key === 'usuario') {\n    const nuevoUsuario = JSON.parse(event.newValue);\n    actualizarUI(nuevoUsuario);\n  }\n  \n  if (event.key === 'tema') {\n    aplicarTema(event.newValue);\n  }\n});\n\n// Ejemplo: sincronizar autenticación entre pestañas\nfunction configurarSincronizacion() {\n  window.addEventListener('storage', (event) => {\n    if (event.key === 'token') {\n      if (event.newValue === null) {\n        // Sesión cerrada en otra pestaña\n        window.location.href = '/login';\n      } else {\n        // Sesión iniciada en otra pestaña\n        location.reload();\n      }\n    }\n  });\n}\n\n// Límite de storage (~5MB)\nfunction verificarEspacio() {\n  let total = 0;\n  for (let i = 0; i < localStorage.length; i++) {\n    const clave = localStorage.key(i);\n    total += localStorage.getItem(clave).length * 2; // bytes\n  }\n  console.log(`Espacio usado: ${(total / 1024 / 1024).toFixed(2)} MB`);\n}",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "LocalStorage es una herramienta simple pero efectiva para persistir datos en el navegador. Usa JSON.stringify/parse para objetos, crea helpers para manejo seguro, y aprovecha los eventos de storage para sincronización entre pestañas.",
+  "faq": [
+    {
+      "question": "¿LocalStorage es seguro para datos sensibles?",
+      "answer": "No. LocalStorage es accesible por cualquier script en la página, lo que lo vulnerable a ataques XSS. Nunca guardes contraseñas, tokens de autenticación o datos financieros. Usa cookies con flag httpOnly o sessionStorage para datos más sensibles."
+    },
+    {
+      "question": "¿Cuál es el límite de LocalStorage?",
+      "answer": "El límite es de aproximadamente 5MB por dominio. Este límite es compartido entre todas las pestañas del mismo dominio. Si superas el límite, recibirás un error QuotaExceededError."
+    },
+    {
+      "question": "¿Cómo limpiar LocalStorage?",
+      "answer": "localStorage.clear() elimina todos los items. Para eliminar uno específico, usa localStorage.removeItem('clave'). No hay forma de eliminar items expirados automáticamente."
+    }
+  ]
+}

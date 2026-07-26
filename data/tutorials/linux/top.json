@@ -1,0 +1,42 @@
+{
+  "id": "top",
+  "title": "Cómo usar top",
+  "introduction": "El comando top es una herramienta de monitoreo en tiempo real incluida en prácticamente todas las distribuciones de Linux. Te permite ver el uso de CPU, memoria y los procesos más activos.",
+  "sections": [
+    {
+      "title": "Iniciar top",
+      "content": "Simplemente ejecuta top en la terminal para ver la tabla de procesos actualizada cada pocos segundos.",
+      "code": "top",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ordenar procesos",
+      "content": "Dentro de top puedes ordenar por CPU (tecla P), memoria (tecla M), o tiempo de ejecución (tecla T). Esto te permite identificar rápidamente los procesos que más recursos consumen.",
+      "code": "# Dentro de top, presiona P para ordenar por CPU",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Filtrar procesos",
+      "content": "Presiona la tecla 'f' para seleccionar campos adicionales o 'o' para aplicar filtros. También puedes buscar un proceso con la tecla 'z' activado.",
+      "code": "# Dentro de top, presiona 'o' para agregar filtros de visualización",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Modo batch",
+      "content": "Si necesitas capturar la salida de top para análisis posterior, puedes usar el modo batch con la opción -b. Esto es útil para redirigir la salida a un archivo.",
+      "code": "top -b -n 5 > top_output.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Monitorear un usuario específico",
+      "content": "Puedes filtrar top para mostrar solo los procesos de un usuario determinado.",
+      "code": "top -u www-data",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Top es una herramienta indispensable para el monitoreo en tiempo real. Conoce sus atajos de teclado para sacarle el máximo provecho.",
+  "faq": [
+    {"question": "¿Cómo salir de top?", "answer": "Presiona la tecla q para salir de top."},
+    {"question": "¿Cuál es la diferencia entre %CPU y %MEM?", "answer": "%CPU indica el porcentaje de poder de procesamiento usado, mientras que %MEM muestra el porcentaje de memoria RAM consumida."}
+  ]
+}

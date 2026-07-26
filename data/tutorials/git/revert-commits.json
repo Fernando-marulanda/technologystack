@@ -1,0 +1,42 @@
+{
+  "id": "revert-commits",
+  "title": "Revertir commits",
+  "introduction": "Revertir un commit deshace los cambios introducidos por ese commit creando un nuevo commit con la inversión. A diferencia de reset, no modifica el historial existente, lo cual es seguro para repositorios compartidos.",
+  "sections": [
+    {
+      "title": "Revertir el último commit",
+      "content": "El comando git revert crea un nuevo commit que invierte los cambios del commit especificado. Es la forma segura de deshacer un commit ya compartido con otros.",
+      "code": "git revert HEAD",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Revertir un commit específico por hash",
+      "content": "Puedes revertir cualquier commit del historial proporcionando su hash. Esto genera un nuevo commit que deshace los cambios de ese commit específico.",
+      "code": "git revert a1b2c3d",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Revertir sin crear commit automáticamente",
+      "content": "Con la flag --no-commit, git revert aplica la inversión al staging area sin crear un commit inmediatamente. Útil si quieres combinar varios reverts en un solo commit.",
+      "code": "git revert --no-commit HEAD~3..HEAD",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Revertir un merge commit",
+      "content": "Para revertir un merge commit debes especificar el -m 1 para indicar qué línea principal del merge conservar. Esto es importante porque un merge tiene dos padres.",
+      "code": "git revert -m 1 <hash-del-merge>",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Git revert es la forma segura de deshacer cambios en repositorios compartidos porque mantiene el historial intacto. A diferencia de reset, no reescribe el historial.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar revert en lugar de reset?",
+      "answer": "Usa revert cuando el commit ya fue push a un repositorio compartido. reset solo es seguro para commits que no han sido compartidos."
+    },
+    {
+      "question": "¿Puedo revertir un revert?",
+      "answer": "Sí, puedes revertir cualquier commit, incluidos los commits de revert. Esto restaura los cambios originales."
+    }
+  ]
+}

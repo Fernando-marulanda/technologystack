@@ -1,0 +1,47 @@
+{
+  "id": "security-tokens",
+  "title": "Gestión de tokens",
+  "introduction": "La gestión adecuada de tokens es crítica para la seguridad de APIs y aplicaciones. Aprende a almacenar, rotar, revocar y monitorear tokens de forma segura. Este tutorial cubre mejores prácticas para access tokens, refresh tokens y API keys.",
+  "sections": [
+    {
+      "title": "Almacenamiento seguro de tokens",
+      "content": "El almacenamiento inseguro de tokens es una vulnerabilidad común. Cada entorno (servidor, cliente, móvil) tiene requisitos diferentes.",
+      "code": "// Servidor Node.js - Almacenamiento seguro con Redis\nconst Redis = require('ioredis');\nconst redis = new Redis({\n  host: 'localhost',\n  port: 6379,\n  password: process.env.REDIS_PASSWORD,\n  tls: {}\n});\n\n// Almacenar token con expiración\nasync function almacenarToken(userId, token, tipo, expiraEn) {\n  const clave = `token:${tipo}:${userId}`;\n  await redis.setex(clave, expiraEn, token);\n  console.log(`Token ${tipo} almacenado para usuario ${userId}`);\n}\n\n// Obtener token\nasync function obtenerToken(userId, tipo) {\n  return await redis.get(`token:${tipo}:${userId}`);\n}\n\n// Eliminar token (logout)\nasync function eliminarToken(userId, tipo) {\n  await redis.del(`token:${tipo}:${userId}`);\n}\n\n// Ejemplo\nawait almacenarToken('user-123', 'eyJhbGci...', 'access', 900);\nawait almacenarToken('user-123', 'refresh-abc...', 'refresh', 604800);\nconsole.log(await obtenerToken('user-123', 'access'));",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Rotación automática de tokens",
+      "content": "La rotación regular de tokens limita el impacto de un token comprometido. Implementa rotación automática con transiciones suaves.",
+      "code": "const crypto = require('crypto');\n\nclass GestorTokens {\n  constructor() {\n    this.tokens = new Map();\n    this.historial = new Map(); // Tokens anteriores (transición)\n  }\n  \n  generarToken(userId, tipo = 'api-key') {\n    const token = crypto.randomBytes(48).toString('hex');\n    const registro = {\n      token,\n      userId,\n      tipo,\n      creado: new Date(),\n      expira: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000), // 90 días\n      activo: true\n    };\n    \n    this.tokens.set(token, registro);\n    return registro;\n  }\n  \n  rotarToken(tokenAntiguo) {\n    const registro = this.tokens.get(tokenAntiguo);\n    if (!registro) throw new Error('Token no encontrado');\n    \n    // Mantener token antiguo válido por 24h (transición)\n    registro.expira = new Date(Date.now() + 24 * 60 * 60 * 1000);\n    registro.activo = false;\n    this.historial.set(tokenAntiguo, registro);\n    \n    // Generar nuevo token\n    const nuevoToken = this.generarToken(registro.userId, registro.tipo);\n    console.log(`Token rotado. Antiguo válido por 24h más.`);\n    return nuevoToken;\n  }\n  \n  validarToken(token) {\n    // Verificar token actual\n    if (this.tokens.has(token) && this.tokens.get(token).activo) {\n      if (new Date() < this.tokens.get(token).expira) {\n        return { valido: true, tipo: 'actual' };\n      }\n    }\n    // Verificar token en transición\n    if (this.historial.has(token)) {\n      if (new Date() < this.historial.get(token).expira) {\n        return { valido: true, tipo: 'transicion', advertencia: 'Rotar token pronto' };\n      }\n    }\n    return { valido: false };\n  }\n}\n\nconst gestor = new GestorTokens();\nconst miToken = gestor.generarToken('user-123');\nconsole.log('Token válido:', gestor.validarToken(miToken.token));\nconst rotado = gestor.rotarToken(miToken.token);\nconsole.log('Token antiguo:', gestor.validarToken(miToken.token));\nconsole.log('Token nuevo:', gestor.validarToken(rotado.token));",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Rate limiting con tokens",
+      "content": "Controla la tasa de peticiones por token para prevenir abusos. Cada token tiene cuotas específicas de uso.",
+      "content": "Implementa rate limiting por token para proteger contra abusos y denegación de servicio.",
+      "code": "class RateLimiter {\n  constructor() {\n    this.contadores = new Map();\n  }\n  \n  verificar(token, limite = 100, ventanaSeg = 3600) {\n    const ahora = Math.floor(Date.now() / 1000);\n    const ventanaInicio = ahora - ventanaSeg;\n    \n    if (!this.contadores.has(token)) {\n      this.contadores.set(token, []);\n    }\n    \n    const requests = this.contadores.get(token);\n    \n    // Limpiar requests fuera de ventana\n    const requestsValidos = requests.filter(t => t > ventanaInicio);\n    this.contadores.set(token, requestsValidos);\n    \n    if (requestsValidos.length >= limite) {\n      const resetEn = requestsValidos[0] + ventanaSeg - ahora;\n      return {\n        permitido: false,\n        restantes: 0,\n        resetEn,\n        mensaje: `Límite alcanzado. Resetea en ${resetEn}s`\n      };\n    }\n    \n    requestsValidos.push(ahora);\n    return {\n      permitido: true,\n      restantes: limite - requestsValidos.length,\n      resetEn: ventanaSeg\n    };\n  }\n}\n\n// Ejemplo de uso\nconst limiter = new RateLimiter();\n\n// Simular 105 peticiones\nfor (let i = 0; i < 105; i++) {\n  const resultado = limiter.verificar('api-key-abc', 100, 3600);\n  if (!resultado.permitido) {\n    console.log(`Peticion ${i + 1}: ${resultado.mensaje}`);\n    break;\n  }\n  if (resultado.restantes === 10) {\n    console.log(`Peticion ${i + 1}: Quedan ${resultado.restantes} requests`);\n  }\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Auditoría y monitoreo de tokens",
+      "content": "Registra y monitorea el uso de tokens para detectar actividades sospechosas y cumplir con auditorías de seguridad.",
+      "code": "const crypto = require('crypto');\n\nclass AuditoriaTokens {\n  constructor() {\n    this.eventos = [];\n    this.alertas = [];\n  }\n  \n  registrar(evento, datos) {\n    const registro = {\n      timestamp: new Date().toISOString(),\n      evento,\n      tokenId: datos.tokenId ? crypto.createHash('sha256').update(datos.tokenId).digest('hex').substring(0, 16) : null,\n      userId: datos.userId,\n      ip: datos.ip,\n      userAgent: datos.userAgent,\n      detalles: datos.detalles || {}\n    };\n    \n    this.eventos.push(registro);\n    this.verificarAnomalias(registro);\n  }\n  \n  verificarAnomalias(evento) {\n    // Detectar uso desde múltiples IPs\n    const eventosRecientes = this.eventos.filter(e =>\n      e.userId === evento.userId &&\n      Date.now() - new Date(e.timestamp).getTime() < 300000 // 5 minutos\n    );\n    \n    const ipsUnicas = new Set(eventosRecientes.map(e => e.ip));\n    if (ipsUnicas.size > 3) {\n      this.alertas.push({\n        tipo: 'USO_MULTI_IP',\n        userId: evento.userId,\n        ips: Array.from(ipsUnicas),\n        timestamp: new Date().toISOString()\n      });\n      console.log(`ALERTA: Usuario ${evento.userId} usa token desde ${ipsUnicas.size} IPs`);\n    }\n    \n    // Detectar rotaciones frecuentes\n    if (evento.evento === 'TOKEN_ROTATED') {\n      const rotaciones = eventosRecientes.filter(e => e.evento === 'TOKEN_ROTATED');\n      if (rotaciones.length > 3) {\n        this.alertas.push({\n          tipo: 'ROTACION_FRECUENTE',\n          userId: evento.userId,\n          timestamp: new Date().toISOString()\n        });\n      }\n    }\n  }\n  \n  reporte() {\n    return {\n      totalEventos: this.eventos.length,\n      totalAlertas: this.alertas.length,\n      alertas: this.alertas.slice(-10)\n    };\n  }\n}\n\n// Uso\nconst auditoria = new AuditoriaTokens();\nauditoria.registrar('TOKEN_CREATED', { userId: 'u1', ip: '192.168.1.1' });\nauditoria.registrar('TOKEN_USED', { userId: 'u1', ip: '10.0.0.1' });\nauditoria.registrar('TOKEN_USED', { userId: 'u1', ip: '172.16.0.1' });\nconsole.log(JSON.stringify(auditoria.reporte(), null, 2));",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Una buena gestión de tokens incluye almacenamiento seguro, rotación automática, rate limiting y auditoría. Implementa todas estas capas para proteger contra abusos y compromisos.",
+  "faq": [
+    {
+      "question": "¿Cuánto tiempo debe durar un access token?",
+      "answer": "15-30 minutos para APIs web, 5-10 minutos para aplicaciones de alto riesgo. Usa refresh tokens para renovación automática."
+    },
+    {
+      "question": "¿Cómo almaceno tokens en el navegador?",
+      "answer": "Cookies HttpOnly con flags Secure y SameSite para aplicaciones web. localStorage solo si mitigas XSS y la app no maneja datos sensibles."
+    },
+    {
+      "question": "¿Cuándo debo rotar mis API keys?",
+      "answer": "Cada 90 días como mínimo. Inmediatamente si sospechas compromiso. Implementa periodos de transición donde ambas claves funcionan."
+    }
+  ]
+}

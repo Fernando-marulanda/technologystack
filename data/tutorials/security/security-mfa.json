@@ -1,0 +1,46 @@
+{
+  "id": "security-mfa",
+  "title": "Autenticación multifactor",
+  "introduction": "La autenticación multifactor (MFA) requiere dos o más factores para verificar la identidad. Es una de las protecciones más efectivas contra robo de credenciales. Aprende a implementar TOTP y WebAuthn.",
+  "sections": [
+    {
+      "title": "Implementación de TOTP",
+      "content": "TOTP (Time-based One-Time Password) genera códigos temporales basados en el tiempo. Es compatible con Google Authenticator y Authy.",
+      "code": "const express = require('express');\nconst speakeasy = require('speakeasy');\nconst QRCode = require('qrcode');\nconst app = express();\n\napp.use(express.json());\n\n// Generar secreto TOTP para usuario\napp.post('/api/mfa/enable', async (req, res) => {\n  const { userId } = req.body;\n  \n  const secreto = speakeasy.generateSecret({\n    name: `MiApp (${userId})`,\n    issuer: 'MiApp',\n    length: 32\n  });\n  \n  // Generar URL de QR code\n  const qrCodeUrl = await QRCode.toDataURL(secreto.otpauth_url);\n  \n  // Guardar secreto (en producción, cifrar)\n  // await db.saveMfaSecret(userId, secreto.base32);\n  \n  res.json({\n    secreto: secreto.base32,\n    qrCode: qrCodeUrl,\n    manualEntry: secreto.base32\n  });\n});\n\n// Verificar código TOTP\napp.post('/api/mfa/verify', (req, res) => {\n  const { userId, token } = req.body;\n  \n  // Obtener secreto del usuario (de BD)\n  const secretoGuardado = 'JBSWY3DPEHPK3PXP'; // Ejemplo\n  \n  const verificado = speakeasy.totp.verify({\n    secret: secretoGuardado,\n    encoding: 'base32',\n    token: token,\n    window: 1 // Tolerancia de 30 segundos antes/después\n  });\n  \n  if (verificado) {\n    res.json({ verificado: true, mensaje: 'Código TOTP válido' });\n  } else {\n    res.status(401).json({ verificado: false, error: 'Código inválido' });\n  }\n});\n\n// Generar códigos de respaldo\napp.post('/api/mfa/backup-codes', (req, res) => {\n  const { userId } = req.body;\n  \n  const codigos = [];\n  for (let i = 0; i < 10; i++) {\n    codigos.push(speakeasy.generateSecret({ length: 8 }).base32);\n  }\n  \n  // Guardar códicos hasheados\n  res.json({ backupCodes: codigos });\n});\n\napp.listen(3000);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "WebAuthn/Passkeys",
+      "content": "WebAuthn usa autenticación biométrica o llaves de seguridad físicas. Es más seguro que TOTP y no requiere apps externas.",
+      "code": "const express = require('express');\nconst fido2 = require('@simplewebauthn/server');\nconst app = express();\n\napp.use(express.json());\n\nconst RP_NAME = 'MiApp';\nconst RP_ID = 'ejemplo.com';\nconst ORIGIN = `https://${RP_NAME}`;\n\n// Registro de credencial WebAuthn\napp.post('/api/webauthn/register', async (req, res) => {\n  const { userId, username } = req.body;\n  \n  const opcionesRegistro = await fido2.generateRegistrationOptions({\n    rpName: RP_NAME,\n    rpID: RP_ID,\n    userID: Buffer.from(userId),\n    userName: username,\n    attestationType: 'none',\n    authenticatorSelection: {\n      residentKey: 'preferred',\n      userVerification: 'preferred'\n    }\n  });\n  \n  // Guardar challenges temporalmente\n  // await db.saveChallenge(userId, opcionesRegistro.challenge);\n  \n  res.json(opcionesRegistro);\n});\n\n// Verificar registro\napp.post('/api/webauthn/verify-registration', async (req, res) => {\n  const { userId, credencial } = req.body;\n  \n  const verificacion = await fido2.verifyRegistrationResponse({\n    credential: credencial,\n    expectedChallenge: 'challenge-guardado',\n    expectedOrigin: ORIGIN,\n    expectedRPID: RP_ID\n  });\n  \n  if (verificacion.verified) {\n    // Guardar credencial\n    // await db.saveCredential(userId, verificacion.registrationInfo);\n    res.json({ verificado: true });\n  } else {\n    res.status(401).json({ verificado: false });\n  }\n});\n\n// Autenticación con WebAuthn\napp.post('/api/webauthn/authenticate', async (req, res) => {\n  const { userId } = req.body;\n  \n  const opcionesAutenticacion = await fido2.generateAuthenticationOptions({\n    rpID: RP_ID,\n    userVerification: 'preferred'\n  });\n  \n  res.json(opcionesAutenticacion);\n});\n\napp.listen(3001);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "MFA obligatorio y políticas",
+      "content": "Implementa políticas de MFA que hagan obligatoria la autenticación multifactor para usuarios sensibles.",
+      "code": "const express = require('express');\nconst app = express();\n\napp.use(express.json());\n\n// Política de MFA\nclass PoliticaMFA {\n  constructor() {\n    this.usuariosConMFA = new Set();\n    this.usuariosCriticos = new Set(['admin', 'root', 'deploy']);\n    this.TIEMPO_GRACIA = 24 * 60 * 60 * 1000; // 24 horas para configurar MFA\n  }\n  \n  requiereMFA(usuario) {\n    // Si el usuario está en la lista crítica\n    if (this.usuariosCriticos.has(usuario.username)) {\n      return { requiere: true, razon: 'Usuario crítico' };\n    }\n    \n    // Si tiene MFA habilitado, verificar\n    if (this.usuariosConMFA.has(usuario.username)) {\n      return { requiere: true, razon: 'MFA habilitado' };\n    }\n    \n    // Dar tiempo de gracia para configurar\n    const tiempoRegistro = usuario.fechaRegistro || Date.now();\n    if (Date.now() - tiempoRegistro > this.TIEMPO_GRACIA) {\n      return { requiere: true, razon: 'Tiempo de gracia expirado' };\n    }\n    \n    return { requiere: false };\n  }\n  \n  habilitarMFA(username) {\n    this.usuariosConMFA.add(username);\n  }\n}\n\n// Middleware de verificación MFA\nfunction verificarMFA(req, res, next) {\n  const politica = new PoliticaMFA();\n  const usuario = req.usuario;\n  \n  const resultado = politica.requiereMFA(usuario);\n  \n  if (resultado.requiere && !req.session.mfaVerificado) {\n    return res.status(403).json({\n      error: 'MFA requerido',\n      razon: resultado.razon,\n      accion: '/api/mfa/setup'\n    });\n  }\n  \n  next();\n}\n\n// Ruta que requiere MFA\napp.get('/api/admin', verificarMFA, (req, res) => {\n  res.json({ mensaje: 'Acceso administrativo concedido' });\n});\n\n// Configurar MFA\napp.post('/api/mfa/setup', (req, res) => {\n  const { username } = req.body;\n  // Generar secreto y QR code...\n  res.json({ mensaje: 'Configurar MFA con tu app de autenticación' });\n});\n\napp.listen(3002);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Recuperación de cuenta con MFA",
+      "content": "Implementa proceso de recuperación seguro que mantenga la protección de MFA.",
+      "code": "const crypto = require('crypto');\nconst express = require('express');\nconst app = express();\n\napp.use(express.json());\n\n// Códigos de respaldo para recuperación\nconst codigosRespaldo = new Map();\n\n// Generar códigos de respaldo\ncodigosRespaldo.set('user123', [\n  crypto.randomBytes(4).toString('hex').toUpperCase(),\n  crypto.randomBytes(4).toString('hex').toUpperCase(),\n  crypto.randomBytes(4).toString('hex').toUpperCase(),\n]);\n\n// Recuperación con código de respaldo\napp.post('/api/mfa/recover', (req, res) => {\n  const { username, backupCode } = req.body;\n  \n  const codigos = codigosRespaldo.get(username);\n  if (!codigos) {\n    return res.status(401).json({ error: 'Usuario no encontrado' });\n  }\n  \n  const indice = codigos.indexOf(backupCode.toUpperCase());\n  if (indice === -1) {\n    return res.status(401).json({ error: 'Código de respaldo inválido' });\n  }\n  \n  // Eliminar código usado (de un solo uso)\n  codigos.splice(indice, 1);\n  codigosRespaldo.set(username, codigos);\n  \n  // Generar token temporal para configurar nuevo MFA\n  const tokenTemporal = crypto.randomBytes(32).toString('hex');\n  \n  res.json({\n    mensaje: 'Código verificado. Configura nuevo MFA.',\n    tokenTemporal,\n    codigosRestantes: codigos.length\n  });\n});\n\n// Reset completo de MFA (requiere verificación de identidad)\napp.post('/api/mfa/reset', async (req, res) => {\n  const { username, emailVerificado, phoneVerificado } = req.body;\n  \n  // Verificar doble identificación\n  if (!emailVerificado || !phoneVerificado) {\n    return res.status(403).json({\n      error: 'Se requiere verificación por email y teléfono'\n    });\n  }\n  \n  // Resetear MFA\n  res.json({\n    mensaje: 'MFA reseteado. Configura nuevo método de autenticación.'\n  });\n});\n\napp.listen(3003);",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "MFA es esencial para la seguridad moderna. Implementa TOTP como mínimo, considera WebAuthn/Passkeys para mayor seguridad, y siempre ten códigos de respaldo.",
+  "faq": [
+    {
+      "question": "¿TOTP o WebAuthn?",
+      "answer": "TOTP es más fácil de implementar y compatible. WebAuthn es más seguro (resiste phishing) pero requiere soporte del navegador. Usa TOTP como base y WebAuthn para usuarios avanzados."
+    },
+    {
+      "question": "¿Qué hago si un usuario pierde su dispositivo MFA?",
+      "answer": "Usa códigos de respaldo o proceso de recuperación con verificación de identidad (email + teléfono). Nunca deshabilites MFA sin verificación completa."
+    },
+    {
+      "question": "¿MFA es suficiente contra phishing?",
+      "answer": "MFA tradicional (TOTP) es vulnerable a phishing avanzado. WebAuthn/Passkeys son resistentes a phishing. Combina MFA con capacitación de usuarios."
+    }
+  ]
+}

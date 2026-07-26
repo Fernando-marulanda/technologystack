@@ -1,0 +1,42 @@
+{
+  "id": "indexes",
+  "title": "Índices",
+  "introduction": "Los índices mejoran significativamente el rendimiento de las consultas al permitir que MySQL localice datos más rápidamente. Entender cuándo y cómo crearlos es crucial para el rendimiento.",
+  "sections": [
+    {
+      "title": "Crear un índice simple",
+      "content": "Un índice permite a MySQL buscar registros sin tener que escanear toda la tabla. Los índices se crean en columnas que se usan frecuentemente en WHERE, JOIN y ORDER BY.",
+      "code": "CREATE INDEX idx_nombre ON usuarios (nombre);\nCREATE INDEX idx_email ON usuarios (email);\nCREATE INDEX idx_categoria_precio ON productos (categoria, precio);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Índices únicos",
+      "content": "Un índice único garantiza que no haya valores duplicados en la columna indexada. MySQL crea automáticamente un índice único cuando defines PRIMARY KEY o UNIQUE.",
+      "code": "CREATE UNIQUE INDEX idx_email_unico ON usuarios (email);\nCREATE UNIQUE INDEX idx_codigo ON productos (codigo);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Índices compuestos",
+      "content": "Un índice compuesto incluye dos o más columnas. Es útil para consultas que filtran o ordenan por múltiples columnas. El orden de las columnas importa para el rendimiento.",
+      "code": "CREATE INDEX idx_categoria_fecha ON productos (categoria, fecha_creacion);\nCREATE INDEX idx_estado_nombre ON usuarios (estado, nombre);\n\n-- Este índice ayuda a consultas como:\nSELECT * FROM productos WHERE categoria = 'Ropa' AND fecha_creacion > '2024-01-01';",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Eliminar índices y verificar rendimiento",
+      "content": "Puedes eliminar índices que ya no necesitas para liberar espacio y mejorar rendimiento de escritura. Usa EXPLAIN para verificar si tus consultas están usando los índices correctamente.",
+      "code": "DROP INDEX idx_nombre ON usuarios;\nSHOW INDEX FROM usuarios;\n\n-- Verificar cómo se ejecuta una consulta\nEXPLAIN SELECT * FROM usuarios WHERE email = 'juan@email.com';\nEXPLAIN SELECT * FROM productos WHERE categoria = 'Electrónica';",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Los índices son esenciales para el rendimiento, pero demasiados pueden ralentizar las operaciones de escritura. Encuentra el equilibrio adecuado según las necesidades de tu aplicación.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo crear un índice?",
+      "answer": "Crea índices en columnas que aparecen frecuentemente en WHERE, JOIN, ORDER BY y GROUP BY, especialmente en tablas grandes con muchas consultas de lectura."
+    },
+    {
+      "question": "¿Los índices afectan el rendimiento de INSERT/UPDATE?",
+      "answer": "Sí, cada índice adicional ralentiza ligeramente las operaciones de escritura porque MySQL debe actualizar tanto los datos como los índices."
+    }
+  ]
+}

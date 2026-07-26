@@ -1,0 +1,43 @@
+{
+  "id": "zip",
+  "title": "Cómo usar zip",
+  "introduction": "zip es el formato de compresión más compatible entre sistemas operativos. En este tutorial aprenderás a crear archivos zip, descomprimirlos, protegerlos con contraseñas y gestionar archivos comprimidos eficientemente.",
+  "sections": [
+    {
+      "title": "Crear archivos zip",
+      "content": "zip crea archivos comprimidos compatibles con Windows, Mac y Linux. Puedes comprimir archivos individuales, múltiples archivos o directorios completos con la bandera -r.",
+      "code": "# Comprimir un archivo\nzip archivo.zip archivo.txt\n\n# Comprimir múltiples archivos\nzip archivos.zip archivo1.txt archivo2.txt imagen.jpg\n\n# Comprimir directorio completo\nzip -r directorio.zip /home/carlos/proyecto/\n\n# Agregar archivos a un zip existente\nzip -g archivos.zip nuevo_archivo.txt\n\n# Comprimir con máxima compresión\nzip -9 archivo.zip archivo_grande.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Descomprimir archivos zip",
+      "content": "unzip extrae archivos de archivos zip. Puedes especificar un directorio destino, extraer archivos específicos o ver el contenido sin extraer.",
+      "code": "# Descomprimir archivo zip\nunzip archivo.zip\n\n# Descomprimir a directorio específico\nunzip archivo.zip -d /home/carlos/extraido/\n\n# Ver contenido sin extraer\nunzip -l archivo.zip\n\n# Extraer solo archivos específicos\nunzip archivo.zip archivo1.txt archivo2.txt\n\n# Sobrescribir sin preguntar\nunzip -o archivo.zip",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Proteger archivos zip con contraseña",
+      "content": "Puedes crear archivos zip protegidos con contraseña para proteger información sensible. La contraseña se establece al momento de crear el archivo zip.",
+      "code": "# Crear zip con contraseña\nzip -e archivo_secreto.zip documentos/\n\n# Crear zip con contraseña (sin interacción)\nzip -P mi_contraseña123 archivo_secreto.zip documento.txt\n\n# Agregar archivos con contraseña a zip existente\nzip -e -g archivo.zip archivo_sensible.txt\n\n# Crear zip encriptado con AES (requiere 7zip)\n7z a -p mi_contraseña -mhe=on archivo.7z archivos/",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Excluir archivos de la compresión",
+      "content": "Puedes excluir archivos o patrones específicos al crear un archivo zip. Esto es útil para ignorar archivos temporales, logs o archivos que no necesitas incluir.",
+      "code": "# Excluir archivos por extensión\nzip -r proyecto.zip /var/www/ -x '*.log'\n\n# Excluir múltiples patrones\nzip -r backup.zip /home/carlos/ -x '*.tmp' '*.swp' '.git'\n\n# Excluir directorios específicos\nzip -r backup.zip /home/carlos/ -x '*/node_modules/*'\n\n# Incluir solo ciertas extensiones\nzip -r imagenes.zip /fotos/ -x '*!*' '*.jpg' '*.png'",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Gestionar archivos zip",
+      "content": "zip ofrece comandos para agregar, eliminar y actualizar archivos dentro de un zip existente sin necesidad de recrear todo el archivo.",
+      "code": "# Agregar archivo a zip existente\nzip archivo.zip nuevo_archivo.txt\n\n# Eliminar archivo del zip\nzip -d archivo.zip archivo_viejo.txt\n\n# Actualizar archivos en el zip\nzip -u archivo.zip archivos_modificados/\n\n# Verificar integridad del zip\nzip -T archivo.zip\n\n# Ver información detallada\nzipinfo archivo.zip",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "zip es ideal cuando necesitas compatibilidad entre sistemas operativos o compartir archivos con usuarios de Windows. Usa -r para directorios, -e para contraseñas y -x para excluir archivos.",
+  "faq": [
+    {"question": "¿zip o tar.gz es mejor para Linux?", "answer": "Para Linux puro, tar.gz es más eficiente y estándar. Usa zip cuando necesites compatibilidad con Windows o cuando el destinatario no tenga herramientas de descompresión de Linux."},
+    {"question": "¿Puedo abrir archivos zip en Windows?", "answer": "Sí, Windows tiene soporte nativo para archivos zip. También puedes usar 7-Zip que soporta múltiples formatos. Los archivos zip creados en Linux son totalmente compatibles con Windows."},
+    {"question": "¿Es seguro usar zip con contraseña -P?", "answer": "La contraseña con -P se ve en el historial de comandos y no es segura. Usa -e que pide la contraseña de forma interactiva, o mejor aún usa 7z con encriptación AES-256 para mayor seguridad."}
+  ]
+}

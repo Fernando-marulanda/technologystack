@@ -1,0 +1,36 @@
+{
+  "id": "volumes",
+  "title": "Volúmenes",
+  "introduction": "Los volúmenes Docker permiten persistir datos generados por los contenedores y compartir datos entre múltiples contenedores. Son esenciales para bases de datos, almacenamiento de archivos y cualquier dato que deba sobrevivir al reinicio de un contenedor.",
+  "sections": [
+    {
+      "title": "Volúmenes nombrados (Named Volumes)",
+      "content": "Los volúmenes nombrados son la forma recomendada de persistir datos. Docker gestiona su almacenamiento y pueden ser reutilizados entre contenedores.",
+      "code": "docker volume create mi-volumen\ndocker run -d -v mi-volumen:/var/lib/mysql --name db mysql:8",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Volúmenes anónimos",
+      "content": "Los volúmenes anónimos se crean sin nombre específico. Son útiles cuando necesitas persistencia temporal pero no necesitas acceder al volumen por nombre.",
+      "code": "docker run -d -v /var/lib/mysql --name db mysql:8\ndocker volume ls",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Bind Mounts",
+      "content": "Los bind mounts enlazan un directorio de tu máquina host directamente al contenedor. Son ideales para desarrollo ya que los cambios se reflejan inmediatamente.",
+      "code": "docker run -d -v $(pwd)/src:/app/src -p 3000:3000 mi-app\ndocker run -d --mount type=bind,source=$(pwd)/data,target=/data mi-app",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Volúmenes en Docker Compose",
+      "content": "En docker-compose puedes definir volúmenes tanto a nivel de servicio como a nivel raíz. Esto permite una gestión centralizada del almacenamiento.",
+      "code": "services:\n  db:\n    image: postgres:15\n    volumes:\n      - db-data:/var/lib/postgresql/data\n      - ./init.sql:/docker-entrypoint-initdb.d/init.sql\nvolumes:\n  db-data:",
+      "codeLanguage": "yaml"
+    }
+  ],
+  "conclusion": "Los volúmenes son componentes críticos para la persistencia de datos. Usa volúmenes nombrados para datos persistentes y bind mounts durante el desarrollo.",
+  "faq": [
+    {"question": "¿Qué pasa con los datos si elimino un contenedor?", "answer": "Los datos en volúmenes nombrados persisten. Los datos en bind mounts también persisten ya que están en tu sistema de archivos host."},
+    {"question": "¿Cómo hago backup de un volumen?", "answer": "Usa un contenedor temporal con docker run --rm -v mi-volumen:/datos -v $(pwd):/backup alpine tar czf /backup/backup.tar.gz /datos"}
+  ]
+}

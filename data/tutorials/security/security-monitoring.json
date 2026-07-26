@@ -1,0 +1,46 @@
+{
+  "id": "security-monitoring",
+  "title": "Monitoreo de seguridad",
+  "introduction": "El monitoreo de seguridad detecta amenazas en tiempo real y permite respuesta rápida a incidentes. Aprende a configurar herramientas de monitoreo y alertas automatizadas.",
+  "sections": [
+    {
+      "title": "Monitoreo con ossec/wazuh",
+      "content": "WAZUH (antes OSSEC) es un sistema de detección de intrusiones y monitoreo de seguridad open source.",
+      "code": "# Instalar Wazuh agent\ncurl -sO https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.7.0-1_amd64.deb\nsudo dpkg -i ./wazuh-agent_4.7.0-1_amd64.deb\n\n# Configurar agente\nsudo tee /var/ossec/etc/ossec.conf << 'EOF'\n<ossec_config>\n  <client>\n    <server>\n      <address>wazuh-server.ejemplo.com</address>\n      <port>1514</port>\n      <protocol>tcp</protocol>\n    </server>\n  </client>\n\n  <localfile>\n    <log_format>syslog</log_format>\n    <location>/var/log/auth.log</location>\n  </localfile>\n\n  <localfile>\n    <log_format>syslog</log_format>\n    <location>/var/log/syslog</location>\n  </localfile>\n\n  <syscheck>\n    <frequency>7200</frequency>\n    <directories check_all=\"yes\">/etc,/usr/bin,/usr/sbin</directories>\n  </syscheck>\n</ossec_config>\nEOF\n\n# Iniciar agente\nsudo systemctl enable wazuh-agent\nsudo systemctl start wazuh-agent",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configuración de alertas",
+      "content": "Define reglas de alerta para eventos críticos de seguridad que requieren atención inmediata.",
+      "code": "# Configurar alertas por email\nsudo tee /var/ossec/etc/ssmtp/ssmtp.conf << 'EOF'\nroot=alertas@ejemplo.com\nmailhub=smtp.gmail.com:587\nUseSTARTTLS=YES\nAuthUser=alertas@ejemplo.com\nAuthPass=password-app\nFromLineOverride=YES\nEOF\n\n# Regla personalizada de alerta\nsudo tee /var/ossec/etc/rules/local_rules.xml << 'EOF'\n<group name=\"local,syslog,\">\n  <!-- Alerta por intentos de login fallidos -->\n  <rule id=\"100001\" level=\"10\">\n    <if_matched_sid>1811</if_matched_sid>\n    <description>Multiples intentos de login fallidos</description>\n    <email_subject>[SEGURIDAD] Intentos de login fallidos</email_subject>\n  </rule>\n\n  <!-- Alerta por cambio en archivo crítico -->\n  <rule id=\"100002\" level=\"12\">\n    <decoded_as>syscheck</decoded_as>\n    <field name=\"file\">/etc/passwd|/etc/shadow|/etc/ssh/sshd_config</field>\n    <description>Cambio en archivo crítico del sistema</description>\n    <email_subject>[CRITICO] Archivo del sistema modificado</email_subject>\n  </rule>\n\n  <!-- Alerta por ejecución de comando sospechoso -->\n  <rule id=\"100003\" level=\"10\">\n    <if_sid>1813</if_sid>\n    <match>rm -rf</match>\n    <description>Comando destructivo detectado</description>\n  </rule>\n</group>\nEOF\n\n# Verificar reglas\nsudo /var/ossec/bin/ossec-logtest",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Monitoreo de integridad de archivos",
+      "content": "Detecta cambios no autorizados en archivos críticos del sistema y configuraciones.",
+      "code": "# Verificar integridad con AIDE (Advanced Intrusion Detection Environment)\nsudo apt install aide\n\n# Inicializar base de datos\nsudo aideinit\n\n# Mover base de datos\ncp /var/lib/aide/aide.db.new /var/lib/aide/aide.db\n\n# Ejecutar verificación\nsudo aide --check\n\n# Script de verificación periódica\ncat << 'SCRIPT' > /usr/local/bin/check-integrity.sh\n#!/bin/bash\nLOG=/var/log/integrity-check.log\nREPORT=/tmp/aide-report.txt\n\nsudo aide --check > \"$REPORT\" 2>&1\nCAMBIOS=$(grep -c \"changed\" \"$REPORT\" 2>/dev/null || echo 0)\n\nif [ \"$CAMBIOS\" -gt 0 ]; then\n    echo \"$(date): ALERTA - $CAMBIOS archivos modificados\" >> \"$LOG\"\n    cat \"$REPORT\" >> \"$LOG\"\n    # Enviar alerta por email\n    mail -s \"ALERTA: Cambios en integridad del sistema\" admin@ejemplo.com < \"$REPORT\"\nelse\n    echo \"$(date): Integridad verificada - OK\" >> \"$LOG\"\nfi\nSCRIPT\n\nsudo chmod +x /usr/local/bin/check-integrity.sh\n\n# Verificar diariamente\necho \"0 2 * * * /usr/local/bin/check-integrity.sh\" | sudo crontab -\n\necho \"Monitoreo de integridad configurado\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Dashboard de monitoreo con Prometheus/Grafana",
+      "content": "Visualiza métricas de seguridad en tiempo real con dashboards personalizados.",
+      "code": "# Instalar Prometheus\nsudo apt install prometheus\n\n# Configurar scraping de métricas\ncat << 'EOF' > /etc/prometheus/prometheus.yml\nglobal:\n  scrape_interval: 15s\n\nscrape_configs:\n  - job_name: 'node'\n    static_configs:\n      - targets: ['localhost:9100']\n\n  - job_name: 'wazuh'\n    static_configs:\n      - targets: ['localhost:55000']\nEOF\n\n# Instalar Grafana\nsudo apt install grafana\nsudo systemctl enable grafana-server\nsudo systemctl start grafana-server\n\n# Importar dashboard de Wazuh\n# Acceder a http://localhost:3000 (admin/admin)\n# Importar dashboard ID: 10080\n\n# Métricas de seguridad personalizadas\ncat << 'SCRIPT' > /usr/local/bin/security-metrics.sh\n#!/bin/bash\n# Exportar métricas para Prometheus\n\n# Contar logins fallidos\nFALLIDOS=$(grep -c 'Failed password' /var/log/auth.log 2>/dev/null || echo 0)\necho \"security_login_failures_total $FALLIDOS\"\n\n# Contar IPs bloqueadas\nBLOQUEADAS=$(sudo iptables -L -n | grep -c DROP 2>/dev/null || echo 0)\necho \"security_blocked_ips_total $BLOQUEADAS\"\n\n# Estado del firewall\nif sudo ufw status | grep -q 'active'; then\n    echo \"security_firewall_status 1\"\nelse\n    echo \"security_firewall_status 0\"\nfi\nSCRIPT\n\nsudo chmod +x /usr/local/bin/security-metrics.sh\n\necho \"Dashboard de monitoreo configurado en http://localhost:3000\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "El monitoreo de seguridad detecta amenazas en tiempo real. Usa Wazuh para detección de intrusiones, AIDE para integridad de archivos y Grafana para visualización.",
+  "faq": [
+    {
+      "question": "¿Cuánto espacio necesito para logs de monitoreo?",
+      "answer": "Depende del volumen. Un servidor típico genera 1-5GB/día de logs. Configura rotación y retención adecuadas para evitar llenar el disco."
+    },
+    {
+      "question": "¿Wazuh es mejor que OSSEC?",
+      "answer": "Wazuh es la evolución de OSSEC con más funciones: integración con la nube, dashboards y compliance. Para nuevos despliegues, usa Wazuh."
+    },
+    {
+      "question": "¿Cómo reduzco falsos positivos en alertas?",
+      "answer": "Establece una línea base de comportamiento normal, ajusta umbrales de alerta y crea excepciones para活动 conocida. Revisa alertas semanalmente."
+    }
+  ]
+}

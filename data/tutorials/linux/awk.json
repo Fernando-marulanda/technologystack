@@ -1,0 +1,42 @@
+{
+  "id": "awk",
+  "title": "awk",
+  "introduction": "awk es un lenguaje de procesamiento de texto que divide las líneas en campos y permite ejecutar acciones basadas en patrones. Es ideal para extraer y transformar datos estructurados.",
+  "sections": [
+    {
+      "title": "Campos y impresión básica",
+      "content": "awk divide cada línea en campos usando espacios por defecto. $1 es el primer campo, $2 el segundo, $0 la línea completa.",
+      "code": "echo \"Carlos 25 Ingeniero\" | awk '{print $1}'\necho \"Carlos 25 Ingeniero\" | awk '{print $1, $3}'\nawk '{print $1, $NF}' archivo.txt  # Primer y último campo",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Patrones y acciones",
+      "content": "Puedes filtrar líneas con patrones y ejecutar acciones específicas solo en las líneas que coincidan.",
+      "code": "awk '/error/ {print}' log.txt\ngrep -v '^#' config.conf | awk '/server/ {print $2}'\nawk '$3 > 100 {print $1, $3}' datos.csv",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "BEGIN y END",
+      "content": "BEGIN se ejecuta antes de procesar líneas, END después. Son ideales para encabezados, totales o inicialización.",
+      "code": "awk 'BEGIN {print \"Nombre Precio\"} {print $1, $2}' productos.txt\nawk 'BEGIN {total=0} {total+=$2} END {print \"Total:\", total}' ventas.csv\nawk 'END {print NR \" líneas procesadas\"}' archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Variables内置 y delimitador",
+      "content": "NR es el número de línea, NF el número de campos, FS el separador de campo, OFS el separador de salida.",
+      "code": "awk -F: '{print NR, $1, $3}' /etc/passwd\nawk -F',' '{print $1 \" -> \" $2}' datos.csv\nawk 'BEGIN {OFS=\":\"} {print $1, $2}' archivo.txt\nawk '{print \"Línea\", NR, \":\", $0}' archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ejemplo práctico: analizar logs",
+      "content": "Combina patrones, campos y BEGIN/END para análisis real de archivos de registro.",
+      "code": "awk '/GET|POST/ {\n  print $7, $9\n}' access.log | sort | uniq -c | sort -rn | head -10\n\nawk 'BEGIN {FS=\" \"; print \"IP\t\tPeticiones\"}\n  {print $1}\n  END {print NR, \"peticiones totales\"}' access.log",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "awk es extremadamente versátil para procesar texto. Domina -F para delimitadores, NR/NF para控制 de líneas, y BEGIN/END para inicialización y resumen.",
+  "faq": [
+    {"question": "¿Cuándo usar awk vs sed?", "answer": "sed es mejor para sustituciones simples de texto. awk es mejor cuando necesitas procesar campos, hacer cálculos o trabajar con datos estructurados."},
+    {"question": "¿Cómo imprimir todas las líneas excepto una?", "answer": "awk 'NR!=3' archivo.txt imprime todo excepto la línea 3. O awk 'NR<3 || NR>3' para excluir un rango."}
+  ]
+}

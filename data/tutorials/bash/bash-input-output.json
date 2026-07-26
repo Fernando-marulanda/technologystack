@@ -1,0 +1,52 @@
+{
+  "id": "bash-input-output",
+  "title": "Entrada y salida de datos",
+  "introduction": "La entrada y salida de datos son fundamentales para la interacción con usuarios y archivos. En este tutorial aprenderás a leer input del usuario, mostrar output formateado y gestionar flujos de datos.",
+  "sections": [
+    {
+      "title": "Leer entrada del usuario",
+      "content": "El comando read permite capturar input del usuario durante la ejecución del script.",
+      "code": "#!/bin/bash\n\n# Lectura básica\nread nombre\necho \"Hola, $nombre\"\n\n# Con prompt\necho \"¿Cuál es tu edad?\"\nedad\nread edad\necho \"Tienes $edad años\"\n\n# Lectura con opción -p para prompt\nread -p \"Ingresa tu nombre: \" nombre\necho \"Bienvenido, $nombre\"\n\n# Leyendo contraseña (sin mostrar)\nread -s -p \"Contraseña: \" password\necho\necho \"Contraseña capturada\"\n\n# Leyendo con timeout\nread -t 5 -p \"Tienes 5 segundos para responder: \" respuesta\necho \"Respuesta: $respuesta\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Salida formateada con printf",
+      "content": "printf ofrece control preciso sobre el formato de la salida, similar a C.",
+      "code": "#!/bin/bash\n\n# Formato básico\nprintf \"Nombre: %s, Edad: %d\\n\" \"Ana\" 25\n\n# Números con formato\npi=3.14159\nprintf \"Pi con 2 decimales: %.2f\\n\" $pi\nprintf \"Pi con 4 decimales: %.4f\\n\" $pi\n\n# Alineación y anchos\nprintf \"%-20s %10s\\n\" \"Nombre\" \"Puntuación\"\necho \"---------------------------\"\nprintf \"%-20s %10d\\n\" \"Juan\" 85\nprintf \"%-20s %10d\\n\" \"María\" 92\nprintf \"%-20s %10d\\n\" \"Carlos\" 78\n\n# Con ceros a la izquierda\nfor i in {1..5}; do\n    printf \"Item %03d\\n\" $i\ndone\n\n# Colores usando secuencias de escape\necho -e \"\\e[31mTexto rojo\\e[0m\"\necho -e \"\\e[32mTexto verde\\e[0m\"\necho -e \"\\e[34mTexto azul\\e[0m\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Redirección de salida",
+      "content": "Puedes redirigir la salida estándar, errores estándar y combinar flujos.",
+      "code": "#!/bin/bash\n\n# Redirigir stdout a archivo\necho \"Hola Mundo\" > archivo.txt\n\n# Agregar al final del archivo\necho \"Nueva línea\" >> archivo.txt\n\n# Redirigir stderr\nls /ruta/que/no/existe 2> errores.txt\n\n# Redirigir ambos flujos\ncomando_que_falla > salida.txt 2>&1\n\n# Usando &>\ncomando_que_falla &> todo.txt\n\n# Descartar salida\ncomando > /dev/null 2>&1\n\n# Ejemplo práctico\necho \"=== Log del sistema ===\" > log.txt\necho \"Fecha: $(date)\" >> log.txt\necho \"Usuario: $(whoami)\" >> log.txt\necho \"Uso de disco:\" >> log.txt\ndf -h >> log.txt\n\n# Ver contenido\ncat log.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Here documents (heredocs)",
+      "content": "Los here documents permiten pasar bloques de texto multilínea a comandos o redirigirlos a archivos.",
+      "code": "#!/bin/bash\n\n# Here document básico\ncat << EOF\nEsta es una línea de texto\nOtra línea\nY otra más\nEOF\n\n# Here document con variables\nnombre=\"Carlos\"\nedad=30\ncat << EOF\nReporte de usuario\n=================\nNombre: $nombre\nEdad: $edad\nFecha: $(date)\nEOF\n\n# Here document sin expandir variables (con ' entre << y EOF)\ncat << 'EOF'\nVariables como \\$nombre y \\$(date) no se expanden\nTodo se trata como texto literal\nEOF\n\n# Redirigir here document a archivo\ncat << EOF > configuracion.ini\n[base]\nhost=localhost\nport=3306\nuser=admin\n\n[application]\ndebug=true\nlog_level=info\nEOF\n\n# Here string\ngrep \"hola\" <<< \"Hola Mundo desde here string\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Procesar entrada de archivos",
+      "content": "Técnicas para leer y procesar contenido de archivos de forma segura y eficiente.",
+      "code": "#!/bin/bash\n\n# Crear archivo de ejemplo\nprintf \"Juan,25,Ingeniero\\nMaría,30,Diseñadora\\nCarlos,28,Admin\\n\" > datos.csv\n\n# Leer línea por línea con while\nwhile IFS=',' read -r nombre edad profesion; do\n    echo \"Nombre: $nombre, Edad: $edad, Profesión: $profesion\"\ndone < datos.csv\n\n# Leer y procesar con numeración\ncontador=1\nwhile read -r linea; do\n    echo \"$contador: $linea\"\n    ((contador++))\ndone < datos.csv\n\n# Leer en arrays\nmapfile -t lineas < datos.csv\necho \"Total de líneas: ${#lineas[@]}\"\n\n# Procesar argumentos del script\nfunction mostrar_ayuda() {\n    echo \"Uso: $0 [opciones]\"\n    echo \"Opciones:\"\n    echo \"  -h, --help     Mostrar ayuda\"\n    echo \"  -v, --verbose  Modo verbose\"\n    echo \"  -o, --output   Archivo de salida\"\n}\n\n# Parsear argumentos\nwhile [[ $# -gt 0 ]]; do\n    case $1 in\n        -h|--help)\n            mostrar_ayuda\n            exit 0\n            ;;\n        -v|--verbose)\n            VERBOSE=true\n            shift\n            ;;\n        -o|--output)\n            OUTPUT_FILE=$2\n            shift 2\n            ;;\n        *)\n            echo \"Opción desconocida: $1\"\n            exit 1\n            ;;\n    esac\ndone",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "El manejo de entrada y salida es crucial para crear scripts interactivos y procesar datos. Con read, printf, redirecciones y here documents, tienes todas las herramientas necesarias para interactuar con usuarios y archivos.",
+  "faq": [
+    {
+      "question": "¿Cómo puedo leer input sin que se muestre en pantalla?",
+      "answer": "Usa read -s para lectura segura (como contraseñas). La opción -s oculta el input mientras se escribe."
+    },
+    {
+      "question": "¿Cuál es la diferencia entre > y >>?",
+      "answer": "> sobrescribe el archivo completamente. >> agrega contenido al final sin borrar lo existente. Si el archivo no existe, ambos lo crean."
+    },
+    {
+      "question": "¿Cómo puedo pasar argumentos con espacios a un script?",
+      "answer": "Envuelve los argumentos entre comillas: ./script.sh \"argumento con espacios\". También puedes usar comillas simples para evitar la interpretación de variables."
+    }
+  ]
+}

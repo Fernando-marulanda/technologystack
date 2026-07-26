@@ -1,0 +1,42 @@
+{
+  "id": "cron",
+  "title": "Cómo programar tareas con cron",
+  "introduction": "Cron es el demonio de programación de tareas en Linux que permite ejecutar comandos de forma automática en intervalos definidos. En este tutorial aprenderás a crear y gestionar tareas programadas con crontab.",
+  "sections": [
+    {
+      "title": "Editar el crontab",
+      "content": "El comando crontab -e abre el editor de tareas programadas del usuario actual. Cada línea define una tarea con su horario y comando.",
+      "code": "crontab -e",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Sintaxis de cron",
+      "content": "Cada línea de crontab sigue el formato: minuto hora día_del_mes mes día_de_semana comando. Los asteriscos (*) significan 'cada vez'.",
+      "code": "30 2 * * * /home/user/backup.sh",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ejemplos comunes",
+      "content": "Aquí tienes ejemplos prácticos: ejecutar algo todos los días a medianoche, cada lunes a las 9am, o cada 5 minutos.",
+      "code": "0 0 * * * /usr/bin/python3 /scripts/diario.py\n0 9 * * 1 /scripts/reporte_semanal.sh\n*/5 * * * * /scripts/verificar_estado.sh",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Listar tareas programadas",
+      "content": "Puedes ver todas las tareas programadas del usuario actual con crontab -l. Para ver las de otro usuario, necesitas permisos de root.",
+      "code": "crontab -l\nsudo crontab -u www-data -l",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Anacron para sistemas no permanentes",
+      "content": "Anacron ejecuta tareas perdidas cuando el sistema se enciende. Es ideal para portátiles que no están encendidos 24/7.",
+      "code": "sudo nano /etc/anacrontab",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Cron es una herramienta poderosa para la automatización de tareas. Aprende a escribir expresiones cron correctamente para evitar ejecuciones inesperadas.",
+  "faq": [
+    {"question": "¿Dónde se guardan los logs de cron?", "answer": "Los logs de cron se encuentran en /var/log/syslog o /var/log/cron, dependiendo de la distribución."},
+    {"question": "¿Cómo ejecutar una tarea cada 15 minutos?", "answer": "Usa: */15 * * * * comando"}
+  ]
+}

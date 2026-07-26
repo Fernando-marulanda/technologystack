@@ -1,0 +1,42 @@
+{
+  "id": "js-basics",
+  "title": "JavaScript básico",
+  "introduction": "JavaScript es el lenguaje de programación de la web. En este tutorial aprenderás los fundamentos necesarios para comenzar a escribir código JavaScript, desde la sintaxis básica hasta la estructura de un programa.",
+  "sections": [
+    {
+      "title": "Tu primer script",
+      "content": "Para ejecutar JavaScript en una página web, puedes incluir un script directamente en el HTML o en un archivo externo. Aquí vemos ambas opciones.",
+      "code": "// Opción 1: Script en HTML\n// <script>alert('¡Hola, mundo!');</script>\n\n// Opción 2: Archivo externo (app.js)\nconsole.log('¡Hola desde un archivo externo!');",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Comentarios",
+      "content": "Los comentarios permiten documentar tu código sin que sea ejecutado. JavaScript soporta comentarios de una línea y de varias líneas.",
+      "code": "// Esto es un comentario de una línea\n\n/*\n  Esto es un\n  comentario de\n  varias líneas\n*/\n\nlet mensaje = 'Hola'; // Comentario al final de línea",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Console para depuración",
+      "content": "La consola del navegador es tu mejor amigo para depurar código. Puedes imprimir valores, tablas, agrupaciones y tiempos de ejecución.",
+      "code": "console.log('Mensaje simple');\nconsole.warn('Advertencia importante');\nconsole.error('Ha ocurrido un error');\nconsole.table([{ nombre: 'Ana', edad: 25 }, { nombre: 'Luis', edad: 30 }]);\nconsole.time('bucle');\nfor (let i = 0; i < 1000; i++) {}\nconsole.timeEnd('bucle');",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Estructura básica de un programa",
+      "content": "Un programa JavaScript se compone de declaraciones que se ejecutan de arriba hacia abajo. Puedes usar bloques de código con llaves para agrupar instrucciones.",
+      "code": "let nombre = 'Carlos';\nlet esMayorDeEdad = true;\n\nif (esMayorDeEdad) {\n  console.log(`${nombre} es mayor de edad`);\n} else {\n  console.log(`${nombre} es menor de edad`);\n}\n\n// Función simple\nfunction saludar(nombre) {\n  return `¡Hola, ${nombre}!`;\n}\n\nconsole.log(saludar('Carlos'));",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Ahora conoces los fundamentos de JavaScript: cómo escribir scripts, usar comentarios, depurar con la consola y estructurar un programa básico. Sigue practicando con los siguientes tutoriales para dominar cada concepto.",
+  "faq": [
+    {
+      "question": "¿Puedo ejecutar JavaScript sin un navegador?",
+      "answer": "Sí, puedes usar Node.js para ejecutar JavaScript fuera del navegador, en tu computadora directamente."
+    },
+    {
+      "question": "¿Qué diferencia hay entre console.log y console.warn?",
+      "answer": "console.log imprime información general, mientras que console.warn muestra un mensaje de advertencia resaltado en la consola del navegador."
+    }
+  ]
+}

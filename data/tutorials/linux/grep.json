@@ -1,0 +1,42 @@
+{
+  "id": "grep",
+  "title": "grep",
+  "introduction": "grep es la herramienta fundamental para buscar texto en archivos y streams en Linux. Aprenderás a usar expresiones regulares, opciones de búsqueda y contexto de resultados.",
+  "sections": [
+    {
+      "title": "Búsqueda básica",
+      "content": "grep busca patrones en archivos y muestra las líneas que coinciden. Por defecto distingue mayúsculas y minúsculas.",
+      "code": "grep \"error\" /var/log/syslog\ngrep \"password\" /etc/passwd\ngrep \"function\" *.js",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ignorar mayúsculas y numerar líneas",
+      "content": "-i ignora mayúsculas/minúsculas y -n muestra el número de línea donde se encuentra la coincidencia.",
+      "code": "grep -i \"error\" /var/log/syslog\ngrep -n \"TODO\" *.py\ngrep -in \"warning\" config.log",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Búsqueda recursiva con -r",
+      "content": "La opción -r busca recursivamente en todos los archivos de un directorio y subdirectorios.",
+      "code": "grep -r \"localhost\" /etc/\ngrep -ri \"debug\" src/\ngrep -rn \"import\" --include='*.py' .",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Expresiones regulares con -E",
+      "content": "-E activa expresiones regulares extendidas (ERE), permitiendo usar |, +, () sin escapar.",
+      "code": "grep -E \"(error|warn|fatal)\" log.txt\ngrep -E \"^[0-9]+\" archivo.txt\ngrep -iE \"(ip|addr):\" config.log",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Líneas de contexto",
+      "content": "Muestra líneas antes (-B), después (-A) o alrededor (-C) de cada coincidencia para entender mejor el contexto.",
+      "code": "grep -B 3 \"error\" log.txt\ngrep -A 5 \"function\" script.sh\ngrep -C 2 \"exception\" app.log",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "grep es una herramienta imprescindible. Domina -i para ignorar caso, -r para recursividad, -E para regex extendidas y -C para contexto.",
+  "faq": [
+    {"question": "¿Cómo buscar literalmente un punto o asterisco?", "answer": "Escapa con backslash: grep 'error\\.txt' o usa -F para buscar cadenas literales sin interpretar regex."},
+    {"question": "¿Cómo excluir archivos del resultado?", "answer": "Usa --exclude, --exclude-dir o --include: grep -r 'patron' --exclude='*.log' directorio/"}
+  ]
+}

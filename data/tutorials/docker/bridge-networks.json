@@ -1,0 +1,42 @@
+{
+  "id": "bridge-networks",
+  "title": "Bridge Networks: Redes Puente",
+  "introduction": "Las redes Bridge son el tipo de red predeterminado en Docker, permitiendo que los contenedores se comuniquen entre sí a través de una red virtual. Existen dos tipos: la red bridge predeterminada y las redes bridge personalizadas, que ofrecen mayor control y funcionalidad como el DNS automático.",
+  "sections": [
+    {
+      "title": "Red bridge predeterminada",
+      "content": "Cuando ejecutas un contenedor sin especificar una red, se conecta automáticamente a la red bridge predeterminada (docker0). Los contenedores pueden comunicarse usando sus direcciones IP, pero no pueden resolverse por nombre. Es recomendable usar redes personalizadas para una mejor gestión.",
+      "code": "# Ejecutar contenedor en red predeterminada\ndocker run -d --name web nginx\n\n# Verificar dirección IP\ndocker inspect web --format '{{ .NetworkSettings.IPAddress }}'\n\n# Verificar conectividad entre contenedores\ndocker exec web ping -c 3 web\n\n# Listar redes\ndocker network ls\n\n# Inspeccionar red predeterminada\ndocker network inspect bridge",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Red bridge personalizada",
+      "content": "Las redes bridge personalizadas ofrecen DNS automático, lo que permite que los contenedores se resuelvan por nombre. También permiten un mejor aislamiento y control de la comunicación entre contenedores. Son la forma recomendada de redes para la mayoría de los casos de uso.",
+      "code": "# Crear red personalizada\ndocker network create mi_red\n\n# Ejecutar contenedores en la red\ndocker run -d --name web --network mi_red nginx\ndocker run -d --name app --network mi_red ubuntu sleep infinity\n\n# Verificar resolución DNS\ndocker exec app ping -c 3 web\n\n# Conectar contenedor existente a la red\ndocker network connect mi_red contenedor_existente\n\n# Desconectar contenedor de la red\ndocker network disconnect mi_red contenedor_existente\n\n# Inspeccionar red personalizada\ndocker network inspect mi_red",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configuración DNS en redes bridge",
+      "content": "Las redes bridge personalizadas incluyen un servidor DNS integrado que permite la resolución de nombres entre contenedores. Esto es fundamental para aplicaciones multi-contenedor donde un servicio necesita comunicarse con otro usando su nombre. Puedes configurar DNS personalizado y dominios.",
+      "code": "# Crear red con DNS personalizado\ndocker network create --driver bridge \\\n  --subnet 172.20.0.0/16 \\\n  --ip-range 172.20.240.0/20 \\\n  mi_red_custom\n\n# Ejecutar contenedores con alias DNS\ndocker run -d --name db \\\n  --network mi_red_custom \\\n  --network-alias base_datos \\\n  mysql:8.0\n\n# Verificar resolución por alias\ndocker exec web nslookup base_datos\n\n# Configurar DNS en contenedor\ndocker run -d --name web \\\n  --network mi_red_custom \\\n  --dns 8.8.8.8 \\\n  nginx",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Aislamiento y seguridad de red",
+      "content": "Las redes bridge personalizadas permiten aislar grupos de contenedores. Solo los contenedores en la misma red pueden comunicarse directamente. Puedes usar etiquetas y opciones de red para implementar políticas de seguridad más granulares.",
+      "code": "# Crear redes para diferentes entornos\ndocker network create frontend\n\ndocker network create backend\n\n# Ejecutar contenedores en diferentes redes\ndocker run -d --name web --network frontend nginx\ndocker run -d --name api --network backend mi_api\n\ndocker run -d --name db --network backend mysql\n\n# Conectar contenedor a múltiples redes\ndocker network connect frontend api\n\n# Verificar aislamiento\ndocker exec web ping -c 3 api  # Falla - no está en la misma red\ndocker exec api ping -c 3 db    # Funciona - misma red backend",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Las redes Bridge personalizadas son la forma recomendada de conectar contenedores en Docker. Ofrecen DNS automático, mejor aislamiento y control granular de la comunicación. Siempre usa redes personalizadas en lugar de la red bridge predeterminada para aplicaciones en producción.",
+  "faq": [
+    {
+      "question": "¿Por qué debo usar redes personalizadas en lugar de la predeterminada?",
+      "answer": "Las redes personalizadas ofrecen DNS automático, mejor aislamiento y control de la comunicación. La red predeterminada tiene limitaciones como la falta de resolución de nombres y un aislamiento menos granular."
+    },
+    {
+      "question": "¿Cómo puedo ver qué contenedores están en una red?",
+      "answer": "Usa docker network inspect nombre_red para ver todos los contenedores conectados a esa red. También puedes usar docker ps --format '{{.Names}}' y verificar su red con docker inspect."
+    }
+  ]
+}

@@ -1,0 +1,2565 @@
+[
+  {
+    "type": "tool",
+    "title": "UUID Generator",
+    "description": "Genera identificadores únicos listos para usar en bases de datos y aplicaciones.",
+    "category": "Utilities",
+    "tags": [
+      "uuid",
+      "guid",
+      "generator",
+      "id"
+    ],
+    "path": "/tools/uuid-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"/><polyline points=\"3.27 6.96 12 12.01 20.73 6.96\"/><line x1=\"12\" x2=\"12\" y1=\"22.08\" y2=\"12\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Password Generator",
+    "description": "Crea contraseñas seguras con longitud y complejidad personalizable.",
+    "category": "Security",
+    "tags": [
+      "password",
+      "security",
+      "generator",
+      "random"
+    ],
+    "path": "/tools/password-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Hash Generator",
+    "description": "Genera hashes desde texto plano para verificar integridad y seguridad.",
+    "category": "Hashing",
+    "tags": [
+      "hash",
+      "md5",
+      "sha256",
+      "sha512"
+    ],
+    "path": "/tools/hash-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7h16M4 17h16M7 3v18M17 3v18\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Base64 Encoder / Decoder",
+    "description": "Codifica y decodifica texto y datos con el formato Base64.",
+    "category": "Encoding",
+    "tags": [
+      "base64",
+      "encode",
+      "decode",
+      "converter"
+    ],
+    "path": "/tools/base64",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JWT Decoder",
+    "description": "Analiza tokens JWT y muestra sus claims de forma clara.",
+    "category": "JWT",
+    "tags": [
+      "jwt",
+      "token",
+      "decode",
+      "auth"
+    ],
+    "path": "/tools/jwt-decoder",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JWT Encoder",
+    "description": "Crea tokens JWT con tus datos y secretos de prueba.",
+    "category": "JWT",
+    "tags": [
+      "jwt",
+      "token",
+      "encode",
+      "security"
+    ],
+    "path": "/tools/jwt-encoder",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JSON Formatter",
+    "description": "Embellece y valida estructuras JSON de forma instantánea.",
+    "category": "JSON",
+    "tags": [
+      "json",
+      "formatter",
+      "beautifier",
+      "validator"
+    ],
+    "path": "/tools/json-formatter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7V4h16v3M9 20h6M12 4v16\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JSON Validator",
+    "description": "Comprueba la validez sintáctica de tus documentos JSON.",
+    "category": "JSON",
+    "tags": [
+      "json",
+      "validate",
+      "parser"
+    ],
+    "path": "/tools/json-validator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M9 12l2 2 4-4\"/><path d=\"M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JSON Minifier",
+    "description": "Reduce el tamaño de tus documentos JSON sin perder estructura.",
+    "category": "JSON",
+    "tags": [
+      "json",
+      "minify",
+      "compact"
+    ],
+    "path": "/tools/json-minifier",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7V4h16v3M9 20h6M12 4v16\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "XML Formatter",
+    "description": "Formatea documentos XML para una lectura más sencilla.",
+    "category": "XML",
+    "tags": [
+      "xml",
+      "formatter",
+      "beautify"
+    ],
+    "path": "/tools/xml-formatter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 18h16M7 3l-4 4 4 4M17 3l4 4-4 4\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "XML Validator",
+    "description": "Valida sintaxis XML y detecta errores comunes.",
+    "category": "XML",
+    "tags": [
+      "xml",
+      "validate",
+      "syntax"
+    ],
+    "path": "/tools/xml-validator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 18h16M7 3l-4 4 4 4M17 3l4 4-4 4\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "HTML Formatter",
+    "description": "Organiza y limpia código HTML con formato consistente.",
+    "category": "Web",
+    "tags": [
+      "html",
+      "format",
+      "beautify"
+    ],
+    "path": "/tools/html-formatter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 8l-3 4 3 4M17 8l3 4-3 4M14 4l-4 16\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "CSS Formatter",
+    "description": "Mejora la legibilidad de hojas de estilo CSS.",
+    "category": "Web",
+    "tags": [
+      "css",
+      "format",
+      "stylesheet"
+    ],
+    "path": "/tools/css-formatter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 9h8M8 15h5\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JS Formatter",
+    "description": "Da formato a código JavaScript de forma ordenada y legible.",
+    "category": "Programming",
+    "tags": [
+      "javascript",
+      "format",
+      "beautify"
+    ],
+    "path": "/tools/js-formatter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 9h8M8 15h5\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Regex Tester",
+    "description": "Prueba expresiones regulares directamente en tu navegador.",
+    "category": "Regex",
+    "tags": [
+      "regex",
+      "regexp",
+      "tester"
+    ],
+    "path": "/tools/regex-tester",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 4l3 8-3 8M17 4l-3 8 3 8M13 2l-2 20\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Cron Generator",
+    "description": "Crea expresiones cron para tareas programadas en segundos.",
+    "category": "Utilities",
+    "tags": [
+      "cron",
+      "schedule",
+      "task"
+    ],
+    "path": "/tools/cron-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "UUID Validator",
+    "description": "Comprueba si un UUID tiene el formato correcto.",
+    "category": "Utilities",
+    "tags": [
+      "uuid",
+      "validator",
+      "format"
+    ],
+    "path": "/tools/uuid-validator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7h16M4 17h16M7 3v18M17 3v18\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Timestamp Converter",
+    "description": "Convierce entre timestamps Unix y fechas legibles.",
+    "category": "Utilities",
+    "tags": [
+      "timestamp",
+      "date",
+      "unix"
+    ],
+    "path": "/tools/timestamp-converter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "URL Encode",
+    "description": "Codifica cadenas para que puedan viajar por URLs safely.",
+    "category": "Encoding",
+    "tags": [
+      "url",
+      "encode",
+      "percent"
+    ],
+    "path": "/tools/url-encode",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 7h10v10H7z\"/><path d=\"M4 12h16\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "URL Decode",
+    "description": "Decodifica texto URL-encoded para recuperar el valor original.",
+    "category": "Encoding",
+    "tags": [
+      "url",
+      "decode",
+      "percent"
+    ],
+    "path": "/tools/url-decode",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 7h10v10H7z\"/><path d=\"M4 12h16\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Color Picker",
+    "description": "Explora y copia valores de color en hex, rgb y hsl.",
+    "category": "Utilities",
+    "tags": [
+      "color",
+      "picker",
+      "hex"
+    ],
+    "path": "/tools/color-picker",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2v20\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Gradient Generator",
+    "description": "Crea fondos degradados listos para copiar al diseño.",
+    "category": "Web",
+    "tags": [
+      "gradient",
+      "design",
+      "color"
+    ],
+    "path": "/tools/gradient-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 15c4-3 7-3 10 0s6 3 8 0\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Text Diff",
+    "description": "Compara dos bloques de texto y resalta los cambios.",
+    "category": "Utilities",
+    "tags": [
+      "diff",
+      "compare",
+      "text"
+    ],
+    "path": "/tools/text-diff",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 7h10M7 17h10M7 12h4\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Case Converter",
+    "description": "Convierte texto entre estilos camelCase, snake_case y más.",
+    "category": "Utilities",
+    "tags": [
+      "case",
+      "convert",
+      "text"
+    ],
+    "path": "/tools/case-converter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7v10M12 7v10M20 7v10\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Slug Generator",
+    "description": "Convierte títulos a slugs SEO listos para URLs.",
+    "category": "Web",
+    "tags": [
+      "slug",
+      "seo",
+      "url"
+    ],
+    "path": "/tools/slug-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 12h16M12 4l8 8-8 8\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Barcode Generator",
+    "description": "Crea códigos de barras simples para identificación visual.",
+    "category": "Utilities",
+    "tags": [
+      "barcode",
+      "generator",
+      "code"
+    ],
+    "path": "/tools/barcode-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 8v8M11 8v8M15 8v8M19 8v8\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "UUID Batch Generator",
+    "description": "Genera múltiples UUIDs de forma rápida para testing.",
+    "category": "Utilities",
+    "tags": [
+      "uuid",
+      "batch",
+      "bulk"
+    ],
+    "path": "/tools/uuid-batch",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7h16M4 12h10M4 17h16\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Random Number",
+    "description": "Genera números aleatorios en un rango definido.",
+    "category": "Utilities",
+    "tags": [
+      "random",
+      "number",
+      "generator"
+    ],
+    "path": "/tools/random-number",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 12h16\"/><path d=\"M12 4l8 8-8 8\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Random String",
+    "description": "Genera cadenas aleatorias de texto para testeo o tokens.",
+    "category": "Utilities",
+    "tags": [
+      "random",
+      "string",
+      "token"
+    ],
+    "path": "/tools/random-string",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7h16M4 12h10M4 17h16\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Word Counter",
+    "description": "Cuenta palabras, caracteres y líneas de forma instantánea.",
+    "category": "Utilities",
+    "tags": [
+      "word",
+      "counter",
+      "text"
+    ],
+    "path": "/tools/word-counter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Character Counter",
+    "description": "Mide longitud y caracteres de un bloque de texto.",
+    "category": "Utilities",
+    "tags": [
+      "character",
+      "counter",
+      "text"
+    ],
+    "path": "/tools/character-counter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Markdown Preview",
+    "description": "Previsualiza documentos Markdown en tiempo real.",
+    "category": "Web",
+    "tags": [
+      "markdown",
+      "preview",
+      "docs"
+    ],
+    "path": "/tools/markdown-preview",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 5h14v14H5z\"/><path d=\"M8 9h8M8 13h5\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "HTML Preview",
+    "description": "Previsualiza fragmentos HTML en una vista de resultado.",
+    "category": "Web",
+    "tags": [
+      "html",
+      "preview",
+      "browser"
+    ],
+    "path": "/tools/html-preview",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M8 9h8M8 13h5\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "CSS Minifier",
+    "description": "Reduce el tamaño de tus hojas de estilo CSS.",
+    "category": "Web",
+    "tags": [
+      "css",
+      "minify",
+      "compress"
+    ],
+    "path": "/tools/css-minifier",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 9h8M8 15h5\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JS Minifier",
+    "description": "Comprime JavaScript for menor tamaño de archivo.",
+    "category": "Programming",
+    "tags": [
+      "javascript",
+      "minify",
+      "compress"
+    ],
+    "path": "/tools/js-minifier",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 9h8M8 15h5\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "SQL Formatter",
+    "description": "Formatea consultas SQL para mejorar su lectura.",
+    "category": "Database",
+    "tags": [
+      "sql",
+      "format",
+      "query"
+    ],
+    "path": "/tools/sql-formatter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 18h16M7 10h10M7 14h6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "SQL Beautifier",
+    "description": "Da estilo visual a sentencias SQL complicadas.",
+    "category": "Database",
+    "tags": [
+      "sql",
+      "beautify",
+      "query"
+    ],
+    "path": "/tools/sql-beautifier",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 18h16M7 10h10M7 14h6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "SQL Generator",
+    "description": "Genera consultas SELECT, INSERT y UPDATE desde una configuración simple.",
+    "category": "Database",
+    "tags": [
+      "sql",
+      "generator",
+      "query"
+    ],
+    "path": "/tools/sql-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 18h16M7 10h10M7 14h6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "MIME Types",
+    "description": "Consulta tipos MIME para archivos y respuestas HTTP.",
+    "category": "Web",
+    "tags": [
+      "mime",
+      "content-type",
+      "http"
+    ],
+    "path": "/tools/mime-types",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 18h16M7 10h10M7 14h6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Morse Code",
+    "description": "Codifica y decodifica mensajes en Morse.",
+    "category": "Encoding",
+    "tags": [
+      "morse",
+      "code",
+      "encoding"
+    ],
+    "path": "/tools/morse-code",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 12h4M16 12h4M10 8h4M10 16h4\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "ROT13",
+    "description": "Aplica la transformación ROT13 a texto simple.",
+    "category": "Encoding",
+    "tags": [
+      "rot13",
+      "encoding",
+      "cipher"
+    ],
+    "path": "/tools/rot13",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7h16M4 17h16\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Hex Converter",
+    "description": "Convierte entre hexadecimal, decimal, binario y octal.",
+    "category": "Encoding",
+    "tags": [
+      "hex",
+      "binary",
+      "converter"
+    ],
+    "path": "/tools/hex-converter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 12h16\"/><path d=\"M12 4v16\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Binary Converter",
+    "description": "Convierte valores entre sistemas de numeración binarios y decimales.",
+    "category": "Encoding",
+    "tags": [
+      "binary",
+      "converter",
+      "number"
+    ],
+    "path": "/tools/binary-converter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 12h16\"/><path d=\"M12 4v16\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Octal Converter",
+    "description": "Convierte valores octales a otros formatos con facilidad.",
+    "category": "Encoding",
+    "tags": [
+      "octal",
+      "converter",
+      "number"
+    ],
+    "path": "/tools/octal-converter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 12h16\"/><path d=\"M12 4v16\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "ASCII Table",
+    "description": "Explora tablas ASCII y sus equivalencias numéricas.",
+    "category": "Utilities",
+    "tags": [
+      "ascii",
+      "encoding",
+      "table"
+    ],
+    "path": "/tools/ascii-table",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Unicode Explorer",
+    "description": "Investiga caracteres Unicode y sus representaciones.",
+    "category": "Utilities",
+    "tags": [
+      "unicode",
+      "character",
+      "encoding"
+    ],
+    "path": "/tools/unicode-explorer",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "CSV to JSON",
+    "description": "Convierte datasets CSV en JSON estructurado.",
+    "category": "JSON",
+    "tags": [
+      "csv",
+      "json",
+      "convert"
+    ],
+    "path": "/tools/csv-to-json",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7h16M4 12h16M4 17h10\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JSON to CSV",
+    "description": "Exporta estructuras JSON a CSV en un clic.",
+    "category": "JSON",
+    "tags": [
+      "json",
+      "csv",
+      "convert"
+    ],
+    "path": "/tools/json-to-csv",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7h16M4 12h16M4 17h10\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "XML to JSON",
+    "description": "Transforma datos XML a JSON para consumo web.",
+    "category": "JSON",
+    "tags": [
+      "xml",
+      "json",
+      "convert"
+    ],
+    "path": "/tools/xml-to-json",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7h16M4 12h16M4 17h10\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Unix Timestamp",
+    "description": "Visualiza y convierte timestamps Unix en tiempo real.",
+    "category": "Utilities",
+    "tags": [
+      "unix",
+      "timestamp",
+      "time"
+    ],
+    "path": "/tools/unix-timestamp",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "CSS Unit Converter",
+    "description": "Convierte entre px, rem, em y porcentajes al instante.",
+    "category": "CSS",
+    "tags": [
+      "css",
+      "unit",
+      "converter",
+      "px",
+      "rem"
+    ],
+    "path": "/tools/css-unit-converter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7h16M4 17h16M8 9h8M8 15h5\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Box Shadow Generator",
+    "description": "Genera sombras CSS con vista previa en tiempo real.",
+    "category": "CSS",
+    "tags": [
+      "css",
+      "box-shadow",
+      "generator"
+    ],
+    "path": "/tools/box-shadow-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 15c4-3 7-3 10 0s6 3 8 0\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Border Radius Generator",
+    "description": "Genera border-radius personalizados con vista previa visual.",
+    "category": "CSS",
+    "tags": [
+      "css",
+      "border-radius",
+      "generator"
+    ],
+    "path": "/tools/border-radius-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h6v0c0 3.3 2.7 6 6 6h6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "CSS Gradient Maker",
+    "description": "Crea gradientes lineales y radiales con vista previa en vivo.",
+    "category": "CSS",
+    "tags": [
+      "css",
+      "gradient",
+      "linear",
+      "radial"
+    ],
+    "path": "/tools/css-gradient-maker",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 15c4-3 7-3 10 0s6 3 8 0\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Flexbox Playground",
+    "description": "Experimenta con Flexbox y ve los resultados en tiempo real.",
+    "category": "CSS",
+    "tags": [
+      "css",
+      "flexbox",
+      "layout",
+      "playground"
+    ],
+    "path": "/tools/flexbox-playground",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"18\" height=\"7\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "CSS Grid Playground",
+    "description": "Experimenta con CSS Grid y diseña layouts visualmente.",
+    "category": "CSS",
+    "tags": [
+      "css",
+      "grid",
+      "layout",
+      "playground"
+    ],
+    "path": "/tools/css-grid-playground",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Color Converter",
+    "description": "Convierte entre HEX, RGB, HSL y más formatos de color.",
+    "category": "CSS",
+    "tags": [
+      "color",
+      "converter",
+      "hex",
+      "rgb",
+      "hsl"
+    ],
+    "path": "/tools/color-converter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2v20\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Text Shadow Generator",
+    "description": "Genera sombras de texto CSS con vista previa en vivo.",
+    "category": "CSS",
+    "tags": [
+      "css",
+      "text-shadow",
+      "generator"
+    ],
+    "path": "/tools/text-shadow-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7h16M4 17h16M8 12h8\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Dockerfile Generator",
+    "description": "Genera Dockerfiles optimizados para tu proyecto.",
+    "category": "DevOps",
+    "tags": [
+      "docker",
+      "dockerfile",
+      "container",
+      "devops"
+    ],
+    "path": "/tools/dockerfile-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><path d=\"M12 12h.01M8 12h.01M16 12h.01\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Docker Compose Generator",
+    "description": "Genera archivos docker-compose.yml al instante.",
+    "category": "DevOps",
+    "tags": [
+      "docker",
+      "compose",
+      "yaml",
+      "devops"
+    ],
+    "path": "/tools/docker-compose-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"/><polyline points=\"3.27 6.96 12 12.01 20.73 6.96\"/><line x1=\"12\" x2=\"12\" y1=\"22.08\" y2=\"12\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Kubernetes Manifest Generator",
+    "description": "Genera manifiestos Kubernetes listos para desplegar.",
+    "category": "DevOps",
+    "tags": [
+      "kubernetes",
+      "k8s",
+      "manifest",
+      "devops"
+    ],
+    "path": "/tools/k8s-manifest-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8v8M8 12h8\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": ".gitignore Generator",
+    "description": "Genera archivos .gitignore completos para tu stack.",
+    "category": "Git",
+    "tags": [
+      "gitignore",
+      "git",
+      "ignore"
+    ],
+    "path": "/tools/gitignore-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z\"/><path d=\"m15 9-6 6M9 9l6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Linux Commands Reference",
+    "description": "Referencia interactiva de comandos Linux esenciales.",
+    "category": "Linux",
+    "tags": [
+      "linux",
+      "commands",
+      "terminal",
+      "bash"
+    ],
+    "path": "/tools/linux-commands",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" x2=\"20\" y1=\"19\" y2=\"19\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Cron Expression Builder",
+    "description": "Construye expresiones cron con explicación visual.",
+    "category": "DevOps",
+    "tags": [
+      "cron",
+      "schedule",
+      "builder",
+      "linux"
+    ],
+    "path": "/tools/cron-expression-builder",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Regex Builder",
+    "description": "Construye expresiones regulares con asistencia visual.",
+    "category": "Programming",
+    "tags": [
+      "regex",
+      "regular",
+      "expression",
+      "builder"
+    ],
+    "path": "/tools/regex-builder",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 4l3 8-3 8M17 4l-3 8 3 8M13 2l-2 20\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JSON to TypeScript",
+    "description": "Genera interfaces TypeScript desde datos JSON.",
+    "category": "Programming",
+    "tags": [
+      "json",
+      "typescript",
+      "types",
+      "interface"
+    ],
+    "path": "/tools/json-to-typescript",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7V4h16v3M9 20h6M12 4v16\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JWT Validator",
+    "description": "Valida tokens JWT y verifica su estructura y firmas.",
+    "category": "Security",
+    "tags": [
+      "jwt",
+      "token",
+      "validate",
+      "security"
+    ],
+    "path": "/tools/jwt-validator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 12l2 2 4-4\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Password Strength Analyzer",
+    "description": "Analiza la fortaleza de contraseñas con metricas detalladas.",
+    "category": "Security",
+    "tags": [
+      "password",
+      "strength",
+      "security",
+      "analyzer"
+    ],
+    "path": "/tools/password-strength",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "HTTP Request Builder",
+    "description": "Construye y prueba peticiones HTTP con facilidad.",
+    "category": "APIs",
+    "tags": [
+      "http",
+      "request",
+      "api",
+      "builder"
+    ],
+    "path": "/tools/http-request-builder",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 12h16M4 18h10\"/><path d=\"M17 3l4 4-4 4\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "API Mock Generator",
+    "description": "Genera datos mock realistas para APIs de prueba.",
+    "category": "APIs",
+    "tags": [
+      "api",
+      "mock",
+      "generator",
+      "fake"
+    ],
+    "path": "/tools/api-mock-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7h16M4 12h10M4 17h16\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "SQL to NoSQL Converter",
+    "description": "Convierte consultas SQL a formatos MongoDB y mas.",
+    "category": "Database",
+    "tags": [
+      "sql",
+      "nosql",
+      "mongodb",
+      "convert"
+    ],
+    "path": "/tools/sql-to-nosql",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 18h16M7 10h10M7 14h6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JSON Schema Validator",
+    "description": "Valida JSON contra un esquema definido.",
+    "category": "JSON",
+    "tags": [
+      "json",
+      "schema",
+      "validate"
+    ],
+    "path": "/tools/json-schema-validator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7V4h16v3M9 20h6M12 4v16\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "HTML Entity Encoder",
+    "description": "Codifica y decodifica entidades HTML automaticamente.",
+    "category": "Encoding",
+    "tags": [
+      "html",
+      "entity",
+      "encode",
+      "decode"
+    ],
+    "path": "/tools/html-entity-encoder",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "SSL Certificate Checker",
+    "description": "Verifica informacion de certificados SSL/TLS de dominios.",
+    "category": "Security",
+    "tags": [
+      "ssl",
+      "certificate",
+      "security",
+      "tls"
+    ],
+    "path": "/tools/ssl-certificate-checker",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Byte Converter",
+    "description": "Convierte entre bytes, kilobytes, megabytes y más.",
+    "category": "Utilities",
+    "tags": [
+      "bytes",
+      "converter",
+      "storage",
+      "size"
+    ],
+    "path": "/tools/byte-converter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7h16M4 17h16M8 9h8M8 15h5\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "IP Information",
+    "description": "Muestra información básica de tu dirección IP.",
+    "category": "Networking",
+    "tags": [
+      "ip",
+      "address",
+      "network",
+      "lookup"
+    ],
+    "path": "/tools/ip-lookup",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2v20M2 12h20\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Password Entropy Calculator",
+    "description": "Calcula la entropía y tiempo de descifrado de contraseñas.",
+    "category": "Security",
+    "tags": [
+      "password",
+      "entropy",
+      "security",
+      "strength"
+    ],
+    "path": "/tools/password-entropy",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JWT Token Generator",
+    "description": "Genera tokens JWT de prueba con header y payload personalizados.",
+    "category": "Security",
+    "tags": [
+      "jwt",
+      "token",
+      "generate",
+      "security"
+    ],
+    "path": "/tools/jwt-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "CSS Property Reference",
+    "description": "Referencia completa de propiedades CSS con ejemplos.",
+    "category": "CSS",
+    "tags": [
+      "css",
+      "properties",
+      "reference",
+      "cheatsheet"
+    ],
+    "path": "/tools/css-property-reference",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 9h8M8 15h5\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JavaScript Array Methods",
+    "description": "Visualiza y practica métodos de arrays en JavaScript.",
+    "category": "JavaScript",
+    "tags": [
+      "javascript",
+      "array",
+      "methods",
+      "map",
+      "filter",
+      "reduce"
+    ],
+    "path": "/tools/js-array-visualizer",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 9h8M8 15h5\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "File Diff Checker",
+    "description": "Compara archivos o texto y muestra diferencias lado a lado.",
+    "category": "Utilities",
+    "tags": [
+      "diff",
+      "compare",
+      "files",
+      "text"
+    ],
+    "path": "/tools/diff-checker",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 7h10M7 17h10M7 12h4\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JSON to Environment Variables",
+    "description": "Convierte configuración JSON a variables de entorno (.env).",
+    "category": "Conversion",
+    "tags": [
+      "json",
+      "env",
+      "environment",
+      "convert"
+    ],
+    "path": "/tools/json-to-env",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7V4h16v3M9 20h6M12 4v16\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Base64 Image Encoder",
+    "description": "Codifica imágenes a Base64 para incrustarlas directamente en HTML o CSS.",
+    "category": "Encoding",
+    "tags": [
+      "base64",
+      "image",
+      "encoder",
+      "data-uri"
+    ],
+    "path": "/tools/base64-image-encoder",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Code Beautifier",
+    "description": "Formatea y embellece código fuente de múltiples lenguajes.",
+    "category": "Programming",
+    "tags": [
+      "code",
+      "beautifier",
+      "format",
+      "pretty"
+    ],
+    "path": "/tools/code-beautifier",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Color Palette Generator",
+    "description": "Genera paletas de colores armoniosas para tus diseños.",
+    "category": "Design",
+    "tags": [
+      "color",
+      "palette",
+      "design",
+      "harmony"
+    ],
+    "path": "/tools/color-palette-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Cron Expression Parser",
+    "description": "Interpreta y explica expresiones cron de forma legible.",
+    "category": "DevOps",
+    "tags": [
+      "cron",
+      "parser",
+      "expression",
+      "schedule"
+    ],
+    "path": "/tools/cron-expression-parser",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "CSS Selector Tester",
+    "description": "Prueba selectores CSS y ve qué elementos coinciden.",
+    "category": "CSS",
+    "tags": [
+      "css",
+      "selector",
+      "tester",
+      "query"
+    ],
+    "path": "/tools/css-selector-tester",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "CSS to JavaScript",
+    "description": "Convierte propiedades CSS a objetos de JavaScript.",
+    "category": "CSS",
+    "tags": [
+      "css",
+      "javascript",
+      "convert",
+      "styles"
+    ],
+    "path": "/tools/css-to-js",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "CSV to JSON Advanced",
+    "description": "Convierte CSV a JSON con opciones avanzadas de delimitador y formato.",
+    "category": "Conversion",
+    "tags": [
+      "csv",
+      "json",
+      "advanced",
+      "convert"
+    ],
+    "path": "/tools/csv-to-json-advanced",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Date Calculator",
+    "description": "Calcula diferencias entre fechas y suma o resta días.",
+    "category": "Utilities",
+    "tags": [
+      "date",
+      "calculator",
+      "time",
+      "calendar"
+    ],
+    "path": "/tools/date-calculator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Git Changelog Generator",
+    "description": "Genera changelogs automáticamente desde el historial de Git.",
+    "category": "Git",
+    "tags": [
+      "git",
+      "changelog",
+      "history",
+      "release"
+    ],
+    "path": "/tools/git-changelog",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Git Commit Message Generator",
+    "description": "Genera mensajes de commit descriptivos siguiendo convenciones.",
+    "category": "Git",
+    "tags": [
+      "git",
+      "commit",
+      "message",
+      "conventional"
+    ],
+    "path": "/tools/git-commit-message",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "HTML/CSS/JS Editor",
+    "description": "Editor en vivo para HTML, CSS y JavaScript con vista previa instantánea.",
+    "category": "Web",
+    "tags": [
+      "html",
+      "css",
+      "javascript",
+      "editor",
+      "sandbox"
+    ],
+    "path": "/tools/html-css-js-editor",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "HTML Minifier",
+    "description": "Reduce el tamaño de archivos HTML eliminando espacios innecesarios.",
+    "category": "Web",
+    "tags": [
+      "html",
+      "minify",
+      "compress",
+      "optimize"
+    ],
+    "path": "/tools/html-minifier-tool",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "HTML to Markdown",
+    "description": "Convierte contenido HTML a formato Markdown limpio.",
+    "category": "Conversion",
+    "tags": [
+      "html",
+      "markdown",
+      "convert",
+      "transform"
+    ],
+    "path": "/tools/html-to-markdown",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "HTTP Status Codes Reference",
+    "description": "Referencia completa de códigos de estado HTTP con descripciones.",
+    "category": "APIs",
+    "tags": [
+      "http",
+      "status",
+      "codes",
+      "reference"
+    ],
+    "path": "/tools/http-status-codes",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JSON Diff",
+    "description": "Compara dos objetos JSON y muestra las diferencias detalladas.",
+    "category": "JSON",
+    "tags": [
+      "json",
+      "diff",
+      "compare",
+      "difference"
+    ],
+    "path": "/tools/json-diff",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JSON Path Finder",
+    "description": "Encuentra rutas y selectores JSON de forma interactiva.",
+    "category": "JSON",
+    "tags": [
+      "json",
+      "path",
+      "finder",
+      "query"
+    ],
+    "path": "/tools/json-path-finder",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JSON to CSV Pro",
+    "description": "Exporta JSON a CSV con opciones avanzadas de mapeo y formato.",
+    "category": "Conversion",
+    "tags": [
+      "json",
+      "csv",
+      "pro",
+      "export"
+    ],
+    "path": "/tools/json-to-csv-pro",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JSON to YAML",
+    "description": "Transforma JSON a formato YAML de forma rápida y sencilla.",
+    "category": "Conversion",
+    "tags": [
+      "json",
+      "yaml",
+      "convert",
+      "format"
+    ],
+    "path": "/tools/json-to-yaml",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "JSON Visualizer",
+    "description": "Visualiza estructuras JSON como un árbol interactivo.",
+    "category": "JSON",
+    "tags": [
+      "json",
+      "visualizer",
+      "tree",
+      "viewer"
+    ],
+    "path": "/tools/json-visualizer",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Lorem Ipsum Generator",
+    "description": "Genera párrafos de texto ficticio para diseño y maquetación.",
+    "category": "Utilities",
+    "tags": [
+      "lorem",
+      "ipsum",
+      "generator",
+      "placeholder"
+    ],
+    "path": "/tools/lorem-ipsum-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Markdown Table Generator",
+    "description": "Crea tablas Markdown de forma visual sin escribir syntax manual.",
+    "category": "Markdown",
+    "tags": [
+      "markdown",
+      "table",
+      "generator",
+      "format"
+    ],
+    "path": "/tools/markdown-table-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Markdown to HTML",
+    "description": "Convierte texto Markdown a HTML listo para publicar.",
+    "category": "Conversion",
+    "tags": [
+      "markdown",
+      "html",
+      "convert",
+      "render"
+    ],
+    "path": "/tools/markdown-to-html",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Markdown to PDF",
+    "description": "Exporta documentos Markdown a formato PDF.",
+    "category": "Conversion",
+    "tags": [
+      "markdown",
+      "pdf",
+      "export",
+      "document"
+    ],
+    "path": "/tools/markdown-to-pdf",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Number Base Converter",
+    "description": "Convierte números entre binario, octal, decimal y hexadecimal.",
+    "category": "Encoding",
+    "tags": [
+      "number",
+      "base",
+      "converter",
+      "hex",
+      "binary"
+    ],
+    "path": "/tools/number-base-converter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "QR Code Generator",
+    "description": "Genera códigos QR personalizados con opciones de estilo.",
+    "category": "Utilities",
+    "tags": [
+      "qr",
+      "code",
+      "generator",
+      "barcode"
+    ],
+    "path": "/tools/qr-code-generator",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Regex Cheatsheet",
+    "description": "Referencia rápida de expresiones regulares con ejemplos.",
+    "category": "Regex",
+    "tags": [
+      "regex",
+      "cheatsheet",
+      "reference",
+      "patterns"
+    ],
+    "path": "/tools/regex-cheatsheet",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Text Diff Viewer",
+    "description": "Visualiza diferencias entre dos textos con resaltado de cambios.",
+    "category": "Utilities",
+    "tags": [
+      "text",
+      "diff",
+      "viewer",
+      "compare"
+    ],
+    "path": "/tools/text-diff-viewer",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Text Transformer",
+    "description": "Transforma texto con múltiples operaciones de una sola vez.",
+    "category": "Utilities",
+    "tags": [
+      "text",
+      "transform",
+      "convert",
+      "manipulate"
+    ],
+    "path": "/tools/text-transformer",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "Timezone Converter",
+    "description": "Convierte horas entre diferentes zonas horarias del mundo.",
+    "category": "Utilities",
+    "tags": [
+      "timezone",
+      "converter",
+      "time",
+      "world"
+    ],
+    "path": "/tools/timezone-converter",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "URL Parser",
+    "description": "Descompone URLs en sus componentes: protocolo, dominio, parámetros y más.",
+    "category": "Web",
+    "tags": [
+      "url",
+      "parser",
+      "query",
+      "components"
+    ],
+    "path": "/tools/url-parser",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "YAML to JSON",
+    "description": "Convierte archivos YAML a formato JSON válido al instante.",
+    "category": "Conversion",
+    "tags": [
+      "yaml",
+      "json",
+      "convert",
+      "format"
+    ],
+    "path": "/tools/yaml-to-json",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "tool",
+    "title": "YAML Viewer",
+    "description": "Visualiza y valida documentos YAML con formato legible.",
+    "category": "Utilities",
+    "tags": [
+      "yaml",
+      "viewer",
+      "preview",
+      "validator"
+    ],
+    "path": "/tools/yaml-viewer",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "cheatsheet",
+    "title": "Git Cheat Sheet",
+    "description": "Control de versiones distribuido: operaciones basicas, ramas, merge/rebase, remotes, tags, worktrees y depuracion.",
+    "category": "git",
+    "tags": [
+      "git"
+    ],
+    "path": "/cheatsheets/git/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M15 14a3 3 0 1 0-6 0v1a3 3 0 1 0 6 0v-1Z\"/><path d=\"M12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z\"/><path d=\"M12 9v4\"/><path d=\"M12 15v6\"/></svg>"
+  },
+  {
+    "type": "cheatsheet",
+    "title": "Docker Cheat Sheet",
+    "description": "Plataforma de contenedores: imagenes, contenedores, volumenes, redes, Docker Compose y seguridad.",
+    "category": "docker",
+    "tags": [
+      "docker"
+    ],
+    "path": "/cheatsheets/docker/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/></svg>"
+  },
+  {
+    "type": "cheatsheet",
+    "title": "Linux Cheat Sheet",
+    "description": "Administracion de sistemas: filesystem, permisos, procesos, red, servicios, logs y hardening en GNU/Linux.",
+    "category": "linux",
+    "tags": [
+      "linux"
+    ],
+    "path": "/cheatsheets/linux/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/></svg>"
+  },
+  {
+    "type": "cheatsheet",
+    "title": "Kubernetes Cheat Sheet",
+    "description": "Orquestacion de contenedores: kubectl, pods, deployments, services, configmaps, secrets, redes y debugging.",
+    "category": "kubernetes",
+    "tags": [
+      "kubernetes"
+    ],
+    "path": "/cheatsheets/kubernetes/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5\"/></svg>"
+  },
+  {
+    "type": "cheatsheet",
+    "title": "Nmap Cheat Sheet",
+    "description": "Escaner de redes y puertos: reconocimiento activo, deteccion de servicios, OS fingerprinting, scripts NSE y evasion.",
+    "category": "nmap",
+    "tags": [
+      "nmap"
+    ],
+    "path": "/cheatsheets/nmap/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M2 12h20M12 2v20\"/></svg>"
+  },
+  {
+    "type": "cheatsheet",
+    "title": "Gobuster Cheat Sheet",
+    "description": "Fuzzing de directorios, subdominios, virtual hosts y buckets S3 con soporte multihilo.",
+    "category": "gobuster",
+    "tags": [
+      "gobuster"
+    ],
+    "path": "/cheatsheets/gobuster/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polygon points=\"12 2 2 7 12 12 22 7 12 2\"/><polyline points=\"2 17 12 22 22 17\"/><polyline points=\"2 12 12 17 22 12\"/></svg>"
+  },
+  {
+    "type": "cheatsheet",
+    "title": "Hydra Cheat Sheet",
+    "description": "Ataques de fuerza bruta y diccionario contra servicios de red: SSH, FTP, HTTP, SMB, RDP y mas.",
+    "category": "hydra",
+    "tags": [
+      "hydra"
+    ],
+    "path": "/cheatsheets/hydra/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M2 12l5-5m0 10l-5-5\"/><path d=\"M7 12h14\"/></svg>"
+  },
+  {
+    "type": "cheatsheet",
+    "title": "SQLMap Cheat Sheet",
+    "description": "Explotacion automatizada de inyeccion SQL: deteccion, enumeracion de bases de datos, extraccion de datos y post-explotacion.",
+    "category": "sqlmap",
+    "tags": [
+      "sqlmap"
+    ],
+    "path": "/cheatsheets/sqlmap/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M21 12c0 1.66-4 3-9 3s-9-1.34-9-3\"/><path d=\"M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5\"/></svg>"
+  },
+  {
+    "type": "cheatsheet",
+    "title": "Metasploit Cheat Sheet",
+    "description": "Framework de explotacion: modulos, payloads, post-explotacion, Meterpreter, pivot y generacion de payloads.",
+    "category": "metasploit",
+    "tags": [
+      "metasploit"
+    ],
+    "path": "/cheatsheets/metasploit/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg>"
+  },
+  {
+    "type": "cheatsheet",
+    "title": "John the Ripper Cheat Sheet",
+    "description": "Craqueo de contrasenas: wordlist, incremental, formatos hash soportados, unshadow y reglas de transformacion.",
+    "category": "john",
+    "tags": [
+      "john"
+    ],
+    "path": "/cheatsheets/john/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4\"/></svg>"
+  },
+  {
+    "type": "cheatsheet",
+    "title": "Hashcat Cheat Sheet",
+    "description": "Craqueo GPU-avanzado: modos de hash, ataques por diccionario, mascara, combinator, reglas y potfiles.",
+    "category": "hashcat",
+    "tags": [
+      "hashcat"
+    ],
+    "path": "/cheatsheets/hashcat/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2v20m-7-7h14m-14-6h14\"/></svg>"
+  },
+  {
+    "type": "cheatsheet",
+    "title": "Netcat Cheat Sheet",
+    "description": "La navaja suiza de redes: puertos, reverse shells, bind shells, transferencia de archivos y tunneling.",
+    "category": "netcat",
+    "tags": [
+      "netcat"
+    ],
+    "path": "/cheatsheets/netcat/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg>"
+  },
+  {
+    "type": "cheatsheet",
+    "title": "Python Cheat Sheet",
+    "description": "Sintaxis, utilidades de red, servidores, expresiones regulares, manejo de archivos y one-liners ofensivos.",
+    "category": "python",
+    "tags": [
+      "python"
+    ],
+    "path": "/cheatsheets/python/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5\"/></svg>"
+  },
+  {
+    "type": "cheatsheet",
+    "title": "Bash Cheat Sheet",
+    "description": "Scripting y automatizacion: variables, arrays, condicionales, bucles, manipulacion de texto, pipes y procesos.",
+    "category": "bash",
+    "tags": [
+      "bash"
+    ],
+    "path": "/cheatsheets/bash/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>"
+  },
+  {
+    "type": "cheatsheet",
+    "title": "PowerShell Cheat Sheet",
+    "description": "Administracion y descargas en PowerShell: gestiones de Windows, servicios, archivos y post-explotacion.",
+    "category": "powershell",
+    "tags": [
+      "powershell"
+    ],
+    "path": "/cheatsheets/powershell/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>"
+  },
+  {
+    "type": "cheatsheet",
+    "title": "OpenSSL Cheat Sheet",
+    "description": "Generacion y gestion de certificados RSA y X509, hashing, encriptacion, CSR y debugging TLS.",
+    "category": "openssl",
+    "tags": [
+      "openssl"
+    ],
+    "path": "/cheatsheets/openssl/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>"
+  },
+  {
+    "type": "tutorial",
+    "title": "Guia Completa de Ramas en Git",
+    "description": "Aprende a crear, fusionar y gestionar ramas en Git con flujos de trabajo profesionales.",
+    "category": "Git",
+    "tags": [
+      "git",
+      "branches",
+      "merge",
+      "rebase"
+    ],
+    "path": "/tutorials/git-branching/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M15 14a3 3 0 1 0-6 0v1a3 3 0 1 0 6 0v-1Z\"/><path d=\"M12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z\"/></svg>"
+  },
+  {
+    "type": "tutorial",
+    "title": "Docker desde Cero: Tu Primer Contenedor",
+    "description": "Instalacion, conceptos basicos, Dockerfile y tu primera aplicacion en contenedor.",
+    "category": "Docker",
+    "tags": [
+      "docker",
+      "containers",
+      "beginner",
+      "dockerfile"
+    ],
+    "path": "/tutorials/beginner/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/></svg>"
+  },
+  {
+    "type": "tutorial",
+    "title": "Docker Compose: Multi-Container Apps",
+    "description": "Configura aplicaciones con multiples servicios, redes y volumenes de forma declarativa.",
+    "category": "Docker",
+    "tags": [
+      "docker",
+      "compose",
+      "multi-container",
+      "yaml"
+    ],
+    "path": "/tutorials/docker-compose/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/></svg>"
+  },
+  {
+    "type": "tutorial",
+    "title": "JWT Explicado: Tokens Seguros para APIs",
+    "description": "Estructura de JWT, flujo de autenticacion y mejores practicas de seguridad.",
+    "category": "Security",
+    "tags": [
+      "jwt",
+      "authentication",
+      "tokens",
+      "api-security"
+    ],
+    "path": "/tutorials/security-jwt/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "JWT",
+    "description": "Estandar abierto (RFC 7519) para transmitir informacion de forma segura entre partes como un objeto JSON firmado digitalmente.",
+    "category": "Security",
+    "tags": [
+      "authentication",
+      "tokens",
+      "api-security",
+      "rfc7519"
+    ],
+    "path": "/glossary/jwt/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "UUID",
+    "description": "Identificador de 128 bits que es unico en todo el espacio y el tiempo, usado para identificar recursos sin una autoridad central.",
+    "category": "Utilities",
+    "tags": [
+      "identifier",
+      "unique",
+      "128-bit"
+    ],
+    "path": "/glossary/uuid/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "CIDR",
+    "description": "Metodo de asignacion de direcciones IP que reemplaza el sistema basado en clases, permitiendo bloques de direcciones de cualquier tamano.",
+    "category": "Networking",
+    "tags": [
+      "networking",
+      "ip",
+      "subnetting",
+      "routing"
+    ],
+    "path": "/glossary/cidr/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20\"/><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "REST",
+    "description": "Estilo arquitectonico para APIs web que usa metodos HTTP estandar (GET, POST, PUT, DELETE) sobre recursos identificados por URIs.",
+    "category": "Programming",
+    "tags": [
+      "api",
+      "http",
+      "web-services",
+      "architecture"
+    ],
+    "path": "/glossary/rest/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 10h16M4 14h16M4 18h16\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "API",
+    "description": "Conjunto de reglas y protocolos que permiten la comunicacion entre dos aplicaciones de software.",
+    "category": "Programming",
+    "tags": [
+      "interface",
+      "communication",
+      "web-services"
+    ],
+    "path": "/glossary/api/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 10h16M4 14h16M4 18h16\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "JSON",
+    "description": "Formato ligero de intercambio de datos, facil de leer y escribir para humanos, facil de parsear y generar para maquinas.",
+    "category": "Data",
+    "tags": [
+      "data",
+      "format",
+      "serialization",
+      "web"
+    ],
+    "path": "/glossary/json/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7V4h16v3M9 20h6M12 4v16\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "Docker",
+    "description": "Plataforma de containerizacion que empaleta aplicaciones con sus dependencias en contenedores aislados y portables.",
+    "category": "DevOps",
+    "tags": [
+      "container",
+      "devops",
+      "virtualization",
+      "microservices"
+    ],
+    "path": "/glossary/docker/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "Git",
+    "description": "Sistema de control de versiones distribuido de alto disenio disenado para manejar proyectos grandes y pequenos con velocidad.",
+    "category": "DevOps",
+    "tags": [
+      "version-control",
+      "scm",
+      "collaboration"
+    ],
+    "path": "/glossary/git/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M15 14a3 3 0 1 0-6 0v1a3 3 0 1 0 6 0v-1Z\"/><path d=\"M12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "Regex",
+    "description": "Secuencia de caracteres que define un patron de busqueda, usada para encontrar, validar y manipular texto.",
+    "category": "Programming",
+    "tags": [
+      "pattern-matching",
+      "text-processing",
+      "validation"
+    ],
+    "path": "/glossary/regex/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 4l3 8-3 8M17 4l-3 8 3 8M13 2l-2 20\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "Hash",
+    "description": "Funcion matematica que transforma datos de entrada de tamano arbitrario en una cadena de longitud fija, usada para verificacion de integridad.",
+    "category": "Security",
+    "tags": [
+      "cryptography",
+      "integrity",
+      "checksum"
+    ],
+    "path": "/glossary/hash/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7h16M4 17h16M7 3v18M17 3v18\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "SSH",
+    "description": "Protocolo de red criptografico para operaciones seguras sobre una red no segura, usado para acceso remoto a servidores.",
+    "category": "Networking",
+    "tags": [
+      "remote-access",
+      "encryption",
+      "protocol"
+    ],
+    "path": "/glossary/ssh/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "DNS",
+    "description": "Sistema jerarquico y distribuido que traduce nombres de dominio legibles por humanos en direcciones IP numericas.",
+    "category": "Networking",
+    "tags": [
+      "networking",
+      "resolution",
+      "domain"
+    ],
+    "path": "/glossary/dns/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20\"/><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "SSL/TLS",
+    "description": "Protocolos criptograficos que proporcionan comunicaciones seguras sobre una red, base de HTTPS.",
+    "category": "Security",
+    "tags": [
+      "encryption",
+      "https",
+      "certificates",
+      "security"
+    ],
+    "path": "/glossary/ssl-tls/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "HTML",
+    "description": "Lenguaje de marcado estandar para crear paginas web, define la estructura y el contenido del documento.",
+    "category": "Web",
+    "tags": [
+      "markup",
+      "web",
+      "structure"
+    ],
+    "path": "/glossary/html/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 8l-3 4 3 4M17 8l3 4-3 4M14 4l-4 16\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "CSS",
+    "description": "Lenguaje de disenio que describe la presentacion visual de documentos HTML, separando contenido de estilo.",
+    "category": "Web",
+    "tags": [
+      "styling",
+      "web",
+      "design"
+    ],
+    "path": "/glossary/css/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 9h8M8 15h5\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "SQL",
+    "description": "Lenguaje estandar para gestionar y consultar bases de datos relacionales.",
+    "category": "Database",
+    "tags": [
+      "database",
+      "query",
+      "relational"
+    ],
+    "path": "/glossary/sql/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 18h16M7 10h10M7 14h6\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "CI/CD",
+    "description": "Practicas de desarrollo que automatizan la integracion, prueba y despliegue de codigo.",
+    "category": "DevOps",
+    "tags": [
+      "automation",
+      "deployment",
+      "pipeline",
+      "devops"
+    ],
+    "path": "/glossary/ci-cd/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "Kubernetes",
+    "description": "Plataforma de orquestacion de contenedores de codigo abierto para automatizar el despliegue, escalado y gestion de aplicaciones en contenedores.",
+    "category": "DevOps",
+    "tags": [
+      "orchestration",
+      "containers",
+      "scaling",
+      "devops"
+    ],
+    "path": "/glossary/kubernetes/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "OAuth",
+    "description": "Protocolo estandar de autorizacion que permite a aplicaciones de terceros acceder a recursos en nombre del usuario sin exponer credenciales.",
+    "category": "Security",
+    "tags": [
+      "authentication",
+      "authorization",
+      "security",
+      "third-party"
+    ],
+    "path": "/glossary/oauth/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "XML",
+    "description": "Lenguaje de marcado disenio para codificar documentos de forma legible tanto para humanos como para maquinas.",
+    "category": "Data",
+    "tags": [
+      "markup",
+      "data",
+      "document"
+    ],
+    "path": "/glossary/xml/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 18h16M7 3l-4 4 4 4M17 3l4 4-4 4\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "GraphQL",
+    "description": "Lenguaje de consulta para APIs que permite a los clientes solicitar exactamente los datos que necesitan de un solo endpoint.",
+    "category": "Programming",
+    "tags": [
+      "api",
+      "query-language",
+      "flexible"
+    ],
+    "path": "/glossary/graphql/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 10h16M4 14h16M4 18h16\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "Webpack",
+    "description": "Module bundler para JavaScript que empaleta todos los assets (JS, CSS, imagenes) en archivos optimizados para produccion.",
+    "category": "Programming",
+    "tags": [
+      "bundler",
+      "build",
+      "javascript",
+      "optimization"
+    ],
+    "path": "/glossary/webpack/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5\"/></svg>"
+  },
+  {
+    "type": "glossary",
+    "title": "Vite",
+    "description": "Herramienta de build ultrarrapida para desarrollo web moderno con soporte nativo para ES modules y HMR.",
+    "category": "Programming",
+    "tags": [
+      "build-tool",
+      "dev-server",
+      "esm",
+      "hmr"
+    ],
+    "path": "/glossary/vite/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"/></svg>"
+  },
+  {
+    "type": "comparison",
+    "title": "MD5 vs SHA256",
+    "description": "MD5 genera 128 bits, SHA256 genera 256 bits. MD5 es vulnerable a colisiones; SHA256 es criptograficamente seguro.",
+    "category": "Security",
+    "tags": [
+      "hashing",
+      "security",
+      "integrity"
+    ],
+    "path": "/comparisons/md5-vs-sha256/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7h16M4 17h16M7 3v18M17 3v18\"/></svg>"
+  },
+  {
+    "type": "comparison",
+    "title": "JWT vs Sessions",
+    "description": "JWT es stateless y se almacena en el cliente. Sessions son stateful y se guardan en el servidor.",
+    "category": "Security",
+    "tags": [
+      "authentication",
+      "security",
+      "stateless"
+    ],
+    "path": "/comparisons/jwt-vs-sessions/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>"
+  },
+  {
+    "type": "comparison",
+    "title": "Docker vs Podman",
+    "description": "Docker usa daemon (dockerd). Podman es daemonless y rootless por defecto, con mayor seguridad.",
+    "category": "DevOps",
+    "tags": [
+      "containers",
+      "devops",
+      "security"
+    ],
+    "path": "/comparisons/docker-vs-podman/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/></svg>"
+  },
+  {
+    "type": "comparison",
+    "title": "JSON vs XML",
+    "description": "JSON es ligero y facil de parsear. XML es mas expresivo con esquemas y soporte nativo para namespaces.",
+    "category": "Data",
+    "tags": [
+      "data",
+      "format",
+      "web"
+    ],
+    "path": "/comparisons/json-vs-xml/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7V4h16v3M9 20h6M12 4v16\"/></svg>"
+  },
+  {
+    "type": "comparison",
+    "title": "Git vs SVN",
+    "description": "Git es distribuido, cada develop tiene una copia completa. SVN es centralizado con un solo servidor.",
+    "category": "DevOps",
+    "tags": [
+      "version-control",
+      "scm",
+      "collaboration"
+    ],
+    "path": "/comparisons/git-vs-svn/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M15 14a3 3 0 1 0-6 0v1a3 3 0 1 0 6 0v-1Z\"/><path d=\"M12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z\"/></svg>"
+  },
+  {
+    "type": "comparison",
+    "title": "REST vs GraphQL",
+    "description": "REST usa multiples endpoints con estructura fija. GraphQL usa un solo endpoint con queries flexibles.",
+    "category": "Programming",
+    "tags": [
+      "api",
+      "web-services",
+      "architecture"
+    ],
+    "path": "/comparisons/rest-vs-graphql/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 10h16M4 14h16M4 18h16\"/></svg>"
+  },
+  {
+    "type": "comparison",
+    "title": "npm vs Yarn",
+    "description": "npm es el gestor de paquetes nativo de Node.js. Yarn fue creado como alternativa mas rapida y con mejor lockfile.",
+    "category": "Programming",
+    "tags": [
+      "package-manager",
+      "javascript",
+      "nodejs"
+    ],
+    "path": "/comparisons/npm-vs-yarn/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5\"/></svg>"
+  },
+  {
+    "type": "comparison",
+    "title": "CORS vs CSP",
+    "description": "CORS controla que dominios externos pueden acceder a tu API. CSP controla que recursos puede cargar tu pagina.",
+    "category": "Security",
+    "tags": [
+      "security",
+      "headers",
+      "web-security"
+    ],
+    "path": "/comparisons/cors-vs-csp/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "HTML Playground",
+    "description": "Escribe y previsualiza HTML en tiempo real con vista de resultado en iframe.",
+    "category": "Web",
+    "tags": [
+      "html"
+    ],
+    "path": "/playgrounds/html/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 8l-3 4 3 4M17 8l3 4-3 4M14 4l-4 16\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "CSS Playground",
+    "description": "Generadores CSS interactivos: Box Shadow, Gradient, Flexbox, Grid, Transform, Animations, Clip Path.",
+    "category": "Web",
+    "tags": [
+      "css"
+    ],
+    "path": "/playgrounds/css/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 9h8M8 15h5\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "JavaScript Playground",
+    "description": "Ejecuta JavaScript en el navegador y ve los resultados al instante.",
+    "category": "Programming",
+    "tags": [
+      "javascript"
+    ],
+    "path": "/playgrounds/javascript/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 9h8M8 15h5\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "JSON Playground",
+    "description": "Valida, formatea, explora y compara datos JSON con vista de arbol, estadisticas y conversores.",
+    "category": "Data",
+    "tags": [
+      "json"
+    ],
+    "path": "/playgrounds/json/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7V4h16v3M9 20h6M12 4v16\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "Regex Playground",
+    "description": "Prueba expresiones regulares con matching en tiempo real, grupos, capturas, cheatsheet y explicacion.",
+    "category": "Programming",
+    "tags": [
+      "regex"
+    ],
+    "path": "/playgrounds/regex/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 4l3 8-3 8M17 4l-3 8 3 8M13 2l-2 20\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "Markdown Playground",
+    "description": "Escribe Markdown con vista previa en vivo, toolbar de formatos, TOC y exportar HTML.",
+    "category": "Web",
+    "tags": [
+      "markdown"
+    ],
+    "path": "/playgrounds/markdown/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 5h14v14H5z\"/><path d=\"M8 9h8M8 13h5\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "SQL Playground",
+    "description": "Formatea, valida y explica consultas SQL con resaltado de palabras clave y ejemplos.",
+    "category": "Database",
+    "tags": [
+      "sql"
+    ],
+    "path": "/playgrounds/sql/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 18h16M7 10h10M7 14h6\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "XML Playground",
+    "description": "Escribe, valida y formatea documentos XML con vista de arbol.",
+    "category": "Data",
+    "tags": [
+      "xml"
+    ],
+    "path": "/playgrounds/xml/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 18h16M7 3l-4 4 4 4M17 3l4 4-4 4\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "Base64 Playground",
+    "description": "Codifica y decodifica texto en Base64 en tiempo real.",
+    "category": "Encoding",
+    "tags": [
+      "text"
+    ],
+    "path": "/playgrounds/base64/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "JWT Playground",
+    "description": "Decodifica y explora tokens JWT mostrando header, payload, signature, claims y expiracion.",
+    "category": "Security",
+    "tags": [
+      "text"
+    ],
+    "path": "/playgrounds/jwt/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "UUID Playground",
+    "description": "Genera y valida UUIDs v1, v4 y v7 con validador integrado.",
+    "category": "Utilities",
+    "tags": [
+      "text"
+    ],
+    "path": "/playgrounds/uuid/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "TypeScript Playground",
+    "description": "Escribe y previsualiza TypeScript con formateo y validacion de tipos.",
+    "category": "Programming",
+    "tags": [
+      "typescript",
+      "ts",
+      "tipos"
+    ],
+    "path": "/playgrounds/typescript/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M9 9l3 3-3 3\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "Python Playground",
+    "description": "Escribe y formatea codigo Python con validacion de sintaxis y ejemplos.",
+    "category": "Programming",
+    "tags": [
+      "python",
+      "py"
+    ],
+    "path": "/playgrounds/python/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2C6.5 2 6 4 6 4v3h6v1H4s-4-.5-4 5 3.5 5.5 3.5 5.5H9v-3s-.2-3 3-3h5s3 0 3-2V4s.5-2-5-2z\"/><circle cx=\"9.5\" cy=\"5.5\" r=\"1\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "PHP Playground",
+    "description": "Escribe y formatea codigo PHP con validacion y ejemplos.",
+    "category": "Programming",
+    "tags": [
+      "php"
+    ],
+    "path": "/playgrounds/php/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 9c0 0 0 4 4 4s4-4 4-4\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "Bash Playground",
+    "description": "Escribe y documenta comandos Bash con explicacion y ejemplos.",
+    "category": "DevOps",
+    "tags": [
+      "bash",
+      "shell",
+      "linux"
+    ],
+    "path": "/playgrounds/bash/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M6 12l4 4 4-4\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "PowerShell Playground",
+    "description": "Escribe y documenta scripts de PowerShell con formateo y ejemplos.",
+    "category": "DevOps",
+    "tags": [
+      "powershell",
+      "windows"
+    ],
+    "path": "/playgrounds/powershell/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 12l4 4M8 8l4 4\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "YAML Playground",
+    "description": "Formatea, valida y convierte YAML a JSON en tiempo real.",
+    "category": "Data",
+    "tags": [
+      "yaml",
+      "yml"
+    ],
+    "path": "/playgrounds/yaml/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M12 5l-4 7h8l-4 7\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "Cron Playground",
+    "description": "Edita expresiones cron con explicacion en tiempo real y proximas ejecuciones.",
+    "category": "DevOps",
+    "tags": [
+      "cron",
+      "scheduler",
+      "linux"
+    ],
+    "path": "/playgrounds/cron/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "Dockerfile Playground",
+    "description": "Escribe Dockerfiles con explicacion linea por linea y mejores practicas.",
+    "category": "DevOps",
+    "tags": [
+      "docker",
+      "dockerfile",
+      "containers"
+    ],
+    "path": "/playgrounds/dockerfile/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><path d=\"M6 10h2M10 10h2M14 10h2M18 10h2M6 14h12\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": ".gitignore Playground",
+    "description": "Genera archivos .gitignore automaticamente seleccionando tecnologias.",
+    "category": "DevOps",
+    "tags": [
+      "git",
+      "gitignore"
+    ],
+    "path": "/playgrounds/gitignore/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 3h18v18H3z\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "OpenAPI Playground",
+    "description": "Escribe y documenta especificaciones OpenAPI/Swagger con validacion.",
+    "category": "API",
+    "tags": [
+      "openapi",
+      "swagger",
+      "api"
+    ],
+    "path": "/playgrounds/openapi/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "TOML Playground",
+    "description": "Escribe y valida archivos TOML con formateo en tiempo real.",
+    "category": "Data",
+    "tags": [
+      "toml",
+      "config"
+    ],
+    "path": "/playgrounds/toml/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M7 9h4M7 13h6\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "INI Playground",
+    "description": "Escribe y valida archivos de configuracion INI con formateo.",
+    "category": "Data",
+    "tags": [
+      "ini",
+      "config"
+    ],
+    "path": "/playgrounds/ini/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M7 9h10M7 13h6\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "CSV Playground",
+    "description": "Convierte CSV a JSON, XML y tablas en tiempo real.",
+    "category": "Data",
+    "tags": [
+      "csv",
+      "data"
+    ],
+    "path": "/playgrounds/csv/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18M3 15h18M9 3v18M15 3v18\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "Color Lab",
+    "description": "Conversor de colores HEX/RGB/HSL/HSV/CMYK, generador de paletas, contraste WCAG y gradientes.",
+    "category": "Design",
+    "tags": [
+      "color",
+      "hex",
+      "rgb",
+      "hsl",
+      "design"
+    ],
+    "path": "/playgrounds/color-lab/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"8\" r=\"2\" fill=\"currentColor\"/><circle cx=\"8\" cy=\"14\" r=\"2\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"14\" r=\"2\" fill=\"currentColor\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "Diff Viewer",
+    "description": "Compara dos textos lado a lado o inline para ver diferencias.",
+    "category": "Utilities",
+    "tags": [
+      "diff",
+      "compare",
+      "text"
+    ],
+    "path": "/playgrounds/diff-viewer/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 3v18M3 12h18\"/><path d=\"M8 8l-4 4 4 4M16 8l4 4-4 4\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "SVG Playground",
+    "description": "Escribe y previsualiza graficos SVG con editor y optimizacion.",
+    "category": "Design",
+    "tags": [
+      "svg",
+      "vector",
+      "graphics"
+    ],
+    "path": "/playgrounds/svg/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"M21 15l-5-5L5 21\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "Unicode Playground",
+    "description": "Explora caracteres Unicode: ASCII, UTF-8, UTF-16, emojis, escapes y analisis detallado.",
+    "category": "Encoding",
+    "tags": [
+      "unicode",
+      "utf8",
+      "utf16",
+      "emoji"
+    ],
+    "path": "/playgrounds/unicode/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><circle cx=\"9\" cy=\"9\" r=\"1\" fill=\"currentColor\"/><circle cx=\"15\" cy=\"9\" r=\"1\" fill=\"currentColor\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "ASCII Playground",
+    "description": "Genera arte ASCII, convierte texto y explora la tabla de caracteres ASCII.",
+    "category": "Encoding",
+    "tags": [
+      "ascii",
+      "art",
+      "text"
+    ],
+    "path": "/playgrounds/ascii/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 9h8M8 15h8\"/></svg>"
+  },
+  {
+    "type": "playground",
+    "title": "URL Encoder/Decoder",
+    "description": "Codifica y decodifica URLs con percent-encoding en tiempo real.",
+    "category": "Encoding",
+    "tags": [
+      "url",
+      "encode",
+      "decode",
+      "percent"
+    ],
+    "path": "/playgrounds/url/",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></svg>"
+  }
+]

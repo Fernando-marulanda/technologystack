@@ -1,0 +1,48 @@
+{
+  "id": "where-clause",
+  "title": "WHERE",
+  "introduction": "La cláusula WHERE filtra los resultados de una consulta según condiciones específicas. Es una de las herramientas más poderosas en SQL para obtener exactamente los datos que necesitas.",
+  "sections": [
+    {
+      "title": "Operadores de comparación",
+      "content": "Los operadores básicos de comparación permiten filtrar datos usando igualdad, desigualdad, mayor que, menor que y sus combinaciones.",
+      "code": "SELECT * FROM productos WHERE precio = 29.99;\nSELECT * FROM productos WHERE precio > 50;\nSELECT * FROM productos WHERE precio <= 100;\nSELECT * FROM usuarios WHERE estado <> 'inactivo';",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "LIKE para patrones de texto",
+      "content": "El operador LIKE permite buscar patrones de texto usando comodines: % representa cualquier cantidad de caracteres y _ representa un solo carácter.",
+      "code": "SELECT * FROM usuarios WHERE nombre LIKE 'Juan%';\nSELECT * FROM usuarios WHERE email LIKE '%@gmail.com';\nSELECT * FROM usuarios WHERE telefono LIKE '555-____';\nSELECT * FROM productos WHERE nombre LIKE '%laptop%';",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "IN y BETWEEN",
+      "content": "IN verifica si un valor está dentro de una lista de valores posibles. BETWEEN selecciona registros dentro de un rango específico, incluyendo los límites.",
+      "code": "SELECT * FROM usuarios WHERE estado IN ('activo', 'premium', 'verificado');\nSELECT * FROM usuarios WHERE id IN (1, 3, 5, 7);\n\nSELECT * FROM productos WHERE precio BETWEEN 10 AND 50;\nSELECT * FROM usuarios WHERE fecha_registro BETWEEN '2024-01-01' AND '2024-12-31';",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "IS NULL y IS NOT NULL",
+      "content": "Para verificar si un campo contiene o no valores nulos, no se puede usar = o <>. Debes usar IS NULL o IS NOT NULL ya que NULL representa la ausencia de valor.",
+      "code": "SELECT * FROM usuarios WHERE telefono IS NULL;\nSELECT * FROM usuarios WHERE telefono IS NOT NULL;\nSELECT * FROM usuarios WHERE email IS NOT NULL AND telefono IS NULL;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Combinando condiciones con AND y OR",
+      "content": "Puedes combinar múltiples condiciones usando AND para exigir que se cumplan todas, u OR para que sea suficiente con que se cumpla al menos una. Usa paréntesis para definir la precedencia.",
+      "code": "SELECT * FROM usuarios WHERE estado = 'activo' AND fecha_registro > '2024-01-01';\nSELECT * FROM usuarios WHERE estado = 'activo' OR estado = 'premium';\nSELECT * FROM productos\nWHERE (categoria = 'Ropa' OR categoria = 'Zapatos') AND precio < 100;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "La cláusula WHERE es fundamental para cualquier consulta SQL. Dominarla te permitirá recuperar exactamente los datos que necesitas de tus tablas.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre = e IN?",
+      "answer": "El operador = compara un valor contra uno solo, mientras que IN permite comparar un valor contra una lista de valores posibles en una sola operación."
+    },
+    {
+      "question": "¿Por qué no funciona = NULL?",
+      "answer": "NULL representa un valor desconocido o ausente, y任何 comparación con NULL retorna UNKNOWN en SQL. Por eso debes usar IS NULL o IS NOT NULL."
+    }
+  ]
+}

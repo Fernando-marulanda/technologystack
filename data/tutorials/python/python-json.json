@@ -1,0 +1,52 @@
+{
+  "id": "python-json",
+  "title": "JSON en Python",
+  "introduction": "JSON es el formato de intercambio de datos más utilizado en la web. Python incluye el módulo json para convertir entre objetos Python y texto JSON. En este tutorial aprenderás a leer, escribir y procesar datos JSON.",
+  "sections": [
+    {
+      "title": "Convertir Python a JSON",
+      "content": "El módulo json convierte diccionarios y listas de Python en cadenas JSON. Esta operación se llama serialización o encoding.",
+      "code": "import json\n\n# Convertir diccionario a JSON\npersona = {\n    'nombre': 'Ana García',\n    'edad': 25,\n    'ciudad': 'Madrid',\n    'activo': True,\n    'hobbies': ['lectura', 'programación']\n}\n\n# Serializar con formato legible\njson_string = json.dumps(persona, indent=2, ensure_ascii=False)\nprint(json_string)\n\n# Serializar a archivo\nwith open('persona.json', 'w', encoding='utf-8') as f:\n    json.dump(persona, f, indent=2, ensure_ascii=False)\n\nprint('Archivo JSON creado correctamente')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Convertir JSON a Python",
+      "content": "La operación inversa se llama deserialización. Convierte cadenas JSON en diccionarios y listas de Python que puedes manipular fácilmente.",
+      "code": "import json\n\n# Cargar desde cadena\ntexto_json = '{\"nombre\": \"Carlos\", \"edad\": 30, \"activo\": false}'\npersona = json.loads(texto_json)\nprint(f'Nombre: {persona[\"nombre\"]}')\nprint(f'Activo: {persona[\"activo\"]}')\n\n# Cargar desde archivo\ntry:\n    with open('persona.json', 'r', encoding='utf-8') as f:\n        datos = json.load(f)\n    print(f'Datos cargados: {datos}')\nexcept FileNotFoundError:\n    print('Archivo no encontrado')\n\n# Mapeo de tipos JSON a Python\n# JSON        Python\n# object   -> dict\n# array    -> list\n# string   -> str\n# number   -> int/float\n# true     -> True\n# false    -> False\n# null     -> None",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "APIs REST con requests",
+      "content": "El módulo requests facilita hacer peticiones HTTP. Combinado con json, es la forma estándar de interactuar con APIs REST.",
+      "code": "import requests\nimport json\n\n# GET request\nresponse = requests.get('https://jsonplaceholder.typicode.com/users/1')\n\nif response.status_code == 200:\n    usuario = response.json()  # Convierte automáticamente\n    print(f'Nombre: {usuario[\"name\"]}')\n    print(f'Email: {usuario[\"email\"]}')\n    print(f'Ciudad: {usuario[\"address\"][\"city\"]}')\n\n# POST request\ndatos_nuevos = {\n    'title': 'Nuevo post',\n    'body': 'Contenido del post',\n    'userId': 1\n}\n\nresponse = requests.post(\n    'https://jsonplaceholder.typicode.com/posts',\n    json=datos_nuevos,  # requests serializa automáticamente\n    headers={'Content-Type': 'application/json'}\n)\n\nprint(f'Status: {response.status_code}')\nprint(f'Respuesta: {response.json()}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Clases personalizadas y JSON",
+      "content": "Para serializar objetos personalizados, necesitas crear funciones de conversión que transformen tus objetos en diccionarios serializables.",
+      "code": "import json\nfrom datetime import datetime\n\nclass Producto:\n    def __init__(self, nombre, precio, fecha_creacion=None):\n        self.nombre = nombre\n        self.precio = precio\n        self.fecha_creacion = fecha_creacion or datetime.now()\n\n    def to_dict(self):\n        return {\n            'nombre': self.nombre,\n            'precio': self.precio,\n            'fecha_creacion': self.fecha_creacion.isoformat()\n        }\n\n    @classmethod\n    def from_dict(cls, data):\n        fecha = datetime.fromisoformat(data['fecha_creacion'])\n        return cls(data['nombre'], data['precio'], fecha)\n\n# Serializar\nproducto = Producto('Laptop', 999.99)\njson_str = json.dumps(producto.to_dict(), indent=2)\nprint(json_str)\n\n# Deserializar\ndatos = json.loads(json_str)\nproducto_recuperado = Producto.from_dict(datos)\nprint(f'Producto: {producto_recuperado.nombre}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Manejo de errores JSON",
+      "content": "Siempre maneja errores al procesar JSON, ya que los datos pueden tener formato incorrecto o estar corruptos.",
+      "code": "import json\n\ndef parsear_json_seguro(texto):\n    \"\"\"Parsea JSON con manejo de errores completo.\"\"\"\n    try:\n        return json.loads(texto)\n    except json.JSONDecodeError as e:\n        print(f'Error de formato JSON: {e}')\n        return None\n    except TypeError as e:\n        print(f'Tipo de dato incorrecto: {e}')\n        return None\n\n# JSON válido\ndatos = parsear_json_seguro('{\"clave\": \"valor\"}')\nprint(f'Válido: {datos}')\n\n# JSON inválido\ndatos = parsear_json_seguro('{clave: sin comillas}')\nprint(f'Inválido: {datos}')\n\n# Validar estructura JSON\ndef validar_usuario(datos):\n    campos_requeridos = ['nombre', 'email', 'edad']\n    for campo in campos_requeridos:\n        if campo not in datos:\n            raise ValueError(f'Campo requerido: {campo}')\n    if not isinstance(datos['edad'], int):\n        raise TypeError('edad debe ser entero')\n    return True\n\ntry:\n    validar_usuario({'nombre': 'Ana', 'email': 'ana@email.com', 'edad': 25})\n    print('Usuario válido')\nexcept (ValueError, TypeError) as e:\n    print(f'Error de validación: {e}')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "JSON es el estándar para intercambio de datos en la web. Ya sabes serializar y deserializar JSON, interactuar con APIs y manejar errores. Estas habilidades son esenciales para el desarrollo moderno.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre json.dumps y json.dump?",
+      "answer": "dumps convierte un objeto Python a una cadena JSON (string). dump escribe directamente en un archivo. La 's' al final significa 'string'."
+    },
+    {
+      "question": "¿Por qué ensure_ascii=False?",
+      "answer": "Por defecto, json.dumps convierte caracteres no-ASCII a secuencias de escape. Con ensure_ascii=False, los caracteres como tildes y ñ se mantienen legibles en el JSON."
+    },
+    {
+      "question": "¿Cómo manejo fechas en JSON?",
+      "answer": "JSON no tiene tipo fecha. Convierte fechas a strings ISO 8601 con .isoformat() al serializar y datetime.fromisoformat() al deserializar."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "tables",
+  "title": "Tablas",
+  "introduction": "Las tablas en HTML se usan para presentar datos tabulares de forma estructurada. Aprenderás a crear tablas con encabezados, agrupar filas y columnas, y usar atributos como colspan y rowspan para celdas que abarcan múltiples filas o columnas.",
+  "sections": [
+    {
+      "title": "Estructura básica de una tabla",
+      "content": "Una tabla HTML se compone de la etiqueta <table> como contenedor, <tr> para las filas, <th> para las celdas de encabezado y <td> para las celdas de datos. Las tablas se leen de izquierda a derecha y de arriba a abajo, como una hoja de cálculo.",
+      "code": "<table>\n  <tr>\n    <th>Nombre</th>\n    <th>Edad</th>\n    <th>Ciudad</th>\n  </tr>\n  <tr>\n    <td>Ana García</td>\n    <td>28</td>\n    <td>Madrid</td>\n  </tr>\n  <tr>\n    <td>Carlos López</td>\n    <td>35</td>\n    <td>Barcelona</td>\n  </tr>\n  <tr>\n    <td>María Rodríguez</td>\n    <td>42</td>\n    <td>Sevilla</td>\n  </tr>\n</table>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "thead, tbody y tfoot",
+      "content": "Los elementos <thead>, <tbody> y <tfoot> dividen la tabla en secciones semánticas. thead agrupa el encabezado, tbody el contenido principal y tfoot el pie de tabla. Esto mejora la accesibilidad, permite estilos específicos y el navegador puede hacer scroll del tbody mientras thead y tfoot permanecen fijos.",
+      "code": "<table>\n  <thead>\n    <tr>\n      <th>Producto</th>\n      <th>Precio</th>\n      <th>Stock</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Portátil</td>\n      <td>899€</td>\n      <td>15</td>\n    </tr>\n    <tr>\n      <td>Teclado</td>\n      <td>49€</td>\n      <td>120</td>\n    </tr>\n    <tr>\n      <td>Ratón</td>\n      <td>29€</td>\n      <td>200</td>\n    </tr>\n  </tbody>\n  <tfoot>\n    <tr>\n      <td>Total</td>\n      <td>977€</td>\n      <td>335</td>\n    </tr>\n  </tfoot>\n</table>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Colspan y rowspan",
+      "content": "El atributo colspan permite que una celda ocupe varias columnas, mientras que rowspan hace que ocupe varias filas. Son esenciales para crear tablas complejas con celdas combinadas, como encabezados de grupo o celdas que resumen múltiples datos.",
+      "code": "<table>\n  <thead>\n    <tr>\n      <th colspan=\"2\">Información Personal</th>\n      <th colspan=\"2\">Contacto</th>\n    </tr>\n    <tr>\n      <th>Nombre</th>\n      <th>Edad</th>\n      <th>Email</th>\n      <th>Teléfono</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td rowspan=\"2\">Ana García</td>\n      <td>28</td>\n      <td>ana@email.com</td>\n      <td>612 345 678</td>\n    </tr>\n    <tr>\n      <td>Madrid</td>\n      <td colspan=\"2\">ana@otroemail.com</td>\n    </tr>\n  </tbody>\n</table>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Caption y scope",
+      "content": "El elemento <caption> añade un título descriptivo a la tabla que los lectores de pantalla anuncian. El atributo scope en <th> indica si la celda de encabezado aplica a una columna (col), una fila (row) o un grupo de columnas/filas (colgroup, rowgroup).",
+      "code": "<table>\n  <caption>Tabla de rendimiento trimestral 2026</caption>\n  <thead>\n    <tr>\n      <th scope=\"col\">Trimestre</th>\n      <th scope=\"col\">Ingresos</th>\n      <th scope=\"col\">Gastos</th>\n      <th scope=\"col\">Beneficio</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th scope=\"row\">Q1</th>\n      <td>50.000€</td>\n      <td>35.000€</td>\n      <td>15.000€</td>\n    </tr>\n    <tr>\n      <th scope=\"row\">Q2</th>\n      <td>62.000€</td>\n      <td>38.000€</td>\n      <td>24.000€</td>\n    </tr>\n    <tr>\n      <th scope=\"row\">Q3</th>\n      <td>58.000€</td>\n      <td>40.000€</td>\n      <td>18.000€</td>\n    </tr>\n  </tbody>\n</table>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Tablas con group y colgroup",
+      "content": "Los elementos <colgroup> y <col> permiten aplicar estilos a columnas completas sin repetir atributos en cada celda. group en thead/tbody permite agrupar filas con semántica adicional. Esto es útil para tablas complejas con múltiples grupos de datos.",
+      "code": "<table>\n  <colgroup>\n    <col span=\"2\" style=\"background-color: #f0f0f0;\">\n    <col>\n    <col style=\"background-color: #e8f4fd;\">\n  </colgroup>\n  <thead>\n    <tr>\n      <th>Producto</th>\n      <th>Categoría</th>\n      <th>Precio</th>\n      <th>Disponible</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Portátil Pro</td>\n      <td>Electrónica</td>\n      <td>1.299€</td>\n      <td>Sí</td>\n    </tr>\n    <tr>\n      <td>Monitor 27\"</td>\n      <td>Periféricos</td>\n      <td>349€</td>\n      <td>Sí</td>\n    </tr>\n  </tbody>\n</table>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "Las tablas HTML son ideales para datos tabulares. Usa siempre thead, tbody, tfoot, caption y scope para accesibilidad. Evita usar tablas para diseños de página; para eso usa CSS Grid o Flexbox.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo usar una tabla en HTML?",
+      "answer": "Solo usa tablas para datos tabulares reales, como hojas de cálculo, estadísticas o comparativas. Nunca uses tablas para diseñar el layout de una página; para eso usa CSS Flexbox o Grid."
+    },
+    {
+      "question": "¿Cómo hago las tablas responsivas?",
+      "answer": "La forma más común es envolver la tabla en un div con overflow-x: auto para permitir scroll horizontal en pantallas pequeñas. También puedes usar display: block en elementos de la tabla o reestructurar la tabla para móviles."
+    },
+    {
+      "question": "¿Por qué es importante usar scope en los th?",
+      "answer": "El atributo scope ayuda a los lectores de pantalla a asociar correctamente las celdas de encabezado con sus datos correspondientes, haciendo la tabla comprensible para usuarios con discapacidad visual."
+    }
+  ]
+}

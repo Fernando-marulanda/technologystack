@@ -1,0 +1,36 @@
+{
+  "id": "multi-stage",
+  "title": "Multi-stage builds",
+  "introduction": "Las construcciones multi-stage permiten crear imágenes finales más pequeñas utilizando múltiples etapas en un Dockerfile. La primera etapa contiene las herramientas de construcción y la segunda solo incluye los artefactos necesarios para ejecutar la aplicación.",
+  "sections": [
+    {
+      "title": "Concepto básico de multi-stage",
+      "content": "En una construcción multi-stage, cada instrucción FROM inicia una nueva etapa. Puedes copiar archivos de una etapa anterior con COPY --from. Esto separa las herramientas de construcción del runtime final.",
+      "code": "FROM node:18-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM node:18-alpine\nWORKDIR /app\nCOPY --from=builder /app/dist ./dist\nCOPY --from=builder /app/node_modules ./node_modules\nEXPOSE 3000\nCMD [\"node\", \"dist/server.js\"]",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "Multi-stage para aplicaciones Python",
+      "content": "En Python, las construcciones multi-stage son especialmente útiles para evitar instalar herramientas de compilación en la imagen final. Esto reduce significativamente el tamaño de la imagen.",
+      "code": "FROM python:3.11 AS builder\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip wheel --no-cache-dir -r requirements.txt -w /wheels\n\nFROM python:3.11-slim\nWORKDIR /app\nCOPY --from=builder /wheels /wheels\nRUN pip install --no-cache-dir /wheels/*.whl\nCOPY . .\nCMD [\"python\", \"app.py\"]",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "Multi-stage para Go",
+      "content": "Go produce un binario estático que puede ejecutarse en una imagen mínima. Las construcciones multi-stage son ideales para Go porque compilar requiere todo el SDK pero ejecutar solo necesita el binario.",
+      "code": "FROM golang:1.21 AS builder\nWORKDIR /app\nCOPY go.mod go.sum ./\nRUN go mod download\nCOPY . .\nRUN CGO_ENABLED=0 GOOS=linux go build -o server .\n\nFROM alpine:latest\nRUN apk --no-cache add ca-certificates\nWORKDIR /root/\nCOPY --from=builder /app/server .\nCMD [\"./server\"]",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "Nombrar etapas y copiar artefactos",
+      "content": "Puedes nombrar las etapas con AS y copiar archivos específicos con COPY --from. Esto te da control granular sobre qué archivos pasan a la imagen final.",
+      "code": "FROM node:18-alpine AS deps\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --only=production\n\nFROM node:18-alpine AS runtime\nWORKDIR /app\nCOPY --from=deps /app/node_modules ./node_modules\nCOPY . .\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]",
+      "codeLanguage": "dockerfile"
+    }
+  ],
+  "conclusion": "Las construcciones multi-stage son una de las técnicas más poderosas para optimizar imágenes Docker. Reducen el tamaño final y mejoran la seguridad al eliminar herramientas innecesarias.",
+  "faq": [
+    {"question": "¿Cuánto reduce el tamaño una multi-stage build?", "answer": "Depende de la aplicación, pero es común reducir imágenes de 1GB+ a menos de 100MB, especialmente en lenguajes compilados como Go o Rust."},
+    {"question": "¿Puedo copiar de cualquier etapa?", "answer": "Sí, puedes usar COPY --from=nombre_etapa o COPY --from=índice (0, 1, 2...) para copiar de cualquier etapa anterior."}
+  ]
+}

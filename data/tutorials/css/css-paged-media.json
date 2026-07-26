@@ -1,0 +1,34 @@
+{
+  "id": "css-paged-media",
+  "title": "Paged media",
+  "introduction": "Paged media en CSS se refiere a la división del contenido en páginas discretas, como en libros, revistas o documentos impresos. CSS ofrece propiedades específicas para controlar salto de página, orphans, widows y formatos de página.",
+  "sections": [
+    {
+      "title": "Saltos de página",
+      "content": "Las propiedades page-break-before, page-break-after y page-break-inside controlan dónde ocurren los saltos de página al imprimir. La versión moderna usa break-before, break-after y break-inside.",
+      "code": "/* Salto antes de un elemento */\n.capitulo {\n  page-break-before: always;\n  break-before: page;  /* versión moderna */\n}\n\n/* Salto después de un elemento */\n.seccion-final {\n  page-break-after: always;\n  break-after: page;\n}\n\n/* Evitar salto dentro de un elemento */\n.tabla-larga {\n  page-break-inside: avoid;\n  break-inside: avoid;\n}\n\n.card {\n  break-inside: avoid;\n  page-break-inside: avoid;\n}\n\n/* Controlar huérfanas y viudas */\n.parrafo {\n  orphans: 3;   /* mínimo 3 líneas al final de la página */\n  widows: 2;    /* mínimo 2 líneas al inicio de la página */\n}\n\n/* Saltos de columna (también sirve para paged media) */\n.contenido-largo {\n  break-before: column;\n}\n\n/* Ejemplo práctico: documento */\n.documento {\n  max-width: 800px;\n  margin: 0 auto;\n  line-height: 1.8;\n}\n\n.documento .portada {\n  page-break-after: always;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n}\n\n.documento .indice {\n  page-break-after: always;\n}\n\n.documento .capitulo {\n  page-break-before: always;\n}\n\n.documento .tabla {\n  page-break-inside: avoid;\n  margin: 1rem 0;\n}\n\n/* Lista que no se debe cortar */\n.lista-larga {\n  break-inside: avoid;\n}\n\n/* Elementos que deben permanecer juntos */\n.titulo-con-subtitulo {\n  break-after: avoid;\n}\n\n.titulo-con-subtitulo + p {\n  break-before: avoid;\n}\n\n/* Código que no debe cortarse */\n.bloque-codigo {\n  break-inside: avoid;\n  page-break-inside: avoid;\n  background: #f5f5f5;\n  padding: 1rem;\n  border-radius: 4px;\n  overflow-x: auto;\n  white-space: pre;\n}\n\n/* Imagen con caption */\n.figure {\n  break-inside: avoid;\n  margin: 1.5rem 0;\n  text-align: center;\n}\n\n.figure img {\n  max-width: 100%;\n  height: auto;\n}\n\n.figure figcaption {\n  font-size: 0.875rem;\n  color: #666;\n  margin-top: 0.5rem;\n  font-style: italic;\n}\n\n/* Divisor de sección */\n.divisor-seccion {\n  border: none;\n  border-top: 2px solid #ddd;\n  margin: 2rem 0;\n  page-break-after: avoid;\n}\n",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Reglas de página y marcas",
+      "content": "CSS ofrece @page para definir márgenes, marcas de sangrado y orientación de página. Las @page rules son específicas para medios de impresión y controlan el formato físico de la página.",
+      "code": "/* Estilo de página base */\n@page {\n  size: A4;\n  margin: 2cm;\n}\n\n/* Página con orientación */\n@page landscape {\n  size: landscape;\n}\n\n@page portrait {\n  size: portrait;\n}\n\n/* Márgenes diferentes por página */\n@page :first {\n  margin-top: 5cm;  /* primera página con más margen */\n}\n\n@page :left {\n  margin-left: 3cm;  /* páginas izquierdas */\n  margin-right: 2cm;\n}\n\n@page :right {\n  margin-left: 2cm;  /* páginas derechas */\n  margin-right: 3cm;\n}\n\n/* Marca de sangrado */\n@page {\n  marks: crop cross;\n}\n\n/* Sin marcas */\n@page {\n  marks: none;\n}\n\n/* Contenido en margen */\n@page {\n  margin-top: 3cm;\n  margin-bottom: 3cm;\n  margin-left: 2cm;\n  margin-right: 2cm;\n}\n\n/* Header y footer en margen */\n@page {\n  @top-center {\n    content: \"Título del documento\";\n    font-size: 10px;\n    color: #666;\n  }\n\n  @bottom-center {\n    content: counter(page);\n    font-size: 10px;\n  }\n\n  @bottom-right {\n    content: \"ágina \" counter(page) \" de \" counter(pages);\n    font-size: 10px;\n  }\n}\n\n/* Primera página sin header */\n@page :first {\n  @top-center { content: none; }\n}\n\n/* Uso de named pages */\n@page introduccion {\n  margin: 3cm;\n  @top-center { content: \"Introducción\"; }\n}\n\n@page capitulo {\n  margin: 2.5cm;\n  @top-center { content: string(chapter-title); }\n}\n\n.introduccion {\n  page: introduccion;\n}\n\n.capitulo {\n  page: capitulo;\n}\n\n/* Título para string set */\nh2 {\n  string-set: chapter-title content();\n}\n\n/* Ajuste de imagen para impresión */\nimg {\n  max-width: 100%;\n  height: auto;\n  page-break-inside: avoid;\n}\n\n/* Evitar imagen solitaria */\nimg {\n  page-break-before: auto;\n  page-break-after: auto;\n}\n\n/* Tabla con encabezado repetido */\n.tabla-print {\n  width: 100%;\n  border-collapse: collapse;\n}\n\n.tabla-print thead {\n  display: table-header-group;  /* repite en cada página */\n}\n\n.tabla-print tr {\n  page-break-inside: avoid;\n}\n\n.tabla-print td,\n.tabla-print th {\n  border: 1px solid #ddd;\n  padding: 8px;\n  text-align: left;\n}\n\n/* Evitar viudas en títulos */\nh1, h2, h3, h4, h5, h6 {\n  page-break-after: avoid;\n  break-after: avoid;\n}\n\n/* Evitar salto después de título */\ntitulo + p {\n  page-break-before: avoid;\n  break-before: avoid;\n}\n\n/* Elementos bloque */\np, li, blockquote {\n  orphans: 3;\n  widows: 3;\n}\n\n/* Código */\npre {\n  page-break-inside: avoid;\n  white-space: pre-wrap;\n  word-wrap: break-word;\n}\n\n/* Footnotes */\n.fn {\n  font-size: 0.75em;\n  vertical-align: super;\n}\n",
+      "codeLanguage": "css"
+    }
+  ],
+  "conclusion": "Paged media en CSS permite controlar cómo se divide el contenido al imprimir o exportar a PDF. Con @page, break properties, orphans/widows y string-set, puedes crear documentos profesionales directamente desde HTML y CSS.",
+  "faq": [
+    {
+      "question": "¿Puedo crear PDFs con CSS?",
+      "answer": "Sí, herramientas como Puppeteer, wkhtmltopdf y Prince XML usan CSS para generar PDFs. Las reglas @page, break properties y paged media properties controlan el formato del PDF generado."
+    },
+    {
+      "question": "¿Qué son orphans y widows?",
+      "answer": "Orphans son las líneas mínimas que deben quedar al final de una página. Widows son las líneas mínimas que deben empezar en la nueva página. Ambas evitan que el texto quede cortado de forma antiestética."
+    },
+    {
+      "question": "¿Cómo repito el encabezado de tabla en cada página?",
+      "answer": "Usa display: table-header-group en el thead de la tabla. Esto hace que el navegador repita el encabezado automáticamente cuando la tabla se divide entre páginas al imprimir."
+    }
+  ]
+}

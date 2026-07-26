@@ -1,0 +1,52 @@
+{
+  "id": "bash-best-practices",
+  "title": "Mejores prácticas",
+  "introduction": "Seguir las mejores prácticas hace tus scripts más seguros, mantenibles y eficientes. En este tutorial aprenderás las convenciones y estándares para escribir scripts Bash profesionales.",
+  "sections": [
+    {
+      "title": "Estructura del script",
+      "content": "Una buena estructura hace el script más fácil de leer y mantener.",
+      "code": "#!/bin/bash\n\n# Descripción del script\n# Autor: Juan Pérez\n# Fecha: 2024-01-15\n# Versión: 1.0\n\n# Opciones estrictas\nset -euo pipefail\nIFS=$'\\n\\t'\n\n# Colores para output\nRED='\\033[0;31m'\nGREEN='\\033[0;32m'\nYELLOW='\\033[1;33m'\nNC='\\033[0m'  # Sin color\n\n# Funciones\nusage() {\n    cat << EOF\nUso: $(basename \"$0\") [OPCIONES]\n\nOpciones:\n  -h, --help     Mostrar esta ayuda\n  -v, --verbose  Modo verboso\n  -q, --quiet    Modo silencioso\nEOF\n    exit 0\n}\n\nerror() {\n    echo -e \"${RED}Error: $*${NC}\" >&2\n    exit 1\n}\n\nlog() {\n    if [ \"$VERBOSE\" = true ]; then\n        echo -e \"${GREEN}[*] $*${NC}\"\n    fi\n}\n\n# Variables globales\nVERBOSE=false\nQUIET=false\n\n# Parsear argumentos\nwhile [[ $# -gt 0 ]]; do\n    case $1 in\n        -h|--help) usage ;;\n        -v|--verbose) VERBOSE=true; shift ;;\n        -q|--quiet) QUIET=true; shift ;;\n        -*) error \"Opción no válida: $1\" ;;\n        *) break ;;\n    esac\ndone\n\n# Función principal\nmain() {\n    log \"Iniciando script...\"\n    # Tu código aquí\n    log \"Script completado\"\n}\n\n# Ejecutar solo si es script principal\nif [[ \"${BASH_SOURCE[0]}\" == \"${0}\" ]]; then\n    main \"$@\"\nfi",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Seguridad en scripts",
+      "content": "Implementa medidas de seguridad para proteger tus scripts.",
+      "code": "#!/bin/bash\n\n# Usar comillas siempre\ndirectorio=\"/path with spaces\"\nls \"$directorio\"  # Correcto\nls $directorio     # Incorrecto - peligroso\n\n# Validar input\nclean_input() {\n    echo \"$1\" | sed 's/[^a-zA-Z0-9._-]//g'\n}\n\n# Usar variables readonly para constantes\nreadonly VERSION=\"1.0.0\"\nreadonly CONFIG_DIR=\"/etc/mi_app\"\n\n# Evitar eval con input del usuario\ndangerous_eval() {\n    # NUNCA hagas esto:\n    # eval \"$user_input\"\n    \n    # En su lugar, usa:\n    case $1 in\n        start) echo \"Iniciando\" ;;\n        stop) echo \"Deteniendo\" ;;\n        *) echo \"Acción no válida\" ;;\n    esac\n}\n\n# Permisos restrictivos\numask 077  # Solo el propietario tiene acceso\n\n# Limpiar archivos temporales al salir\ncleanup() {\n    rm -f /tmp/mi_script_*.tmp 2>/dev/null\n}\ntrap cleanup EXIT\n\n# No mostrar contraseñas en logs\nlog_safe() {\n    echo \"[$(date)] $1\" | sed 's/password=.*/password=***REDACTED***/g'\n}",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Manejo de errores robusto",
+      "content": "Implementa un manejo de errores profesional.",
+      "code": "#!/bin/bash\n\nset -euo pipefail\n\n# Trap para errores con información útil\non_error() {\n    local exit_code=$?\n    local line_number=$1\n    local command=$2\n    \n    echo \"Error en línea $line_number:\" >&2\n    echo \"  Comando: $command\" >&2\n    echo \"  Código de salida: $exit_code\" >&2\n    \n    # Cleanup si es necesario\n    cleanup 2>/dev/null\n    \n    exit $exit_code\n}\n\ntrap 'on_error $LINENO \"$BASH_COMMAND\"' ERR\n\n# Función para reintentar operaciones\nretry() {\n    local max_attempts=$1\n    local delay=$2\n    shift 2\n    local cmd=\"$@\"\n    local attempt=1\n    \n    while [ $attempt -le $max_attempts ]; do\n        if eval \"$cmd\"; then\n            return 0\n        fi\n        \n        echo \"Intento $attempt/$max_attempts falló\" >&2\n        if [ $attempt -lt $max_attempts ]; then\n            echo \"Reintentando en $delay segundos...\" >&2\n            sleep $delay\n        fi\n        ((attempt++))\n    done\n    \n    echo \"Todos los intentos fallaron\" >&2\n    return 1\n}\n\n# Ejemplo de uso\nretry 3 5 \"curl -s http://api.example.com/health\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Testing y documentación",
+      "content": "Escribe scripts testables y bien documentados.",
+      "code": "#!/bin/bash\n\n# Cabecera estándar del script\n# =============================================================================\n# Nombre: backup.sh\n# Descripción: Realiza backup de directorios importantes\n# Autor: Juan Pérez <juan@ejemplo.com>\n# Fecha: 2024-01-15\n# Versión: 2.0\n# Uso: ./backup.sh [opciones] <directorio_origen> <directorio_destino>\n# =============================================================================\n\n# Test unitarios inline\ntest_funciones() {\n    # Test de validación de input\n    assert_equals \"$(clean_input 'hello world')\" \"helloworld\" \"clean_input falló\"\n    \n    # Test de función pura\n    assert_equals \"$(sumar 2 3)\" \"5\" \"sumar falló\"\n    \n    echo \"Todos los tests pasaron\"\n}\n\nassert_equals() {\n    local expected=$1\n    local actual=$2\n    local message=$3\n    \n    if [ \"$expected\" != \"$actual\" ]; then\n        echo \"FAIL: $message\" >&2\n        echo \"  Esperado: $expected\" >&2\n        echo \"  Obtenido: $actual\" >&2\n        return 1\n    fi\n    return 0\n}\n\n# Función pura (sin efectos secundarios)\nsumar() {\n    echo $(( $1 + $2 ))\n}\n\n# Documentación con ejemplos\n# Uso:\n#   ./backup.sh /home /backup\n#   ./backup.sh -v /var/log /logs\n#   ./backup.sh --dry-run /etc /etc_backup\n\n# Ejecutar tests si se pasa --test\nif [[ \"${1:-}\" == \"--test\" ]]; then\n    test_funciones\n    exit $?\nfi",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Optimización y rendimiento",
+      "content": "Escribe scripts eficientes que consuman menos recursos.",
+      "code": "#!/bin/bash\n\n# Evitar subshells innecesarios\n# Malo:\nfor archivo in $(ls *.txt); do\n    echo \"$archivo\"\ndone\n\n# Bueno:\nfor archivo in *.txt; do\n    echo \"$archivo\"\ndone\n\n# Usar builtins en lugar de comandos externos\n# Malo:\nresultado=$(echo \"$cadena\" | wc -c)\n\n# Bueno:\nresultado=${#cadena}\n\n# Reducir llamadas al sistema de archivos\n# Malo:\nfor archivo in $(find . -name \"*.txt\"); do\n    cat \"$archivo\"\ndone\n\n# Bueno:\nfind . -name \"*.txt\" -exec cat {} +\n\n# Usar aritmética nativa\n# Malo:\nresultado=$(expr $a + $b)\n\n# Bueno:\nresultado=$((a + b))\n\n# Paralelizar cuando sea posible\nprocess_in_parallel() {\n    local -n arr=$1\n    local max_jobs=4\n    local running=0\n    \n    for item in \"${arr[@]}\"; do\n        (\n            # Procesar item\n            echo \"Procesando $item\"\n        ) &\n        ((running++))\n        if [ $running -ge $max_jobs ]; then\n            wait -n\n            ((running--))\n        fi\n    done\n    wait\n}\n\n# Ejemplo de uso\ndeclare -a items=(item1 item2 item3 item4 item5)\nprocess_in_parallel items",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Seguir estas mejores prácticas hará tus scripts más profesionales, seguros y mantenibles. Recuerda siempre: estructura clara, manejo de errores, seguridad y documentación.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo usar Bash en lugar de Python?",
+      "answer": "Usa Bash para: tareas simples de sistema, automatización, scripts de instalación, procesamiento de texto rápido. Usa Python para: aplicaciones complejas, lógica de negocio, APIs, procesamiento de datos pesado."
+    },
+    {
+      "question": "¿Cómo hago mis scripts más legibles?",
+      "answer": "Usa nombres descriptivos, comenta el por qué no el qué, mantén funciones cortas (<50 líneas), usa consistencia en el estilo, y sigue el estándar del equipo."
+    },
+    {
+      "question": "¿Qué herramientas debo instalar para Bash profesional?",
+      "answer": "shellcheck (linting), shfmt (formato), bats (testing), y un editor con soporte Bash (VS Code con extensión Bash). También considera pre-commit hooks para automatizar la verificación."
+    }
+  ]
+}

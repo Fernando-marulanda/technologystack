@@ -1,0 +1,36 @@
+{
+  "id": "restart-services",
+  "title": "Cómo reiniciar servicios",
+  "introduction": "Reiniciar servicios es una operación común cuando se actualizan configuraciones o se resuelven problemas. En este tutorial aprenderás las diferencias entre restart, reload y cómo manejar fallos.",
+  "sections": [
+    {
+      "title": "Reiniciar un servicio con restart",
+      "content": "El comando restart detiene e inmediatamente vuelve a iniciar el servicio. Es útil cuando la configuración ha cambiado y necesitas una recarga completa.",
+      "code": "sudo systemctl restart nginx",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Recargar configuración con reload",
+      "content": "reload envía una señal al servicio para que relea su configuración sin detenerse. No todos los servicios lo soportan.",
+      "code": "sudo systemctl reload nginx",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Manejar servicios en estado fallido",
+      "content": "Si un servicio falla, puedes intentar reiniciarlo o consultar los logs para diagnosticar el problema antes de reintentar.",
+      "code": "sudo systemctl restart servicio_fallido\njournalctl -u servicio_fallido --no-pager -n 20",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Reiniciar tras actualizaciones",
+      "content": "Tras actualizar el sistema, es recomendable reiniciar servicios críticos para aplicar los cambios de seguridad y compatibilidad.",
+      "code": "sudo systemctl daemon-reload\nsudo systemctl restart sshd",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Reiniciar servicios correctamente evita tiempo de inactividad. Usa reload siempre que sea posible para mantener la disponibilidad.",
+  "faq": [
+    {"question": "¿Cuándo usar restart en lugar de reload?", "answer": "Usa restart cuando el servicio no soporta reload o cuando el cambio requiere un reinicio completo del proceso."},
+    {"question": "¿Cómo saber si un servicio soporta reload?", "answer": "Ejecuta systemctl show nombre_del_servicio | grep Reload para verificar."}
+  ]
+}

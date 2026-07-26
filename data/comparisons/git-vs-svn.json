@@ -1,0 +1,67 @@
+{
+  "id": "git-vs-svn",
+  "title": "Git vs SVN",
+  "category": "DevOps",
+  "summary": "Git es distribuido, cada develop tiene una copia completa. SVN es centralizado con un solo servidor.",
+  "a": {
+    "name": "Git",
+    "description": "Sistema de control de versiones distribuido creado por Linus Torvalds para el desarrollo del kernel de Linux.",
+    "advantages": [
+      "Distribuido - cada develop tiene el repositorio completo",
+      "Rapido en la mayoria de operaciones (trabaja localmente)",
+      "Branching y merging excepcional",
+      "No necesita conexion al servidor para commits",
+      "Integracion con GitHub, GitLab, Bitbucket"
+    ],
+    "disadvantages": [
+      "Curva de aprendizaje pronunciada (staging area, rebase, etc.)",
+      "Archivos binarios generan repositorios pesados",
+      "No tiene un num de revision global unico",
+      "Historial puede complicarse con rebase interactivo"
+    ]
+  },
+  "b": {
+    "name": "SVN",
+    "description": "Apache Subversion - sistema de control de versiones centralizado, sucesor de CVS.",
+    "advantages": [
+      "Modelo centralizado mas intuitivo para principiantes",
+      "Numeros de revision secuenciales y globales",
+      "Permisos por directorio a nivel de servidor",
+      "Mejor soporte para archivos binarios grandes",
+      "Atomic commits garantizados"
+    ],
+    "disadvantages": [
+      "Centralizado - necesita conexion al servidor para operar",
+      "Branching y merging mas lento y complejo",
+      "Single point of failure (el servidor)",
+      "Menos popular, menor comunidad y ecosistema",
+      "Rendimiento pobre en repositorios muy grandes"
+    ]
+  },
+  "items": [
+    {"aspect": "Modelo", "a": "Distribuido", "b": "Centralizado"},
+    {"aspect": "Velocidad", "a": "Rapido (operaciones locales)", "b": "Depende de la red"},
+    {"aspect": "Branching", "a": "Ligero y rapido", "b": "Pesado (copia completa)"},
+    {"aspect": "Conexion", "a": "No necesaria para commits", "b": "Requerida siempre"},
+    {"aspect": "Historial", "a": "Puede reescribirse (rebase)", "b": "Inmutable"},
+    {"aspect": "Ecosistema", "a": "GitHub, GitLab, Bitbucket", "b": "Apache, VisualSVN"},
+    {"aspect": "Uso actual", "a": "Estándar de la industria", "b": "Legacy y empresas tradicionales"}
+  ],
+  "whenToUseA": "Cualquier proyecto nuevo, trabajo en equipo distribuido, proyectos open source, cuando necesitas branching frecuente, integracion con servicios cloud.",
+  "whenToUseB": "Proyectos legacy existentes en SVN, repositorios con muchos archivos binarios grandes, equipos que necesitan permisos granulares por directorio, migracion gradual desde CVS.",
+  "examples": [
+    {"title": "Git - Crear branch y merges", "code": "# Crear y cambiar a branch\ngit checkout -b feature/nueva-api\n\n# Hacer cambios y commit\ngit add .\ngit commit -m 'Add nueva api endpoint'\n\n# Merge a main\ngit checkout main\ngit merge feature/nueva-api"},
+    {"title": "SVN - Crear branch y merges", "code": "# Crear branch\nsvn copy ^/trunk ^/branches/nueva-api \\\n  -m 'Create branch nueva-api'\n\n# Checkout del branch\nsvn checkout ^/branches/nueva-api\n\n# Merge de vuelta\nsvn merge ^/trunk\nsvn commit -m 'Merge trunk into nueva-api'"}
+  ],
+  "faq": [
+    {"question": "SVN esta obsoleto?", "answer": "No del todo. Aun se usa en empresas grandes, repositorios con binarios pesados, y donde los numeros de revision secuenciales son importantes. Pero Git domina la industria."},
+    {"question": "Puedo convertir un repositorio SVN a Git?", "answer": "Si, con herramientas como `git svn` o SubGit. El proceso preserva el historial completo. Es una migracion comun en empresas que actualizan sus flujos de trabajo."},
+    {"question": "Por que Git es mejor para branching?", "answer": "Git crea branches como punteros ligeros (41 bytes), mientras SVN copia todo el arbol. En Git un branch se crea en milisegundos; en SVN puede tardar minutos en repositorios grandes."}
+  ],
+  "tags": ["version-control", "scm", "collaboration", "git", "svn"],
+  "relatedGlossary": ["git"],
+  "relatedTools": [],
+  "relatedTutorials": ["git-branching"],
+  "relatedCheatsheets": ["git"],
+  "relatedPlaygrounds": []
+}

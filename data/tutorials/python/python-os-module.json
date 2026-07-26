@@ -1,0 +1,52 @@
+{
+  "id": "python-os-module",
+  "title": "Módulo os",
+  "introduction": "El módulo os proporciona una interfaz al sistema operativo para ejecutar comandos, gestionar archivos y directorios, y acceder a variables de entorno. En este tutorial aprenderás las funciones más útiles de este módulo.",
+  "sections": [
+    {
+      "title": "Explorar el sistema de archivos",
+      "content": "El módulo os ofrece funciones para navegar y explorar el sistema de archivos, conocer el directorio actual y listar su contenido.",
+      "code": "import os\n\n# Directorio actual\ndirectorio_actual = os.getcwd()\nprint(f'Directorio actual: {directorio_actual}')\n\n# Listar contenido\ncontenido = os.listdir('.')\nprint(f'Elementos: {contenido[:5]}')  # Primeros 5\n\n# Verificar si existe una ruta\nprint(f'Existe: {os.path.exists(\".\")}')\nprint(f'Es directorio: {os.path.isdir(\".\")}')\nprint(f'Es archivo: {os.path.isfile(\"requirements.txt\")}')\n\n# Obtener tamaño de archivo\nif os.path.exists('requirements.txt'):\n    tamano = os.path.getsize('requirements.txt')\n    print(f'Tamaño: {tamano} bytes')\n\n# Separador de rutas\nprint(f'Separador: {os.sep}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Crear y eliminar directorios",
+      "content": "os permite crear, eliminar y gestionar directorios. Usa exist_ok=True para evitar errores si el directorio ya existe.",
+      "code": "import os\n\n# Crear directorio simple\nos.makedirs('nuevo_directorio', exist_ok=True)\nprint('Directorio creado')\n\n# Crear jerarquía de directorios\nos.makedirs('proyecto/src/utils', exist_ok=True)\nprint('Jerarquía creada')\n\n# Renombrar directorio\nif os.path.exists('nuevo_directorio'):\n    os.rename('nuevo_directorio', 'directorio_renombrado')\n    print('Directorio renombrado')\n\n# Eliminar directorio vacío\nif os.path.exists('directorio_renombrado'):\n    os.rmdir('directorio_renombrado')\n    print('Directorio eliminado')\n\n# Eliminar jerarquía completa\nimport shutil\nif os.path.exists('proyecto'):\n    shutil.rmtree('proyecto')\n    print('Proyecto completo eliminado')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Variables de entorno",
+      "content": "Las variables de entorno almacenan configuración del sistema. Son esenciales para gestionar secretos, rutas y configuración de aplicaciones.",
+      "code": "import os\n\n# Obtener variable de entorno\npath = os.environ.get('PATH', 'No definido')\nprint(f'PATH: {path[:100]}...')\n\n# Obtener con valor por defecto\nhome = os.environ.get('HOME', os.environ.get('USERPROFILE', 'No definido'))\nprint(f'Home: {home}')\n\n# Establecer variable temporal\nos.environ['MI_VARIAVE_PERSONAL'] = 'valor_secreto'\nprint(f'Variable personal: {os.environ[\"MI_VARIAVE_PERSONAL\"]}')\n\n# Listar todas las variables de entorno\nprint(f'Total variables: {len(os.environ)}')\n\n# Uso común: configuración de aplicaciones\nDEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'\nDATABASE_URL = os.environ.get('DATABASE_URL', 'sqlite:///db.sqlite')\nPORT = int(os.environ.get('PORT', '8000'))\n\nprint(f'Debug: {DEBUG}')\nprint(f'Database: {DATABASE_URL}')\nprint(f'Port: {PORT}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Ejecutar comandos del sistema",
+      "content": "os.system() ejecuta comandos del sistema operativo. Es útil para automatizar tareas, aunque subprocess es más seguro y flexible.",
+      "code": "import os\nimport platform\n\n# Información del sistema\nprint(f'Sistema: {platform.system()}')\nprint(f'Versión: {platform.version()}')\nprint(f'Plataforma: {platform.platform()}')\nprint(f'Procesador: {platform.processor()}')\n\n# Ejecutar comando (solo para comandos simples)\n# os.system('dir' if platform.system() == 'Windows' else 'ls')\n\n# Obtener usuario actual\ntry:\n    usuario = os.getlogin()\n    print(f'Usuario: {usuario}')\nexcept OSError:\n    print('No se pudo obtener el usuario')\n\n# PID del proceso actual\nprint(f'PID: {os.getpid()}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Operaciones con rutas",
+      "content": "El submódulo os.path ofrece funciones para manipular rutas de archivos de forma independiente del sistema operativo.",
+      "code": "import os\n\n# Construir ruta\nruta = os.path.join('proyecto', 'src', 'main.py')\nprint(f'Ruta construida: {ruta}')\n\n# Descomponer ruta\ndirectorio = os.path.dirname(ruta)\narchivo = os.path.basename(ruta)\nraiz = os.path.split(ruta)\nprint(f'Directorio: {directorio}')\nprint(f'Archivo: {archivo}')\nprint(f'Raíz: {raiz}')\n\n# Extensión y nombre\nnombre, extension = os.path.splitext(archivo)\nprint(f'Nombre: {nombre}')\nprint(f'Extensión: {extension}')\n\n# Rutas absolutas y relativas\nrelativa = './datos/archivo.txt'\nabsoluta = os.path.abspath(relativa)\nprint(f'Relativa: {relativa}')\nprint(f'Absoluta: {absoluta}')\n\n# Normalizar ruta\nruta_limpia = os.path.normpath('proyecto/../proyecto/./src/main.py')\nprint(f'Normalizada: {ruta_limpia}')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "El módulo os es esencial para interactuar con el sistema operativo. Ya sabes explorar archivos, gestionar directorios, usar variables de entorno y ejecutar comandos. Usa pathlib para código más moderno.",
+  "faq": [
+    {
+      "question": "¿os.system vs subprocess?",
+      "answer": "os.system es simple pero inseguro y limitado. subprocess es más seguro, flexible y recomendado para ejecutar comandos externos. Solo usa os.system para scripts rápidos."
+    },
+    {
+      "question": "¿Cómo guardo secretos en variables de entorno?",
+      "answer": "Nunca hardcodees secretos en el código. Usa variables de entorno o archivos .env con python-dotenv para desarrollo. En producción, usa el gestor de secretos de tu plataforma."
+    },
+    {
+      "question": "¿Cuándo usar os.path vs pathlib?",
+      "answer": "pathlib es más moderno y recomendado para nuevos proyectos. os.path sigue siendo válido y lo encontrarás en código heredado. Ambos resuelven el mismo problema."
+    }
+  ]
+}

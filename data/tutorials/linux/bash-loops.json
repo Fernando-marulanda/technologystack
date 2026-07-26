@@ -1,0 +1,42 @@
+{
+  "id": "bash-loops",
+  "title": "Bucles en Bash",
+  "introduction": "Los bucles permiten repetir tareas de forma automática. Aprenderás a usar for, while, until y las instrucciones break y continue en scripts Bash.",
+  "sections": [
+    {
+      "title": "Bucle for con lista",
+      "content": "El bucle for itera sobre una lista de valores. Es el más usado para recorrer archivos, números o cadenas.",
+      "code": "for FRUTA in manzana pera naranja; do\n  echo \"Fruta: $FRUTA\"\ndone\n\nfor NUM in 1 2 3 4 5; do\n  echo \"Número: $NUM\"\ndone",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Bucle for con rangos y secuencias",
+      "content": "Puedes generar secuencias numéricas con {1..N} o el comando seq para iterar sobre rangos.",
+      "code": "for i in {1..10}; do\n  echo \"Iteración $i\"\ndone\n\nfor i in $(seq 1 2 10); do\n  echo \"Pares: $i\"\ndone\n\nfor i in {001..005}; do\n  echo \"Con ceros: $i\"\ndone",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Bucle while",
+      "content": "El bucle while ejecuta su cuerpo mientras la condición sea verdadera. Ideal para leer archivos línea por línea.",
+      "code": "CONTADOR=1\nwhile [ $CONTADOR -le 5 ]; do\n  echo \"Contador: $CONTADOR\"\n  ((CONTADOR++))\ndone\n\n# Leer archivo línea por línea:\nwhile IFS= read -r LINEA; do\n  echo \"$LINEA\"\ndone < archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Bucle until",
+      "content": "until ejecuta su cuerpo hasta que la condición sea verdadera. Es lo opuesto a while.",
+      "code": "INTENTO=0\nuntil [ $INTENTO -ge 3 ]; do\n  echo \"Intento: $INTENTO\"\n  ((INTENTO++))\ndone\necho \"Fin de intentos\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Break y continue",
+      "content": "break sale del bucle completamente. continue salta a la siguiente iteración sin ejecutar el resto del cuerpo.",
+      "code": "for i in {1..10}; do\n  if [ $i -eq 3 ]; then\n    continue  # Saltar el 3\n  fi\n  if [ $i -eq 8 ]; then\n    break     # Salir en el 8\n  fi\n  echo \"$i\"\ndone\n# Salida: 1 2 4 5 6 7",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los bucles son fundamentales para automatizar tareas repetitivas. Usa for para listas conocidas, while para condiciones dinámicas, y break/continue para controlar el flujo.",
+  "faq": [
+    {"question": "¿Cuál es la diferencia entre for y while?", "answer": "for itera sobre una lista conocida de antemano. while ejecuta mientras se cumpla una condición, lo cual puede ser dinámico."},
+    {"question": "¿Cómo recorrer archivos con espacios?", "content": "Usa while IFS= read -r y comillas dobles alrededor de las variables: while read -r f; do echo \"$f\"; done < <(find . -name '*.txt')"}
+  ]
+}

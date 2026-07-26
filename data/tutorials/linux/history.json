@@ -1,0 +1,42 @@
+{
+  "id": "history",
+  "title": "history",
+  "introduction": "El comando history muestra todos los comandos que has ejecutado en la sesión actual y anteriores. Aprenderás a buscar, reutilizar y gestionar tu historial de comandos.",
+  "sections": [
+    {
+      "title": "Ver el historial",
+      "content": "history muestra la lista numerada de comandos ejecutados. Puedes limitar la cantidad de líneas mostradas.",
+      "code": "history\nhistory 20  # Últimos 20 comandos\nhistory | tail -10",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Buscar en el historial",
+      "content": "Puedes filtrar el historial con grep para encontrar comandos específicos ejecutados anteriormente.",
+      "code": "history | grep 'docker'\nhistory | grep 'ssh'\n history | grep -i 'install'\n history | grep 'apt'",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Re-ejecutar comandos",
+      "content": "Existen varias formas de volver a ejecutar comandos del historial sin escribirlos de nuevo.",
+      "code": "!100       # Ejecutar comando número 100\n!!          # Re-ejecutar último comando\n!docker     # Ejecutar último comando que empieza con docker\n!$:p        # Ver el último argumento sin ejecutar\n^busca^reemplaza  # Reemplazar y ejecutar",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Borrar historial",
+      "content": "Puedes borrar todo el historial o entradas específicas para mantener la privacidad o limpiar comandos innecesarios.",
+      "code": "history -c        # Borrar historial de la sesión actual\nhistory -w        # Guardar historial actual en archivo\nhistory -d 500    # Borrar entrada número 500\n# Borrar todo permanentemente:\nhistory -c && history -w",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar HISTSIZE y opciones",
+      "content": "Controla el tamaño del historial y el comportamiento con variables de entorno en .bashrc o .bash_profile.",
+      "code": "# En ~/.bashrc:\nHISTSIZE=10000        # Comandos en memoria\nHISTFILESIZE=20000    # Comandos en archivo\nHISTCONTROL=ignoreboth # Ignorar duplicados y espacios\nHISTIGNORE='ls:cd:pwd' # Ignorar comandos específicos\nexport HISTTIMEFORMAT='%F %T '",      # Mostrar timestamps",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "history es esencial para productividad y debugging. Usa grep para buscar, !! para re-ejecutar, y configura HISTSIZE para mantener un historial completo.",
+  "faq": [
+    {"question": "¿Dónde se guarda el historial?", "answer": "En ~/.bash_history. Cada sesión lo almacena al cerrar. Puedes forzar guardado con history -w."},
+    {"question": "¿Cómo evitar que se guarden comandos sensibles?", "answer": "Agrega un espacio al inicio del comando (requiere HISTCONTROL=ignoreboth) o usa HISTIGNORE para comandos específicos."}
+  ]
+}

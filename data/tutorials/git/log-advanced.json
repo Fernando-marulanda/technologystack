@@ -1,0 +1,37 @@
+{
+  "id": "log-advanced",
+  "title": "Git Log avanzado",
+  "introduction": "El comando git log tiene muchas opciones para personalizar la salida y filtrar el historial. Aprenderás a usar --oneline, --graph, --format y filtros por fecha para analizar el historial de tu repositorio.",
+  "sections": [
+    {
+      "title": "Formato Compacto con --oneline",
+      "content": "El flag --oneline muestra cada commit en una sola línea con el hash abreviado y el mensaje. Ideal para una vista rápida del historial.",
+      "code": "git log --oneline\ngit log --oneline -10\n# Salida:\n# abc1234 feat: agrega componente Button\ndef5678 fix: corrige bug en login\n7890123 docs: actualiza README",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Visualización Gráfica con --graph",
+      "content": "El flag --graph muestra una representación visual del historial de ramas y merges. Combinado con --oneline y --all, ofrece una vista completa.",
+      "code": "git log --oneline --graph --all\n# Salida:\n# * def5678 (feature) feat: nueva función\n# | * abc1234 (main) fix: corrección\n# |/  \n# * 7890123 base commit",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Formato Personalizado con --format",
+      "content": "El flag --format permite personalizar completamente la salida del log. Puedes incluir autor, fecha, hash y otros campos.",
+      "code": "git log --format='%h %an %ad %s' --date=short\ngit log --format='%C(yellow)%h%C(reset) - %C(green)%an%C(reset) - %C(blue)%ad%C(reset) - %s' --date=short",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Filtros por Fecha y Autor",
+      "content": "Puedes filtrar el historial por rango de fechas, autor específico o archivos modificados para encontrar commits relevantes.",
+      "code": "git log --since='2026-01-01' --until='2026-07-01'\ngit log --author='Juan'\ngit log -- src/auth/\ngit log --grep='fix' --oneline",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Git Log avanzado es una herramienta de análisis poderosa. Combina flags para crear vistas personalizadas que te ayudan a entender y navegar el historial de tu proyecto.",
+  "faq": [
+    {"question": "¿Cómo guardo un formato personalizado para reusarlo?", "answer": "Crea un alias en git config: git config alias.logf \"log --format='%h %an %ad %s' --date=short\"."},
+    {"question": "¿Cómo veo solo los commits de merge?", "answer": "Usa 'git log --merges --oneline' para mostrar solo los commits de merge."},
+    {"question": "¿Cómo veo los cambios de cada commit en el log?", "content": "Agrega el flag -p: 'git log --oneline -p' muestra los diffs de cada commit.", "answer": "Agrega el flag -p: 'git log --oneline -p' muestra los diffs de cada commit."}
+  ]
+}

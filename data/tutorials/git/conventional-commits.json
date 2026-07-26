@@ -1,0 +1,42 @@
+{
+  "id": "conventional-commits",
+  "title": "Conventional Commits",
+  "introduction": "Conventional Commits es una especificación para escribir mensajes de commit estructurados y consistentes. Facilita la automatización, la generación de changelogs y la comprensión del historial del proyecto.",
+  "sections": [
+    {
+      "title": "La estructura básica",
+      "content": "Un commit convencional sigue un formato específico: un tipo, un alcance opcional y una descripción. Esto permite parsear automáticamente los mensajes de commit.",
+      "code": "git commit -m \"feat: agregar sistema de autenticación\"\ngit commit -m \"fix(api): corregir error en endpoint de usuarios\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Tipos de commit principales",
+      "content": "Los tipos más comunes son: feat (nueva funcionalidad), fix (corrección de error), chore (mantenimiento), docs (documentación), style (formato), refactor (refactorización) y test (pruebas).",
+      "code": "git commit -m \"feat(auth): implementar login con Google\"\ngit commit -m \"fix: resolver memory leak en componente\"\ngit commit -m \"chore: actualizar dependencias\"\ngit commit -m \"docs: añadir guía de instalación\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Breaking changes",
+      "content": "Los cambios que rompen la compatibilidad con versiones anteriores se indican con un signo de exclamación antes de los dos puntos, o añadiendo BREAKING CHANGE en el cuerpo del commit.",
+      "code": "git commit -m \"feat(api)!: cambiar formato de respuesta a JSON v2\"\ngit commit -m \"refactor!: eliminar soporte para Node 14\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Cuerpo y pie de commit",
+      "content": "Los commits pueden incluir un cuerpo con más detalles y un pie que referencie issues o pull requests. Se escriben después de una línea en blanco del asunto.",
+      "code": "git commit -m \"feat(pagos): integrar Stripe\n\nImplementar flujo completo de pago con Stripe incluyendo\nwebhooks para confirmación de transacciones.\n\nCloses #123\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Adoptar Conventional Commits mejora la comunicación del equipo y permite herramientas automatizadas como changelog generation y semantic versioning.",
+  "faq": [
+    {
+      "question": "¿Qué herramientas funcionan con Conventional Commits?",
+      "answer": "Herramientas como commitlint, standard-version, semantic-release y conventional-changelog aprovechan este formato."
+    },
+    {
+      "question": "¿Puedo usar scope personalizados?",
+      "answer": "Sí, los scopes son flexibles y deben reflejar las áreas de tu proyecto como api, ui, auth, db, etc."
+    }
+  ]
+}

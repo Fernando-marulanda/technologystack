@@ -1,0 +1,42 @@
+{
+  "id": "backup-mysql",
+  "title": "Backup de MySQL",
+  "introduction": "Los backups son fundamentales para la protección de datos. Un backup adecuado garantiza que se puedan restaurar los datos en caso de fallos del hardware, errores humanos o ataques de seguridad.",
+  "sections": [
+    {
+      "title": "Backup completo con mysqldump",
+      "content": "mysqldump crea un archivo SQL con todas las sentencias necesarias para recrear la base de datos, incluyendo tablas, datos, índices y procedimientos almacenados.",
+      "code": "mysqldump -u root -p --all-databases --routines --triggers --events > backup_completo.sql",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Backup de una sola base de datos",
+      "content": "Se puede respaldar una base de datos específica con todas sus tablas y objetos, o seleccionar tablas individuales.",
+      "code": "mysqldump -u root -p mi_base_de_datos > backup_mi_db.sql\n\nmysqldump -u root -p mi_base_de_datos empleados departamentos > backup_tablas.sql",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Backup comprimido",
+      "content": "Para bases de datos grandes, se puede comprimir el archivo de backup para reducir el tamaño del archivo y el tiempo de transferencia.",
+      "code": "mysqldump -u root -p mi_base_de_datos | gzip > backup_mi_db.sql.gz\n\ngunzip < backup_mi_db.sql.gz | mysql -u root -p mi_base_de_datos",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Backups programados",
+      "content": "Se pueden automatizar backups usando cron jobs en Linux o tareas programadas en Windows para garantizar respaldos periódicos.",
+      "code": "# Linux/Mac - cron job diario a las 2 AM\n0 2 * * * /usr/bin/mysqldump -u root -pxxx mi_base_de_datos | gzip > /backups/db_$(date +\\%Y\\%m\\%d).sql.gz\n\n# Windows - tarea programada\nmysqldump -u root -p mi_base_de_datos > C:\\backups\\backup_%date:~-4%%date:~-7,2%%date:~-10,2%.sql",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Establecer una estrategia de backups robusta con copias programadas y almacenamiento externo es esencial para la continuidad del negocio y la recuperación ante desastres.",
+  "faq": [
+    {
+      "question": "¿Cada cuánto debo hacer backups?",
+      "answer": "Depende del volumen de cambios. Para datos críticos, se recomienda backups diarios. Para datos muy dinámicos, se pueden hacer backups cada hora o incluso en tiempo real con replicación."
+    },
+    {
+      "question": "¿Qué es --all-databases en mysqldump?",
+      "answer": "Exporta todas las bases de datos del servidor MySQL, incluyendo las de sistema. Es útil para respaldos completos del servidor."
+    }
+  ]
+}

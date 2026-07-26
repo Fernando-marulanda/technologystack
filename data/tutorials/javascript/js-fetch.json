@@ -1,0 +1,46 @@
+{
+  "id": "js-fetch",
+  "title": "Fetch API",
+  "introduction": "Fetch API es la forma moderna de hacer peticiones HTTP en JavaScript. Usa Promesas para un manejo asíncrono limpio y ofrece una API más simple y potente que XMLHttpRequest.",
+  "sections": [
+    {
+      "title": "Peticiones GET",
+      "content": "La forma más básica de usar fetch es hacer peticiones GET para obtener datos de un servidor. La función retorna una Promise que resuelve con la respuesta.",
+      "code": "// GET básico\nfetch('https://jsonplaceholder.typicode.com/posts/1')\n  .then(respuesta => {\n    console.log('Status:', respuesta.status); // 200\n    console.log('OK:', respuesta.ok);          // true\n    return respuesta.json();\n  })\n  .then(datos => {\n    console.log('Post:', datos);\n  })\n  .catch(error => {\n    console.error('Error:', error);\n  });\n\n// Con async/await (recomendado)\nasync function obtenerPost(id) {\n  try {\n    const respuesta = await fetch(\n      `https://jsonplaceholder.typicode.com/posts/${id}`\n    );\n    \n    if (!respuesta.ok) {\n      throw new Error(`HTTP error! status: ${respuesta.status}`);\n    }\n    \n    const post = await respuesta.json();\n    console.log('Post:', post);\n    return post;\n  } catch (error) {\n    console.error('Error al obtener post:', error);\n  }\n}\n\nobtenerPost(1);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Peticiones POST",
+      "content": "Para enviar datos al servidor, usa fetch con el método POST y un body serializado como JSON. Siempre incluye el header Content-Type.",
+      "code": "async function crearPost(titulo, cuerpo, userId) {\n  try {\n    const respuesta = await fetch(\n      'https://jsonplaceholder.typicode.com/posts',\n      {\n        method: 'POST',\n        headers: {\n          'Content-Type': 'application/json'\n        },\n        body: JSON.stringify({\n          title: titulo,\n          body: cuerpo,\n          userId: userId\n        })\n      }\n    );\n    \n    if (!respuesta.ok) {\n      throw new Error(`Error: ${respuesta.status}`);\n    }\n    \n    const nuevoPost = await respuesta.json();\n    console.log('Post creado:', nuevoPost);\n    return nuevoPost;\n  } catch (error) {\n    console.error('Error al crear post:', error);\n  }\n}\n\ncrearPost(\n  'Mi nuevo post',\n  'Este es el contenido del post',\n  1\n);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "PUT, PATCH y DELETE",
+      "content": "Fetch soporta todos los métodos HTTP. PUT actualiza un recurso completo, PATCH actualiza solo campos específicos, y DELETE elimina un recurso.",
+      "code": "// PUT - Actualizar completo\nasync function actualizarPost(id, datos) {\n  const respuesta = await fetch(\n    `https://jsonplaceholder.typicode.com/posts/${id}`,\n    {\n      method: 'PUT',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify(datos)\n    }\n  );\n  return await respuesta.json();\n}\n\n// PATCH - Actualizar parcial\nasync function actualizarParcial(id, campos) {\n  const respuesta = await fetch(\n    `https://jsonplaceholder.typicode.com/posts/${id}`,\n    {\n      method: 'PATCH',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify(campos)\n    }\n  );\n  return await respuesta.json();\n}\n\n// DELETE\nasync function eliminarPost(id) {\n  const respuesta = await fetch(\n    `https://jsonplaceholder.typicode.com/posts/${id}`,\n    { method: 'DELETE' }\n  );\n  console.log('Eliminado:', respuesta.ok);\n}\n\n// Uso\nactualizarPost(1, { title: 'Actualizado', body: 'Nuevo contenido', userId: 1 });\nactualizarParcial(1, { title: 'Solo título actualizado' });\neliminarPost(1);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Opciones avanzadas de fetch",
+      "content": "Fetch ofrece opciones avanzadas como headers personalizados, modo CORS, credenciales, cache y signal para abortar peticiones.",
+      "code": "// Headers personalizados y autenticación\nasync function peticionConAuth(url) {\n  const token = localStorage.getItem('token');\n  \n  const respuesta = await fetch(url, {\n    headers: {\n      'Authorization': `Bearer ${token}`,\n      'Accept': 'application/json',\n      'X-Custom-Header': 'valor'\n    }\n  });\n  \n  return await respuesta.json();\n}\n\n// Abortar petición con AbortController\nconst controller = new AbortController();\n\nasync function buscarConTimeout(query) {\n  try {\n    const respuesta = await fetch(\n      `https://api.example.com/search?q=${query}`,\n      { signal: controller.signal }\n    );\n    return await respuesta.json();\n  } catch (error) {\n    if (error.name === 'AbortError') {\n      console.log('Búsqueda cancelada');\n    } else {\n      console.error('Error:', error);\n    }\n  }\n}\n\n// Cancelar después de 3 segundos\nsetTimeout(() => controller.abort(), 3000);",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Fetch API es la herramienta estándar para peticiones HTTP en JavaScript moderno. Usa async/await para código más limpio, siempre maneja errores con try/catch, y usa AbortController para cancelar peticiones cuando sea necesario.",
+  "faq": [
+    {
+      "question": "¿Fetch maneja errores HTTP como 404 o 500?",
+      "answer": "No automáticamente. Fetch solo rechaza la Promise por errores de red. Para errores HTTP, debes verificar respuesta.ok o respuesta.status manualmente y lanzar tu propio error."
+    },
+    {
+      "question": "¿Cómo envío datos de formulario con fetch?",
+      "answer": "Usa FormData en lugar de JSON: const formData = new FormData(formulario); fetch(url, { method: 'POST', body: formData }). FormData establece automáticamente el Content-Type correcto con el boundary."
+    },
+    {
+      "question": "¿Puedo hacer peticiones en paralelo con fetch?",
+      "answer": "Sí, usa Promise.all para ejecutar múltiples fetch simultáneamente: const [users, posts] = await Promise.all([fetch('/users'), fetch('/posts')]). Esto reduce el tiempo total de carga."
+    }
+  ]
+}

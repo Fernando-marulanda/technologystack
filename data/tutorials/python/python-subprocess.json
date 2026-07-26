@@ -1,0 +1,52 @@
+{
+  "id": "python-subprocess",
+  "title": "Subprocess",
+  "introduction": "El módulo subprocess permite ejecutar comandos externos, piping de datos y gestión de procesos de forma segura y controlada. Es la forma recomendada de ejecutar comandos del sistema en Python.",
+  "sections": [
+    {
+      "title": "Ejecutar comandos simples",
+      "content": "subprocess.run() es la función principal para ejecutar comandos. Puede capturar la salida, establecer timeouts y manejar errores.",
+      "code": "import subprocess\n\n# Ejecutar comando simple\nresultado = subprocess.run(\n    ['python', '--version'],\n    capture_output=True,\n    text=True\n)\nprint(f'Versión: {resultado.stdout.strip()}')\nprint(f'Código de retorno: {resultado.returncode}')\n\n# Ejecutar en Windows\ndef ejecutar_comando(comando):\n    try:\n        resultado = subprocess.run(\n            comando,\n            capture_output=True,\n            text=True,\n            timeout=30\n        )\n        if resultado.returncode == 0:\n            print(f'Éxito: {resultado.stdout.strip()}')\n        else:\n            print(f'Error: {resultado.stderr.strip()}')\n        return resultado.returncode\n    except subprocess.TimeoutExpired:\n        print('Comando excedió el tiempo límite')\n        return -1\n    except FileNotFoundError:\n        print('Comando no encontrado')\n        return -1\n\nejecutar_comando(['python', '-c', 'print(\"Hola desde subprocess\")'])",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Capturar salida y errores",
+      "content": "Puedes capturar stdout y stderr por separado para manejar la salida y los errores de forma independiente.",
+      "code": "import subprocess\n\n# Capturar salida y errores por separado\nresultado = subprocess.run(\n    ['python', '-c', 'import sys; print(\"salida\"); print(\"error\", file=sys.stderr)'],\n    capture_output=True,\n    text=True\n)\nprint(f'Stdout: {resultado.stdout.strip()}')\nprint(f'Stderr: {resultado.stderr.strip()}')\n\n# Verificar si fue exitoso\nif resultado.returncode == 0:\n    print('Comando exitoso')\nelse:\n    print(f'Comando falló con código: {resultado.returncode}')\n\n# Manejar errores con check=True\ntry:\n    subprocess.run(\n        ['python', '-c', 'import sys; sys.exit(1)'],\n        check=True,\n        capture_output=True,\n        text=True\n    )\nexcept subprocess.CalledProcessError as e:\n    print(f'Comando falló: {e.returncode}')\n    print(f'Error: {e.stderr.strip()}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Piping entre comandos",
+      "content": "Puedes conectar comandos entre sí usando pipes, similar a como funcionan en la terminal. Esto permite crear pipelines de procesamiento.",
+      "code": "import subprocess\n\n# Ejecutar con stdin (input)\nresultado = subprocess.run(\n    ['python', '-c', 'import sys; print(len(sys.stdin.read()))'],\n    input='Texto de prueba\\nSegunda línea',\n    capture_output=True,\n    text=True\n)\nprint(f'Caracteres leídos: {resultado.stdout.strip()}')\n\n# Simular pipe con Popen\nimport sys\n\n# Crear pipeline: echo | wc -w\np1 = subprocess.Popen(\n    ['python', '-c', 'print(\"uno dos tres cuatro\")'],\n    stdout=subprocess.PIPE,\n    text=True\n)\np2 = subprocess.Popen(\n    ['python', '-c', 'import sys; words = sys.stdin.read().split(); print(len(words))'],\n    stdin=p1.stdout,\n    stdout=subprocess.PIPE,\n    text=True\n)\np1.stdout.close()\n\noutput = p2.communicate()[0]\nprint(f'Palabras: {output.strip()}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Gestión de procesos",
+      "content": "subprocess permite ejecutar procesos en segundo plano, monitorear su estado y terminarlos si es necesario.",
+      "code": "import subprocess\nimport time\n\n# Ejecutar proceso en segundo plano\nproceso = subprocess.Popen(\n    ['python', '-c', 'import time; time.sleep(5); print(\"Proceso completado\")'],\n    stdout=subprocess.PIPE,\n    text=True\n)\n\nprint(f'PID del proceso: {proceso.pid}')\nprint(f'Estado: {proceso.poll() is None}')  # True si sigue corriendo\n\n# Esperar a que termine (con timeout)\ntry:\n    stdout, stderr = proceso.communicate(timeout=10)\n    print(f'Resultado: {stdout.strip()}')\nexcept subprocess.TimeoutExpired:\n    print('Tiempo agotado, terminando proceso...')\n    proceso.terminate()\n    proceso.wait()\n\n# Verificar estado después\nprint(f'Código de salida: {proceso.returncode}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Seguridad con shell=False",
+      "content": "Nunca uses shell=True con entrada del usuario. shell=True ejecuta el comando a través del shell, lo que puede ser un riesgo de seguridad (inyección de comandos).",
+      "code": "import subprocess\n\n# SEGURO: shell=False (por defecto)\n# Ejecuta el comando directamente sin pasar por el shell\nresultado = subprocess.run(\n    ['echo', 'Hola Mundo'],\n    capture_output=True,\n    text=True\n)\nprint(f'Seguro: {resultado.stdout.strip()}')\n\n# PELIGROSO: shell=True con input del usuario\n# NUNCA hagas esto:\n# usuario_input = 'archivo; rm -rf /'\n# subprocess.run(f'cat {usuario_input}', shell=True)  # ¡INYECCIÓN!\n\n# Si necesitas shell=True, valida la entrada\nimport shlex\ncomando_usuario = 'ls -la'\ncomando_seguro = shlex.split(comando_usuario)\nprint(f'Comando parseado: {comando_seguro}')\n\n# Verificar que el comando está en la lista blanca\ncomandos_permitidos = ['ls', 'dir', 'pwd', 'echo']\nif comando_seguro[0] in comandos_permitidos:\n    print('Comando permitido')\nelse:\n    print('Comando no permitido')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "subprocess es la forma segura y flexible de ejecutar comandos externos en Python. Ya sabes ejecutar comandos, capturar salida, crear pipelines y gestionar procesos. Siempre evita shell=True con entrada del usuario.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar subprocess vs os.system?",
+      "answer": "Usa subprocess siempre. os.system es más simple pero menos seguro, no captura salida fácilmente y es más difícil de controlar. subprocess es el estándar moderno."
+    },
+    {
+      "question": "¿Cómo ejecuto un script de shell en Windows?",
+      "answer": "En Windows usa subprocess.run(['cmd', '/c', 'tu_comando']) o subprocess.run(['powershell', '-Command', 'tu_comando']). Asegúrate de que el shell esté disponible en el sistema."
+    },
+    {
+      "question": "¿Cómo manejo procesos zombie?",
+      "answer": "Siempre llama a .wait() o .communicate() después de.Popen() para asegurar que el proceso hijo termine correctamente. Esto evita procesos zombie que consumen recursos."
+    }
+  ]
+}

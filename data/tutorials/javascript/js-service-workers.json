@@ -1,0 +1,46 @@
+{
+  "id": "js-service-workers",
+  "title": "Service Workers",
+  "introduction": "Service Workers son scripts que el navegador ejecuta en segundo plano, separados de la página web. Actúan como proxy entre la aplicación y la red, permitiendo caché offline, notificaciones push y experiencias de usuario mejoradas.",
+  "sections": [
+    {
+      "title": "Registrar un Service Worker",
+      "content": "Primero debes registrar el Service Worker desde tu página principal. El navegador lo instala, activa y controla las peticiones de red de tu aplicación.",
+      "code": "// principal.js\nif ('serviceWorker' in navigator) {\n  window.addEventListener('load', async () => {\n    try {\n      const registro = await navigator.serviceWorker.register(\n        '/sw.js',\n        { scope: '/' }\n      );\n      console.log('Service Worker registrado:', registro.scope);\n    } catch (error) {\n      console.error('Error al registrar SW:', error);\n    }\n  });\n}\n\n// Verificar si ya hay un SW activo\nif ('serviceWorker' in navigator && navigator.serviceWorker.controller) {\n  console.log('Service Worker ya activo');\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Estrategias de caché",
+      "content": "Service Workers implementan diferentes estrategias de caché: Cache First (offline first), Network First (siempre actualizado) y Stale While Revalidate (rápido + actualizado).",
+      "code": "// sw.js\nconst CACHE_NAME = 'mi-app-v1';\nconst URLS_A_CACHEAR = [\n  '/',\n  '/index.html',\n  '/css/estilos.css',\n  '/js/app.js',\n  '/img/logo.png'\n];\n\n// Instalar - precache de recursos\nself.addEventListener('install', (event) => {\n  event.waitUntil(\n    caches.open(CACHE_NAME)\n      .then(cache => cache.addAll(URLS_A_CACHEAR))\n      .then(() => self.skipWaiting())\n  );\n});\n\n// Activar - limpiar caches antiguos\nself.addEventListener('activate', (event) => {\n  event.waitUntil(\n    caches.keys().then(keys => {\n      return Promise.all(\n        keys.filter(key => key !== CACHE_NAME)\n            .map(key => caches.delete(key))\n      );\n    }).then(() => self.clients.claim())\n  );\n});\n\n// Interceptar peticiones - Cache First\nself.addEventListener('fetch', (event) => {\n  event.respondWith(\n    caches.match(event.request)\n      .then(respuesta => {\n        if (respuesta) return respuesta;\n        return fetch(event.request).then(respuestaFetch => {\n          if (respuestaFetch.ok) {\n            const clon = respuestaFetch.clone();\n            caches.open(CACHE_NAME)\n              .then(cache => cache.put(event.request, clon));\n          }\n          return respuestaFetch;\n        });\n      })\n      .catch(() => caches.match('/offline.html'))\n  );\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Network First y Stale While Revalidate",
+      "content": "Cada estrategia tiene ventajas. Network First prioriza datos actualizados. Stale While Revalidate muestra caché rápido mientras actualiza en segundo plano.",
+      "code": "// Network First - para APIs y datos dinámicos\nfunction networkFirst(event) {\n  event.respondWith(\n    fetch(event.request)\n      .then(respuesta => {\n        const clon = respuesta.clone();\n        caches.open(CACHE_NAME)\n          .then(cache => cache.put(event.request, clon));\n        return respuesta;\n      })\n      .catch(() => caches.match(event.request))\n  );\n}\n\n// Stale While Revalidate - para assets estáticos\nfunction staleWhileRevalidate(event) {\n  event.respondWith(\n    caches.open(CACHE_NAME).then(cache => {\n      return cache.match(event.request).then(respuestaCache => {\n        const fetchPromise = fetch(event.request).then(respuesta => {\n          cache.put(event.request, respuesta.clone());\n          return respuesta;\n        });\n        return respuestaCache || fetchPromise;\n      });\n    })\n  );\n}\n\n// Seleccionar estrategia según tipo de recurso\nself.addEventListener('fetch', (event) => {\n  const url = new URL(event.request.url);\n  \n  // API: Network First\n  if (url.pathname.startsWith('/api/')) {\n    networkFirst(event);\n  }\n  // Imágenes: Stale While Revalidate\n  else if (event.request.destination === 'image') {\n    staleWhileRevalidate(event);\n  }\n  // HTML: Cache First\n  else if (event.request.mode === 'navigate') {\n    cacheFirst(event);\n  }\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Notificaciones push",
+      "content": "Service Workers permiten recibir notificaciones push even cuando la aplicación no está abierta, ideal para engagement de usuarios.",
+      "code": "// Solicitar permiso de notificaciones\nasync function solicitarPermiso() {\n  if ('Notification' in window) {\n    const permiso = await Notification.requestPermission();\n    return permiso === 'granted';\n  }\n  return false;\n}\n\n// Registrar para notificaciones push\nasync function registrarPush() {\n  const registro = await navigator.serviceWorker.ready;\n  \n  const suscripcion = await registro.pushManager.subscribe({\n    userVisibleOnly: true,\n    applicationServerKey: 'TU_VAPID_KEY_PUBLICA'\n  });\n  \n  // Enviar suscripción al servidor\n  await fetch('/api/push/subscribe', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(suscripcion)\n  });\n}\n\n// En sw.js - recibir notificación push\nself.addEventListener('push', (event) => {\n  const datos = event.data?.json() || {};\n  \n  event.waitUntil(\n    self.registration.showNotification(datos.titulo || 'Notificación', {\n      body: datos.mensaje || 'Tienes una notificación nueva',\n      icon: '/img/icono.png',\n      badge: '/img/badge.png',\n      data: { url: datos.url || '/' },\n      actions: [\n        { action: 'abrir', title: 'Abrir' },\n        { action: 'cerrar', title: 'Cerrar' }\n      ]\n    })\n  );\n});\n\n// Manejar clic en notificación\nself.addEventListener('notificationclick', (event) => {\n  event.notification.close();\n  \n  if (event.action === 'abrir') {\n    event.waitUntil(\n      clients.openWindow(event.notification.data.url)\n    );\n  }\n});",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Service Workers son el corazón de las Progressive Web Apps (PWAs). Habilitan funcionamiento offline, caché inteligente y notificaciones push. Implementa las estrategias de caché adecuadas según el tipo de recurso.",
+  "faq": [
+    {
+      "question": "¿Puedo usar Service Worker sin HTTPS?",
+      "answer": "No, los Service Workers solo funcionan con HTTPS (o localhost para desarrollo). Esto es por seguridad, ya que el SW intercepta todas las peticiones de red."
+    },
+    {
+      "question": "¿Cómo actualizo un Service Worker?",
+      "content": "Cuando cambias el sw.js, el navegador detecta la diferencia y activa el nuevo. En el evento install, usa self.skipWaiting() para activación inmediata, y en activate limpia caches antiguos con clients.claim()."
+    },
+    {
+      "question": "¿Los Service Workers bloquean la UI?",
+      "answer": "No, los Service Workers ejecutan en un thread separado y no tienen acceso al DOM. No afectan el rendimiento de la interfaz de usuario."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "ssh-keys",
+  "title": "Cómo generar claves SSH",
+  "introduction": "Las claves SSH permiten autenticarte sin contraseñas, mejorando la seguridad y comodidad. En este tutorial aprenderás a generar claves con ssh-keygen y configurarlas correctamente.",
+  "sections": [
+    {
+      "title": "Generar una clave RSA",
+      "content": "El método más común es generar una clave RSA de 4096 bits, ampliamente compatible con todos los servidores.",
+      "code": "ssh-keygen -t rsa -b 4096 -C \"tu@email.com\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Generar una clave Ed25519",
+      "content": "Ed25519 es un algoritmo moderno más rápido y seguro que RSA. Es la recomendación actual para nuevos proyectos.",
+      "code": "ssh-keygen -t ed25519 -C \"tu@email.com\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Tipos de claves",
+      "content": "Los tipos principales son: RSA (4096 bits, máxima compatibilidad), Ed25519 (recomendado, rápido) y ECDSA (basado en curvas elípticas).",
+      "code": "ssh-keygen -t rsa -b 4096\nssh-keygen -t ed25519\nssh-keygen -t ecdsa -b 521",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Agregar passphrase",
+      "content": "Siempre es recomendable añadir una passphrase para proteger tu clave privada. Se te solicitará al generar la clave.",
+      "code": "ssh-keygen -t ed25519 -C \"tu@email.com\"\n# Cuando te pregunte por passphrase, ingresa una contraseña segura",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ver las claves generadas",
+      "content": "Las claves se guardan en ~/.ssh/. Puedes listar y verificar tus claves con estos comandos.",
+      "code": "ls -la ~/.ssh/\nssh-keygen -lf ~/.ssh/id_ed25519.pub",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Usar claves SSH es más seguro y cómodo que las contraseñas. Genera claves Ed25519 para nuevos proyectos y siempre usa passphrase.",
+  "faq": [
+    {"question": "¿Debo generar claves en cada servidor?", "answer": "No, genera las claves en tu máquina local y copia la clave pública al servidor con ssh-copy-id."},
+    {"question": "¿Qué hago si pierdo mi clave privada?", "answer": "Si tienes otra forma de acceder al servidor, añade una nueva clave pública. De lo contrario, el acceso se perderá."}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "css-columns",
+  "title": "Columnas CSS",
+  "introduction": "Las columnas CSS (Multi-column Layout) permiten distribuir contenido en múltiples columnas similares a un periódico o revista. Es ideal para textos largos que necesitan mejor legibilidad.",
+  "sections": [
+    {
+      "title": "Columnas básicas",
+      "content": "Las propiedades column-count y column-width definen el número y ancho de las columnas. El contenido se distribuye automáticamente entre las columnas, como en un periódico.",
+      "code": "/* Número de columnas */\n.tres-columnas {\n  column-count: 3;\n  column-gap: 2rem;\n}\n\n/* Ancho de columna */\n.columnas-por-ancho {\n  column-width: 300px;  /* crea tantas columnas como quepan */\n  column-gap: 2rem;\n}\n\n/* Combinación */\n.columnas-combinadas {\n  column-count: 3;\n  column-width: 250px;\n  column-gap: 2rem;\n}\n\n/* Separador entre columnas */\n.columnas-separador {\n  column-count: 3;\n  column-gap: 2rem;\n  column-rule: 1px solid #e0e0e0;\n}\n\n.columnas-separador-grueso {\n  column-count: 2;\n  column-gap: 3rem;\n  column-rule: 3px double #3498db;\n}\n\n/* Tipografía de columnas */\n.articulo-columnas {\n  column-count: 2;\n  column-gap: 3rem;\n  column-rule: 1px solid #eee;\n  font-size: 1rem;\n  line-height: 1.7;\n  text-align: justify;\n}\n\n/* Evitar viudas y huérfanas */\n.articulo-columnas p {\n  orphans: 3;   /* mínimo 3 líneas al final de la columna */\n  widows: 3;    /* mínimo 3 líneas al inicio de la columna */\n  margin-bottom: 1em;\n}\n\n/* Responsive columnas */\n@media (max-width: 768px) {\n  .articulo-columnas {\n    column-count: 1;\n  }\n}\n\n@media (min-width: 769px) and (max-width: 1024px) {\n  .articulo-columnas {\n    column-count: 2;\n  }\n}\n\n@media (min-width: 1025px) {\n  .articulo-columnas {\n    column-count: 3;\n  }\n}\n\n/* break-inside: evitar que se corte un elemento */\n.imagen-en-columnas {\n  break-inside: avoid;\n  margin: 1rem 0;\n  border-radius: 8px;\n  overflow: hidden;\n}\n\n.imagen-en-columnas img {\n  width: 100%;\n  display: block;\n}\n\n/* Bloque que ocupa todas las columnas */\n.titulo-full {\n  column-span: all;  /* cruza todas las columnas */\n  text-align: center;\n  margin-bottom: 1rem;\n  padding-bottom: 1rem;\n  border-bottom: 2px solid #3498db;\n}\n",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Patrones de contenido en columnas",
+      "content": "Las columnas son ideales para contenido editorial como artículos, blogs y documentación. Combinadas con break-inside y column-span, puedes crear layouts ricos con contenido mixto.",
+      "code": "/* Artículo estilo revista */\n.articulo-revista {\n  column-count: 3;\n  column-gap: 2rem;\n  column-rule: 1px solid #ddd;\n  font-family: Georgia, serif;\n  line-height: 1.7;\n}\n\n.articulo-revista .lead {\n  font-size: 1.3rem;\n  font-weight: bold;\n  line-height: 1.4;\n  column-span: all;\n  margin-bottom: 1rem;\n}\n\n.articulo-revista .imagen-principal {\n  column-span: all;\n  margin-bottom: 1.5rem;\n  border-radius: 8px;\n  overflow: hidden;\n}\n\n.articulo-revista .imagen-principal img {\n  width: 100%;\n  height: 300px;\n  object-fit: cover;\n}\n\n.articulo-revista .imagen-flotante {\n  break-inside: avoid;\n  float: left;\n  width: 50%;\n  margin: 0 1rem 1rem 0;\n  border-radius: 8px;\n  overflow: hidden;\n}\n\n.articulo-revista .imagen-flotante img {\n  width: 100%;\n  display: block;\n}\n\n.articulo-revista .citacion {\n  break-inside: avoid;\n  column-span: all;\n  background: #f8f9fa;\n  border-left: 4px solid #3498db;\n  padding: 1rem 1.5rem;\n  margin: 1rem 0;\n  font-style: italic;\n  font-size: 1.1rem;\n  color: #555;\n}\n\n/* FAQ en columnas */\n.faq-columnas {\n  column-count: 2;\n  column-gap: 3rem;\n}\n\n.faq-columnas .pregunta {\n  break-inside: avoid;\n  margin-bottom: 1.5rem;\n  padding-bottom: 1.5rem;\n  border-bottom: 1px solid #eee;\n}\n\n.faq-columnas .pregunta h3 {\n  font-size: 1rem;\n  font-weight: 600;\n  margin-bottom: 0.5rem;\n  color: #333;\n}\n\n.faq-columnas .pregunta p {\n  font-size: 0.875rem;\n  color: #666;\n  line-height: 1.6;\n}\n\n/* Blog posts */\n.blog-columnas {\n  column-count: 2;\n  column-gap: 2rem;\n}\n\n.blog-columnas .post {\n  break-inside: avoid;\n  background: white;\n  border-radius: 8px;\n  overflow: hidden;\n  margin-bottom: 1.5rem;\n  box-shadow: 0 2px 4px rgba(0,0,0,0.1);\n}\n\n.blog-columnas .post img {\n  width: 100%;\n  height: 150px;\n  object-fit: cover;\n}\n\n.blog-columnas .post .contenido {\n  padding: 1rem;\n}\n\n/* Galería de imágenes */\n.galeria-columnas {\n  column-count: 3;\n  column-gap: 1rem;\n}\n\n.galeria-columnas .imagen-item {\n  break-inside: avoid;\n  margin-bottom: 1rem;\n  border-radius: 8px;\n  overflow: hidden;\n}\n\n.galeria-columnas .imagen-item img {\n  width: 100%;\n  display: block;\n}\n\n/* Términos y condiciones */\n.terminos-columnas {\n  column-count: 2;\n  column-gap: 2rem;\n  font-size: 0.875rem;\n  line-height: 1.6;\n  color: #555;\n}\n\n.terminos-columnas h3 {\n  column-span: all;\n  font-size: 1rem;\n  margin-top: 1.5rem;\n  margin-bottom: 0.5rem;\n  color: #333;\n}\n\n.terminos-columnas ul {\n  break-inside: avoid;\n  margin: 0.5rem 0;\n  padding-left: 1.5rem;\n}\n\n/* Responsive: columnas a grid */\n@media (max-width: 768px) {\n  .faq-columnas,\n  .blog-columnas,\n  .galeria-columnas {\n    column-count: 1;\n  }\n}\n\n@media (min-width: 769px) and (max-width: 1024px) {\n  .faq-columnas {\n    column-count: 2;\n  }\n  .blog-columnas {\n    column-count: 2;\n  }\n  .galeria-columnas {\n    column-count: 2;\n  }\n}\n",
+      "codeLanguage": "css"
+    }
+  ],
+  "conclusion": "Las columnas CSS son ideales para contenido editorial y textos largos. Con column-count, column-span y break-inside, puedes crear layouts de periódico o revista completamente responsivos sin JavaScript.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar columnas vs Flexbox/Grid?",
+      "answer": "Las columnas son ideales para contenido de texto largo que necesita distribuirse en columnas (artículos, blogs). Flexbox es mejor para layouts en una dimensión. Grid es mejor para layouts en dos dimensiones con estructura definida."
+    },
+    {
+      "question": "¿Cómo evito que un elemento se corte entre columnas?",
+      "answer": "Usa break-inside: avoid en el elemento. Esto previene que imágenes, cards u otros elementos se dividan entre columnas. También funciona con break-before y break-after."
+    },
+    {
+      "question": "¿Las columnas son responsive?",
+      "answer": "Las columnas no son inherentemente responsive, pero puedes usar media queries para ajustar column-count según el tamaño de pantalla. De una columna en móvil a dos en tablet y tres en desktop."
+    }
+  ]
+}

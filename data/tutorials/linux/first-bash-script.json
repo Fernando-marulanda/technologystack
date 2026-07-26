@@ -1,0 +1,42 @@
+{
+  "id": "first-bash-script",
+  "title": "Crear tu primer script Bash",
+  "introduction": "Los scripts Bash automatizan tareas en Linux. Aprenderás a crear, dar permisos y ejecutar tu primer script, incluyendo el uso de shebang, echo y variables básicas.",
+  "sections": [
+    {
+      "title": "Estructura básica de un script",
+      "content": "Todo script Bash comienza con una línea shebang que indica al sistema qué intérprete usar. Luego escribes los comandos secuencialmente.",
+      "code": "#!/bin/bash\necho \"Hola, mundo!\"\necho \"Fecha actual: $(date)\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Dar permisos de ejecución",
+      "content": "Un archivo de script necesita permisos de ejecución (chmod +x) antes de poder ejecutarse directamente.",
+      "code": "chmod +x mi_script.sh\n./mi_script.sh",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ejecutar sin permisos de ejecución",
+      "content": "También puedes ejecutar el script pasándolo como argumento al intérprete bash, sin necesidad de dar permisos de ejecución.",
+      "code": "bash mi_script.sh\nbash -x mi_script.sh  # Modo depuración",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usar argumentos en el script",
+      "content": "Los scripts pueden recibir argumentos desde la línea de comandos. $1, $2 son los argumentos, $# es la cantidad.",
+      "code": "#!/bin/bash\necho \"Nombre del script: $0\"\necho \"Primer argumento: $1\"\necho \"Segundo argumento: $2\"\necho \"Total de argumentos: $#\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Un script práctico: backup rápido",
+      "content": "Combina todo lo aprendido para crear un script que haga un backup simple de un directorio.",
+      "code": "#!/bin/bash\nDIR=${1:-.}\nFECHA=$(date +%Y%m%d_%H%M%S)\ntar -czf \"backup_$FECHA.tar.gz\" \"$DIR\"\necho \"Backup creado: backup_$FECHA.tar.gz\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Crear scripts Bash es sencillo: escribe los comandos, usa shebang, dale permisos con chmod +x y ejecútalo. Los scripts son la base de la automatización en Linux.",
+  "faq": [
+    {"question": "¿Qué hace #!/bin/bash?", "answer": "Es el shebang: le indica al sistema que use el intérprete /bin/bash para ejecutar el script. Sin él, el sistema podría usar otro shell."},
+    {"question": "¿Cuál es la diferencia entre ./script.sh y bash script.sh?", "answer": "./script.sh usa el shebang para elegir el intérprete y requiere permisos +x. bash script.sh ejecuta directamente con bash sin necesidad de permisos."}
+  ]
+}

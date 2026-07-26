@@ -1,0 +1,46 @@
+{
+  "id": "js-svg",
+  "title": "SVG dinámico",
+  "introduction": "SVG (Scalable Vector Graphics) es un formato de gráficos vectoriales que se puede manipular dinámicamente con JavaScript. A diferencia de Canvas, SVG mantiene un DOM de elementos que pueden ser estilados y manipulados.",
+  "sections": [
+    {
+      "title": "Crear SVG dinámicamente",
+      "content": "Puedes crear elementos SVG usando JavaScript directamente, lo que permite generar gráficos programáticamente basados en datos.",
+      "code": "const svg = document.querySelector('#miSvg');\n\n// Crear círculo\ndefault function crearCirculo(cx, cy, r, color) {\n  const circulo = document.createElementNS(\n    'http://www.w3.org/2000/svg', 'circle'\n  );\n  circulo.setAttribute('cx', cx);\n  circulo.setAttribute('cy', cy);\n  circulo.setAttribute('r', r);\n  circulo.setAttribute('fill', color);\n  circulo.style.cursor = 'pointer';\n  return circulo;\n}\n\n// Crear rectángulo\nfunction crearRect(x, y, width, height, color) {\n  const rect = document.createElementNS(\n    'http://www.w3.org/2000/svg', 'rect'\n  );\n  rect.setAttribute('x', x);\n  rect.setAttribute('y', y);\n  rect.setAttribute('width', width);\n  rect.setAttribute('height', height);\n  rect.setAttribute('fill', color);\n  rect.setAttribute('rx', 5); // Bordes redondeados\n  return rect;\n}\n\n// Dibujar gráfico de barras\nfunction dibujarBarras(datos) {\n  const svg = document.querySelector('#grafico');\n  const anchoBarra = 50;\n  const espacio = 10;\n  \n  datos.forEach((dato, i) => {\n    const x = i * (anchoBarra + espacio);\n    const altura = dato.valor * 2;\n    const y = 200 - altura;\n    \n    const rect = crearRect(x, y, anchoBarra, altura, dato.color);\n    svg.appendChild(rect);\n  });\n}\n\ndibujarBarras([\n  { valor: 80, color: '#3498db' },\n  { valor: 120, color: '#e74c3c' },\n  { valor: 60, color: '#2ecc71' },\n  { valor: 100, color: '#f39c12' }\n]);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Animaciones CSS en SVG",
+      "content": "Los elementos SVG se pueden animar con CSS como elementos HTML normales, pero también con JavaScript para animaciones más complejas.",
+      "code": "/* CSS para animaciones SVG */\n.circulo-animado {\n  animation: girar 3s linear infinite;\n  transform-origin: center;\n}\n\n@keyframes girar {\n  from { transform: rotate(0deg); }\n  to { transform: rotate(360deg); }\n}\n\n.pulso {\n  animation: pulso 2s ease-in-out infinite;\n}\n\n@keyframes pulso {\n  0%, 100% { transform: scale(1); }\n  50% { transform: scale(1.2); }\n}\n\n/* Transiciones suaves */\nsvg rect {\n  transition: all 0.3s ease;\n}\n\nsvg rect:hover {\n  filter: brightness(1.2);\n  transform: translateY(-5px);\n}\n\n/* JavaScript para animar */\nconst circulo = document.querySelector('.circulo');\n\nfunction animarPosicion(elemento, xFinal, yFinal, duracion) {\n  const inicio = performance.now();\n  const xInicial = parseFloat(elemento.getAttribute('cx'));\n  const yInicial = parseFloat(elemento.getAttribute('cy'));\n  \n  function animar(timestamp) {\n    const progreso = Math.min((timestamp - inicio) / duracion, 1);\n    const eased = 1 - Math.pow(1 - progreso, 3); // ease-out cubic\n    \n    const x = xInicial + (xFinal - xInicial) * eased;\n    const y = yInicial + (yFinal - yInicial) * eased;\n    \n    elemento.setAttribute('cx', x);\n    elemento.setAttribute('cy', y);\n    \n    if (progreso < 1) {\n      requestAnimationFrame(animar);\n    }\n  }\n  \n  requestAnimationFrame(animar);\n}\n\nanimarPosicion(circulo, 400, 200, 1000);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Gráficos interactivos",
+      "content": "SVG es ideal para gráficos interactivos porque cada elemento es un nodo DOM que puede recibir eventos de mouse y teclado.",
+      "code": "function crearGraficoCircular(datos) {\n  const svg = document.querySelector('#pie-chart');\n  const total = datos.reduce((sum, d) => sum + d.valor, 0);\n  let anguloActual = 0;\n  \n  datos.forEach((dato, i) => {\n    const angulo = (dato.valor / total) * 360;\n    const radio = 100;\n    const centroX = 150;\n    const centroY = 150;\n    \n    // Crear path del arco\n    const inicioRad = (anguloActual - 90) * Math.PI / 180;\n    const finRad = (anguloActual + angulo - 90) * Math.PI / 180;\n    \n    const x1 = centroX + radio * Math.cos(inicioRad);\n    const y1 = centroY + radio * Math.sin(inicioRad);\n    const x2 = centroX + radio * Math.cos(finRad);\n    const y2 = centroY + radio * Math.sin(finRad);\n    \n    const largeArc = angulo > 180 ? 1 : 0;\n    \n    const path = document.createElementNS(\n      'http://www.w3.org/2000/svg', 'path'\n    );\n    const d = [\n      `M ${centroX} ${centroY}`,\n      `L ${x1} ${y1}`,\n      `A ${radio} ${radio} 0 ${largeArc} 1 ${x2} ${y2}`,\n      'Z'\n    ].join(' ');\n    \n    path.setAttribute('d', d);\n    path.setAttribute('fill', dato.color);\n    path.setAttribute('data-valor', dato.valor);\n    path.setAttribute('data-label', dato.etiqueta);\n    \n    // Interactividad\n    path.addEventListener('mouseenter', (e) => {\n      path.style.filter = 'brightness(1.2)';\n      mostrarTooltip(e, `${dato.etiqueta}: ${dato.valor}`);\n    });\n    \n    path.addEventListener('mouseleave', () => {\n      path.style.filter = '';\n      ocultarTooltip();\n    });\n    \n    svg.appendChild(path);\n    anguloActual += angulo;\n  });\n}\n\ncrearGraficoCircular([\n  { etiqueta: 'Ventas', valor: 35, color: '#3498db' },\n  { etiqueta: 'Marketing', valor: 25, color: '#e74c3c' },\n  { etiqueta: 'IT', valor: 20, color: '#2ecc71' },\n  { etiqueta: 'RRHH', valor: 20, color: '#f39c12' }\n]);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "SVG responsive",
+      "content": "SVG es nativamente escalable, pero necesitas configurar viewBox y preservarAspectRatio para que se adapte correctamente a diferentes tamaños.",
+      "code": "// SVG responsivo con viewBox\nconst svgNS = 'http://www.w3.org/2000/svg';\n\nfunction crearSVGResponsive(contenedor, ancho, alto) {\n  const svg = document.createElementNS(svgNS, 'svg');\n  svg.setAttribute('viewBox', `0 0 ${ancho} ${alto}`);\n  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');\n  svg.style.width = '100%';\n  svg.style.height = 'auto';\n  svg.style.maxWidth = `${ancho}px`;\n  contenedor.appendChild(svg);\n  return svg;\n}\n\n// Ejemplo: icono dinámico\nfunction crearIcono(tipo) {\n  const svg = crearSVGResponsive(document.body, 100, 100);\n  \n  const iconos = {\n    check: 'M20 6L9 17l-5-5',\n    cross: 'M18 6L6 18M6 6l12 12',\n    star: 'M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z'\n  };\n  \n  const path = document.createElementNS(svgNS, 'path');\n  path.setAttribute('d', iconos[tipo]);\n  path.setAttribute('stroke', 'currentColor');\n  path.setAttribute('stroke-width', '2');\n  path.setAttribute('fill', 'none');\n  path.setAttribute('stroke-linecap', 'round');\n  path.setAttribute('stroke-linejoin', 'round');\n  \n  svg.appendChild(path);\n  return svg;\n}\n\n// Uso\ncrearIcono('check');\ncrearIcono('star');",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "SVG dinámico es ideal para gráficos interactivos, iconos personalizados y visualizaciones de datos. A diferencia de Canvas, SVG mantiene un DOM manipulable y soporta eventos nativamente. Usa viewBox para responsividad y CSS para animaciones simples.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar SVG vs Canvas?",
+      "answer": "SVG para gráficos vectoriales interactivos (diagramas, iconos, mapas). Canvas para gráficos pixel-oriented (juegos, procesamiento de imágenes, efectos visuales). SVG escala infinitamente, Canvas tiene resolución fija."
+    },
+    {
+      "question": "¿SVG es compatible con todos los navegadores?",
+      "answer": "Sí, SVG es soportado por todos los navegadores modernos. Los navegadores antiguos (IE8 y anteriores) tienen soporte limitado. Para iconos simples, SVG es la mejor opción actual."
+    },
+    {
+      "question": "¿Cómo optimizar SVG para rendimiento?",
+      "answer": "Simplifica paths con herramientas como SVGO, reduce el número de elementos, usa CSS para animaciones en lugar de JavaScript, y considera usar <symbol> y <use> para reutilizar elementos."
+    }
+  ]
+}

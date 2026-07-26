@@ -1,0 +1,52 @@
+{
+  "id": "python-rich",
+  "title": "Rich",
+  "introduction": "Rich es una libreria para crear terminal con formato rico: tablas, progreso, markdown, syntax highlighting y mas. Transforma la salida de tu CLI de basica a profesional.",
+  "sections": [
+    {
+      "title": "Texto con estilo",
+      "content": "Rich permite aplicar colores, estilos y formato al texto de la terminal de forma sencilla y legible.",
+      "code": "from rich import print\nfrom rich.text import Text\n\n# Texto con colores y estilos\nprint('[bold green]Exito![/bold green] Operacion completada')\nprint('[red]Error:[/red] No se encontro el archivo')\nprint('[yellow]Advertencia:[/yellow] Uso alto de memoria')\nprint('[bold blue underline]Texto importante[/bold blue underline]')\n\n# Estilos combinados\nprint('[bold italic cyan on black]Texto llamativo[/bold italic cyan on black]')\n\n# Crear objeto Text para mas control\ntexto = Text()\ntexto.append('Hola ', style='bold')\ntexto.append('Mundo', style='italic green')\nprint(texto)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Tablas formateadas",
+      "content": "Rich crea tablas visualmente atractivas automaticamente. Ideal para mostrar datos estructurados en la terminal.",
+      "code": "from rich.console import Console\nfrom rich.table import Table\n\nconsole = Console()\n\n# Crear tabla de productos\ntabla = Table(title='Catalogo de Productos')\ntabla.add_column('ID', style='cyan', no_wrap=True)\ntabla.add_column('Producto', style='green')\ntabla.add_column('Precio', justify='right', style='yellow')\ntabla.add_column('Stock', justify='right')\n\n# Agregar filas\ntabla.add_row('1', 'Laptop', '$999.99', '10', style='bold')\ntabla.add_row('2', 'Mouse', '$25.50', '50')\ntabla.add_row('3', 'Teclado', '$75.00', '30', style='dim')\ntabla.add_row('4', 'Monitor', '$299.99', '15', end_section=True)\ntabla.add_row('', '', '[bold]Total:[/bold]', '[bold]$1,400.48[/bold]')\n\nconsole.print(tabla)\n\n# Tabla con estilos condicionales\nfrom rich.table import Table\nfrom rich import box\n\n# Estilos de borde\ntabla_box = Table(box=box.ROUNDED)\ntabla_box.add_column('Nombre')\ntabla_box.add_column('Estado', justify='center')\n\nestados = [('Servidor A', 'OK'), ('Servidor B', 'ERROR'), ('Servidor C', 'OK')]\nfor nombre, estado in estados:\n    color = 'green' if estado == 'OK' else 'red'\n    tabla_box.add_row(nombre, f'[{color}]{estado}[/{color}]')\n\nconsole.print(tabla_box)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Barra de progreso",
+      "content": "Rich ofrece barras de progreso personalizadas que muestran velocidad, ETA y porcentaje de forma automatica.",
+      "code": "from rich.progress import Progress, SpinnerColumn, BarColumn, TextColumn\nfrom rich.console import Console\nimport time\n\nconsole = Console()\n\n# Barra de progreso basica\nwith Progress() as progress:\n    tarea = progress.add_task('[cyan]Descargando...', total=100)\n    while not progress.finished:\n        progress.update(tarea, advance=1)\n        time.sleep(0.02)\n\nconsole.print('[green]Descarga completada![/green]')\n\n# Barra personalizada con columnas\nwith Progress(\n    SpinnerColumn(),\n    TextColumn('[progress.description]{task.description}'),\n    BarColumn(),\n    TextColumn('[progress.percentage]{task.percentage:>3.0f}%'),\n    TextColumn('({task.completed}/{task.total})'),\n) as progress:\n    tarea = progress.add_task('Procesando', total=50)\n    for i in range(50):\n        time.sleep(0.05)\n        progress.update(tarea, advance=1)\n\n# Multiples barras\nwith Progress() as progress:\n    barra1 = progress.add_task('[red]Tarea 1', total=30)\n    barra2 = progress.add_task('[green]Tarea 2', total=20)\n    barra3 = progress.add_task('[blue]Tarea 3', total=40)\n\n    while not progress.finished:\n        progress.update(barra1, advance=0.5)\n        progress.update(barra2, advance=0.3)\n        progress.update(barra3, advance=0.7)\n        time.sleep(0.05)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Panel, Markdown y Tree",
+      "content": "Rich ofrece paneles, markdown renderizado, arboles de directorios y mas para crear salidas ricas en la terminal.",
+      "code": "from rich.console import Console\nfrom rich.panel import Panel\nfrom rich.markdown import Markdown\nfrom rich.tree import Tree\nfrom rich.syntax import Syntax\n\nconsole = Console()\n\n# Panel\nconsole.print(Panel(\n    '[bold]Servidor iniciado[/bold]\\nPuerto: 8000\\nEstado: OK',\n    title='Status',\n    border_style='green'\n))\n\n# Markdown\nmd = Markdown('''\n# Titulo Principal\n\n## Subseccion\n\n- Item 1\n- Item 2\n- Item 3\n\n**Texto en negrita** y *cursiva*\n''')\nconsole.print(md)\n\n# Arbol\ntree = Tree('[bold blue]Proyecto')\nsrc = tree.add('[green]src')\nsrc.add('[cyan]__init__.py')\nsrc.add('[cyan]main.py')\nsrc.add('[cyan]utils.py')\ntests = tree.add('[yellow]tests')\ntests.add('[cyan]test_main.py')\ntree.add('[red]requirements.txt')\nconsole.print(tree)\n\n# Syntax highlighting\ncodigo = \"\"\"def hello():\n    print('Hola mundo')\n    return True\"\"\"\n\nsyntax = Syntax(codigo, 'python', theme='monokai', line_numbers=True)\nconsole.print(Panel(syntax, title='Codigo Python'))",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Live display y Spinner",
+      "content": "Rich permite mostrar datos en tiempo real con Live display y spinners para indicar que algo esta procesando.",
+      "code": "from rich.console import Console\nfrom rich.live import Live\nfrom rich.table import Table\nfrom rich.spinner import Spinner\nimport time\n\nconsole = Console()\n\n# Live display con tabla actualizada\ndef generar_tabla(datos):\n    tabla = Table(title='Monitor en Tiempo Real')\n    tabla.add_column('Servidor')\n    tabla.add_column('CPU', justify='right')\n    tabla.add_column('RAM', justify='right')\n    tabla.add_column('Estado')\n\n    for nombre, cpu, ram, estado in datos:\n        color = 'green' if estado == 'OK' else 'red'\n        tabla.add_row(\n            nombre,\n            f'{cpu}%',\n            f'{ram}%',\n            f'[{color}]{estado}[/{color}]'\n        )\n    return tabla\n\n# Simular datos en tiempo real\nwith Live(generar_tabla([]), refresh_per_second=4) as live:\n    for i in range(20):\n        time.sleep(0.5)\n        datos = [\n            ('Servidor A', 45 + i, 60 + i, 'OK'),\n            ('Servidor B', 80 - i, 75 - i, 'OK' if i < 15 else 'WARN'),\n            ('Servidor C', 30 + i * 2, 50 + i, 'OK'),\n        ]\n        live.update(generar_tabla(datos))\n\n# Spinner basico\nwith console.status('[bold green]Procesando datos...') as status:\n    time.sleep(2)\n    status.update('[bold blue]Guardando resultados...')\n    time.sleep(1)\n\nconsole.print('[bold green]Completado![/bold green]')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Rich transforma la terminal basica en una interfaz profesional. Ya sabes crear texto con estilo, tablas, barras de progreso, paneles y displays en tiempo real. Tu CLI lucira increible.",
+  "faq": [
+    {
+      "question": "Rich funciona en todas las terminales?",
+      "answer": "La mayoria de terminales modernas soportan Rich. En terminales antiguas, Rich degrada automaticamente a texto sin formato. Tambien funciona en Windows, Mac y Linux."
+    },
+    {
+      "question": "Rich vs Rich CLI?",
+      "answer": "Rich es la libreria base. Rich CLI es una herramienta separada que usa Rich para crear CLIs automaticamente desde archivos de configuracion YAML."
+    },
+    {
+      "question": "Puedo usar Rich con Click o Typer?",
+      "answer": "Si, Rich funciona perfectamente con Click y Typer. Puedes usar console.print() dentro de tus comandos para formatear la salida."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "switch-branch",
+  "title": "Cambiar de rama",
+  "introduction": "Las ramas te permiten trabajar en diferentes líneas de desarrollo de forma paralela. En este tutorial aprenderás a cambiar entre ramas, crear ramas nuevas y moverte eficientemente por el historial del proyecto.",
+  "sections": [
+    {
+      "title": "Ver ramas disponibles",
+      "content": "Antes de cambiar de rama, es útil ver todas las ramas disponibles en el repositorio. El asterisco (*) indica la rama en la que te encuentras actualmente.",
+      "code": "git branch -a",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Cambiar de rama con git checkout",
+      "content": "El comando clásico para cambiar de rama es git checkout. Actualiza los archivos del directorio de trabajo para que coincidan con la rama seleccionada.",
+      "code": "git checkout develop",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Cambiar de rama con git switch",
+      "content": "Git switch es un comando más moderno y explícito para cambiar de rama. Fue introducido en Git 2.23 y es la forma recomendada actualmente.",
+      "code": "git switch main",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear y cambiar a una rama nueva",
+      "content": "Puedes crear una rama y cambiar a ella en una sola operación usando las flags -b o el parámetro -c de switch.",
+      "code": "git switch -c feature/nueva-funcionalidad\ngit checkout -b feature/nueva-funcionalidad",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Cambiaste entre ramas exitosamente. El comando git switch es la forma más moderna y recomendada de hacerlo. Usa la flag -b o -c para crear ramas nuevas de forma rápida.",
+  "faq": [
+    {
+      "question": "¿Qué pasa con los cambios sin commitear al cambiar de rama?",
+      "answer": "Git intentará llevar los cambios a la nueva rama. Si hay conflictos, te pedirá que hagas stash o commits de los cambios primero."
+    },
+    {
+      "question": "¿Cuál es la diferencia entre checkout y switch?",
+      "answer": "git switch es más claro y solo sirve para cambiar de rama. git checkout hace más cosas como restaurar archivos, por lo que puede causar confusión."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "rebase",
+  "title": "Git Rebase",
+  "introduction": "Git Rebase permite reorganizar y limpiar el historial de commits. Aprenderás a hacer rebase interactivo, squash de commits y reword para mantener un historial limpio y profesional.",
+  "sections": [
+    {
+      "title": "Rebase Básico",
+      "content": "El rebase toma los commits de tu rama y los re-aplica sobre otra rama. Esto crea un historial lineal sin merge commits innecesarios.",
+      "code": "git checkout feature\ngit rebase main",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Rebase Interactivo",
+      "content": "El rebase interactivo te permite editar, reordenar, squash o eliminar commits individuales. Abre el editor con la lista de commits a modificar.",
+      "code": "git rebase -i HEAD~5",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Squash de Commits",
+      "content": "El squash combina múltiples commits en uno solo. Cambia 'pick' por 'squash' (o 's') en el editor del rebase interactivo para fusionar commits.",
+      "code": "pick abc1234 feat: agrega componente Button\ndeff567 feat: agrega estilos del Button\nsquash 7890123 feat: agrega tests del Button",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Reword y Edit de Commits",
+      "content": "Puedes modificar el mensaje de un commit (reword) o editar el contenido de un commit específico (edit) durante el rebase interactivo.",
+      "code": "reword abc1234 feat: agrega componente Button\nedit def5678 fix: corrige bug en login",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Resolver Conflictos durante Rebase",
+      "content": "Si hay conflictos, el rebase se pausa. Resuelve los conflictos en los archivos, marca como resueltos y continúa el rebase.",
+      "code": "# Resolver conflictos en los archivos\n# Luego:\ngit add .\ngit rebase --continue\n# O para abortar:\ngit rebase --abort",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "El rebase es una herramienta poderosa para mantener un historial limpio. Úsalo antes de hacer merge de tu feature branch para crear un historial lineal y fácil de seguir.",
+  "faq": [
+    {"question": "¿Cuándo usar rebase en lugar de merge?", "answer": "Usa rebase para limpiar tu historial antes de merge. Evita hacer rebase de ramas compartidas, ya que reescribe el historial público."},
+    {"question": "¿Es seguro hacer rebase?", "answer": "Solo en ramas locales o personales. Nunca hagas rebase de una rama que otros están usando, ya que reescribe los commits existentes."},
+    {"question": "¿Cómo continúo un rebase tras conflictos?", "answer": "Resuelve los conflictos, ejecuta 'git add .' y luego 'git rebase --continue'. Si quieres cancelar, usa 'git rebase --abort'."}
+  ]
+}

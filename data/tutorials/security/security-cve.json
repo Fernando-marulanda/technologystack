@@ -1,0 +1,46 @@
+{
+  "id": "security-cve",
+  "title": "Gestión de CVEs",
+  "introduction": "CVE (Common Vulnerabilities and Exposures) es el estándar para identificar vulnerabilidades de seguridad. Aprende a monitorear, priorizar y remediarcves en tu infraestructura.",
+  "sections": [
+    {
+      "title": "Monitoreo de CVEs",
+      "content": "Configura el monitoreo automático de nuevas CVEs que afecten a tu software.",
+      "code": "#!/bin/bash\n# Monitor de CVEs\n\n# Verificar CVEs en paquetes instalados\n# Ubuntu/Debian\nsudo apt update && sudo apt list --upgradable 2>/dev/null | grep -i security\n\n# CentOS/RHEL\nsudo yum updateinfo list security\n\n# Verificar CVEs específicas con NVD API\ncurl -s \"https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=apache+http+server\" | \\\n  python3 -m json.tool | head -50\n\n# Script de monitoreo\ncat << 'SCRIPT' > /usr/local/bin/monitor-cves.sh\n#!/bin/bash\nLOG=/var/log/cve-monitor.log\n\necho \"=== Monitoreo CVE - $(date) ===\" >> \"$LOG\"\n\n# Verificar actualizaciones de seguridad\nACTUALIZACIONES=$(apt list --upgradable 2>/dev/null | grep -i security | wc -l)\necho \"Actualizaciones de seguridad pendientes: $ACTUALIZACIONES\" >> \"$LOG\"\n\n# Verificar con OpenVAS/GVM\n# gvm-cli --gmp-username admin --gmp-password pass tls --xml \"<get_results/>\" socket /run/gvmd/gvmd.sock\n\nif [ $ACTUALIZACIONES -gt 0 ]; then\n    echo \"ALERTA: $ACTUALIZACIONES actualizaciones de seguridad pendientes\" >> \"$LOG\"\n    apt list --upgradable 2>/dev/null | grep -i security >> \"$LOG\"\nfi\nSCRIPT\n\nsudo chmod +x /usr/local/bin/monitor-cves.sh\necho \"0 9 * * * /usr/local/bin/monitor-cves.sh\" | sudo crontab -",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Priorización de CVEs con CVSS",
+      "content": "El CVSS (Common Vulnerability Scoring System) puntúa la severidad de las CVEs de 0 a 10.",
+      "code": "#!/bin/bash\n# Priorización de CVEs con CVSS\n\necho \"=== Priorización de CVEs ===\"\necho \"\"\n\n# Clasificación por severidad\ncat << 'EOF'\n\nSeveridad CVSS:\n\n0.0 - 3.9  | BAJA   | Remedio en 90 días\n4.0 - 6.9  | MEDIA  | Remedio en 30 días\n7.0 - 8.9  | ALTA   | Remedio en 7 días\n9.0 - 10.0 | CRÍTICA| Remedio en 24 horas\n\nEjemplo de CVEs recientes:\n\nCVE-2024-XXXXX | CVSS 9.8 | CRÍTICA\n  Apache Log4j - Remote Code Execution\n  Remedio: Actualizar a versión 2.17.0+\n\nCVE-2024-YYYYY | CVSS 7.5 | ALTA\n  OpenSSL - Buffer Overflow\n  Remedio: Actualizar a versión 3.0.7+\n\nCVE-2024-ZZZZZ | CVSS 5.3 | MEDIA\n  Nginx - Information Disclosure\n  Remedio: Actualizar a versión 1.24.0+\nEOF\n\n# Script de scoring\ncat << 'PYTHON' > /tmp/cvss_scoring.py\nimport json\n\ndef calcular_prioridad(cvss_score):\n    if cvss_score >= 9.0:\n        return \"CRÍTICA\", 1\n    elif cvss_score >= 7.0:\n        return \"ALTA\", 7\n    elif cvss_score >= 4.0:\n        return \"MEDIA\", 30\n    else:\n        return \"BAJA\", 90\n\n# Ejemplo\ncves = [\n    {\"id\": \"CVE-2024-001\", \"cvss\": 9.8, \"producto\": \"Log4j\"},\n    {\"id\": \"CVE-2024-002\", \"cvss\": 7.5, \"producto\": \"OpenSSL\"},\n    {\"id\": \"CVE-2024-003\", \"cvss\": 5.3, \"producto\": \"Nginx\"},\n]\n\nfor cve in cves:\n    prioridad, dias = calcular_prioridad(cve[\"cvss\"])\n    print(f\"{cve['id']} | CVSS {cve['cvss']} | {prioridad} | {dias} días para remediar\")\nPYTHON\n\npython3 /tmp/cvss_scoring.py",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Remediación de CVEs",
+      "content": "Implementa un proceso estructurado para remediar CVEs identificadas.",
+      "code": "#!/bin/bash\n# Proceso de remediación de CVEs\n\nCVE=$1\nACCION=$2\n\ncase $ACCION in\n    verificar)\n        echo \"Verificando $CVE...\"\n        # Buscar paquete afectado\n        apt-cache search $CVE 2>/dev/null\n        yum whatprovides *$CVE* 2>/dev/null\n        ;;\n    \n    parchar)\n        echo \"Aplicando parche para $CVE...\"\n        sudo apt update\n        sudo apt upgrade -y\n        sudo yum update -y\n        ;;\n    \n    mitigar)\n        echo \"Aplicando mitigación temporal...\"\n        # Ejemplo: deshabilitar feature afectada\n        sudo sed -i 's/feature_enabled=true/feature_enabled=false/' /etc/app/config\n        sudo systemctl restart app\n        ;;\n    \n    reportar)\n        echo \"Generando reporte de remediación...\"\n        cat << EOF > /reportes/remediacion-$CVE.md\n# Reporte de Remediación\n## CVE: $CVE\n## Fecha: $(date)\n## Estado: En proceso\n## Acción tomada: $ACCION\n## Próximos pasos:\n1. Verificar parche aplicado\n2. Ejecutar pruebas\n3. Monitorear logs\nEOF\n        echo \"Reporte generado\"\n        ;;\n    \n   *)\n        echo \"Uso: $0 <CVE> {verificar|parchar|mitigar|reportar}\"\n        ;;\nesac",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Dashboard de CVEs",
+      "content": "Visualiza el estado de CVEs de tu infraestructura con un dashboard simple.",
+      "code": "#!/bin/bash\n# Dashboard de CVEs\nclear\necho \"╔══════════════════════════════════════════════════╗\"\necho \"║          DASHBOARD DE CVEs - SEGURIDAD          ║\"\necho \"╠══════════════════════════════════════════════════╣\"\necho \"║                                                  ║\"\n\n# Contar CVEs pendientes\nCRITICAS=$(cat /var/log/cves-pendientes.log 2>/dev/null | grep -c \"CRITICA\" || echo 0)\nALTAS=$(cat /var/log/cves-pendientes.log 2>/dev/null | grep -c \"ALTA\" || echo 0)\nMEDIAS=$(cat /var/log/cves-pendientes.log 2>/dev/null | grep -c \"MEDIA\" || echo 0)\nBAJAS=$(cat /var/log/cves-pendientes.log 2>/dev/null | grep -c \"BAJA\" || echo 0)\n\necho \"║  CRÍTICAS: $CRITICAS  ⚠️  Requiere acción inmediata ║\"\necho \"║  ALTAS:    $ALTAS   📋 Remedio en 7 días          ║\"\necho \"║  MEDIAS:   $MEDIAS   📝 Remedio en 30 días         ║\"\necho \"║  BAJAS:    $BAJAS   📄 Remedio en 90 días         ║\"\necho \"║                                                  ║\"\necho \"╠══════════════════════════════════════════════════╣\"\necho \"║  Última actualización: $(date)  ║\"\necho \"║  Próxima revisión: $(date -d '+1 day')          ║\"\necho \"╚══════════════════════════════════════════════════╝\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "La gestión de CVEs requiere monitoreo continuo, priorización con CVSS y remediación oportuna. Mantén un inventario de software y revisa CVEs regularmente.",
+  "faq": [
+    {
+      "question": "¿Cuánto tiempo tengo para remediar una CVE crítica?",
+      "answer": "CVEs críticas (CVSS 9.0+) deben remediarse en 24-72 horas. Para producción, establece SLAs claros: crítica (24h), alta (7 días), media (30 días)."
+    },
+    {
+      "question": "¿Qué hago si no hay parche disponible?",
+      "answer": "Aplica mitigaciones: deshabilita la función afectada, restringe acceso, usa WAF para bloquear exploits. Monitorea hasta que haya parche."
+    },
+    {
+      "question": "¿Debo parchar todo inmediatamente?",
+      "answer": "Prioriza por severidad y exposición. Las CVEs críticas en sistemas expuestos a internet van primero. Parcha en staging antes de producción."
+    }
+  ]
+}

@@ -1,0 +1,2325 @@
+[
+  {
+    "id": 1,
+    "title": "Pod",
+    "slug": "pod",
+    "category": "Kubernetes",
+    "subcategory": "Conceptos Core",
+    "level": "Básico",
+    "shortDescription": "Unidad más pequeña desplegable en Kubernetes que contiene uno o más contenedores.",
+    "description": "Un Pod es la unidad fundamental de despliegue en Kubernetes. Representa un grupo de uno o más contenedores que comparten almacenamiento, red y un ciclo de vida conjunto. Los contenedores dentro de un mismo Pod siempre se programan en el mismo nodo y comparten el mismo contexto de red, pudiendo comunicarse entre sí a través de localhost. Los Pods son efímeros y no se recrean automáticamente tras finalizar; para su gestión se utilizan controladores de alto nivel como Deployments o StatefulSets.",
+    "importance": "Los Pods son la base de todo en Kubernetes. Sin Pods no existirían workloads. Entenderlos es esencial para diseñar arquitecturas correctas en clústeres.",
+    "howItWorks": "Kubernetes asigna un identificador único (UID) a cada Pod, le asigna un IP dentro del rango de red del clúster y ejecuta los contenedores definidos en su especificación. El kubelet en el nodo monitoriza el estado del Pod y reporta al API Server. Si un contenedor dentro del Pod falla, el reinicio se rige por la política de reinicio definida.",
+    "example": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: mi-pod\n  labels:\n    app: mi-app\nspec:\n  containers:\n    - name: nginx\n      image: nginx:1.25\n      ports:\n        - containerPort: 80\n      resources:\n        requests:\n          memory: \"64Mi\"\n          cpu: \"250m\"\n        limits:\n          memory: \"128Mi\"\n          cpu: \"500m\" ",
+    "advantages": [
+      "Unidad de despliegue más ligera y simple",
+      "Permite agrupar contenedores que deben coexistir",
+      "Facilita la comunicación entre contenedores vía localhost"
+    ],
+    "disadvantages": [
+      "Crear Pods directamente en lugar de usar Deployments",
+      "No definir requests y limits de recursos",
+      "No usar labels para identificación"
+    ],
+    "bestPractices": [
+      "kubectl",
+      "containerd"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "pod",
+      "contenedores",
+      "workloads"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 2,
+    "title": "Node",
+    "slug": "node",
+    "category": "Kubernetes",
+    "subcategory": "Conceptos Core",
+    "level": "Básico",
+    "shortDescription": "Máquina física o virtual que forma parte del clúster Kubernetes y ejecuta Pods.",
+    "description": "Un Node (nodo) es una máquina—física o virtual—que forma parte de un clúster Kubernetes y donde se ejecutan los Pods. Cada nodo contiene los servicios necesarios para ejecutar contenedores, incluyendo el kubelet, un agente de contenedor runtime y kube-proxy. Los nodos son gestionados por el control plane. Existen nodos master (de control) y nodos worker (de trabajo). Cada nodo tiene una dirección IP y es identificado por su nombre dentro del clúster.",
+    "importance": "Los nodos son la infraestructura de cómputo del clúster. Sin nodos no hay capacidad para ejecutar workloads. La gestión correcta de nodos garantiza disponibilidad y escalabilidad.",
+    "howItWorks": "El kubelet en cada nodo se comunica con el API Server para recibir instrucciones sobre los Pods que debe ejecutar. El kube-proxy gestiona las reglas de red para redirigir tráfico hacia los Pods. El container runtime (como containerd o CRI-O) ejecuta los contenedores. El node reporta su estado (Ready, NotReady, etc.) al control plane periódicamente.",
+    "example": "# Verificar nodos del clúster\nkubectl get nodes\n\n# Etiquetar un nodo\nkubectl label node nodo-1 ambiente=produccion\n\n# Draineo de un nodo\nkubectl drain nodo-1 --ignore-daemonsets --delete-emptydir-data\n\n# Verificar estado de un nodo\nkubectl describe node nodo-1",
+    "advantages": [
+      "Permite escalar el clúster añadiendo más capacidad",
+      "Proporciona aislamiento de recursos entre workloads",
+      "Soporta nodos con diferentes arquitecturas y sistemas operativos"
+    ],
+    "disadvantages": [
+      "No monitorizar el estado de los nodos regularmente",
+      "No aplicar taints y tolerations para controlar asignación de Pods",
+      "No planificar el capacity planning de los nodos"
+    ],
+    "bestPractices": [
+      "kubectl",
+      "kubelet"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "node",
+      "infraestructura",
+      "clúster"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 3,
+    "title": "Cluster",
+    "slug": "cluster",
+    "category": "Kubernetes",
+    "subcategory": "Conceptos Core",
+    "level": "Básico",
+    "shortDescription": "Conjunto de nodos gestionados por Kubernetes que ejecutan aplicaciones en contenedores.",
+    "description": "Un clúster de Kubernetes es un conjunto de nodos (máquinas) que funcionan como una sola unidad para ejecutar aplicaciones containerizadas. Está compuesto por un plane de control (control plane) que gestiona el clúster y uno o más nodos de trabajo (worker nodes) que ejecutan los contenedores. El clúster permite orquestar, escalar y gestionar aplicaciones de forma declarativa, garantizando alta disponibilidad y tolerancia a fallos.",
+    "importance": "El clúster es la unidad base de Kubernetes. Toda infraestructura k8s se organiza en clústeres. Entender su arquitectura es fundamental para operaciones exitosas.",
+    "howItWorks": "El control plane recibe las declaraciones del usuario a través del API Server, las almacena en etcd, calcula el estado deseado y el scheduler asigna Pods a nodos disponibles. Los controllers aseguran que el estado real converge con el estado deseado. Los nodos ejecutan los Pods reportando su estado al control plane continuamente.",
+    "example": "# Crear un clúster con kind\nkind create cluster --name mi-cluser\n\n# Verificar componentes del clúster\nkubectl cluster-info\n\n# Verificar el contexto actual\nkubectl config current-context\n\n# Listar todos los clústers configurados\nkubectl config get-clusters",
+    "advantages": [
+      "Orquestación automática de contenedores",
+      "Escalado horizontal automático",
+      "Auto-sanación de workloads fallidos"
+    ],
+    "disadvantages": [
+      "No planificar la topología del clúster",
+      "No configurar alta disponibilidad del control plane",
+      "No monitorear el uso de recursos a nivel de clúster"
+    ],
+    "bestPractices": [
+      "kubectl",
+      "kind",
+      "minikube"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "cluster",
+      "orquestación",
+      "infraestructura"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 4,
+    "title": "Control Plane",
+    "slug": "control-plane",
+    "category": "Kubernetes",
+    "subcategory": "Conceptos Core",
+    "level": "Intermedio",
+    "shortDescription": "Componentes que gestionan el clúster Kubernetes, tomando decisiones globales y detectando eventos.",
+    "description": "El Control Plane (plano de control) es el conjunto de componentes que gobiernan el clúster de Kubernetes. Sus responsabilidades incluyen tomar decisiones globales sobre el clúster (por ejemplo, programar workloads), detectar y responder a eventos del clúster (por ejemplo, reiniciar un Pod cuando un contenedor falla), y ejecutar procesos de bucle de control que propagan cambios a través del clúster. Los componentes principales son: kube-apiserver, etcd, kube-scheduler y kube-controller-manager.",
+    "importance": "El control plane es el cerebro del clúster. Sin él, no hay toma de decisiones ni gestión del estado. Su disponibilidad es crítica para la operación continua.",
+    "howItWorks": "El API Server expone la API de Kubernetes. etcd almacena el estado del clúster como fuente de verdad. El scheduler determina en qué nodo se ejecuta cada Pod. Los controladores monitorean el estado y realizan acciones para alcanzar el estado deseado. En clústeres gestionados (EKS, GKE, AKS), el control plane lo gestiona el proveedor.",
+    "example": "# Verificar componentes del control plane\nkubectl get pods -n kube-system\n\n# Verificar eventos del clúster\nkubectl get events --sort-by='.lastTimestamp'\n\n# Verificar componentes\nkubectl componentstatuses",
+    "advantages": [
+      "Centraliza la gestión del clúster",
+      "Permite alta disponibilidad con múltiples réplicas",
+      "Mantiene el estado declarativo del sistema"
+    ],
+    "disadvantages": [
+      "No implementar HA en el control plane",
+      "No respaldar etcd periódicamente",
+      "No monitorear la latencia del API Server"
+    ],
+    "bestPractices": [
+      "kubectl",
+      "etcd"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "control-plane",
+      "arquitectura",
+      "infraestructura"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 5,
+    "title": "API Server (kube-apiserver)",
+    "slug": "api-server",
+    "category": "Kubernetes",
+    "subcategory": "Conceptos Core",
+    "level": "Intermedio",
+    "shortDescription": "Componente central del control plane que expone la API de Kubernetes y procesa solicitudes REST.",
+    "description": "El kube-apiserver es el componente front-end del control plane de Kubernetes. Expone la API HTTP/REST que se utiliza para interactuar con el clúster. Es el punto de entrada central para todas las peticiones REST. Valida y procesa las solicitudes, interactúa con etcd para persistir el estado, y sirve como el punto de conexión entre las distintas partes del sistema. Es el único componente del control plane que se comunica directamente con etcd.",
+    "importance": "El API Server es la puerta de entrada al clúster. Todas las operaciones pasan por él, incluyendo kubectl, el dashboard y cualquier cliente API. Su disponibilidad y rendimiento son críticos.",
+    "howItWorks": "El API Server recibe peticiones HTTP, las autentica y autoriza, valida el esquema, guarda el estado en etcd y retorna la respuesta. Utiliza watch para notificar a los controladores sobre cambios. Puede escalar horizontalmente detrás de un load balancer. Ofrece API groups y versionado para compatibilidad.",
+    "example": "# Consultar la API de Kubernetes\nkubectl get --raw /api/v1/namespaces\n\n# Verificar la versión de la API\nkubectl api-versions\n\n# Listar recursos disponibles\nkubectl api-resources\n\n# Consulta directa a la API\ncurl -k https://<api-server>:6443/api/v1/pods",
+    "advantages": [
+      "Punto único de entrada para toda gestión del clúster",
+      "Soporta autenticación y autorización robusta",
+      "Permite escalado horizontal del control plane"
+    ],
+    "disadvantages": [
+      "No configurar límites de concurrencia en el API Server",
+      "No usar autenticación por certificados en producción",
+      "No monitorear la latencia de las respuestas"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "api-server",
+      "control-plane",
+      "rest-api"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 6,
+    "title": "etcd",
+    "slug": "etcd",
+    "category": "Kubernetes",
+    "subcategory": "Conceptos Core",
+    "level": "Intermedio",
+    "shortDescription": "Base de datos distribuida clave-valor que almacena el estado del clúster Kubernetes.",
+    "description": "etcd es una base de datos distribuida clave-valor de alta disponibilidad que sirve como el almacén de estado único (single source of truth) para todos los datos del clúster de Kubernetes. Almacena la configuración del clúster, los recursos y los secretos. Utiliza el protocolo Raft para el consenso entre nodos en un clúster distribuido. etcd es la pieza más crítica del clúster; sin ella, el control plane no puede funcionar.",
+    "importance": "etcd es el corazón del estado del clúster. Si etcd pierde datos, el clúster pierde su estado conocido. Su disponibilidad y respaldo son absolutamente críticos para producción.",
+    "howItWorks": "etcd utiliza un modelo de consenso distribuido (Raft) para garantizar consistencia. Los datos se almacenan como pares clave-valor con soporte para watch y transacciones. En Kubernetes, el API Server es el único componente que se comunica con etcd. Se recomienda ejecutar un clúster etcd con al menos 3 miembros en producción.",
+    "example": "# Verificar clúster etcd (si está acceso directo)\nETCDCTL_API=3 etcdctl --endpoints=https://127.0.0.1:2379   --cacert=/etc/kubernetes/pki/etcd/ca.crt   --cert=/etc/kubernetes/pki/etcd/server.crt   --key=/etc/kubernetes/pki/etcd/server.key   member list\n\n# Realizar respaldo de etcd\nETCDCTL_API=3 etcdctl snapshot save /backup/etcd-snapshot.db\n\n# Verificar estado del respaldo\nETCDCTL_API=3 etcdctl snapshot status /backup/etcd-snapshot.db --write-out=table",
+    "advantages": [
+      "Fuente única y consistente de estado para el clúster",
+      "Soporta alta disponibilidad con replicación",
+      "Permite watch para notificaciones de cambios en tiempo real"
+    ],
+    "disadvantages": [
+      "No respaldar etcd regularmente",
+      "No ejecutar etcd con menos de 3 nodos en producción",
+      "No monitorear el tamaño de la base de datos"
+    ],
+    "bestPractices": [
+      "etcd"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "etcd",
+      "base-de-datos",
+      "estado"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 7,
+    "title": "Scheduler (kube-scheduler)",
+    "slug": "scheduler",
+    "category": "Kubernetes",
+    "subcategory": "Conceptos Core",
+    "level": "Intermedio",
+    "shortDescription": "Componente que asigna Pods a nodos del clúster según restricciones y disponibilidad de recursos.",
+    "description": "El kube-scheduler es el componente del control plane responsable de asignar Pods nuevos a nodos del clúster. Observa los Pods creados que no tienen nodo asignado y asigna un nodo óptimo para su ejecución. El proceso de programación tiene múltiples fases: filtrado (elimina nodos que no cumplan requisitos) y puntuación (selecciona el nodo más adecuado entre los candidatos). Considera factores como recursos disponibles, afinidad/antiafinidad, taints/tolerations, y restricciones de política.",
+    "importance": "El scheduler es responsable de la distribución eficiente de workloads en el clúster. Un buen scheduler garantiza que los recursos se usen de forma óptima y que los requisitos de los workloads se cumplan.",
+    "howItWorks": "Cuando un Pod se crea sin nodo específico, el scheduler entra en acción. Primero ejecuta filtros para descartar nodos inválidos (por falta de recursos, taints sin toleration, etc.). Luego aplica funciones de puntuación para rankear los nodos candidatos. El nodo con mayor puntuación recibe el Pod. Los usuarios pueden influir con nodeSelector, affinity, taints/tolerations y topologySpreadConstraints.",
+    "example": "# Forzar un Pod a un nodo específico\napiVersion: v1\nkind: Pod\nmetadata:\n  name: pod-en-nodo-especifico\nspec:\n  containers:\n    - name: app\n      image: nginx\n  nodeSelector:\n    kubernetes.io/os: linux\n\n# Ver pods pendientes de programación\nkubectl get pods --field-selector=status.phase=Pending",
+    "advantages": [
+      "Distribuye workloads de forma inteligente",
+      "Soporta restricciones complejas de programación",
+      "Extensible con custom schedulers"
+    ],
+    "disadvantages": [
+      "No configurar requests de recursos en los Pods",
+      "No usar topologySpreadConstraints para distribución uniforme",
+      "No monitorear Pods pendientes de scheduling"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "scheduler",
+      "programación",
+      "control-plane"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 8,
+    "title": "Controller Manager (kube-controller-manager)",
+    "slug": "controller-manager",
+    "category": "Kubernetes",
+    "subcategory": "Conceptos Core",
+    "level": "Intermedio",
+    "shortDescription": "Proceso que ejecuta los bucles de control para mantener el estado del clúster.",
+    "description": "El kube-controller-manager es un daemon que ejecuta los controladores de bucle de control (control loops). Cada controlador observa el estado compartido del clúster a través del API Server y realiza cambios para mover el estado actual hacia el estado deseado. Los controladores incluyen: node controller (para nodos), replication controller (para réplicas de Pods), endpoint controller (para endpoints de servicios), y service account & token controllers (para cuentas de servicio).",
+    "importance": "Los controladores son la fuerza motriz de Kubernetes. Ejecutan los bucles de reconciliación que mantienen el clúster en el estado declarado por el usuario.",
+    "howItWorks": "Cada controlador implementa un patrón de loop de control: observa el estado actual, compara con el estado deseado, y toma acciones para reconciliar diferencias. Por ejemplo, el ReplicaSet controller verifica que el número de réplicas corriendo coincida con el especificado. Si falta una réplica, crea un nuevo Pod. Todos los controladores ejecutan sus loops de forma concurrente y coordinada.",
+    "example": "# Ver los controladores activos en un namespace\nkubectl get deployments -n kube-system\n\n# Ver controladores replicaset\nkubectl get replicasets\n\n# Describir un deployment para ver su controller\nkubectl describe deployment mi-deployment",
+    "advantages": [
+      "Mantiene automáticamente el estado deseado del clúster",
+      "Cada controlador tiene una responsabilidad específica y acotada",
+      "Permite reconciliación automática ante fallos"
+    ],
+    "disadvantages": [
+      "No entender qué controlador gestiona cada tipo de recurso",
+      "No monitorear la latencia de reconciliación de controladores",
+      "No configurar el --concurrent-syncs adecuadamente"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "controller-manager",
+      "control-plane",
+      "bucles-de-control"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 9,
+    "title": "Kubelet",
+    "slug": "kubelet",
+    "category": "Kubernetes",
+    "subcategory": "Conceptos Core",
+    "level": "Intermedio",
+    "shortDescription": "Agente que se ejecuta en cada nodo y确保a que los contenedores estén ejecutándose según lo definido.",
+    "description": "El kubelet es un agente que se ejecuta en cada nodo del clúster Kubernetes. Se encarga de asegurarse de que los contenedores definidos en los Pods asignados al nodo estén ejecutándose correctamente y de forma saludable. El kubelet interactúa directamente con el contenedor runtime (a través de CRI) para crear, eliminar y monitorear contenedores. También reporta el estado del nodo y de los Pods al API Server. No gestiona contenedores que no hayan sido creados por Kubernetes.",
+    "importance": "El kubelet es el representante de Kubernetes en cada nodo. Sin él, el control plane no podría gestionar los contenedores en ese nodo. Es fundamental para el funcionamiento del clúster.",
+    "howItWorks": "El kubelet recibe las definiciones de Pods del API Server y los traduce en llamadas al contenedor runtime (CRI) para ejecutar los contenedores. Implementa health checks (liveness, readiness, startup probes) para monitorear la salud de los contenedores. Reporta métricas del nodo y estado de los Pods al API Server periódicamente. Gestiona los volumes montados en los Pods.",
+    "example": "# Verificar el estado del kubelet en un nodo\nsystemctl status kubelet\n\n# Ver logs del kubelet\njournalctl -u kubelet -f\n\n# Verificar version del kubelet\nkubelet --version",
+    "advantages": [
+      "Ejecuta y mantiene los contenedores en cada nodo",
+      "Reporta estado del nodo y Pods al control plane",
+      "Implementa health checks para auto-sanación"
+    ],
+    "disadvantages": [
+      "No configurar correctamente los health checks",
+      "No monitorear el uso de recursos del kubelet",
+      "No revisar los logs del kubelet ante problemas de Pods"
+    ],
+    "bestPractices": [
+      "kubelet",
+      "containerd"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "kubelet",
+      "agente",
+      "nodo"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 10,
+    "title": "Kube-proxy",
+    "slug": "kube-proxy",
+    "category": "Kubernetes",
+    "subcategory": "Conceptos Core",
+    "level": "Intermedio",
+    "shortDescription": "Componente de red que gestiona las reglas de red para comunicar Pods y servicios dentro del clúster.",
+    "description": "Kube-proxy es un daemon que se ejecuta en cada nodo del clúster y es responsable de mantener las reglas de red que permiten la comunicación entre Pods dentro del clúster y hacia servicios externos. Implementa los conceptos de Service de Kubernetes proporcionando balanceo de carga, service discovery y reenvío de tráfico. Utiliza diferentes modos de implementación: iptables (por defecto), IPVS o eBPF (con Cilium).",
+    "importance": "Kube-proxy es esencial para la comunicación de red dentro del clúster. Sin él, los Services de Kubernetes no funcionarían y los Pods no podrían comunicarse entre sí.",
+    "howItWorks": "Kube-proxy observa los cambios en los objetos Service y Endpoint en el API Server y actualiza las reglas de red del nodo en consecuencia. En modo iptables, crea reglas NAT para redirigir tráfico. En modo IPVS, usa tablas hash para mejor rendimiento con alto número de servicios. Distribuye el tráfico entre los Pods que conforman un servicio.",
+    "example": "# Ver reglas de kube-proxy\niptables -t nat -L KUBE-SERVICES\n\n# Ver configuración de kube-proxy\nkubectl get configmap kube-proxy -n kube-system -o yaml\n\n# Cambiar modo de kube-proxy a IPVS\nkubectl edit configmap kube-proxy -n kube-system",
+    "advantages": [
+      "Proporciona networking básico para Services en Kubernetes",
+      "Soporta múltiples modos de implementación",
+      "Se actualiza automáticamente cuando cambian los Services"
+    ],
+    "disadvantages": [
+      "No considerar IPVS para clústeres con muchos servicios",
+      "No monitorear las reglas de kube-proxy",
+      "No entender las diferencias entre modos iptables e IPVS"
+    ],
+    "bestPractices": [
+      "kube-proxy"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "kube-proxy",
+      "red",
+      "networking"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 11,
+    "title": "Container Runtime",
+    "slug": "container-runtime",
+    "category": "Kubernetes",
+    "subcategory": "Conceptos Core",
+    "level": "Intermedio",
+    "shortDescription": "Software que ejecuta y gestiona contenedores en los nodos del clúster.",
+    "description": "El Container Runtime es el software responsable de ejecutar y gestionar contenedores en los nodos de Kubernetes. Desde la versión 1.24, Kubernetes solo soporta runtimes que implementen la Container Runtime Interface (CRI). Los runtimes más comunes son containerd (usado por Docker Engine, EKS, GKE) y CRI-O (usado por OpenShift). Docker fue eliminado del soporte directo a partir de la versión 1.24, aunque containerd sigue siendo ampliamente utilizado.",
+    "importance": "El container runtime es la capa fundamental que ejecuta los contenedores. Elegir el runtime adecuado afecta el rendimiento, seguridad y compatibilidad del clúster.",
+    "howItWorks": "El kubelet se comunica con el container runtime a través de CRI (Container Runtime Interface). El runtime se encarga de descargar imágenes, crear y ejecutar contenedores, y gestionar su ciclo de vida. En entornos avanzados se puede usar un runtime de bajo nivel como runC o Kata Containers para aislamiento adicional. La interfaz CRI permite intercambiar runtimes sin cambiar el kubelet.",
+    "example": "# Verificar el runtime del nodo\ncrictl info\n\n# Listar contenedores en ejecución\ncrictl ps\n\n# Listar imágenes descargadas\ncrictl images\n\n# Verificar runtime en las nodes\nkubectl get nodes -o jsonpath='{.items[*].status.nodeInfo.containerRuntimeVersion}'",
+    "advantages": [
+      "Permite flexibilidad en la elección del runtime",
+      "CRI estandariza la interfaz entre kubelet y runtime",
+      "containerd es ligero y maduro para producción"
+    ],
+    "disadvantages": [
+      "No verificar compatibilidad del runtime con la versión de Kubernetes",
+      "No configurar la política de descarga de imágenes",
+      "No monitorear el almacenamiento del runtime"
+    ],
+    "bestPractices": [
+      "containerd",
+      "cri-o",
+      "crictl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "container-runtime",
+      "containerd",
+      "contenedores"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 12,
+    "title": "Namespace",
+    "slug": "namespace",
+    "category": "Kubernetes",
+    "subcategory": "Conceptos Core",
+    "level": "Básico",
+    "shortDescription": "Mecanismo para dividir físicamente un clúster en subclústeres virtuales.",
+    "description": "Un Namespace es una forma de dividir los recursos de un clúster Kubernetes en grupos lógicos y aislados. Permite que múltiples equipos o proyectos compartan el mismo clúster de forma ordenada, con cuotas de recursos, políticas de red y control de acceso independientes. Kubernetes incluye por defecto namespaces como default, kube-system, kube-public y kube-node-lease. Los usuarios pueden crear namespaces personalizados para organizar sus workloads.",
+    "importance": "Los Namespaces son la herramienta de organización fundamental en clústeres compartidos. Permiten aislamiento lógico, control de acceso y cuotas de recursos por equipo o proyecto.",
+    "howItWorks": "Los namespaces crean un espacio de nombres aislado para recursos como Pods, Services, Deployments y ConfigMaps. Los recursos dentro de un namespace pueden comunicarse entre sí por nombre, pero requieren prefijo explícito para acceder a recursos en otros namespaces. Las NetworkPolicies, ResourceQuotas y RBAC se aplican por namespace, permitiendo un control granular.",
+    "example": "# Listar namespaces\nkubectl get namespaces\n\n# Crear un namespace\nkubectl create namespace mi-equipo\n\n# Ver recursos en un namespace\nkubectl get all -n mi-equipo\n\n# Establecer namespace por defecto\nkubectl config set-context --current --namespace=mi-equipo",
+    "advantages": [
+      "Permite aislamiento lógico en un clúster compartido",
+      "Facilita el control de acceso y cuotas de recursos",
+      "Organiza workloads por equipo, proyecto o ambiente"
+    ],
+    "disadvantages": [
+      "Usar el namespace default para workloads de producción",
+      "No configurar ResourceQuotas por namespace",
+      "No crear namespaces innecesariamente"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "namespace",
+      "organización",
+      "aislamiento"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 13,
+    "title": "Deployment",
+    "slug": "deployment",
+    "category": "Kubernetes",
+    "subcategory": "Workloads",
+    "level": "Básico",
+    "shortDescription": "Objeto de API que gestiona Pods replicados y despliegues declarativos de aplicaciones.",
+    "description": "Un Deployment es un objeto de API de Kubernetes que proporciona actualizaciones declarativas para Pods y ReplicaSets. Describes el estado deseado, y el Deployment controller cambia el estado actual al estado deseado a una velocidad controlada. Los Deployments son el caso de uso más común para stateless applications. Gestionan creación, escalado, actualizaciones y rollbacks de forma automática.",
+    "importance": "Los Deployments son el workloads más utilizado en Kubernetes para aplicaciones stateless. Dominarlos es esencial para cualquier operador de Kubernetes.",
+    "howItWorks": "Un Deployment crea un ReplicaSet que asegura el número deseado de réplicas de Pods. Cuando se realiza un cambio en el pod template, el Deployment crea un nuevo ReplicaSet y migra los Pods gradualmente. Permite estrategias de despliegue como Rolling Update (por defecto) y Recreate. Los rollbacks se pueden realizar a revisiones anteriores.",
+    "example": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: mi-app\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: mi-app\n  strategy:\n    type: RollingUpdate\n    rollingUpdate:\n      maxSurge: 1\n      maxUnavailable: 0\n  template:\n    metadata:\n      labels:\n        app: mi-app\n    spec:\n      containers:\n        - name: app\n          image: mi-app:v2\n          ports:\n            - containerPort: 8080\n          resources:\n            requests:\n              memory: \"128Mi\"\n              cpu: \"250m\"\n            limits:\n              memory: \"256Mi\"\n              cpu: \"500m\" ",
+    "advantages": [
+      "Despliegues declarativos y automatizados",
+      "Rollback automático ante fallos",
+      "Escalado horizontal con replicas"
+    ],
+    "disadvantages": [
+      "No configurar strategy adecuadamente",
+      "No definir readinessProbe para despliegues graduales",
+      "No usar revisiones para rollbacks"
+    ],
+    "bestPractices": [
+      "kubectl",
+      "Helm"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "deployment",
+      "despliegue",
+      "workloads"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 14,
+    "title": "StatefulSet",
+    "slug": "statefulset",
+    "category": "Kubernetes",
+    "subcategory": "Workloads",
+    "level": "Intermedio",
+    "shortDescription": "Objeto de API para gestionar workloads stateful con identidad estable y almacenamiento persistente.",
+    "description": "Un StatefulSet es un objeto de API de Kubernetes diseñado para gestionar aplicaciones stateful (con estado). A diferencia de los Deployments, los StatefulSets garantizan un orden de despliegue y eliminación establecido, identidad de red única y persistente, y almacenamiento persistente por Pod. Es ideal para bases de datos, sistemas de mensajería y cualquier aplicación que requiera identidad estable.",
+    "importance": "Los StatefulSets son esenciales para workloads stateful como bases de datos, caches distribuidos y sistemas de mensajería en Kubernetes.",
+    "howItWorks": "Cada Pod en un StatefulSet tiene un nombre predecible (nombre-0, nombre-1, etc.) y una dirección de red estable. Se crean y eliminan en orden estricto (0 a N para creación, N a 0 para eliminación). Cada Pod puede tener su propio PersistentVolumeClaim. El Headless Service se usa comúnmente con StatefulSets para DNS estable.",
+    "example": "apiVersion: apps/v1\nkind: StatefulSet\nmetadata:\n  name: mysql\nspec:\n  serviceName: mysql-headless\n  replicas: 3\n  selector:\n    matchLabels:\n      app: mysql\n  template:\n    metadata:\n      labels:\n        app: mysql\n    spec:\n      containers:\n        - name: mysql\n          image: mysql:8.0\n          ports:\n            - containerPort: 3306\n          volumeMounts:\n            - name: data\n              mountPath: /var/lib/mysql\n  volumeClaimTemplates:\n    - metadata:\n        name: data\n      spec:\n        accessModes: [\"ReadWriteOnce\"]\n        storageClassName: fast\n        resources:\n          requests:\n            storage: 10Gi",
+    "advantages": [
+      "Identidad estable para cada Pod",
+      "Orden garantizado de despliegue y eliminación",
+      "Almacenamiento persistente por Pod"
+    ],
+    "disadvantages": [
+      "No usar Headless Service con StatefulSets",
+      "No configurar volumeClaimTemplates adecuadamente",
+      "No planificar el orden de eliminación"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "statefulset",
+      "stateful",
+      "workloads"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 15,
+    "title": "DaemonSet",
+    "slug": "daemonset",
+    "category": "Kubernetes",
+    "subcategory": "Workloads",
+    "level": "Intermedio",
+    "shortDescription": "Objeto que asegura que una copia de un Pod se ejecute en todos (o algunos) nodos del clúster.",
+    "description": "Un DaemonSet es un objeto de API de Kubernetes que asegura que exactamente una copia de un Pod se ejecute en todos los nodos del clúster (o en nodos seleccionados con tolerations). Es ideal para servicios de infraestructura como collectores de logs (Fluentd), monitoreo de red (Prometheus Node Exporter), almacenamiento distribuido (Ceph) y redes (Calico, Cilium). Los DaemonSets crean Pods conforme se añaden nodos al clúster.",
+    "importance": "Los DaemonSets son fundamentales para servicios de infraestructura que deben ejecutarse en cada nodo. Son la base de许多 herramientas de monitoreo, redes y almacenamiento en Kubernetes.",
+    "howItWorks": "Cuando se crea un DaemonSet, crea Pods en todos los nodos que cumplan las condiciones (nodeAffinity, tolerations). Si un nodo es eliminado, el Pod correspondiente también se elimina. Las actualizaciones se pueden hacer de forma gradual con estrategias como RollingUpdate o OnDelete. El scheduler de Kubernetes ignora los DaemonSets ya que garantizan ejecución en cada nodo.",
+    "example": "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: prometheus-node-exporter\n  namespace: monitoring\nspec:\n  selector:\n    matchLabels:\n      app: prometheus-node-exporter\n  template:\n    metadata:\n      labels:\n        app: prometheus-node-exporter\n    spec:\n      tolerations:\n        - key: node-role.kubernetes.io/control-plane\n          effect: NoSchedule\n      containers:\n        - name: node-exporter\n          image: prom/node-exporter:latest\n          ports:\n            - containerPort: 9100\n          volumeMounts:\n            - name: proc\n              mountPath: /host/proc\n              readOnly: true\n      volumes:\n        - name: proc\n          hostPath:\n            path: /proc",
+    "advantages": [
+      "Garantiza ejecución en todos los nodos automáticamente",
+      "Ideal para servicios de infraestructura y monitoreo",
+      "Se adapta automáticamente a nuevos nodos"
+    ],
+    "disadvantages": [
+      "No configurar tolerations para nodos especiales",
+      "No usar DaemonSets para workloads que no necesitan ejecutarse en todos los nodos",
+      "No configurar recursos mínimos en los Pods del DaemonSet"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "daemonset",
+      "nodos",
+      "infraestructura"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 16,
+    "title": "Job",
+    "slug": "job",
+    "category": "Kubernetes",
+    "subcategory": "Workloads",
+    "level": "Básico",
+    "shortDescription": "Objeto de API que crea uno o más Pods y se asegura de que terminen exitosamente.",
+    "description": "Un Job es un objeto de API de Kubernetes que crea uno o más Pods y garantiza que un número especificado de ellos termine exitosamente. Los Jobs son útiles para tareas de procesamiento por lotes, migraciones de datos, ejecución de scripts y cualquier tarea que tenga un inicio y fin definidos. A diferencia de los Deployments, los Pods de un Job no se reinician cuando terminan exitosamente.",
+    "importance": "Los Jobs permiten ejecutar tareas de procesamiento por lotes en Kubernetes, algo que los Deployments no manejan de forma nativa.",
+    "howItWorks": "Un Job crea Pods que ejecutan un proceso hasta completarse. El parámetro completions define cuántos Pods deben terminar exitosamente. parallelism controla cuántos Pods corren simultáneamente. backoffLimit define cuántos reintentos se permiten antes de marcar el Job como fallido. Los Pods terminados no se eliminan automáticamente para permitir inspección de logs.",
+    "example": "apiVersion: batch/v1\nkind: Job\nmetadata:\n  name: migracion-datos\nspec:\n  completions: 5\n  parallelism: 2\n  backoffLimit: 3\n  template:\n    spec:\n      containers:\n        - name: migrador\n          image: mi-app/migrador:v1\n          command: [\"python\", \"migrar.py\"]\n      restartPolicy: Never\n  ttlSecondsAfterFinished: 3600",
+    "advantages": [
+      "Ejecuta tareas batch de forma nativa en Kubernetes",
+      "Controla reintentos y paralelismo automáticamente",
+      "Integración directa con el ecosistema Kubernetes"
+    ],
+    "disadvantages": [
+      "No configurar ttlSecondsAfterFinished para limpieza automática",
+      "No definir backoffLimit adecuadamente",
+      "Usar Jobs para procesos que deberían ser long-running"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "job",
+      "batch",
+      "workloads"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 17,
+    "title": "CronJob",
+    "slug": "cronjob",
+    "category": "Kubernetes",
+    "subcategory": "Workloads",
+    "level": "Básico",
+    "shortDescription": "Objeto que ejecuta Jobs de forma recurrente según una agenda de tiempo similar a cron.",
+    "description": "Un CronJob es un objeto de API de Kubernetes que crea Jobs de forma recurrente basándose en una expresión de cron. Es ideal para tareas programadas como respaldos diarios, reportes nocturnos, limpieza de datos y tareas de mantenimiento. Cada CronJob crea un Job que a su vez crea uno o más Pods para ejecutar la tarea.",
+    "importance": "Los CronJobs son la forma nativa de ejecutar tareas programadas en Kubernetes, eliminando la necesidad de schedulers externos.",
+    "howItWorks": "El CronJob utiliza sintaxis de cron para definir la frecuencia de ejecución. Cuando se alcanza el horario programado, crea un Job que ejecuta la tarea. La concurrencia se puede controlar con las políticas Allow, Forbid o Replace. Los Jobs generados se pueden limitar con successfulJobsHistoryLimit y failedJobsHistoryLimit.",
+    "example": "apiVersion: batch/v1\nkind: CronJob\nmetadata:\n  name: respaldo-diario\nspec:\n  schedule: \"0 2 * * *\"\n  concurrencyPolicy: Forbid\n  successfulJobsHistoryLimit: 3\n  failedJobsHistoryLimit: 1\n  jobTemplate:\n    spec:\n      completions: 1\n      template:\n        spec:\n          containers:\n            - name: respaldador\n              image: mi-app/backup:v1\n              command: [\"python\", \"respaldar.py\"]\n          restartPolicy: OnFailure",
+    "advantages": [
+      "Ejecución programada nativa en Kubernetes",
+      "Control de concurrencia y limpieza automática",
+      "Integración directa con el ecosistema Kubernetes"
+    ],
+    "disadvantages": [
+      "No usar zona horaria correcta en la expresión de cron",
+      "No configurar concurrencyPolicy para evitar solapamientos",
+      "No monitorear los CronJobs programados"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "cronjob",
+      "cron",
+      "tareas-programadas"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 18,
+    "title": "ReplicaSet",
+    "slug": "replicaset",
+    "category": "Kubernetes",
+    "subcategory": "Workloads",
+    "level": "Básico",
+    "shortDescription": "Objeto que mantiene un conjunto estable de Pods replicados ejecutándose en todo momento.",
+    "description": "Un ReplicaSet es un objeto de API de Kubernetes cuyo propósito es mantener un conjunto estable de Pods replicados ejecutándose en todo momento. Asegura que un número específico de réplicas de un Pod esté disponible en cualquier momento. Los ReplicaSets rara vez se crean directamente; en su lugar, los Deployments los gestionan automáticamente. Los ReplicaSets son los sucesores de los ReplicationControllers con soporte para selectores de conjunto.",
+    "importance": "Los ReplicaSets son los mecanismos subyacentes que garantizan la disponibilidad de Pods. Aunque rara vez se crean directamente, entenderlos es clave para comprender cómo funcionan los Deployments.",
+    "howItWorks": "Un ReplicaSet usa un selector de labels para identificar los Pods que gestiona. Si un Pod falla o es eliminado, el ReplicaSet lo reemplaza automáticamente. El campo replicas define cuántas réplicas deben existir en todo momento. Los ReplicaSets pueden escalar añadiendo o eliminando Pods según la demanda.",
+    "example": "apiVersion: apps/v1\nkind: ReplicaSet\nmetadata:\n  name: mi-replicaset\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: mi-app\n  template:\n    metadata:\n      labels:\n        app: mi-app\n    spec:\n      containers:\n        - name: app\n          image: nginx:1.25\n          ports:\n            - containerPort: 80",
+    "advantages": [
+      "Garantiza disponibilidad continua de Pods",
+      "Reemplazo automático de Pods fallidos",
+      "Base para los Deployments"
+    ],
+    "disadvantages": [
+      "Crear ReplicaSets directamente en lugar de usar Deployments",
+      "No usar labels consistentes en los Pods",
+      "No configurar el selector correctamente"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "replicaset",
+      "redundancia",
+      "workloads"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 19,
+    "title": "ReplicationController",
+    "slug": "replication-controller",
+    "category": "Kubernetes",
+    "subcategory": "Workloads",
+    "level": "Básico",
+    "shortDescription": "Predecesor de ReplicaSet que garantiza un número específico de réplicas de un Pod.",
+    "description": "Un ReplicationController es un objeto de API de Kubernetes (ahora en desuso) que garantiza que un número específico de réplicas de un Pod se ejecute en todo momento. Es el predecesor del ReplicaSet y fue reemplazado por este último debido a que el ReplicationController solo soporta igualdad de etiquetas (equality-based) mientras que ReplicaSet soporta selectores de conjunto (set-based). Aún funciona pero no se recomienda su uso en nuevas configuraciones.",
+    "importance": "Aunque el ReplicationController está obsoleto, comprenderlo ayuda a entender la evolución de Kubernetes y por qué los ReplicaSets son preferibles.",
+    "howItWorks": "El ReplicationController monitorea los Pods que coinciden con su selector. Si el número de Pods ejecutándose es menor al deseado, crea nuevos. Si hay más, elimina los excedentes. Utiliza una política de selección por igualdad de etiquetas, lo que limita su flexibilidad comparado con ReplicaSet.",
+    "example": "# ReplicationController (obsoleto, usar ReplicaSet)\napiVersion: v1\nkind: ReplicationController\nmetadata:\n  name: mi-rc\nspec:\n  replicas: 3\n  selector:\n    app: mi-app\n  template:\n    metadata:\n      labels:\n        app: mi-app\n    spec:\n      containers:\n        - name: app\n          image: nginx:1.25",
+    "advantages": [
+      "Concepto base para entender ReplicaSets y Deployments",
+      "Todavía funciona en versiones actuales de Kubernetes"
+    ],
+    "disadvantages": [
+      "Usar ReplicationController en lugar de ReplicaSet o Deployment",
+      "No migrar de ReplicationController a ReplicaSet",
+      "Confundir ReplicationController con ReplicaSet"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "replicationcontroller",
+      "legacy",
+      "workloads"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 20,
+    "title": "Pod Lifecycle",
+    "slug": "pod-lifecycle",
+    "category": "Kubernetes",
+    "subcategory": "Workloads",
+    "level": "Intermedio",
+    "shortDescription": "Fases del ciclo de vida de un Pod: Pending, Running, Succeeded, Failed y Unknown.",
+    "description": "El ciclo de vida de un Pod describe las diferentes fases por las que pasa un Pod desde su creación hasta su eliminación. Las fases son: Pending (aceptado pero contenedores no creados aún), Running (al menos un contenedor ejecutándose), Succeeded (todos los contenedores terminaron exitosamente), Failed (todos los contenedores terminaron y al menos uno falló), y Unknown (estado del Pod desconocido, generalmente por error de comunicación con el nodo).",
+    "importance": "Comprender el ciclo de vida de un Pod es fundamental para diagnosticar problemas y diseñar aplicaciones resilientes en Kubernetes.",
+    "howItWorks": "Un Pod comienza en Pending cuando es aceptado pero aún no está ejecutándose. Pasa a Running cuando al menos un contenedor está ejecutándose. Puede transicionar a Succeeded si todos los contenedores terminan exitosamente (típico en Jobs). Fallinga si algún contenedor termina con error y no se reinicia. Se marca como Unknown cuando el kubelet no puede comunicarse con el Pod. Los Pods pueden tener initializers que retrasan su fase inicial.",
+    "example": "# Ver el estado de los Pods\nkubectl get pods\n\n# Ver estado detallado\nkubectl get pods -o wide\n\n# Ver eventos de un Pod\nkubectl describe pod mi-pod\n\n# Ver fase específica\nkubectl get pods --field-selector=status.phase=Running",
+    "advantages": [
+      "Permite monitorear el estado de los workloads",
+      "Facilita la identificación de problemas en los Pods",
+      "Esencial para implementar health checks"
+    ],
+    "disadvantages": [
+      "No monitorear la fase de los Pods regularmente",
+      "No entender las transiciones entre fases",
+      "No configurar restartPolicy adecuadamente"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "pod",
+      "lifecycle",
+      "ciclo-de-vida"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 21,
+    "title": "Init Containers",
+    "slug": "init-containers",
+    "category": "Kubernetes",
+    "subcategory": "Workloads",
+    "level": "Intermedio",
+    "shortDescription": "Contenedores de inicialización que se ejecutan antes que los contenedores principales de un Pod.",
+    "description": "Los Init Containers son contenedores especializados que se ejecutan de forma secuencial antes de que los contenedores principales de un Pod arranquen. Cada Init Container debe completar exitosamente antes de que el siguiente comience. Son útiles para tareas de configuración, espera de servicios externos, migraciones de base de datos y cualquier proceso de preparación que deba completarse antes de que la aplicación principal pueda ejecutarse.",
+    "importance": "Los Init Containers permiten separar la lógica de inicialización de la lógica de la aplicación, haciendo los contenedores principales más simples y robustos.",
+    "howItWorks": "Los Init Containers se ejecutan en orden, uno a uno, hasta que todos completen exitosamente. Si uno falla, Kubernetes reinicia el Pod según la restartPolicy. Los Init Containers no soportan health checks de readiness. Pueden tener diferentes imágenes, comandos y sistemas de archivos que los contenedores principales.",
+    "example": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: mi-app-con-init\nspec:\n  initContainers:\n    - name: wait-for-db\n      image: busybox:1.36\n      command: ['sh', '-c', 'until nc -z mysql-service 3306; do echo esperando mysql; sleep 2; done']\n    - name: migrar-schema\n      image: mi-app/migrator:v1\n      command: ['python', 'migrar.py']\n  containers:\n    - name: app\n      image: mi-app:v1\n      ports:\n        - containerPort: 8080",
+    "advantages": [
+      "Separa inicialización de la lógica de la aplicación",
+      "Permite esperar dependencias externas antes de arrancar",
+      "Facilita migraciones y configuración previa"
+    ],
+    "disadvantages": [
+      "No manejar el fallo de Init Containers adecuadamente",
+      "Usar Init Containers para tareas que deberían ser parte del contenedor principal",
+      "No implementar health checks en Init Containers"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "init-containers",
+      "inicialización",
+      "workloads"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 22,
+    "title": "Sidecar",
+    "slug": "sidecar",
+    "category": "Kubernetes",
+    "subcategory": "Workloads",
+    "level": "Intermedio",
+    "shortDescription": "Contenedor auxiliar que se ejecuta junto al contenedor principal en un Pod para funcionalidad extendida.",
+    "description": "Un Sidecar es un patrón de diseño en Kubernetes donde un contenedor auxiliar se ejecuta junto al contenedor principal dentro de un Pod, extendiendo o mejorando su funcionalidad. Los Sidecars son contenedores de infraestructura que agregan capacidades como proxies inversos (Envoy), colectores de logs (Fluentd), monitoreo, o_TUNNELS de seguridad. Comparten el mismo filesystem y red que el contenedor principal, permitiendo una estrecha cooperación.",
+    "importance": "Los Sidecars son fundamentales para arquitecturas de microservicios, implementando patrones como proxy, adapter y ambassador de forma transparente.",
+    "howItWorks": "Un Sidecar se ejecuta como un contenedor adicional en el mismo Pod que la aplicación principal. Comparte los mismos volumes y red, pudiendo interceptar tráfico, recolectar logs o monitorear métricas sin modificar la aplicación. Los Sidecars se inician antes que el contenedor principal y se detienen después. Son la base de los Service Meshes como Istio.",
+    "example": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: mi-app-con-sidecar\nspec:\n  containers:\n    - name: app\n      image: mi-app:v1\n      ports:\n        - containerPort: 8080\n    - name: log-collector\n      image: fluentd:v1.16\n      volumeMounts:\n        - name: logs\n          mountPath: /var/log/app\n  volumes:\n    - name: logs\n      emptyDir: {}",
+    "advantages": [
+      "Permite agregar funcionalidad sin modificar la aplicación",
+      "Facilita la implementación de patrones de infraestructura",
+      "Base para Service Meshes y observabilidad"
+    ],
+    "disadvantages": [
+      "No configurar los Sidecars de forma que afecten el rendimiento",
+      "No considerar el impacto de los Sidecars en el uso de recursos",
+      "No usar Sidecars para funcionalidad que debería estar en la aplicación"
+    ],
+    "bestPractices": [
+      "Envoy",
+      "Fluentd"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "sidecar",
+      "patrón",
+      "microservicios"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 23,
+    "title": "Pod Disruption Budget",
+    "slug": "pdb",
+    "category": "Kubernetes",
+    "subcategory": "Workloads",
+    "level": "Intermedio",
+    "shortDescription": "Objeto que limita el número de Pods que pueden estar indisponibles simultáneamente debido a interrupciones voluntarias.",
+    "description": "Un Pod Disruption Budget (PDB) es un objeto de API de Kubernetes que limita el número de Pods de un workloads que pueden estar indisponibles simultáneamente debido a interrupciones voluntarias (voluntary disruptions) como nodrain, actualizaciones de nodos o escalado del clúster. No protege contra interrupciones involuntarias como caídas de nodos. Los PDBs son esenciales para mantener la disponibilidad durante mantenimientos y actualizaciones del clúster.",
+    "importance": "Los PDBs son críticos para mantener la disponibilidad de aplicaciones durante operaciones de mantenimiento del clúster. Sin ellos, el clúster puede interrumpir demasiados Pods simultáneamente.",
+    "howItWorks": "Un PDB define el número mínimo de Pods que deben estar disponibles (minAvailable) o el máximo número que pueden estar indisponibles (maxUnavailable). Cuando el clúster necesita interrumpir Pods (drain de un nodo), verifica primero los PDBs y respeta las restricciones definidas. Los PDBs solo aplican a interrupciones voluntarias; no previenen caídas de nodos o fallos de hardware.",
+    "example": "apiVersion: policy/v1\nkind: PodDisruptionBudget\nmetadata:\n  name: mi-pdb\nspec:\n  minAvailable: 2\n  selector:\n    matchLabels:\n      app: mi-app",
+    "advantages": [
+      "Protege la disponibilidad durante mantenimientos",
+      "Controla el impacto de interrupciones voluntarias",
+      "Complementa las estrategias de actualización"
+    ],
+    "disadvantages": [
+      "No crear PDBs para workloads críticos",
+      "Configurar minAvailable demasiado alto impidiendo drains",
+      "Confundir interrupciones voluntarias con involuntarias"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "pdb",
+      "disponibilidad",
+      "resiliencia"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 24,
+    "title": "Rolling Update",
+    "slug": "rolling-update",
+    "category": "Kubernetes",
+    "subcategory": "Workloads",
+    "level": "Básico",
+    "shortDescription": "Estrategia de despliegue que actualiza Pods de forma gradual minimizando tiempo de inactividad.",
+    "description": "Un Rolling Update es la estrategia de despliegue por defecto en Kubernetes que actualiza los Pods de forma gradual, reemplazando instancias antiguas con nuevas de forma incremental. Permite actualizar aplicaciones sin tiempo de inactividad (zero-downtime deployment). Los parámetros maxSurge y maxUnavailable controlan la velocidad del despliegue. maxSurge define cuántos Pods extra se pueden crear y maxUnavailable cuántos pueden estar indisponibles.",
+    "importance": "El Rolling Update es la estrategia de despliegue más común y recomendada para aplicaciones stateless, garantizando actualizaciones sin interrupciones.",
+    "howItWorks": "Cuando se actualiza la imagen o configuración de un Deployment, Kubernetes crea gradualmente nuevos Pods con la configuración actualizada mientras elimina los antiguos. El control se realiza con maxSurge (máximo de Pods extra) y maxUnavailable (máximo de Pods indisponibles). Si el nuevo Pods falla, Kubernetes detiene el despliegue y puede hacer rollback automático.",
+    "example": "# Estrategia RollingUpdate en un Deployment\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: mi-app\nspec:\n  replicas: 4\n  strategy:\n    type: RollingUpdate\n    rollingUpdate:\n      maxSurge: 1\n      maxUnavailable: 0\n  selector:\n    matchLabels:\n      app: mi-app\n  template:\n    metadata:\n      labels:\n        app: mi-app\n    spec:\n      containers:\n        - name: app\n          image: mi-app:v2",
+    "advantages": [
+      "Actualizaciones sin tiempo de inactividad",
+      "Rollback automático ante fallos en la actualización",
+      "Control granular de la velocidad del despliegue"
+    ],
+    "disadvantages": [
+      "No configurar maxUnavailable a 0 para cero downtime",
+      "No verificar que la nueva imagen funcione correctamente",
+      "No monitorizar el progreso del rolling update"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "rolling-update",
+      "despliegue",
+      "zero-downtime"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 25,
+    "title": "Service",
+    "slug": "service",
+    "category": "Kubernetes",
+    "subcategory": "Networking y Servicios",
+    "level": "Básico",
+    "shortDescription": "Abstracción que expone un conjunto de Pods como servicio de red con una IP estable.",
+    "description": "Un Service en Kubernetes es una abstracción que define un conjunto lógico de Pods y una política de acceso a ellos. Los Services proporcionan descubrimiento de servicios (service discovery) y balanceo de carga entre los Pods que coinciden con su selector. Cada Service recibe una IP estática (ClusterIP) que no cambia durante su existencia. Los tipos principales son ClusterIP (acceso interno), NodePort (acceso externo vía puerto del nodo) y LoadBalancer (balanceador de carga externo).",
+    "importance": "Los Services son la forma fundamental de exponer y consumir aplicaciones en Kubernetes. Sin ellos, los Pods serían inaccesibles de forma estable.",
+    "howItWorks": "Un Service utiliza un selector para identificar los Pods objetivo. Crea endpoints que apuntan a las IPs de los Pods seleccionados. El kube-proxy actualiza las reglas de red (iptables/IPVS) para redirigir tráfico hacia los Pods. El DNS del clúster registra una entrada para cada Service permitiendo resolución por nombre. Los types determinan cómo se expone el servicio.",
+    "example": "apiVersion: v1\nkind: Service\nmetadata:\n  name: mi-service\nspec:\n  type: ClusterIP\n  selector:\n    app: mi-app\n  ports:\n    - port: 80\n      targetPort: 8080\n      protocol: TCP\n---\n# Service NodePort\napiVersion: v1\nkind: Service\nmetadata:\n  name: mi-service-nodeport\nspec:\n  type: NodePort\n  selector:\n    app: mi-app\n  ports:\n    - port: 80\n      targetPort: 8080\n      nodePort: 30080\n---\n# Service LoadBalancer\napiVersion: v1\nkind: Service\nmetadata:\n  name: mi-service-lb\nspec:\n  type: LoadBalancer\n  selector:\n    app: mi-app\n  ports:\n    - port: 80\n      targetPort: 8080",
+    "advantages": [
+      "Service discovery y load balancing automático",
+      "IP estable independiente de los Pods",
+      "Múltiples tipos de exposición según necesidad"
+    ],
+    "disadvantages": [
+      "No usar ClusterIP para servicios que necesitan acceso externo",
+      "No configurar nodePort en un rango seguro",
+      "No usar LoadBalancer en cada servicio (es caro)"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "service",
+      "networking",
+      "load-balancing"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 26,
+    "title": "Ingress",
+    "slug": "ingress",
+    "category": "Kubernetes",
+    "subcategory": "Networking y Servicios",
+    "level": "Intermedio",
+    "shortDescription": "Objeto que gestiona el acceso HTTP/HTTPS externo a los servicios dentro del clúster.",
+    "description": "Un Ingress es un objeto de API de Kubernetes que administra el acceso externo HTTP y HTTPS a los servicios dentro del clúster, típicamente para balanceo de carga, routing basado en host/path y terminación TLS. Los Ingress no exponen puertos directamente; definen reglas de routing. Requieren un Ingress Controller (como NGINX, Traefik o HAProxy) para funcionar. Los Ingress son la forma estándar de manejar tráfico web entrante en Kubernetes.",
+    "importance": "Los Ingress son la puerta de entrada principal para tráfico web en Kubernetes. Permiten routing basado en host y path, terminación TLS y balanceo de carga.",
+    "howItWorks": "Un Ingress define reglas de routing que mapean hosts y paths a Services específicos. El Ingress Controller observa los objetos Ingress y configura el balanceador de carga externo (NGINX, HAProxy, etc.) según las reglas. Soporta TLS termination con certificados almacenados en Secrets. Permite anotaciones específicas del controlador para configuraciones avanzadas como rate limiting, CORS y reescritura de URLs.",
+    "example": "apiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: mi-ingress\n  annotations:\n    nginx.ingress.kubernetes.io/rewrite-target: /\n    nginx.ingress.kubernetes.io/ssl-redirect: \"true\"\nspec:\n  ingressClassName: nginx\n  tls:\n    - hosts:\n        - app.ejemplo.com\n      secretName: certificado-tls\n  rules:\n    - host: app.ejemplo.com\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: mi-service\n                port:\n                  number: 80\n          - path: /api\n            pathType: Prefix\n            backend:\n              service:\n                name: api-service\n                port:\n                  number: 8080",
+    "advantages": [
+      "Routing basado en host y path",
+      "Terminación TLS centralizada",
+      "Reutiliza un solo load balancer para múltiples servicios"
+    ],
+    "disadvantages": [
+      "No configurar TLS para producción",
+      "No usar ingressClassName correcto",
+      "No definir pathType adecuadamente"
+    ],
+    "bestPractices": [
+      "kubectl",
+      "NGINX Ingress Controller",
+      "Traefik"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "ingress",
+      "routing",
+      "http"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 27,
+    "title": "Ingress Controller",
+    "slug": "ingress-controller",
+    "category": "Kubernetes",
+    "subcategory": "Networking y Servicios",
+    "level": "Intermedio",
+    "shortDescription": "Componente que implementa las reglas de Ingress, gestionando el balanceo de carga HTTP/HTTPS.",
+    "description": "Un Ingress Controller es un componente que vive dentro del clúster de Kubernetes y se encarga de implementar las reglas definidas en los objetos Ingress. A diferencia de otros controladores de Kubernetes, los Ingress Controllers no se ejecutan automáticamente; deben instalarse por separado. Los más comunes son NGINX Ingress Controller, Traefik, HAProxy y Istio Gateway. Cada controller tiene sus propias anotaciones y características específicas.",
+    "importance": "Los Ingress Controllers son el componentes que realmente procesa el tráfico HTTP/HTTPS. Sin uno instalado, los objetos Ingress no tienen efecto.",
+    "howItWorks": "El Ingress Controller observa los objetos Ingress en el clúster a través del API Server. Cuando detecta cambios, reconfigura su motor de routing interno (NGINX, Traefik, etc.) con las nuevas reglas. Típicamente se ejecuta como un Deployment o DaemonSet con un Service tipo LoadBalancer o NodePort para recibir tráfico externo. Cada controller soporta diferentes funcionalidades y anotaciones.",
+    "example": "# Instalar NGINX Ingress Controller con Helm\nhelm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx\nhelm install ingress-nginx ingress-nginx/ingress-nginx \\\n  --namespace ingress-nginx --create-namespace\n\n# Ver Ingress Controllers instalados\nkubectl get pods -n ingress-nginx\n\n# Ver los Ingress configurados\nkubectl get ingress",
+    "advantages": [
+      "Implementa las reglas de routing HTTP/HTTPS",
+      "Múltiples opciones de controllers según necesidad",
+      "Soporta TLS y configuraciones avanzadas"
+    ],
+    "disadvantages": [
+      "No instalar un Ingress Controller antes de crear Ingress objects",
+      "No elegir el controller adecuado para el caso de uso",
+      "No monitorizar el rendimiento del controller"
+    ],
+    "bestPractices": [
+      "kubectl",
+      "NGINX Ingress Controller",
+      "Traefik",
+      "HAProxy"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "ingress-controller",
+      "load-balancing",
+      "http"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 28,
+    "title": "DNS (CoreDNS)",
+    "slug": "dns-coredns",
+    "category": "Kubernetes",
+    "subcategory": "Networking y Servicios",
+    "level": "Intermedio",
+    "shortDescription": "Servicio de DNS interno del clúster que permite resolución de nombres para Pods y Services.",
+    "description": "CoreDNS es el servidor DNS interno de Kubernetes que permite la resolución de nombres dentro del clúster. Proporciona registros DNS para Services y Pods, permitiendo que los componentes se comuniquen entre sí usando nombres en lugar de IPs. Cada Service recibe un registro DNS con el formato servicio.namespace.svc.cluster.local. CoreDNS reemplazó a kube-dns a partir de Kubernetes 1.12.",
+    "importance": "CoreDNS es esencial para el service discovery en Kubernetes. Sin él, los Pods no podrían resolver nombres de Services y la comunicación entre servicios sería mucho más compleja.",
+    "howItWorks": "CoreDNS se ejecuta como un Deployment en el namespace kube-system. Observa la API de Kubernetes para cambios en Services y Pods y actualiza sus registros DNS dinámicamente. Los Pods reciben la IP de CoreDNS como servidor DNS a través de /etc/resolv.conf. Configurado con un Corefile que define las políticas de resolución y caché.",
+    "example": "# Ver CoreDNS en ejecución\nkubectl get pods -n kube-system -l k8s-app=kube-dns\n\n# Ver configuración de CoreDNS\nkubectl get configmap coredns -n kube-system -o yaml\n\n# Probar resolución DNS desde un Pod\nkubectl run dns-test --image=busybox --rm -it -- nslookup mi-service\n\n# Verificar resolución de servicio\nkubectl run dns-test --image=busybox --rm -it -- nslookup mi-service.mi-namespace.svc.cluster.local",
+    "advantages": [
+      "Service discovery automático para servicios y Pods",
+      "Resolución de nombres dentro del clúster",
+      "Caché de resolución DNS para mejorar rendimiento"
+    ],
+    "disadvantages": [
+      "No monitorear el rendimiento de CoreDNS",
+      "No configurar adecuadamente el Corefile",
+      "No considerar escalabilidad de CoreDNS en clústeres grandes"
+    ],
+    "bestPractices": [
+      "CoreDNS",
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "dns",
+      "coredns",
+      "service-discovery"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 29,
+    "title": "Network Policy",
+    "slug": "network-policy",
+    "category": "Kubernetes",
+    "subcategory": "Networking y Servicios",
+    "level": "Intermedio",
+    "shortDescription": "Objeto que define reglas de tráfico de red para controlar la comunicación entre Pods.",
+    "description": "Una Network Policy es un objeto de API de Kubernetes que especifica cómo los grupos de Pods están permitidos comunicarse entre sí y con otros endpoints de red. Permite definir reglas de ingress (tráfico entrante) y egress (tráfico saliente) a nivel de namespace y Pods. Las Network Policies son implementadas por los plugins CNI (como Calico, Cilium o Weave Net); no todos los CNI las soportan.",
+    "importance": "Las Network Policies son fundamentales para la seguridad de red en Kubernetes. Sin ellas, todos los Pods pueden comunicarse libremente entre sí, lo cual es un riesgo en producción.",
+    "howItWorks": "Las Network Policies utilizan selectores de labels para identificar los Pods objetivo y definen reglas de tráfico ingress y egress. Si no hay Network Policy aplicada a un Pod, todo el tráfico está permitido. Cuando al menos una policy aplica al Pod, solo el tráfico explícitamente permitido está habilitado. Las policies son acumulativas y se aplican a nivel de namespace.",
+    "example": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: politica-basica\n  namespace: mi-namespace\nspec:\n  podSelector:\n    matchLabels:\n      app: mi-app\n  policyTypes:\n    - Ingress\n    - Egress\n  ingress:\n    - from:\n        - podSelector:\n            matchLabels:\n              app: frontend\n      ports:\n        - port: 8080\n          protocol: TCP\n  egress:\n    - to:\n        - podSelector:\n            matchLabels:\n              app: base-de-datos\n      ports:\n        - port: 3306\n          protocol: TCP",
+    "advantages": [
+      "Segmentación de red a nivel de Pod",
+      "Seguridad zero-trust dentro del clúster",
+      "Control granular de tráfico ingress y egress"
+    ],
+    "disadvantages": [
+      "No implementar Network Policies en producción",
+      "No verificar que el CNI soporte Network Policies",
+      "Usar selector vacío para aplicar a todos los Pods accidentalmente"
+    ],
+    "bestPractices": [
+      "Calico",
+      "Cilium",
+      "Weave Net"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "network-policy",
+      "seguridad",
+      "red"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 30,
+    "title": "CNI (Container Network Interface)",
+    "slug": "cni",
+    "category": "Kubernetes",
+    "subcategory": "Networking y Servicios",
+    "level": "Intermedio",
+    "shortDescription": "Especificación y conjunto de plugins que proporcionan networking a contenedores en Kubernetes.",
+    "description": "CNI (Container Network Interface) es una especificación y conjunto de bibliotecas para la configuración de interfaces de red en contenedores ligeros. En Kubernetes, los plugins CNI se encargan de asignar IPs a los Pods, configurar rutas de red y implementar Network Policies. Los plugins CNI más populares son Calico (políticas de red y BGP), Cilium (eBPF y seguridad), Flannel (simple y ligero), Weave Net (mesh networking) y AWS VPC CNI (integración con AWS VPC).",
+    "importance": "Los CNI son la capa de networking fundamental en Kubernetes. La elección del CNI afecta directamente el rendimiento, seguridad y funcionalidades de red del clúster.",
+    "howItWorks": "Cuando un Pod es creado, el kubelet llama al plugin CNI configurado para asignar una IP al Pod, configurar la interfaz de red y establecer las rutas necesarias. Cada CNI implementa la especificación de manera diferente. Calico usa BGP para routing, Cilium usa eBPF para procesamiento de paquetes eficiente, Flannel usa overlays como VXLAN. El CNI también implementa las Network Policies de Kubernetes.",
+    "example": "# Ver plugins CNI instalados\nls /etc/cni/net.d/\n\n# Ver configuración del CNI\ncat /etc/cni/net.d/10-calico.conflist\n\n# Verificar conectividad entre Pods\nkubectl exec mi-pod -- ping -c 3 otro-pod-ip",
+    "advantages": [
+      "Proporciona networking básico para los Pods",
+      "Soporta múltiples implementaciones según necesidad",
+      "Integra Network Policies para seguridad"
+    ],
+    "disadvantages": [
+      "No elegir el CNI adecuado para el caso de uso",
+      "No considerar el rendimiento del CNI en clústeres grandes",
+      "No configurar las Network Policies del CNI"
+    ],
+    "bestPractices": [
+      "Calico",
+      "Cilium",
+      "Flannel",
+      "Weave Net"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "cni",
+      "networking",
+      "red"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 31,
+    "title": "Service Mesh",
+    "slug": "service-mesh",
+    "category": "Kubernetes",
+    "subcategory": "Networking y Servicios",
+    "level": "Avanzado",
+    "shortDescription": "Infraestructura de red dedicada para manejar la comunicación entre microservicios de forma transparente.",
+    "description": "Un Service Mesh es una capa de infraestructura de red que se encarga de manejar la comunicación entre microservicios dentro de un clúster Kubernetes. Proporciona funcionalidades como balanceo de carga, encriptación mutua (mTLS), observabilidad, control de tráfico y políticas de seguridad de forma transparente para las aplicaciones. Los Service Meshes más populares son Istio (el más completo), Linkerd (más ligero), y Consul Connect.",
+    "importance": "Los Service Meshes son fundamentales para arquitecturas de microservicios complejas, proporcionando observabilidad, seguridad y control de tráfico sin modificar las aplicaciones.",
+    "howItWorks": "Un Service Mesh implementa un patrón sidecar: un proxy (como Envoy) se ejecuta junto a cada contenedor de la aplicación, interceptando todo el tráfico de red. Un componente de control plane configura los proxies y aplica políticas de forma centralizada. Esto permite features como mTLS automático, circuit breaking, retries, timeouts, y métricas detalladas sin cambios en la aplicación.",
+    "example": "# Instalar Istio\nistioctl install --set profile=demo\n\n# Habilitar inyección automática de sidecar\nkubectl label namespace mi-namespace istio-injection=enabled\n\n# Verificar proxies sidecar\nkubectl get pods -n mi-namespace -o jsonpath='{range .items[*]}{.metadata.name}{\"\\t\"}{range .spec.containers[*]}{.name}{\" \"}{end}{\"\\n\"}{end}'",
+    "advantages": [
+      "Observabilidad completa sin modificar aplicaciones",
+      "Seguridad con mTLS automático entre servicios",
+      "Control de tráfico avanzado (circuit breaking, retries)"
+    ],
+    "disadvantages": [
+      "Añade complejidad y overhead de rendimiento",
+      "No es necesario para arquitecturas simples",
+      "Requiere aprendizaje significativo para configurar correctamente"
+    ],
+    "bestPractices": [
+      "Istio",
+      "Linkerd",
+      "Consul Connect"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "service-mesh",
+      "microservicios",
+      "istio"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 32,
+    "title": "Endpoint",
+    "slug": "endpoint",
+    "category": "Kubernetes",
+    "subcategory": "Networking y Servicios",
+    "level": "Intermedio",
+    "shortDescription": "Objeto que contiene la dirección IP y puerto de los Pods que son objetivo de un Service.",
+    "description": "Un Endpoint es un objeto de API de Kubernetes que contiene la dirección IP y el puerto de los Pods que son objetivo de un Service. Los Endpoints se crean automáticamente cuando un Service tiene un selector que coincide con uno o más Pods. Cuando no se usa selector, se debe crear el Endpoint manualmente. Los Endpoints se actualizan dinámicamente cuando los Pods cambian (creación, eliminación, cambios de IP).",
+    "importance": "Los Endpoints son el mecanismo que conecta los Services con los Pods. Sin ellos, el balanceo de carga de Services no funcionaría.",
+    "howItWorks": "Cuando un Service tiene un selector, el control plane de Kubernetes crea automáticamente un objeto Endpoints con las IPs y puertos de los Pods que coinciden. El kube-proxy usa estos Endpoints para crear las reglas de balanceo de carga. Si un Pod falla o es eliminado, su IP se retira de los Endpoints automáticamente. Los Endpoints son fundamentales para el funcionamiento de los Services.",
+    "example": "# Ver endpoints de un servicio\nkubectl get endpoints mi-service\n\n# Ver detalles de endpoints\nkubectl describe endpoints mi-service\n\n# Crear endpoint manual (para servicios sin selector)\napiVersion: v1\nkind: Endpoints\nmetadata:\n  name: servicio-externo\nsubsets:\n  - addresses:\n      - ip: 192.168.1.100\n    ports:\n      - port: 8080\n        protocol: TCP",
+    "advantages": [
+      "Conecta Services con Pods automáticamente",
+      "Se actualiza dinámicamente ante cambios en los Pods",
+      "Permite servicios sin selector para recursos externos"
+    ],
+    "disadvantages": [
+      "No monitorear la disponibilidad de Endpoints",
+      "No configurar health checks para mantener Endpoints precisos",
+      "No entender la diferencia entre Endpoints y EndpointSlice"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "endpoint",
+      "service-discovery",
+      "networking"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 33,
+    "title": "ExternalName",
+    "slug": "externalname-service",
+    "category": "Kubernetes",
+    "subcategory": "Networking y Servicios",
+    "level": "Intermedio",
+    "shortDescription": "Tipo de Service que mapea un nombre de servicio del clúster a un nombre DNS externo.",
+    "description": "Un ExternalName es un tipo de Service de Kubernetes que mapea un nombre de servicio dentro del clúster a un nombre DNS externo (CNAME). Permite que las aplicaciones dentro del clúster accedan a servicios externos usando el mismo patrón de descubrimiento de servicios que los servicios internos. A diferencia de otros tipos de Service, ExternalName no usa selectores ni define endpoints; simplemente crea un alias DNS CNAME.",
+    "importance": "Los ExternalName Services permiten integrar servicios externos en el ecosistema de descubrimiento de servicios de Kubernetes de forma transparente.",
+    "howItWorks": "Cuando un Pod resuelve el nombre de un Service ExternalName, recibe un registro CNAME que apunta al nombre DNS externo configurado. Esto permite que las aplicaciones se comuniquen con servicios externos usando el mismo código que usa para servicios internos. Si el servicio externo cambia de dirección, solo se necesita actualizar el objeto Service ExternalName.",
+    "example": "apiVersion: v1\nkind: Service\nmetadata:\n  name: base-de-datos-externa\nspec:\n  type: ExternalName\n  externalName: db.ejemplo.com\n---\n# Uso desde un Pod\n# Resolución DNS: base-de-datos-externa.mi-namespace.svc.cluster.local\n# Retorna CNAME: db.ejemplo.com",
+    "advantages": [
+      "Integra servicios externos en el descubrimiento de servicios",
+      "Facilita la migración de servicios externos a internos",
+      "Centraliza la configuración de servicios externos"
+    ],
+    "disadvantages": [
+      "No usar ExternalName para servicios que requieren balanceo de carga",
+      "No considerar la latencia de servicios externos",
+      "No combinar ExternalName con otros tipos de Service"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "externalname",
+      "servicios-externos",
+      "dns"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 34,
+    "title": "Headless Service",
+    "slug": "headless-service",
+    "category": "Kubernetes",
+    "subcategory": "Networking y Servicios",
+    "level": "Intermedio",
+    "shortDescription": "Service sin IP cluster dedicado que retorna directamente las IPs de los Pods subyacentes.",
+    "description": "Un Headless Service es un Service de Kubernetes donde el campo clusterIP se establece explícitamente a None. En lugar de asignar una IP virtual y hacer balanceo de carga, el Headless Service retorna directamente las IPs de todos los Pods que coinciden con su selector. Esto permite a los clientes conectarse directamente a un Pod específico. Es fundamental para StatefulSets donde se necesita DNS estable por Pod.",
+    "importance": "Los Headless Services son esenciales para workloads stateful que necesitan acceder a instancias específicas, como bases de datos con replicación maestro-esclavo.",
+    "howItWorks": "Cuando un DNS query se hace a un Headless Service, retorna todas las IPs de los Pods seleccionados en lugar de una sola IP. Para StatefulSets, cada Pod recibe un subdominio único (pod-name.service-name.namespace.svc.cluster.local) que resuelve a la IP específica de ese Pod. Esto permite acceso directo a instancias específicas de bases de datos, caches o cualquier servicio con estado.",
+    "example": "apiVersion: v1\nkind: Service\nmetadata:\n  name: mysql-headless\nspec:\n  clusterIP: None\n  selector:\n    app: mysql\n  ports:\n    - port: 3306\n---\n# StatefulSet usando Headless Service\napiVersion: apps/v1\nkind: StatefulSet\nmetadata:\n  name: mysql\nspec:\n  serviceName: mysql-headless\n  replicas: 3\n  selector:\n    matchLabels:\n      app: mysql\n  template:\n    metadata:\n      labels:\n        app: mysql\n    spec:\n      containers:\n        - name: mysql\n          image: mysql:8.0",
+    "advantages": [
+      "Permite acceso directo a Pods específicos",
+      "DNS estable para cada Pod en StatefulSets",
+      "Ideal para bases de datos con replicación"
+    ],
+    "disadvantages": [
+      "Usar Headless Services cuando no se necesita acceso directo a Pods",
+      "No entender la diferencia entre Headless y ClusterIP",
+      "No configurar el serviceName correctamente en StatefulSets"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "headless-service",
+      "statefulset",
+      "dns"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 35,
+    "title": "PersistentVolume (PV)",
+    "slug": "persistentvolume",
+    "category": "Kubernetes",
+    "subcategory": "Almacenamiento",
+    "level": "Intermedio",
+    "shortDescription": "Recurso de almacenamiento provisionado por un administrador o dinámicamente para el clúster.",
+    "description": "Un PersistentVolume (PV) es un fragmento de almacenamiento en el clúster que ha sido provisionado por un administrador o dinámicamente para ser utilizado por los usuarios. Los PVs son recursos de nivel de clúster (no pertenecen a un namespace) y tienen un ciclo de vida independiente de los Pods que los consumen. Soportan diferentes tecnologías de almacenamiento como NFS, iSCSI, almacenamiento en la nube (EBS, Persistent Disk) y sistemas de archivos distribuidos.",
+    "importance": "Los PVs abstraen los detalles del almacenamiento subyacente, permitiendo a los usuarios consumir almacenamiento sin conocer la implementación específica.",
+    "howItWorks": "Un PV representa un recurso de almacenamiento disponible en el clúster. Tiene una capacidad, modo de acceso (ReadWriteOnce, ReadOnlyMany, ReadWriteMany), storageClassName y reclaimPolicy. Los PersistentVolumeClaims (PVC) solicitan PVs que cumplan sus requisitos. El controlador de PV se encarga del provisioning y del ciclo de vida del almacenamiento.",
+    "example": "apiVersion: v1\nkind: PersistentVolume\nmetadata:\n  name: mi-pv\nspec:\n  capacity:\n    storage: 10Gi\n  accessModes:\n    - ReadWriteOnce\n  persistentVolumeReclaimPolicy: Retain\n  storageClassName: standard\n  hostPath:\n    path: /mnt/data\n    type: Directory",
+    "advantages": [
+      "Abstrae la infraestructura de almacenamiento subyacente",
+      "Permite almacenamiento persistente para workloads stateful",
+      "Soporta diferentes tecnologías de almacenamiento"
+    ],
+    "disadvantages": [
+      "No usar reclaimPolicy adecuado (Delete puede causar pérdida de datos)",
+      "No configurar accessModes correctamente",
+      "No monitorear el uso de almacenamiento de PVs"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "persistentvolume",
+      "almacenamiento",
+      "pv"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 36,
+    "title": "PersistentVolumeClaim (PVC)",
+    "slug": "persistentvolumeclaim",
+    "category": "Kubernetes",
+    "subcategory": "Almacenamiento",
+    "level": "Intermedio",
+    "shortDescription": "Solicitud de almacenamiento por parte de un usuario que busca asignar un PersistentVolume.",
+    "description": "Un PersistentVolumeClaim (PVC) es una solicitud de almacenamiento hecha por un usuario del clúster. Los PVCs solicitan tamaño, modo de acceso y storageClassName específicos. El clúster busca un PV que cumpla con los requisitos del PVC y lo vincula. Si no existe un PV adecuado y hay un StorageClass con dynamic provisioning, se crea un PV automáticamente. Los PVCs son namespace-scoped y representan una solicitud de almacenamiento, no el almacenamiento en sí.",
+    "importance": "Los PVCs son la interfaz que los usuarios utilizan para solicitar almacenamiento. Separan la solicitud del recurso subyacente, permitiendo una abstracción limpia.",
+    "howItWorks": "Cuando un usuario crea un PVC especificando tamaño, accessModes y storageClassName, el controlador busca un PV que cumpla los requisitos. Si lo encuentra, vincula el PV al PVC. Si no lo encuentra y existe un StorageClass compatible, provisions automáticamente un nuevo PV. El PVC se monta como un volume en el Pods que lo referencia.",
+    "example": "apiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: mi-pvc\nspec:\n  accessModes:\n    - ReadWriteOnce\n  resources:\n    requests:\n      storage: 5Gi\n  storageClassName: standard\n---\n# Referenciar PVC en un Pod\napiVersion: v1\nkind: Pod\nmetadata:\n  name: mi-pod\nspec:\n  containers:\n    - name: app\n      image: nginx\n      volumeMounts:\n        - name: almacenamiento\n          mountPath: /data\n  volumes:\n    - name: almacenamiento\n      persistentVolumeClaim:\n        claimName: mi-pvc",
+    "advantages": [
+      "Interfaz simple para solicitar almacenamiento",
+      "Dynamic provisioning automático con StorageClasses",
+      "Combinación flexible con diferentes tecnologías de PV"
+    ],
+    "disadvantages": [
+      "No solicitar el tamaño correcto en el PVC",
+      "No especificar storageClassName y quedarse con la default",
+      "No considerar el modo de acceso necesario"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "persistentvolumeclaim",
+      "pvc",
+      "almacenamiento"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 37,
+    "title": "StorageClass",
+    "slug": "storageclass",
+    "category": "Kubernetes",
+    "subcategory": "Almacenamiento",
+    "level": "Intermedio",
+    "shortDescription": "Clase de almacenamiento que define el tipo y provisionador de almacenamiento dinámico.",
+    "description": "Una StorageClass en Kubernetes define las clases de almacenamiento disponibles en el clúster. Cada StorageClass tiene un provisionador que sabe cómo reservar volumes cuando se crea un PersistentVolumeClaim. Las StorageClass permiten la provisión dinámica de almacenamiento: cuando un PVC referencia una StorageClass, se crea automáticamente un PV subyacente. Esto elimina la necesidad de que un administrador provisione PVs manualmente.",
+    "importance": "Las StorageClass son esenciales para el dynamic provisioning de almacenamiento. Simplifican la gestión del almacenamiento al automatizar la creación de PVs.",
+    "howItWorks": "Una StorageClass especifica el provisionador (como kubernetes.io/aws-ebs, pd.csi.storage.gke.io, etc.), el tipo de volumen, parámetros específicos y la política de retención. Cuando se crea un PVC con una storageClassName específica, el provisionador correspondiente crea el volume subyacente. Las StorageClass permiten diferentes niveles de rendimiento (gp3, io2, standard, etc.).",
+    "example": "apiVersion: storage.k8s.io/v1\nkind: StorageClass\nmetadata:\n  name: fast\nprovisioner: kubernetes.io/aws-ebs\nparameters:\n  type: io1\n  iopsPerGB: \"10\"\n  fsType: ext4\nreclaimPolicy: Delete\nallowVolumeExpansion: true\nvolumeBindingMode: WaitForFirstConsumer",
+    "advantages": [
+      "Dynamic provisioning automático de almacenamiento",
+      "Múltiples niveles de rendimiento disponibles",
+      "Simplifica la gestión del almacenamiento para los usuarios"
+    ],
+    "disadvantages": [
+      "No configurar el provisionador correctamente",
+      "No usar volumeBindingMode WaitForFirstConsumer en cloud",
+      "No monitorear los volumes provisionados"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "storageclass",
+      "dynamic-provisioning",
+      "almacenamiento"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 38,
+    "title": "ConfigMap",
+    "slug": "configmap-almacenamiento",
+    "category": "Kubernetes",
+    "subcategory": "Almacenamiento",
+    "level": "Básico",
+    "shortDescription": "Objeto que almacena datos de configuración no sensibles como pares clave-valor.",
+    "description": "Un ConfigMap es un objeto de API de Kubernetes que almacena datos de configuración no sensibles como pares clave-valor, archivos de configuración completos o archivos JSON. Los ConfigMaps se pueden consumir de formas diversas: como variables de entorno, como archivos montados en volumes, o como argumentos de comandos. Separa la configuración de los contenedores, facilitando la gestión de configuraciones por ambiente y la reutilización de imágenes de contenedor.",
+    "importance": "Los ConfigMaps permiten desacoplar la configuración de las imágenes de contenedor, facilitando la gestión de configuraciones en diferentes ambientes.",
+    "howItWorks": "Un ConfigMap se crea con datos clave-valor o desde archivos. Los contenedores pueden consumirlos como variables de entorno (configMapKeyRef) o montarlos como archivos en un volume (configMap). Los archivos montados se actualizan automáticamente cuando el ConfigMap cambia. Los ConfigMaps son namespace-scoped y no deben contener datos sensibles.",
+    "example": "# Crear ConfigMap desde literal\nkubectl create configmap mi-config \\\n  --from-literal=DATABASE_HOST=mysql \\\n  --from-literal=DATABASE_PORT=3306\n\n# Crear ConfigMap desde archivo\nkubectl create configmap mi-config-archivo \\\n  --from-file=config.properties\n\n# Usar ConfigMap en un Pod\napiVersion: v1\nkind: Pod\nmetadata:\n  name: mi-pod\nspec:\n  containers:\n    - name: app\n      image: nginx\n      env:\n        - name: DATABASE_HOST\n          valueFrom:\n            configMapKeyRef:\n              name: mi-config\n              key: DATABASE_HOST\n      volumeMounts:\n        - name: config-volume\n          mountPath: /etc/config\n  volumes:\n    - name: config-volume\n      configMap:\n        name: mi-config",
+    "advantages": [
+      "Desacopla configuración de las imágenes de contenedor",
+      "Facilita la gestión de configuraciones por ambiente",
+      "Los cambios se propagan automáticamente a los Pods"
+    ],
+    "disadvantages": [
+      "Almacenar datos sensibles en ConfigMaps",
+      [
+        "No monitorear los cambios en ConfigMaps"
+      ],
+      "No considerar el tamaño máximo de ConfigMaps"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "configmap",
+      "configuración",
+      "almacenamiento"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 39,
+    "title": "Secret",
+    "slug": "secret-almacenamiento",
+    "category": "Kubernetes",
+    "subcategory": "Almacenamiento",
+    "level": "Intermedio",
+    "shortDescription": "Objeto que almacena datos sensibles como contraseñas, tokens y certificados en formato codificado.",
+    "description": "Un Secret es un objeto de API de Kubernetes que almacena datos sensibles como contraseñas, tokens OAuth, certificados SSH y claves de API. Los datos se almacenan codificados en base64 en etcd (no encriptados por defecto). Los Secrets se pueden consumir como variables de entorno o montar como archivos en volumes. La encriptación en reposo (encryption at rest) debe habilitarse configurando el EncryptionConfiguration en el API Server.",
+    "importance": "Los Secrets son la forma nativa de gestionar datos sensibles en Kubernetes, aunque requieren configuración adicional para ser verdaderamente seguros.",
+    "howItWorks": "Un Secret almacena datos en formato base64 que se pueden consumir de varias formas: como variables de entorno, montados como archivos en un volume (con tmpfs para evitar persistencia en disco), o referenciados por ServiceAccount. Los datos se almacenan en etcd y se distribuyen a los nodos que ejecutan los Pods que los referencian. Para mayor seguridad, se recomienda encriptación en reposo y uso de herramientas como Sealed Secrets.",
+    "example": "# Crear Secret desde literal\nkubectl create secret generic mi-secret \\\n  --from-literal=DATABASE_PASSWORD=secreto123\n\n# Crear Secret desde archivo\nkubectl create secret tls mi-tls \\\n  --cert=certificado.crt --key=llave.key\n\n# Usar Secret en un Pod\napiVersion: v1\nkind: Pod\nmetadata:\n  name: mi-pod\nspec:\n  containers:\n    - name: app\n      image: nginx\n      env:\n        - name: DATABASE_PASSWORD\n          valueFrom:\n            secretKeyRef:\n              name: mi-secret\n              key: DATABASE_PASSWORD\n      volumeMounts:\n        - name: secret-volume\n          mountPath: /etc/secrets\n          readOnly: true\n  volumes:\n    - name: secret-volume\n      secret:\n        secretName: mi-secret",
+    "advantages": [
+      "Almacena datos sensibles de forma centralizada",
+      "Soporta múltiples formatos (TLS, Docker registry, genérico)",
+      "Permite distribución automática a los nodos"
+    ],
+    "disadvantages": [
+      "No habilitar encriptación en reposo en etcd",
+      "Almacenar secrets en control de versiones",
+      "No rotar secrets regularmente"
+    ],
+    "bestPractices": [
+      "kubectl",
+      "Sealed Secrets",
+      "External Secrets"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "secret",
+      "seguridad",
+      "almacenamiento"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 40,
+    "title": "EmptyDir",
+    "slug": "emptydir",
+    "category": "Kubernetes",
+    "subcategory": "Almacenamiento",
+    "level": "Básico",
+    "shortDescription": "Volume efímero que se crea cuando un Pod se asigna a un nodo y se elimina cuando el Pod se elimina.",
+    "description": "Un EmptyDir es un tipo de volume de Kubernetes que se crea cuando un Pod es asignado a un nodo y comienza vacío. Los datos almacenados en un EmptyDir son efímeros: se pierden cuando el Pod es eliminado del nodo (a menos que el contenedor se reinicie). Los EmptyDir son ideales para almacenamiento temporal, como espacio de trabajo entre contenedores en un Pod (compartido vía sidecars) o para almacenamiento temporal durante procesamiento de datos.",
+    "importance": "Los EmptyDir son los volumes más simples y rápidos en Kubernetes. Son ideales para almacenamiento temporal entre contenedores dentro de un Pod.",
+    "howItWorks": "Un EmptyDir se crea como un directorio vacío en el nodo donde se ejecuta el Pod. Puede estar respaldado por el disco del nodo o la memoria (medium: Memory para tmpfs). Los contenedores dentro del mismo Pod pueden compartir el mismo EmptyDir montándolo en diferentes paths. El EmptyDir se elimina automáticamente cuando el Pod es eliminado del nodo.",
+    "example": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: shared-data\nspec:\n  containers:\n    - name: writer\n      image: busybox\n      command: ['sh', '-c', 'echo hola > /data/mensaje.txt; sleep 3600']\n      volumeMounts:\n        - name: shared\n          mountPath: /data\n    - name: reader\n      image: busybox\n      command: ['sh', '-c', 'cat /data/mensaje.txt; sleep 3600']\n      volumeMounts:\n        - name: shared\n          mountPath: /data\n  volumes:\n    - name: shared\n      emptyDir:\n        sizeLimit: 100Mi",
+    "advantages": [
+      "Almacenamiento temporal de alta velocidad",
+      "Permite compartir datos entre contenedores",
+      "No requiere configuración de almacenamiento externo"
+    ],
+    "disadvantages": [
+      "Almacenar datos permanentes en EmptyDir",
+      "No configurar sizeLimit para evitar uso excesivo de disco",
+      "No usar medium: Memory para datos grandes"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "emptydir",
+      "volume",
+      "almacenamiento-temporal"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 41,
+    "title": "HostPath",
+    "slug": "hostpath",
+    "category": "Kubernetes",
+    "subcategory": "Almacenamiento",
+    "level": "Intermedio",
+    "shortDescription": "Volume que monta un archivo o directorio del sistema de archivos del nodo en un Pod.",
+    "description": "Un HostPath es un tipo de volume de Kubernetes que monta un archivo o directorio del sistema de archivos del nodo (host) directamente en un Pod. Permite a los contenedores acceder a archivos del nodo subyacente. Los HostPath son útiles para casos de uso específicos como acceso a dispositivos del sistema, monitoreo del nodo, o almacenamiento temporal, pero representan un riesgo de seguridad ya que permiten a los contenedores acceder a archivos del sistema del nodo.",
+    "importance": "Los HostPath deben usarse con extrema precaución. Solo son adecuados para workloads de infraestructura que necesitan acceso al sistema de archivos del nodo.",
+    "howItWorks": "Un HostPath monta un path específico del nodo en el contenedor. El tipo de hostPath determina el comportamiento: DirectoryOrCreate crea el directorio si no existe, Directory espera que exista, FileOrCreate crea el archivo si no existe, File espera que exista. Los HostPath no son portables entre nodos y no sobreviven la migración de Pods a otros nodos.",
+    "example": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: hostpath-ejemplo\nspec:\n  containers:\n    - name: app\n      image: nginx\n      volumeMounts:\n        - name: host-time\n          mountPath: /etc/localtime\n          readOnly: true\n  volumes:\n    - name: host-time\n      hostPath:\n        path: /etc/localtime\n        type: File",
+    "advantages": [
+      "Acceso directo a archivos del nodo subyacente",
+      "Útil para herramientas de infraestructura y monitoreo"
+    ],
+    "disadvantages": [
+      "Permitir acceso innecesario al sistema de archivos del nodo",
+      "Usar HostPath para almacenamiento persistente",
+      "No considerar los riesgos de seguridad"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "hostpath",
+      "volume",
+      "nodo"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 42,
+    "title": "CSI (Container Storage Interface)",
+    "slug": "csi",
+    "category": "Kubernetes",
+    "subcategory": "Almacenamiento",
+    "level": "Avanzado",
+    "shortDescription": "Especificación estándar que permite a sistemas de almacenamiento integrarse con Kubernetes de forma portable.",
+    "description": "CSI (Container Storage Interface) es una especificación estándar que permite a los proveedores de almacenamiento implementar drivers que integren sus soluciones con Kubernetes de forma portable. CSI reemplazó los in-tree volume plugins y permite que cualquier proveedor de almacenamiento soporte Kubernetes sin modificar el código fuente de Kubernetes. Drivers CSI populares incluyen AWS EBS CSI, GCE PD CSI, Azure Disk CSI, Ceph CSI y Longhorn.",
+    "importance": "CSI es el estándar actual para integración de almacenamiento en Kubernetes. Proporciona una interfaz uniforme para diferentes proveedores de almacenamiento.",
+    "howItWorks": "Un driver CSI consta de un Controller Service (para operaciones a nivel de clúster como crear/destruir volumes) y un Node Service (para operaciones a nivel de nodo como montar/desmontar). CSI implementa la funcionalidad de Provisioner, Attacher y Device Plugin. Soporta snapshots, clonación de volumes y扩容 de volumes. Los drivers CSI se despliegan como pods en el namespace kube-system.",
+    "example": "# Ver drivers CSI instalados\nkubectl get csidrivers\n\n# Crear StorageClass con driver CSI\napiVersion: storage.k8s.io/v1\nkind: StorageClass\nmetadata:\n  name: csi-aws-ebs\nprovisioner: ebs.csi.aws.com\nparameters:\n  type: gp3\n  encrypted: \"true\"\nreclaimPolicy: Retain\nvolumeBindingMode: WaitForFirstConsumer",
+    "advantages": [
+      "Estándar portátil para integración de almacenamiento",
+      "Permite usar almacenamiento enterprise en Kubernetes",
+      "Soporta snapshots, clonación y扩容 de volumes"
+    ],
+    "disadvantages": [
+      "No instalar los drivers CSI necesarios para el proveedor de almacenamiento",
+      "No configurar los parámetros correctos del CSI driver",
+      "No monitorear el estado de los drivers CSI"
+    ],
+    "bestPractices": [
+      "kubectl",
+      "AWS EBS CSI",
+      "Ceph CSI",
+      "Longhorn"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "csi",
+      "almacenamiento",
+      "drivers"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 43,
+    "title": "RBAC (Role-Based Access Control)",
+    "slug": "rbac",
+    "category": "Kubernetes",
+    "subcategory": "Configuración y Seguridad",
+    "level": "Intermedio",
+    "shortDescription": "Modelo de control de acceso que otorga permisos basados en roles asignados a usuarios o cuentas de servicio.",
+    "description": "RBAC (Role-Based Access Control) es el mecanismo de control de acceso por defecto en Kubernetes que otorga permisos a usuarios y cuentas de servicio basándose en roles. RBAC permite definir qué usuarios pueden realizar qué acciones sobre qué recursos en qué namespaces. Utiliza objetos Role/ClusterRole para definir permisos y RoleBinding/ClusterRoleBinding para asignarlos. RBAC es habilitado por defecto en todas las instalaciones modernas de Kubernetes.",
+    "importance": "RBAC es fundamental para la seguridad en Kubernetes. Sin RBAC correctamente configurado, cualquier usuario o servicio podría tener acceso total al clúster.",
+    "howItWorks": "RBAC define permisos a través de reglas que especifican Verbs (get, list, create, update, delete), Resources (pods, services, deployments) y API Groups. Roles son namespace-scoped y ClusterRoles son cluster-scoped. Los RoleBindings vinculan Roles a usuarios, grupos o ServiceAccounts. El principio de menor privilegio es la práctica recomendada: solo otorgar los permisos necesarios.",
+    "example": "# Verificar si RBAC está habilitado\nkubectl auth can-i --list\n\n# Verificar permisos de un usuario\nkubectl auth can-i list pods --as=usuario@ejemplo.com\n\n# Ver Roles en el namespace\nkubectl get roles -n mi-namespace\n\n# Ver ClusterRoles\nkubectl get clusterroles",
+    "advantages": [
+      "Control granular de acceso al clúster",
+      "Principio de menor privilegio por defecto",
+      "Integración con proveedores de identidad externos"
+    ],
+    "disadvantages": [
+      "No implementar RBAC en producción",
+      "Otorgar permisos cluster-admin innecesariamente",
+      "No auditar los permisos RBAC regularmente"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "rbac",
+      "seguridad",
+      "control-de-acceso"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 44,
+    "title": "ServiceAccount",
+    "slug": "serviceaccount",
+    "category": "Kubernetes",
+    "subcategory": "Configuración y Seguridad",
+    "level": "Básico",
+    "shortDescription": "Identidad de proceso que se asigna a los Pods para autenticarse con el API Server.",
+    "description": "Un ServiceAccount es un objeto de API de Kubernetes que proporciona una identidad de proceso para los Pods. Cuando un Pod ejecuta operaciones que interactúan con el API Server (como obtener secrets, listar pods, etc.), utiliza el ServiceAccount asignado para autenticarse. Cada namespace tiene un ServiceAccount predeterminado (default). Los ServiceAccounts permiten implementar el principio de menor privilegio otorgando solo los permisos necesarios a cada servicio.",
+    "importance": "Los ServiceAccounts son la forma en que los Pods se autentican con el API Server de Kubernetes. Son fundamentales para la seguridad y el RBAC.",
+    "howItWorks": "Cuando un Pod no especifica un ServiceAccount, se le asigna automáticamente el ServiceAccount default del namespace. El kubelet monta un token del ServiceAccount en el Pod (vía volume projectado). El Pod usa este token para autenticarse contra el API Server. Los permisos del ServiceAccount se definen mediante RoleBinding o ClusterRoleBinding. Los ServiceAccounts modernos usan tokens temporales expirables.",
+    "example": "# Crear ServiceAccount\nkubectl create serviceaccount mi-sa\n\n# Asignar permisos al ServiceAccount\nkubectl create rolebinding mi-binding \\\n  --role=mi-role \\\n  --serviceaccount=mi-namespace:mi-sa \\\n  -n mi-namespace\n\n# Especificar ServiceAccount en un Pod\napiVersion: v1\nkind: Pod\nmetadata:\n  name: mi-pod\nspec:\n  serviceAccountName: mi-sa\n  containers:\n    - name: app\n      image: nginx",
+    "advantages": [
+      "Autenticación de Pods con el API Server",
+      "Principio de menor privilegio para cada servicio",
+      "Soporta tokens temporales expirables"
+    ],
+    "disadvantages": [
+      "Usar el ServiceAccount default en producción",
+      "No otorgar permisos mínimos necesarios",
+      "No rotar los tokens de ServiceAccount"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "serviceaccount",
+      "seguridad",
+      "autenticación"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 45,
+    "title": "Role y ClusterRole",
+    "slug": "role-clusterrole",
+    "category": "Kubernetes",
+    "subcategory": "Configuración y Seguridad",
+    "level": "Intermedio",
+    "shortDescription": "Objetos que definen permisos (verbs y resources) para ser asignados vía RoleBinding.",
+    "description": "Role y ClusterRole son objetos de API de Kubernetes que definen conjuntos de permisos sobre recursos específicos. Un Role define permisos dentro de un namespace específico, mientras que un ClusterRole define permisos a nivel del clúster completo (o para recursos cluster-scoped como nodos y PersistentVolumes). Los permisos se especifican mediante rules que indican apiGroups, resources y verbs (get, list, create, update, delete, watch, etc.).",
+    "importance": "Roles y ClusterRoles son los componentes centrales de RBAC en Kubernetes. Definen qué acciones se pueden realizar sobre qué recursos.",
+    "howItWorks": "Un Role contiene reglas que especifican qué verbos (acciones) se permiten sobre qué recursos en un namespace. Un ClusterRole tiene la misma estructura pero aplica a nivel del clúster. Los Roles se usan típicamente con RoleBindings para otorgar permisos namespace-scoped, mientras que los ClusterRoles se usan con ClusterRoleBindings para permisos cluster-scoped o para agregar permisos a ServiceAccounts específicos.",
+    "example": "# Role namespace-scoped\napiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n  namespace: mi-namespace\n  name: mi-role\nrules:\n  - apiGroups: [\"\"]\n    resources: [\"pods\", \"services\"]\n    verbs: [\"get\", \"list\", \"watch\"]\n  - apiGroups: [\"apps\"]\n    resources: [\"deployments\"]\n    verbs: [\"get\", \"list\", \"create\", \"update\", \"patch\"]\n---\n# ClusterRole cluster-scoped\napiVersion: rbac.authorization.k8s.io/v1\nkind: ClusterRole\nmetadata:\n  name: cluster-reader\nrules:\n  - apiGroups: [\"\"]\n    resources: [\"nodes\", \"namespaces\"]\n    verbs: [\"get\", \"list\", \"watch\"]",
+    "advantages": [
+      "Define permisos granulares y específicos",
+      "Separación entre definición de permisos y asignación",
+      "Soporta permisos namespace-scoped y cluster-scoped"
+    ],
+    "disadvantages": [
+      "Usar Cluster-admin para todos los usuarios",
+      "No definir roles específicos para cada caso de uso",
+      "No auditar los permisos de los roles regularmente"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "rbac",
+      "role",
+      "clusterrole"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 46,
+    "title": "RoleBinding y ClusterRoleBinding",
+    "slug": "rolebinding-clusterrolebinding",
+    "category": "Kubernetes",
+    "subcategory": "Configuración y Seguridad",
+    "level": "Intermedio",
+    "shortDescription": "Objetos que vinculan Roles o ClusterRoles a usuarios, grupos o ServiceAccounts.",
+    "description": "RoleBinding y ClusterRoleBinding son objetos de API de Kubernetes que vinculan un Role o ClusterRole a sujetos (subjects) específicos como usuarios, grupos o ServiceAccounts. Un RoleBinding otorga los permisos de un Role dentro de un namespace específico. Un ClusterRoleBinding otorga los permisos de un ClusterRole a nivel del clúster completo. Son el mecanismo que conecta la definición de permisos (Roles) con los usuarios o servicios que los utilizarán.",
+    "importance": "Los Bindings son el componente de RBAC que conecta los permisos definidos en Roles con los usuarios y servicios reales que los utilizarán.",
+    "howItWorks": "Un RoleBinding referencia un Role y lista los subjects (usuarios, grupos, ServiceAccounts) que recibirán esos permisos. Un ClusterRoleBinding hace lo mismo pero a nivel del clúster. Los usuarios se identifican por nombre, los grupos por grupo y los ServiceAccount por nombre y namespace. Un mismo Role puede vincularse a múltiples subjects y un mismo subject puede tener múltiples Roles.",
+    "example": "# RoleBinding\napiVersion: rbac.authorization.k8s.io/v1\nkind: RoleBinding\nmetadata:\n  name: mi-binding\n  namespace: mi-namespace\nsubjects:\n  - kind: User\n    name: usuario@ejemplo.com\n    apiGroup: rbac.authorization.k8s.io\n  - kind: ServiceAccount\n    name: mi-sa\n    namespace: mi-namespace\nroleRef:\n  kind: Role\n  name: mi-role\n  apiGroup: rbac.authorization.k8s.io\n---\n# ClusterRoleBinding\napiVersion: rbac.authorization.k8s.io/v1\nkind: ClusterRoleBinding\nmetadata:\n  name: mi-cluster-binding\nsubjects:\n  - kind: Group\n    name: admins\n    apiGroup: rbac.authorization.k8s.io\nroleRef:\n  kind: ClusterRole\n  name: cluster-admin\n  apiGroup: rbac.authorization.k8s.io",
+    "advantages": [
+      "Conecta permisos con usuarios y servicios específicos",
+      "Permite asignar permisos namespace-scoped y cluster-scoped",
+      "Soporta múltiples sujetos por binding"
+    ],
+    "disadvantages": [
+      "No revisar los bindings regularmente",
+      "Otorgar permisos más amplios de los necesarios",
+      "No auditar quién tiene acceso a qué namespaces"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "rbac",
+      "rolebinding",
+      "seguridad"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 47,
+    "title": "Pod Security Policy (PSP)",
+    "slug": "pod-security-policy",
+    "category": "Kubernetes",
+    "subcategory": "Configuración y Seguridad",
+    "level": "Intermedio",
+    "shortDescription": "Objeto de control de acceso que define restricciones de seguridad para la creación de Pods (deprecado).",
+    "description": "Pod Security Policies (PSP) eran un objeto de API de Kubernetes que definía un conjunto de condiciones que un Pod debía cumplir para ser aceptado en el clúster. Controlaban aspectos como el uso de privilegios, capacidades Linux, tipo de volume, usuario del contenedor y más. Los PSP fueron oficialmente deprecados en Kubernetes 1.21 y eliminados en 1.25, siendo reemplazados por Pod Security Admission (PSA) y Pod Security Standards (PSS).",
+    "importance": "Aunque los PSP han sido eliminados, entenderlos es importante para migrar a Pod Security Admission en versiones modernas de Kubernetes.",
+    "howItWorks": "Los PSP funcionaban como un mecanismo de validación: antes de crear un Pod, el API Server verificaba si cumplía con la PSP asignada. Si no la cumplía, el Pod era rechazado. Las PSP se asignaban mediante RBAC (RoleBinding/ClusterRoleBinding). El Pod Security Admission reemplaza esta funcionalidad con etiquetas en namespaces y políticas predefinidas (privileged, baseline, restricted).",
+    "example": "# PSP deprecado - Ejemplo referencial\napiVersion: policy/v1beta1\nkind: PodSecurityPolicy\nmetadata:\n  name: mi-psp\nspec:\n  privileged: false\n  allowPrivilegeEscalation: false\n  requiredDropCapabilities:\n    - ALL\n  volumes:\n    - configMap\n    - emptyDir\n    - persistentVolumeClaim\n    - secret\n  hostNetwork: false\n  hostIPC: false\n  hostPID: false\n  runAsUser:\n    rule: MustRunAsNonRoot\n  seLinux:\n    rule: RunAsAny\n  fsGroup:\n    rule: RunAsAny",
+    "advantages": [
+      "Históricamente proporcionaba control de seguridad a nivel de Pod",
+      "Fue reemplazado por Pod Security Admission más simple"
+    ],
+    "disadvantages": [
+      "Usar PSP en versiones de Kubernetes >= 1.25 (eliminado)",
+      "No migrar a Pod Security Admission después de la deprecación",
+      "No entender las diferencias entre PSP y PSA"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "pod-security",
+      "seguridad",
+      "deprecated"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 48,
+    "title": "Resource Quotas",
+    "slug": "resource-quotas",
+    "category": "Kubernetes",
+    "subcategory": "Configuración y Seguridad",
+    "level": "Intermedio",
+    "shortDescription": "Objeto que limita la cantidad de recursos de computación y almacenamiento consumidos por un namespace.",
+    "description": "Un ResourceQuota es un objeto de API de Kubernetes que define cuánta cantidad de recursos de computación (CPU, memoria) y objetos (Pods, Services, ConfigMaps) pueden ser consumidos por un namespace. Los ResourceQuotas previenen que un equipo o proyecto consuma recursos excesivos que afecten a otros inquilinos del clúster. Cuando se supera la cuota, las nuevas solicitudes son rechazadas hasta que se liberen recursos.",
+    "importance": "Los ResourceQuotas son fundamentales en clústeres multi-tenant para garantizar que ningún namespace consuma todos los recursos disponibles.",
+    "howItWorks": "Un ResourceQuota se aplica a un namespace específico y limita la suma de requests y limits de CPU y memoria de todos los Pods, así como la cantidad máxima de objetos que se pueden crear. Si se habilita LimitRanger, se pueden establecer valores por defecto y límites por contenedor dentro del namespace. Los usuarios pueden verificar cuántos recursos han consumido con kubectl describe resourcequota.",
+    "example": "apiVersion: v1\nkind: ResourceQuota\nmetadata:\n  name: mi-cuota\n  namespace: mi-namespace\nspec:\n  hard:\n    requests.cpu: \"4\"\n    requests.memory: \"8Gi\"\n    limits.cpu: \"8\"\n    limits.memory: \"16Gi\"\n    pods: \"20\"\n    services: \"10\"\n    persistentvolumeclaims: \"5\"\n    configmaps: \"20\"\n    secrets: \"20",
+    "advantages": [
+      "Previene el consumo excesivo de recursos por un namespace",
+      "Permite planificación de capacidad por equipo/proyecto",
+      "Garantiza disponibilidad de recursos para otros inquilinos"
+    ],
+    "disadvantages": [
+      "No configurar ResourceQuotas en namespaces de producción",
+      [
+        "No monitorear el uso de cuotas regularmente"
+      ],
+      "No establecer cuotas realistas según las necesidades del equipo"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "resource-quota",
+      "multi-tenant",
+      "recursos"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 49,
+    "title": "Limit Range",
+    "slug": "limitrange",
+    "category": "Kubernetes",
+    "subcategory": "Configuración y Seguridad",
+    "level": "Intermedio",
+    "shortDescription": "Objeto que establece valores por defecto y límites máximos/mínimos para recursos de contenedores en un namespace.",
+    "description": "Un LimitRange es un objeto de API de Kubernetes que establece restricciones sobre los valores por defecto y límites máximos/mínimos para las solicitudes de recursos (CPU, memoria) de contenedores dentro de un namespace. Si un contenedor no especifica requests o limits, el LimitRange aplica valores por defecto. Si especifica valores que exceden los límites máximos o están por debajo de los mínimos, el contenedor es rechazado.",
+    "importance": "Los LimitRange garantizan que ningún contenedor consuma recursos excesivos ni solicite recursos insuficientes, manteniendo la estabilidad del clúster.",
+    "howItWorks": "Un LimitRange se aplica a nivel de namespace y establece valores por defecto (default), valores por defecto de request (defaultRequest), límites máximos (max) y mínimos (min) para CPU y memoria por contenedor. También puede establecer límites por Pod y por PersistentVolumeClaim. Si se configura LimitRanger, los Pods que no especifican resources heredan los valores por defecto del LimitRange.",
+    "example": "apiVersion: v1\nkind: LimitRange\nmetadata:\n  name: mi-limitrange\n  namespace: mi-namespace\nspec:\n  limits:\n    - type: Container\n      default:\n        cpu: \"500m\"\n        memory: \"256Mi\"\n      defaultRequest:\n        cpu: \"100m\"\n        memory: \"128Mi\"\n      max:\n        cpu: \"2\"\n        memory: \"2Gi\"\n      min:\n        cpu: \"50m\"\n        memory: \"64Mi\"\n    - type: Pod\n      max:\n        cpu: \"4\"\n        memory: \"4Gi\" ",
+    "advantages": [
+      "Establece valores por defecto y límites por contenedor",
+      "Previene configuraciones de recursos incorrectas",
+      "Facilita la estandarización de workloads"
+    ],
+    "disadvantages": [
+      "No configurar LimitRange en namespaces con workloads variados",
+      "Establecer límites demasiado restrictivos",
+      "No considerar las necesidades reales de los workloads"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "limitrange",
+      "recursos",
+      "limites"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 50,
+    "title": "ConfigMap (Seguridad)",
+    "slug": "configmap-security",
+    "category": "Kubernetes",
+    "subcategory": "Configuración y Seguridad",
+    "level": "Intermedio",
+    "shortDescription": "Gestión segura de ConfigMaps evitando filtrar configuración sensible en contenedores.",
+    "description": "Los ConfigMaps son una herramienta poderosa para separar la configuración de las imágenes, pero es crucial entender qué datos son seguros para almacenar en ellos. Los ConfigMaps NO deben contener contraseñas, tokens, claves API ni ningún dato sensible. Deben usarse exclusivamente para datos de configuración no sensible como URLs de servicios, nombres de features, configuración de logging o parámetros de aplicación no críticos. La revisión periódica de ConfigMaps asegura que no se filtre información sensible.",
+    "importance": "Entender cuándo usar ConfigMap vs Secret es fundamental para la seguridad. Almacenar datos sensibles en ConfigMaps expone información crítica sin protección.",
+    "howItWorks": "Los ConfigMaps se almacenan en texto plano en etcd sin encriptación. Cualquier usuario con acceso al API Server puede leer su contenido. Por eso, los datos sensibles como credenciales o tokens deben ir en Secrets. Las mejores prácticas incluyen: revisar el contenido antes de crear ConfigMaps, usar RBAC para restringir el acceso, y auditar periódicamente los ConfigMaps existentes para detectar datos sensibles accidentalmente almacenados.",
+    "example": "# MAL - ConfigMap con dato sensible (NUNCA hacer esto)\nkubectl create configmap mi-config \\\n  --from-literal=database_password=secreto123  # ¡ERROR!\n\n# BIEN - ConfigMap solo con datos no sensibles\nkubectl create configmap mi-config \\\n  --from-literal=DATABASE_HOST=mysql \\\n  --from-literal=APP_VERSION=v2.1.0",
+    "advantages": [
+      "Separación clara de configuración sensible y no sensible",
+      "Facilita la gestión de configuraciones por ambiente",
+      "Los cambios se propagan automáticamente"
+    ],
+    "disadvantages": [
+      "Almacenar datos sensibles en ConfigMaps por mistake",
+      "No auditar el contenido de ConfigMaps existentes",
+      "No usar RBAC para restringir acceso a ConfigMaps"
+    ],
+    "bestPractices": [
+      "kubectl",
+      "Secret"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "configmap",
+      "seguridad",
+      "configuración"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 51,
+    "title": "Secret (Seguridad)",
+    "slug": "secret-security",
+    "category": "Kubernetes",
+    "subcategory": "Configuración y Seguridad",
+    "level": "Intermedio",
+    "shortDescription": "Buenas prácticas y configuración de seguridad para el manejo de Secrets en Kubernetes.",
+    "description": "Los Secrets en Kubernetes almacenan datos sensibles en base64, pero por defecto NO están encriptados en etcd. Para una seguridad adecuada se requiere: habilitar encryption at rest (EncryptionConfiguration), restringir acceso vía RBAC, usar External Secrets Operators o Sealed Secrets para secretos externos, rotar secrets regularmente, y nunca almacenarlos en control de versiones. Los tokens de ServiceAccount modernos son temporales y expirables por defecto.",
+    "importance": "La configuración correcta de seguridad de Secrets es una de las áreas más críticas en producción. Un manejo inadecuado puede filtrar credenciales y comprometer todo el clúster.",
+    "howItWorks": "Para asegurar Secrets: habilitar la encriptación en reposo en etcd, restringir el acceso con RBAC (solo serviceaccounts y usuarios específicos), usar EncryptionConfiguration, integrar con sistemas de gestión de secretos externos (HashiCorp Vault, AWS Secrets Manager), rotar secrets periódicamente, y usar ephemeral volumes para evitar persistencia en disco. Los annotations en Secrets pueden usarse para marcar secrets que requieren rotación.",
+    "example": "# Habilitar encriptación en reposo\n# En EncryptionConfiguration:\napiVersion: apiserver.config.k8s.io/v1\nkind: EncryptionConfiguration\nresources:\n  - resources:\n      - secrets\n    providers:\n      - aescbc:\n          keys:\n            - name: key1\n              secret: <base64-encoded-secret>\n      - identity: {}\n---\n# Usar Sealed Secrets para GitOps\nkubectl create secret generic mi-secret \\\n  --from-literal=key=value \\\n  --dry-run=client -o yaml | kubeseal -o yaml > sealed-secret.yaml",
+    "advantages": [
+      "Encriptación en reposo para datos en etcd",
+      "Acceso RBAC restringido a secrets críticos",
+      "Integración con gestores de secretos externos"
+    ],
+    "disadvantages": [
+      "No habilitar encriptación en reposo",
+      "Almacenar secrets en Git o control de versiones",
+      "No rotar secrets después de un cambio de personal"
+    ],
+    "bestPractices": [
+      "kubectl",
+      "Sealed Secrets",
+      "External Secrets Operator",
+      "HashiCorp Vault"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "secret",
+      "seguridad",
+      "encriptación"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 52,
+    "title": "Pod Security Standards",
+    "slug": "pod-security-standards",
+    "category": "Kubernetes",
+    "subcategory": "Configuración y Seguridad",
+    "level": "Intermedio",
+    "shortDescription": "Framework de seguridad que reemplaza Pod Security Policy con tres niveles: privileged, baseline y restricted.",
+    "description": "Los Pod Security Standards (PSS) son el reemplazo moderno de las deprecated Pod Security Policies. Definen tres niveles de seguridad: Privileged (sin restricciones, para infraestructura), Baseline (mínimo hardening, bloquea las configuraciones más peligrosas) y Restricted (hardening fuerte, sigue las mejores prácticas de seguridad del contenedor). Se implementan a través de Pod Security Admission (PSA) usando etiquetas en namespaces para definir el nivel de enforcement.",
+    "importance": "Los Pod Security Standards son la forma actual de implementar políticas de seguridad de Pods en Kubernetes >= 1.25. Su adopción es crítica para la seguridad del clúster.",
+    "howItWorks": "Pod Security Admission (PSA) es un controlador de admission que evalúa los Pods contra los Pod Security Standards. Se configura mediante etiquetas en el namespace: pod-security.kubernetes.io/enforcement (enforce, audit, warn) y el nivel (privileged, baseline, restricted). El modo 'enforce' rechaza Pods que violan la política. 'audit' registra eventos. 'warn' retorna advertencias sin rechazar. Se pueden excluir excepciones específicas.",
+    "example": "# Configurar Pod Security Admission en un namespace\nkubectl label namespace mi-namespace \\\n  pod-security.kubernetes.io/enforcement=baseline \\\n  pod-security.kubernetes.io/enforcement-version=v1.28\n\n# Verificar las políticas activas\nkubectl get ns mi-namespace --show-labels\n\n# Namespace con nivel restricted\nkubectl label namespace produccion \\\n  pod-security.kubernetes.io/enforcement=restricted \\\n  pod-security.kubernetes.io/audit=restricted \\\n  pod-security.kubernetes.io/warn=restricted",
+    "advantages": [
+      "Reemplaza las obsoletas Pod Security Policies",
+      "Tres niveles flexibles según necesidades de seguridad",
+      "Integrado nativamente en Kubernetes >= 1.25"
+    ],
+    "disadvantages": [
+      "No implementar PSS en namespaces de producción",
+      "Usar nivel privileged sin justificación",
+      "No probar las políticas antes de aplicar enforce"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "pod-security",
+      "seguridad",
+      "psa"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 53,
+    "title": "kubectl",
+    "slug": "kubectl",
+    "category": "Kubernetes",
+    "subcategory": "Monitoreo y Herramientas",
+    "level": "Básico",
+    "shortDescription": "Herramienta de línea de comandos para interactuar con el API Server de Kubernetes.",
+    "description": "kubectl es la herramienta de línea de comandos (CLI) oficial de Kubernetes que permite ejecutar comandos para interactuar con el clúster. Es la herramienta principal para administrar recursos de Kubernetes: crear, inspeccionar, actualizar y eliminar objetos como Pods, Deployments, Services, etc. kubectl se comunica con el API Server de Kubernetes y procesa las respuestas en formato legible para humanos o estructurado (JSON, YAML).",
+    "importance": "kubectl es la herramienta indispensable para cualquier operador de Kubernetes. Dominarla es requisito para trabajar con el sistema.",
+    "howItWorks": "kubectl traduce los comandos de CLI en llamadas HTTP al API Server de Kubernetes. Soporta múltiples formatos de salida (wide, json, yaml, go-template). Permite filtrar y ordenar recursos, ejecutar comandos en contenedores (exec), port-forward, copiar archivos y gestionar contextos de múltiples clústeres. Los plugins extienden kubectl con funcionalidades adicionales (kubectx, kubens, k9s).",
+    "example": "# Gestión de Pods\nkubectl get pods -o wide\nkubectl describe pod mi-pod\nkubectl logs mi-pod -f\nkubectl exec -it mi-pod -- /bin/bash\n\n# Gestión de Deployments\nkubectl get deployments\nkubectl scale deployment mi-deployment --replicas=5\nkubectl rollout status deployment mi-deployment\nkubectl rollout undo deployment mi-deployment\n\n# Gestión de recursos\nkubectl get all -n mi-namespace\nkubectl top nodes\nkubectl top pods -n mi-namespace\n\n# Port forwarding\nkubectl port-forward svc/mi-service 8080:80",
+    "advantages": [
+      "Herramienta oficial y universal para Kubernetes",
+      "Múltiples formatos de salida y filtrado",
+      "Soporta plugins y extensibilidad"
+    ],
+    "disadvantages": [
+      "No usar aliases para comandos frecuentes",
+      "No configurar contextos para múltiples clústeres",
+      "No usar kubectl explain para entender recursos"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "kubectl",
+      "cli",
+      "herramienta"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 54,
+    "title": "Helm",
+    "slug": "helm",
+    "category": "Kubernetes",
+    "subcategory": "Monitoreo y Herramientas",
+    "level": "Intermedio",
+    "shortDescription": "Gestor de paquetes para Kubernetes que simplifica la instalación, actualización y gestión de aplicaciones.",
+    "description": "Helm es el gestor de paquetes (package manager) oficial para Kubernetes, similar a apt/yum para sistemas operativos. Permite definir, instalar y actualizar aplicaciones complejas de Kubernetes a través de Charts (paquetes que contienen plantillas YAML parametrizadas). Helm simplifica la gestión de múltiples recursos de Kubernetes, facilita las actualizaciones y rollbacks, y permite reutilizar configuraciones a través de Charts compartidos en repositorios.",
+    "importance": "Helm es la herramienta estándar para gestionar aplicaciones complejas en Kubernetes. Su uso es casi obligatorio en entornos de producción.",
+    "howItWorks": "Helm utiliza Charts (plantillas parametrizadas de Kubernetes) que se pueden instalar en el clúster. Los Charts se almacenan en repositorios (comoArtifact Hub). Helm gestiona el ciclo de vida de las instalaciones (releases): instala, actualiza, rollback y elimina. Los values.yaml permiten personalizar cada instalación sin modificar los Charts originales. Helm 3 elimina el Tiller Server, simplificando la arquitectura.",
+    "example": "# Añadir repositorio de Charts\nhelm repo add bitnami https://charts.bitnami.com/bitnami\n\n# Buscar Charts\nhelm search repo nginx\n\n# Instalar una aplicación\nhelm install mi-release bitnami/nginx -n mi-namespace\n\n# Actualizar una instalación\nhelm upgrade mi-release bitnami/nginx --set replicaCount=3\n\n# Ver releases instalados\nhelm list -A\n\n# Rollback a versión anterior\nhelm rollback mi-release 1\n\n# Eliminar una instalación\nhelm uninstall mi-release -n mi-namespace",
+    "advantages": [
+      "Simplifica la gestión de aplicaciones complejas",
+      "Gestión de versiones y rollbacks automáticos",
+      "Reutilización de Charts a través de repositorios"
+    ],
+    "disadvantages": [
+      "No usar Charts oficiales de repositorios confiables",
+      "No parametrizar valores específicos del entorno",
+      "No realizar dry-run antes de instalar en producción"
+    ],
+    "bestPractices": [
+      "kubectl",
+      "Artifact Hub",
+      "Helm"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "helm",
+      "package-manager",
+      "charts"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 55,
+    "title": "Kustomize",
+    "slug": "kustomize",
+    "category": "Kubernetes",
+    "subcategory": "Monitoreo y Herramientas",
+    "level": "Intermedio",
+    "shortDescription": "Herramienta de personalización de YAMLs de Kubernetes sin usar plantillas.",
+    "description": "Kustomize es una herramienta integrada en kubectl (kubectl apply -k) que permite personalizar archivos YAML de Kubernetes sin usar plantillas. A diferencia de Helm, Kustomize modifica directamente los YAMLs existentes mediante overlays y parches, manteniendo la sintaxis YAML pura. Es ideal para gestionar diferentes ambientes (dev, staging, prod) a partir de una base común con personalizaciones específicas por entorno.",
+    "importance": "Kustomize es ideal para equipos que prefieren YAML puro sin lenguaje de plantillas. Está integrado directamente en kubectl.",
+    "howItWorks": "Kustomize utiliza un directorio base con los YAMLs originales y overlays que aplican parches y personalizaciones para diferentes ambientes. Un kustomization.yaml define los recursos base y las personalizaciones (patches, namePrefix, namespace, commonLabels, etc.). Esto permite mantener una configuración base reutilizable con variaciones específicas para cada entorno sin duplicación de código.",
+    "example": "# Estructura de proyecto Kustomize\n# base/\n#   kustomization.yaml\n#   deployment.yaml\n#   service.yaml\n# overlays/\n#   dev/\n#     kustomization.yaml\n#     replicas-patch.yaml\n#   prod/\n#     kustomization.yaml\n#     replicas-patch.yaml\n\n# Aplicar un overlay\nkubectl apply -k overlays/dev/\n\n# Ver differencias\nkubectl diff -k overlays/prod/",
+    "advantages": [
+      "Personalización de YAMLs sin plantillas",
+      "Integrado directamente en kubectl",
+      "Ideal para gestión multi-ambiente"
+    ],
+    "disadvantages": [
+      "Usar Kustomize para casos complejos donde Helm es mejor",
+      "No mantener una base clara de recursos",
+      "No verificar los cambios antes de aplicar"
+    ],
+    "bestPractices": [
+      "kubectl"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "kustomize",
+      "personalización",
+      "yaml"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 56,
+    "title": "Metrics Server",
+    "slug": "metrics-server",
+    "category": "Kubernetes",
+    "subcategory": "Monitoreo y Herramientas",
+    "level": "Intermedio",
+    "shortDescription": "Servidor de métricas que recopila datos de uso de CPU y memoria de nodos y Pods.",
+    "description": "Metrics Server es un servidor de métricas de uso de recursos que recopila datos de CPU y memoria de nodos y Pods. Es necesario para funcionalidades como kubectl top, Horizontal Pod Autoscaler (HPA) y Vertical Pod Autoscaler (VPA). Metrics Server no almacena métricas históricas; solo proporciona métricas actuales. Es un componente de clúster que se ejecuta como Deployment en el namespace kube-system.",
+    "importance": "Metrics Server es necesario para el escalado automático y el monitoreo básico de recursos en Kubernetes. Sin él, HPA y kubectl top no funcionan.",
+    "howItWorks": "Metrics Server recopila métricas de los nodos a través del Summary API del kubelet en cada nodo. Agrega las métricas de CPU y memoria de los contenedores y las expone a través de una API REST. kubectl top usa estas métricas para mostrar el consumo de recursos. El HPA las usa para determinar cuándo escalar o reducir réplicas de un Deployment.",
+    "example": "# Verificar si Metrics Server está instalado\nkubectl get deployment metrics-server -n kube-system\n\n# Ver métricas de nodos\nkubectl top nodes\n\n# Ver métricas de Pods\nkubectl top pods -n mi-namespace\n\n# Ver métricas de un Pod específico\nkubectl top pod mi-pod --containers",
+    "advantages": [
+      "Proporciona métricas de uso de recursos en tiempo real",
+      "Necesario para HPA y VPA",
+      "Integrado con kubectl top"
+    ],
+    "disadvantages": [
+      "No instalar Metrics Server después de crear el clúster",
+      "No verificar que HPA funcione correctamente",
+      "No monitorear el uso de recursos de los Pods"
+    ],
+    "bestPractices": [
+      "kubectl",
+      "Metrics Server"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "metrics-server",
+      "monitoreo",
+      "recursos"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 57,
+    "title": "Prometheus",
+    "slug": "prometheus",
+    "category": "Kubernetes",
+    "subcategory": "Monitoreo y Herramientas",
+    "level": "Intermedio",
+    "shortDescription": "Sistema de monitoreo y alertas de código abierto diseñado para Kubernetes y microservicios.",
+    "description": "Prometheus es un sistema de monitoreo y alertas de código abierto creado por CNCF. Está diseñado para recopilar y almacenar métricas en formato de series temporales, permitir consultas con PromQL, y generar alertas basadas en reglas. En Kubernetes, Prometheus recopila métricas de los nodos, Pods, servicios y control plane. Es el estándar de facto para monitoreo en Kubernetes y se integra con Grafana para visualización.",
+    "importance": "Prometheus es el sistema de monitoreo estándar en Kubernetes. Su integración con el ecosistema cloud-native lo convierte en la elección natural.",
+    "howItWorks": "Prometheus utiliza un modelo pull: accede periódicamente a los endpoints /metrics de los targets configurados para recopilar métricas. En Kubernetes, usa service discovery para encontrar automáticamente los targets. Las métricas se almacenan en una base de datos de series temporales local. Alertmanager gestiona las alertas generadas por las reglas de Prometheus. El operador de Prometheus simplifica su despliegue en Kubernetes.",
+    "example": "# Ver Prometheus en el clúster\nkubectl get pods -n monitoring -l app=prometheus\n\n# Configurar scraping de métricas\nscrape_configs:\n  - job_name: 'kubernetes-pods'\n    kubernetes_sd_configs:\n      - role: pod\n    relabel_configs:\n      - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]\n        action: keep\n        regex: true\n\n# Consulta PromQL\nsum(rate(container_cpu_usage_seconds_total{namespace=\"mi-namespace\"}[5m])) by (pod)",
+    "advantages": [
+      "Monitoreo completo del ecosistema Kubernetes",
+      "Service discovery automático con Kubernetes",
+      "Integración con Grafana y Alertmanager"
+    ],
+    "disadvantages": [
+      "No configurar la retención de datos adecuadamente",
+      "No establecer alertas para métricas críticas",
+      "No monitorear el propio Prometheus"
+    ],
+    "bestPractices": [
+      "Prometheus",
+      "Alertmanager",
+      "Grafana"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "prometheus",
+      "monitoreo",
+      "metricas"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 58,
+    "title": "Grafana",
+    "slug": "grafana",
+    "category": "Kubernetes",
+    "subcategory": "Monitoreo y Herramientas",
+    "level": "Intermedio",
+    "shortDescription": "Plataforma de visualización y análisis de datos que crea dashboards a partir de múltiples fuentes.",
+    "description": "Grafana es una plataforma de visualización y análisis de código abierto que permite crear dashboards interactivos a partir de múltiples fuentes de datos como Prometheus, Elasticsearch, InfluxDB y bases de datos SQL. En el ecosistema Kubernetes, Grafana se utiliza principalmente junto con Prometheus para visualizar métricas del clúster, workloads y aplicaciones. Ofrece alertas, anotaciones y una amplia galería de dashboards predefinidos.",
+    "importance": "Grafana es la herramienta de visualización estándar para métricas de Kubernetes. Su integración con Prometheus proporciona dashboards completos del clúster.",
+    "howItWorks": "Grafana se conecta a Prometheus como fuente de datos y ejecuta consultas PromQL para renderizar gráficos y tablas en dashboards. Los dashboards se pueden crear manualmente o importar de la galería pública. Grafana soporta múltiples paneles, variables, alertas visuales y anotaciones. Se despliega típicamente como Deployment con un Service tipo LoadBalancer o Ingress para acceso web.",
+    "example": "# Ver Grafana en el clúster\nkubectl get pods -n monitoring -l app=grafana\n\n# Port-forward para acceder localmente\nkubectl port-forward svc/grafana 3000:3000 -n monitoring\n\n# Dashboard de ejemplo Prometheus+Grafana\n# Importar dashboard ID 315 (Kubernetes Cluster Monitoring)",
+    "advantages": [
+      "Visualización completa de métricas de Kubernetes",
+      "Múltiples fuentes de datos en un solo lugar",
+      "Dashboards predefinidos para el ecosistema cloud-native"
+    ],
+    "disadvantages": [
+      "No configurar autenticación robusta en Grafana",
+      "No limitar el acceso a dashboards sensibles",
+      "No crear dashboards personalizados para necesidades específicas"
+    ],
+    "bestPractices": [
+      "Grafana",
+      "Prometheus"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "grafana",
+      "visualización",
+      "dashboards"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 59,
+    "title": "K9s",
+    "slug": "k9s",
+    "category": "Kubernetes",
+    "subcategory": "Monitoreo y Herramientas",
+    "level": "Básico",
+    "shortDescription": "Herramienta de terminal para monitorear y gestionar clústeres Kubernetes de forma interactiva.",
+    "description": "K9s es una herramienta de línea de comandos de código abierto que proporciona una interfaz de terminal interactiva para gestionar clústeres de Kubernetes. Ofrece una experiencia de usuario basada en TUI (Terminal User Interface) que facilita la navegación, filtrado y gestión de recursos de Kubernetes. K9s actualiza automáticamente la vista en tiempo real, permitiendo monitorear Pods, servicios y otros recursos de forma continua.",
+    "importance": "K9s acelera significativamente las operaciones diarias de Kubernetes. Es una herramienta indispensable para desarrolladores y operadores.",
+    "howItWorks": "K9s se conecta al API Server de Kubernetes y presenta los recursos en una interfaz de terminal interactiva. Permite filtrar recursos por nombre, namespace o labels. Ofrece acceso rápido a logs, ejecución de comandos en Pods, port-forwarding y gestión de recursos. Los atajos de teclado permiten realizar acciones comunes como eliminar Pods, escalar deployments y ver eventos.",
+    "example": "# Instalar K9s\nbrew install k9s  # macOS\n# o\ncurl -sS https://webinstall.dev/k9s | bash\n\n# Ejecutar K9s\nk9s\n\n# Filtrar Pods por namespace\n# :pods mi-namespace\n\n# Ver logs de un Pod\n# Seleccionar Pod y presionar l\n\n# Ejecutar comando en un Pod\n# Seleccionar Pod y presionar s (shell)",
+    "advantages": [
+      "Interfaz interactiva para gestión rápida de Kubernetes",
+      "Monitoreo en tiempo real de recursos",
+      "Atajos de teclado para acciones comunes"
+    ],
+    "disadvantages": [
+      "No instalar K9s en lugar de aprender kubectl básico",
+      [
+        "No configurar el contexto correcto antes de ejecutar K9s"
+      ],
+      "No usar K9s para tareas automatizadas"
+    ],
+    "bestPractices": [
+      "kubectl",
+      "K9s"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "k9s",
+      "terminal",
+      "herramienta"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 60,
+    "title": "Lens",
+    "slug": "lens",
+    "category": "Kubernetes",
+    "subcategory": "Monitoreo y Herramientas",
+    "level": "Básico",
+    "shortDescription": "IDE de escritorio para Kubernetes que ofrece una interfaz gráfica completa para gestionar clústeres.",
+    "description": "Lens es una IDE (Integrated Development Environment) de escritorio para Kubernetes que proporciona una interfaz gráfica completa y intuitiva para gestionar clústeres de Kubernetes. Ofrece métricas en tiempo real, gestión de recursos, logs, terminal integrado y soporte para múltiples clústeres. Lens funciona como una aplicación Electron que se conecta directamente a los clústeres de Kubernetes configurados en kubeconfig.",
+    "importance": "Lens es ideal para usuarios que prefieren una interfaz gráfica para gestionar Kubernetes. Es especialmente útil para equipos que están comenzando con el sistema.",
+    "howItWorks": "Lens se instala como aplicación de escritorio y se conecta a los clústeres de Kubernetes definidos en el kubeconfig. Proporciona paneles con métricas de nodos y Pods, editor de manifiestos YAML, logs en tiempo real, terminal integrado, y gestión de namespaces y contextos. Lens permite trabajar con múltiples clústeres simultáneamente y ofrecer una vista unificada de todos ellos.",
+    "example": "# Instalar Lens desde https://k8slens.dev/\n# O usar snap en Linux\nsudo snap install lens\n\n# Lens se configura automáticamente con kubeconfig\n# Abrir Lens y seleccionar el clúster a gestionar",
+    "advantages": [
+      "Interfaz gráfica intuitiva para Kubernetes",
+      "Métricas y logs integrados en la interfaz",
+      "Soporte para múltiples clústeres simultáneamente"
+    ],
+    "disadvantages": [
+      "Usar Lens sin entender kubectl y conceptos básicos",
+      "No configurar permisos de acceso adecuados en el kubeconfig",
+      "No usar Lens para tareas que requieren automatización"
+    ],
+    "bestPractices": [
+      "kubectl",
+      "Lens"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "kubernetes",
+      "lens",
+      "gui",
+      "ide"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  }
+]

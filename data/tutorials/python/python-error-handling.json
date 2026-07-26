@@ -1,0 +1,52 @@
+{
+  "id": "python-error-handling",
+  "title": "Manejo de errores",
+  "introduction": "El manejo de errores es fundamental para crear programas robustos. Python usa excepciones para manejar errores de forma elegante. En este tutorial aprenderás a capturar, manejar y crear excepciones personalizadas.",
+  "sections": [
+    {
+      "title": "Try, except, else, finally",
+      "content": "El bloque try-except captura errores durante la ejecución. Puedes añadir else para código que solo se ejecuta si no hay error, y finally para código que siempre se ejecuta.",
+      "code": "def dividir_seguro(a, b):\n    \"\"\"Divide dos números con manejo de errores.\"\"\"\n    try:\n        resultado = a / b\n    except ZeroDivisionError:\n        print('Error: No se puede dividir por cero')\n        return None\n    except TypeError:\n        print('Error: Los argumentos deben ser numéricos')\n        return None\n    else:\n        print(f'División exitosa: {a} / {b} = {resultado}')\n        return resultado\n    finally:\n        print('Operación de división completada')\n\n# Probar diferentes casos\ndividir_seguro(10, 2)   # Funciona correctamente\ndividir_seguro(10, 0)   # Error de división por cero\ndividir_seguro('10', 2) # Error de tipo",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Excepciones comunes de Python",
+      "content": "Python tiene muchas excepciones incorporadas para diferentes tipos de errores. Conocerlas te ayuda a escribir manejo de errores más específico y preciso.",
+      "code": "# FileNotFoundError\ntry:\n    with open('archivo_inexistente.txt') as f:\n        contenido = f.read()\nexcept FileNotFoundError:\n    print('Archivo no encontrado')\n\n# ValueError\ntry:\n    numero = int('abc')\nexcept ValueError:\n    print('No se puede convertir a entero')\n\n# KeyError\ntry:\n    datos = {'nombre': 'Ana'}\n    email = datos['email']\nexcept KeyError as e:\n    print(f'Clave no encontrada: {e}')\n\n# IndexError\ntry:\n    lista = [1, 2, 3]\n    elemento = lista[10]\nexcept IndexError:\n    print('Índice fuera de rango')\n\n# AttributeError\ntry:\n    texto = 'hola'\n    texto.append('!')\nexcept AttributeError:\n    print('El objeto no tiene ese atributo')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Excepciones personalizadas",
+      "content": "Puedes crear tus propias excepciones heredando de Exception. Esto permite crear errores específicos de tu dominio con información relevante.",
+      "code": "class SaldoInsuficienteError(Exception):\n    \"\"\"Excepción personalizada para saldo insuficiente.\"\"\"\n    def __init__(self, saldo, monto):\n        self.saldo = saldo\n        self.monto = monto\n        super().__init__(\n            f'Saldo insuficiente: disponible {saldo}, solicitado {monto}'\n        )\n\nclass CuentaBancaria:\n    def __init__(self, saldo=0):\n        self.saldo = saldo\n\n    def retirar(self, monto):\n        if monto > self.saldo:\n            raise SaldoInsuficienteError(self.saldo, monto)\n        self.saldo -= monto\n        return self.saldo\n\n# Uso\ncuenta = CuentaBancaria(100)\ntry:\n    cuenta.retirar(50)\n    print(f'Saldo después de retirar 50: {cuenta.saldo}')\n    cuenta.retirar(75)  # Lanza excepción\nexcept SaldoInsuficienteError as e:\n    print(f'Error: {e}')\n    print(f'Tu saldo: {e.saldo}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Re-lanzar y encadenar excepciones",
+      "content": "A veces necesitas capturar una excepción, registrar información y volver a lanzarla. Python permite encadenar excepciones para preservar el contexto original.",
+      "code": "import logging\n\nlogging.basicConfig(level=logging.INFO)\n\n\ndef procesar_datos(datos):\n    \"\"\"Procesa datos con manejo de errores y logging.\"\"\"\n    try:\n        resultado = []\n        for item in datos:\n            try:\n                valor = int(item)\n                resultado.append(valor ** 2)\n            except ValueError as e:\n                logging.warning(f'Valor no procesado: {item} - {e}')\n                continue\n        return resultado\n    except Exception as e:\n        logging.error(f'Error en procesamiento: {e}')\n        raise  # Re-lanza la excepción\n\n# Datos con errores\ndatos = ['1', '2', 'abc', '4', 'xyz', '6']\ntry:\n    resultado = procesar_datos(datos)\n    print(f'Resultado: {resultado}')\nexcept Exception as e:\n    print(f'Error general: {e}')\n\n# Encadenamiento de excepciones\ntry:\n    try:\n        raise ValueError('Error original')\n    except ValueError as original:\n        raise RuntimeError('Error procesando') from original\nexcept RuntimeError as e:\n    print(f'Error: {e}')\n    print(f'Causa: {e.__cause__}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Mejores prácticas",
+      "content": "Sigue estas buenas prácticas para un manejo de errores limpio y mantenible en tus proyectos de Python.",
+      "code": "# 1. Sé específico con las excepciones\n# MAL:\n# try:\n#     algo()\n# except:\n#     pass\n\n# BIEN:\ntry:\n    valor = datos['clave']\nexcept KeyError:\n    print('Clave no encontrada')\n\n# 2. No ignores excepciones silenciosamente\n# MAL:\ntry:\n    funcion_critica()\nexcept:\n    pass\n\n# BIEN:\ntry:\n    funcion_critica()\nexcept ValueError as e:\n    logging.error(f'Error en función crítica: {e}')\n\n# 3. Usa contextlib.suppress para ignorar excepciones\nfrom contextlib import suppress\n\nwith suppress(FileNotFoundError):\n    os.remove('archivo_temporal.txt')\n\n# 4. Usa EAFP (Easier to Ask Forgiveness than Permission)\n# En lugar de verificar antes:\nif os.path.exists('archivo.txt'):\n    with open('archivo.txt') as f:\n        contenido = f.read()\n\n# Es mejor hacer:\ntry:\n    with open('archivo.txt') as f:\n        contenido = f.read()\nexcept FileNotFoundError:\n    print('Archivo no encontrado')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "El manejo de errores adecuado hace tus programas más robustos y fáciles de depurar. Usa excepciones específicas, nunca ignores errores silenciosamente y sigue las mejores prácticas.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar try/except vs if/else?",
+      "answer": "Usa try/except cuando esperas que algo pueda fallar (EAFP). Usa if/else cuando la condición sea normal del flujo del programa. Las excepciones no deben usarse para control de flujo normal."
+    },
+    {
+      "question": "¿Es malo usar except Exception?",
+      "answer": "No siempre es malo, pero es mejor ser específico. except Exception captura demasiado. Solo úsalo cuando realmente necesites capturar cualquier tipo de error no anticipado."
+    },
+    {
+      "question": "¿Cómo pruebo que mi manejo de errores funciona?",
+      "answer": "Usa pytest.raises para probar que se lanzan las excepciones correctas: with pytest.raises(ValueError): mi_funcion('dato_invalido'). Esto garantiza que tu código maneja errores como esperas."
+    }
+  ]
+}

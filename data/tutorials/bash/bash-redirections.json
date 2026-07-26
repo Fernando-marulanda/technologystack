@@ -1,0 +1,52 @@
+{
+  "id": "bash-redirections",
+  "title": "Redirecciones",
+  "introduction": "Las redirecciones permiten controlar el flujo de entrada y salida de datos en Bash. En este tutorial aprenderás a redirigir salida estándar, errores estándar y entrada estándar.",
+  "sections": [
+    {
+      "title": "Redirección de salida estándar (stdout)",
+      "content": "Puedes redirigir la salida de un comando a un archivo en lugar de mostrarla en pantalla.",
+      "code": "#!/bin/bash\n\n# Redirigir stdout a archivo (sobrescribir)\necho \"Hola Mundo\" > saludo.txt\ncat saludo.txt\n\n# Agregar al final del archivo\necho \"Segunda línea\" >> saludo.txt\necho \"Tercera línea\" >> saludo.txt\ncat saludo.txt\n\n# Redirigir salida de comandos\nls -la > lista_archivos.txt\ndate > fecha_actual.txt\nwhoami > usuario.txt\n\n# Sobrescribir con salida vacía\n> archivo_vacío.txt  # Crea archivo vacío o limpia uno existente",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Redirección de errores estándar (stderr)",
+      "content": "Los errores se envían por defecto a stderr (file descriptor 2). Puedes redirigirlos por separado.",
+      "code": "#!/bin/bash\n\n# Redirigir solo stderr\nls /ruta/que/no/existe 2> errores.txt\necho \"Los errores están en errores.txt\"\n\n# Redirigir stderr al mismo lugar que stdout\ncomando_que_falla > todo.txt 2>&1\n\n# Sintaxis alternativa (Bash 4+)\ncomando_que_falla &> todo.txt\n\n# Redirigir stderr a /dev/null\nls /ruta/que/no/existe 2> /dev/null\n\n# Redirigir stderr a stdout y stdout a archivo\nls / existe 2>&1 | grep \"permiso\" > permisos.txt\n\n# Ejemplo práctico\nfunction ejecutar_con_log() {\n    local log_file=\"/tmp/ejecucion.log\"\n    \n    echo \"=== Inicio: $(date) ===\" > \"$log_file\"\n    \n    # Ejecutar comando y loguear tanto éxito como error\n    if ls /tmp > /dev/null 2>&1; then\n        echo \"Éxito: Directorio /tmp accesible\" >> \"$log_file\"\n    else\n        echo \"Error: No se puede acceder a /tmp\" >> \"$log_file\"\n    fi\n    \n    echo \"=== Fin: $(date) ===\" >> \"$log_file\"\n}\n\nejecutar_con_log",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Redirección de entrada estándar (stdin)",
+      "content": "Puedes redirigir la entrada de un comando para que lea de un archivo en lugar del teclado.",
+      "code": "#!/bin/bash\n\n# Crear archivo de ejemplo\necho -e \"linea1\\nlinea2\\nlinea3\" > entrada.txt\n\n# Redirigir entrada desde archivo\nwc -l < entrada.txt  # Cuenta líneas\n\n# Usar stdin para comandos\ngrep \"linea\" < entrada.txt\n\n# Here document como entrada\nwhile read -r linea; do\n    echo \"Procesando: $linea\"\ndone << EOF\nprimera línea\nsegunda línea\ntercera línea\nEOF\n\n# Here string\ngrep \"linea\" <<< \"Esta es una línea con linea\"\n\n# Ejemplo práctico: configurar servicio\ncat << EOF > /tmp/config.ini\n[server]\nhost=0.0.0.0\nport=8080\n\n[database]\nhost=localhost\nport=5432\ndbname=myapp\nEOF\necho \"Configuración creada en /tmp/config.ini\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "File descriptors avanzados",
+      "content": "Bash permite crear y usar file descriptors personalizados para flujos de datos complejos.",
+      "code": "#!/bin/bash\n\n# Abrir file descriptor para escritura\nexec 3> archivo_fd3.txt\necho \"Línea 1\" >&3\necho \"Línea 2\" >&3\necho \"Línea 3\" >&3\nexec 3>&-  # Cerrar fd 3\n\n# Abrir file descriptor para lectura\nexec 4< archivo_fd3.txt\nwhile read -r linea <&4; do\n    echo \"Leído: $linea\"\ndone\nexec 4<&-  # Cerrar fd 4\n\n# Combinar lectura y escritura\nexec 5<> archivo_bidireccional.txt\necho \"Escritura inicial\" >&5\necho \"Segunda línea\" >&5\nexec 5<&-  # Cerrar fd 5\n\n# Ejemplo práctico: log con timestamp\ndeclare -A LOG_CONFIG\nLOG_CONFIG[level]=\"INFO\"\nLOG_CONFIG[file]=\"/tmp/app.log\"\n\nfunction log_msg() {\n    local level=$1\n    local message=$2\n    \n    echo \"[$(date +\"%Y-%m-%d %H:%M:%S\")] [$level] $message\" >> \"${LOG_CONFIG[file]}\"\n}\n\nlog_msg \"INFO\" \"Aplicación iniciada\"\nlog_msg \"ERROR\" \"Error de conexión\"\nlog_msg \"DEBUG\" \"Variable x = 42\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Redirecciones con comandos de tubería",
+      "content": "Combina redirecciones con pipes para crear flujos de datos complejos.",
+      "code": "#!/bin/bash\n\n# Pipe básico\necho -e \"3\\n1\\n4\\n1\\n5\\n9\" | sort -n\n\n# Redirigir pipe a archivo\necho -e \"z\\na\\nc\\nb\" | sort > ordenado.txt\n\n# Múltiples redirecciones\n{\n    echo \"=== Reporte ===\"\n    echo \"Fecha: $(date)\"\n    echo \"Usuario: $(whoami)\"\n    echo \"Directorio: $(pwd)\"\n} > reporte.txt\n\n# Redirigir stdout y stderr por separado\n{\n    echo \"Salida normal\"\n    echo \"Mensaje de error\" >&2\n} > stdout.txt 2> stderr.txt\n\n# Ejemplo práctico: procesar logs\ncat << 'EOF' > /tmp/app.log\n2024-01-15 10:30:00 INFO Servicio iniciado\n2024-01-15 10:31:00 ERROR Conexión fallida\n2024-01-15 10:32:00 INFO Reconectando...\n2024-01-15 10:33:00 WARN Memoria baja\n2024-01-15 10:34:00 INFO Servicio estable\nEOF\n\n# Extraer solo errores\ngrep \"ERROR\" /tmp/app.log > errores_filtrados.txt\n\n# Contar por nivel\necho \"Niveles de log:\"\nawk '{print $3}' /tmp/app.log | sort | uniq -c | sort -rn",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Las redirecciones son herramientas poderosas para controlar el flujo de datos en Bash. Dominar stdout, stderr, stdin y file descriptors te permitirá crear scripts robustos y bien estructurados.",
+  "faq": [
+    {
+      "question": "¿Qué es /dev/null?",
+      "answer": "Es un dispositivo especial que descarta toda la información que se le envía. Se usa para ocultar salida no deseada: comando > /dev/null 2>&1 descarta tanto stdout como stderr."
+    },
+    {
+      "question": "¿Cuándo usar &> en lugar de 2>&1?",
+      "answer": "&> es una abreviatura de Bash 4+ que redirige tanto stdout como stderr. Es equivalente a 2>&1 pero más conciso. Se recomienda para scripts modernos."
+    },
+    {
+      "question": "¿Cómo puedo mostrar stdout y stderr en pantalla y al mismo tiempo guardarlos en un archivo?",
+      "answer": "Usa tee: comando 2>&1 | tee archivo.log. Esto muestra la salida en pantalla y la guarda en el archivo simultáneamente."
+    }
+  ]
+}

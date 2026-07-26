@@ -1,0 +1,46 @@
+{
+  "id": "js-promises",
+  "title": "Promesas",
+  "introduction": "Las Promesas (Promises) son objetos que representan la finalización o fallo de una operación asíncrona. Son la base del código asíncrono moderno en JavaScript y permiten encadenar operaciones de forma elegante.",
+  "sections": [
+    {
+      "title": "Crear una Promise",
+      "content": "Una Promise se crea con el constructor new Promise, que recibe una función con dos parámetros: resolve para éxito y reject para error.",
+      "code": "// Crear una Promise\nconst miPromesa = new Promise((resolve, reject) => {\n  const exito = true;\n  \n  if (exito) {\n    resolve({ id: 1, nombre: 'Éxito' });\n  } else {\n    reject(new Error('Algo falló'));\n  }\n});\n\n// Consumir la Promise\nmiPromesa\n  .then(resultado => console.log('Resultado:', resultado))\n  .catch(error => console.error('Error:', error.message))\n  .finally(() => console.log('Operación completada'));\n\n// Promise con operación asíncrona real\nfunction obtenerUsuario(id) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (id > 0) {\n        resolve({ id, nombre: `Usuario ${id}` });\n      } else {\n        reject(new Error('ID inválido'));\n      }\n    }, 1000);\n  });\n}\n\nobtenerUsuario(1)\n  .then(usuario => console.log(usuario))\n  .catch(err => console.error(err));",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Encadenamiento de Promises",
+      "content": "El verdadero poder de las Promesas es el encadenamiento. Cada .then() retorna una nueva Promise, permitiendo crear flujos de datos secuenciales y limpios.",
+      "code": "function double(valor) {\n  return new Promise(resolve => {\n    setTimeout(() => resolve(valor * 2), 500);\n  });\n}\n\nfunction addTen(valor) {\n  return new Promise(resolve => {\n    setTimeout(() => resolve(valor + 10), 500);\n  });\n}\n\n// Encadenamiento\nfunction calcular() {\n  return Promise.resolve(5)\n    .then(valor => {\n      console.log('Paso 1:', valor); // 5\n      return double(valor);\n    })\n    .then(valor => {\n      console.log('Paso 2:', valor); // 10\n      return addTen(valor);\n    })\n    .then(valor => {\n      console.log('Paso 3:', valor); // 20\n      return double(valor);\n    })\n    .then(valor => {\n      console.log('Resultado final:', valor); // 40\n      return valor;\n    });\n}\n\ncalcular().then(resultado => console.log(resultado));",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Métodos estáticos de Promise",
+      "content": "Promise ofrece métodos estáticos para trabajar con múltiples Promises: all, allSettled, race y any, cada uno con un comportamiento diferente.",
+      "code": "// Promise.all - todas deben completarse\nasync function cargarRecursos() {\n  try {\n    const [usuarios, posts, comentarios] = await Promise.all([\n      fetch('/api/usuarios').then(r => r.json()),\n      fetch('/api/posts').then(r => r.json()),\n      fetch('/api/comentarios').then(r => g.json())\n    ]);\n    return { usuarios, posts, comentarios };\n  } catch (error) {\n    console.error('Al menos una falló:', error);\n  }\n}\n\n// Promise.race - primera en completarse gana\nconst promesaRapida = new Promise(resolve => \n  setTimeout(() => resolve('Rápida'), 100)\n);\nconst promesaLenta = new Promise(resolve => \n  setTimeout(() => resolve('Lenta'), 2000)\n);\n\nPromise.race([promesaRapida, promesaLenta])\n  .then(resultado => console.log(resultado)); // 'Rápida'\n\n// Promise.any - primera en resolverse (no rechazarse)\nconst p1 = Promise.reject('Error 1');\nconst p2 = Promise.resolve('Éxito');\nconst p3 = Promise.reject('Error 3');\n\nPromise.any([p1, p2, p3])\n  .then(resultado => console.log(resultado)); // 'Éxito'\n\n// Promise.allSettled - todas completadas (éxito o error)\nPromise.allSettled([p1, p2, p3])\n  .then(resultados => {\n    resultados.forEach(r => {\n      console.log(r.status, r.value || r.reason);\n    });\n  });",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Patrones comunes con Promises",
+      "content": "Existen patrones frecuentes como retry, timeout, y conversión de callbacks a Promises que son esenciales para el día a día.",
+      "code": "// Retry - reintentar una operación\nfunction retry(fn, maxIntentos = 3) {\n  return async function(...args) {\n    for (let i = 0; i < maxIntentos; i++) {\n      try {\n        return await fn(...args);\n      } catch (error) {\n        if (i === maxIntentos - 1) throw error;\n        console.log(`Intento ${i + 1} fallido, reintentando...`);\n        await new Promise(r => setTimeout(r, 1000 * (i + 1)));\n      }\n    }\n  };\n}\n\n// Timeout - rechazar si tarda mucho\nfunction conTimeout(promesa, ms) {\n  const timeout = new Promise((_, reject) => {\n    setTimeout(() => reject(new Error(`Timeout: ${ms}ms`)), ms);\n  });\n  return Promise.race([promesa, timeout]);\n}\n\n// Uso\nasync function buscar() {\n  try {\n    const resultado = await conTimeout(\n      fetch('https://api.example.com/data').then(r => r.json()),\n      5000\n    );\n    console.log(resultado);\n  } catch (error) {\n    console.error(error.message); // 'Timeout: 5000ms'\n  }\n}\n\n// Promisificar una función callback\nfunction promisificar(fn) {\n  return function(...args) {\n    return new Promise((resolve, reject) => {\n      fn(...args, (error, resultado) => {\n        if (error) reject(error);\n        else resolve(resultado);\n      });\n    });\n  };\n}",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Las Promesas son el fundamento del código asíncrono en JavaScript. Domina la creación, encadenamiento y los métodos estáticos para manejar múltiples operaciones. Combinadas con async/await, te dan herramientas poderosas para código asíncrono limpio y mantenible.",
+  "faq": [
+    {
+      "question": "¿Qué es el Promise hell?",
+      "answer": "Es cuando encadenas demasiados .then() anidados, creando código difícil de leer (similar al callback hell). Se resuelve usando async/await que aplanar el código asíncrono."
+    },
+    {
+      "question": "¿Las Promises cancelan operaciones en curso?",
+      "answer": "No, las Promises no tienen un mecanismo nativo de cancelación. Usa AbortController para cancelar fetch, o crea tu propio sistema de cancelación usando una Promise externa."
+    },
+    {
+      "question": "¿Cuándo usar Promise.race vs Promise.any?",
+      "answer": "Promise.race se resuelve/rechaza con la primera Promise que termine (éxito o error). Promise.any se resuelve con la primera que se resuelva exitosamente, ignorando rechazos hasta que todos fallen."
+    }
+  ]
+}

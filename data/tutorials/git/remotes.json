@@ -1,0 +1,48 @@
+{
+  "id": "remotes",
+  "title": "Trabajar con remotos",
+  "introduction": "Los repositorios remotos son versiones de tu proyecto alojadas en servidores como GitHub o GitLab. En este tutorial aprenderás a gestionar conexiones remotas, enviar y recibir cambios.",
+  "sections": [
+    {
+      "title": "Ver y agregar repositorios remotos",
+      "content": "El repositorio clonado ya tiene un remoto llamado 'origin'. Puedes agregar más remotos para trabajar con diferentes fuentes del mismo proyecto.",
+      "code": "git remote -v\ngit remote add upstream https://github.com/otro-usuario/proyecto.git",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Obtener cambios del remoto con fetch",
+      "content": "El comando git fetch descarga los cambios del remoto sin fusionarlos automáticamente. Esto te permite revisar los cambios antes de integrarlos en tu rama local.",
+      "code": "git fetch origin\ngit fetch --all",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Obtener y fusionar con pull",
+      "content": "El comando git pull es un atajo que ejecuta fetch seguido de merge. Descarga los cambios del remoto y los fusiona con tu rama actual.",
+      "code": "git pull origin main\ngit pull --rebase origin main",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Enviar cambios con push",
+      "content": "El comando git push envía tus commits locales al repositorio remoto. La flag -u establece la rama de seguimiento para futuros pushes.",
+      "code": "git push origin main\ngit push -u origin feature/nueva-funcionalidad",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar un remoto",
+      "content": "Si ya no necesitas un repositorio remoto configurado, puedes eliminarlo con el comando git remote remove.",
+      "code": "git remote remove upstream",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Gestionar remotos correctamente es clave para el trabajo colaborativo. Usa fetch para revisar cambios antes de integrarlos y pull --rebase para un historial más limpio.",
+  "faq": [
+    {
+      "question": "¿Qué es 'origin'?",
+      "answer": "Es el nombre convencional del repositorio remoto del que clonaste tu proyecto. Es solo un nombre y puede cambiarse."
+    },
+    {
+      "question": "¿Cuándo usar fetch en lugar de pull?",
+      "answer": "Usa fetch cuando quieras revisar los cambios antes de fusionarlos, o cuando estás trabajando en CI/CD."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "python-fastapi",
+  "title": "FastAPI",
+  "introduction": "FastAPI es un framework web moderno y rápido para crear APIs con Python. Ofrece type hints automáticos, validación de datos y documentación interactiva. En este tutorial aprenderás a crear APIs con FastAPI.",
+  "sections": [
+    {
+      "title": "Instalar y crear app básica",
+      "content": "FastAPI se instala con pip y usa Starlette como servidor. Una API básica se define con decoradores y type hints.",
+      "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI(title='Mi API', version='1.0.0')\n\nclass Mensaje(BaseModel):\n    texto: str\n    autor: str = 'Anónimo'\n\n@app.get('/')\ndef inicio():\n    return {'mensaje': 'API funcionando'}\n\n@app.get('/saludo/{nombre}')\ndef saludar(nombre: str):\n    return {'mensaje': f'Hola, {nombre}!'}\n\n@app.post('/mensaje')\ndef crear_mensaje(mensaje: Mensaje):\n    return {\n        'mensaje': mensaje.texto,\n        'autor': mensaje.autor,\n        'longitud': len(mensaje.texto)\n    }\n\n# Ejecutar: uvicorn archivo:app --reload",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Modelos Pydantic",
+      "content": "FastAPI usa Pydantic para validación automática de datos. Define modelos con type hints y FastAPI valida, serializa y genera documentación automáticamente.",
+      "code": "from pydantic import BaseModel, EmailStr, Field\nfrom typing import Optional\nfrom datetime import datetime\nfrom enum import Enum\n\nclass RolUsuario(str, Enum):\n    admin = 'admin'\n    usuario = 'usuario'\n    invitado = 'invitado'\n\nclass Usuario(BaseModel):\n    nombre: str = Field(..., min_length=2, max_length=50)\n    email: EmailStr\n    edad: int = Field(..., ge=0, le=150)\n    rol: RolUsuario = RolUsuario.usuario\n    bio: Optional[str] = None\n\n    class Config:\n        json_schema_extra = {\n            'example': {\n                'nombre': 'Ana García',\n                'email': 'ana@email.com',\n                'edad': 25,\n                'rol': 'usuario'\n            }\n        }\n\nclass UsuarioRespuesta(BaseModel):\n    id: int\n    nombre: str\n    email: str\n    rol: str\n    fecha_creacion: datetime\n\n# La validación es automática\n# Si envías edad negativa, FastAPI retorna error 422",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Path y Query Parameters",
+      "content": "FastAPI distingue entre parámetros de ruta, query y body de forma intuitiva, generando documentación automática.",
+      "code": "from fastapi import FastAPI, Query, Path\nfrom typing import Optional\n\napp = FastAPI()\n\n@app.get('/productos/{categoria}')\ndef listar_productos(\n    categoria: str = Path(..., description='Categoría de productos'),\n    skip: int = Query(0, ge=0, description='Elementos a saltar'),\n    limit: int = Query(10, ge=1, le=100, description='Máximo elementos'),\n    buscar: Optional[str] = Query(None, description='Texto de búsqueda')\n):\n    return {\n        'categoria': categoria,\n        'skip': skip,\n        'limit': limit,\n        'buscar': buscar,\n        'productos': []\n    }\n\n@app.get('/usuarios/{usuario_id}/posts')\ndef posts_usuario(\n    usuario_id: int = Path(..., gt=0),\n    ordenar_por: str = Query('fecha', regex='^(fecha|titulo|likes)$'),\n    descendente: bool = Query(True)\n):\n    return {\n        'usuario_id': usuario_id,\n        'ordenar_por': ordenar_por,\n        'descendente': descendente\n    }\n\n# Documentación automática en:\n# http://localhost:8000/docs (Swagger UI)\n# http://localhost:8000/redoc (ReDoc)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Dependencias y middlewares",
+      "content": "FastAPI usa dependencias para inyectar servicios, validar permisos y reutilizar lógica común. Los middlewares procesan cada petición.",
+      "code": "from fastapi import FastAPI, Depends, HTTPException, status\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom typing import Annotated\n\napp = FastAPI()\n\n# Middleware CORS\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=['http://localhost:3000'],\n    allow_credentials=True,\n    allow_methods=['*'],\n    allow_headers=['*'],\n)\n\n# Dependencia para base de datos\ndef get_db():\n    db = {'conectado': True}  # Simular conexión\n    try:\n        yield db\n    finally:\n        db['conectado'] = False\n\n# Dependencia de autenticación\ndef verificar_token(token: str = 'valido'):\n    if token != 'valido':\n        raise HTTPException(\n            status_code=status.HTTP_401_UNAUTHORIZED,\n            detail='Token inválido'\n        )\n    return {'usuario_id': 1, 'rol': 'admin'}\n\n# Usar dependencias\n@app.get('/datos-protegidos')\ndef datos_protegidos(\n    usuario: Annotated[dict, Depends(verificar_token)],\n    db: Annotated[dict, Depends(get_db)]\n):\n    return {\n        'usuario': usuario,\n        'conectado': db['conectado'],\n        'datos': [1, 2, 3]\n    }",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Background tasks y eventos",
+      "content": "FastAPI permite ejecutar tareas en segundo plano y gestionar eventos de inicio y aplicación para inicializar recursos.",
+      "code": "from fastapi import FastAPI, BackgroundTasks\nfrom typing import Optional\nimport time\n\napp = FastAPI()\n\n# Eventos de startup/shutdown\n@app.on_event('startup')\ndef startup():\n    print('Iniciando aplicación...')\n\n@app.on_event('shutdown')\ndef shutdown():\n    print('Cerrando aplicación...')\n\n# Tarea en segundo plano\ndef enviar_email(destinatario: str, asunto: str, cuerpo: str):\n    time.sleep(2)  # Simular envío\n    print(f'Email enviado a {destinatario}: {asunto}')\n\n@app.post('/contacto')\ndef contacto(\n    nombre: str,\n    email: str,\n    mensaje: str,\n    background_tasks: BackgroundTasks\n):\n    # Procesar mensaje\n    background_tasks.add_task(enviar_email, email, 'Confirmación', mensaje)\n\n    return {\n        'status': 'Mensaje recibido',\n        'nota': 'Recibirás un email de confirmación'\n    }\n\n# Ejecutar múltiples tareas en background\n@app.post('/procesar')\ndef procesar(background_tasks: BackgroundTasks):\n    for i in range(3):\n        background_tasks.add_task(enviar_email, f'user{i}@email.com', 'Asunto', 'Cuerpo')\n    return {'status': '3 emails programados'}",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "FastAPI es el framework moderno para APIs en Python. Ya sabes crear endpoints, validar con Pydantic, usar dependencias y ejecutar tareas en background. La documentación automática es una gran ventaja.",
+  "faq": [
+    {
+      "question": "¿FastAPI vs Flask vs Django?",
+      "answer": "FastAPI es ideal para APIs modernas con alta performance. Flask es más flexible pero menos feature-rich. Django es mejor para aplicaciones web completas con admin y ORM."
+    },
+    {
+      "question": "¿FastAPI es rápido?",
+      "answer": "Sí, FastAPI es uno de los frameworks más rápidos de Python, comparable a Go y Node.js. Esto se debe a Pydantic y Starlette, además de soporte nativo para async/await."
+    },
+    {
+      "question": "¿Cómo accedo a la documentación?",
+      "answer": "FastAPI genera documentación automática en /docs (Swagger UI) y /redoc (ReDoc). Estas páginas se actualizan automáticamente con cada cambio en tu API."
+    }
+  ]
+}

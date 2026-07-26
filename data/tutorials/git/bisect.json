@@ -1,0 +1,37 @@
+{
+  "id": "bisect",
+  "title": "Git Bisect",
+  "introduction": "Git Bisect usa búsqueda binaria para encontrar el commit que introdujo un bug. Aprenderás a iniciar el bisect, marcar commits como buenos/malos y automatizar el proceso con un script.",
+  "sections": [
+    {
+      "title": "Iniciar Git Bisect",
+      "content": "El bisect compara commits entre uno bueno y uno malo para encontrar el punto exacto donde se introdujo el bug. Marca el commit actual como malo para comenzar.",
+      "code": "git bisect start\ngit bisect bad\ngit bisect good v1.0.0",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Marcar Commits como Buenos o Malos",
+      "content": "Git checkout al commit intermedio, prueba si el bug existe, y marca el commit como bueno o malo. Git calculará automáticamente el siguiente commit a probar.",
+      "code": "# Probar el código...\ngit bisect good  # Si no hay bug\ngit bisect bad   # Si el bug existe\n# Git avanza automáticamente al siguiente commit",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Bisect Automatizado con Script",
+      "content": "Puedes automatizar el bisect con un script de test. Git ejecutará el script en cada commit y marcará automáticamente como bueno o malo.",
+      "code": "git bisect start\ngit bisect bad HEAD\ngit bisect good v1.0.0\ngit bisect run npm test",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Finalizar y Salir de Bisect",
+      "content": "Cuando el bisect encuentra el commit problemático, muestra el hash y detalles. Siempre sale del modo bisect al terminar.",
+      "code": "# Ver el commit que introdujo el bug\ngit bisect log\n# Salir del bisect\ngit bisect reset\n# Volver a la rama original\ngit checkout main",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Git Bisect es extremadamente útil para encontrar bugs en historiales extensos. La automatización con scripts de test hace el proceso rápido y preciso.",
+  "faq": [
+    {"question": "¿Cuánto tarda git bisect?", "answer": "Con búsqueda binaria, necesitas probar solo log2(N) commits. Para 1000 commits, solo necesitas probar ~10 veces."},
+    {"question": "¿Cómo aborto un bisect en curso?", "answer": "Ejecuta 'git bisect reset' para salir del modo bisect y volver a tu estado original."},
+    {"question": "¿Puedo usar bisect con ramas?", "answer": "Sí, puedes especificar commits o tags como puntos de inicio: 'git bisect start HEAD v1.0.0'."}
+  ]
+}

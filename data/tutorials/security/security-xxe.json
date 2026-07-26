@@ -1,0 +1,46 @@
+{
+  "id": "security-xxe",
+  "title": "Prevención de XXE",
+  "introduction": "XXE (XML External Entity) explota parsers XML para acceder a archivos internos o realizar peticiones SSRF. Aprende a configurar parsers XML de forma segura en Python para prevenir esta vulnerabilidad.",
+  "sections": [
+    {
+      "title": "Entendiendo XXE",
+      "content": "XXE ocurre cuando un parser XML procesa entidades externas definidas en el documento. Los atacantes pueden leer archivos, realizar SSRF o causar DoS.",
+      "code": "import xml.etree.ElementTree as ET\n\n# PELIGROSO - ElementTree puede ser vulnerable a XXE en versiones antiguas\nxml_malicioso = '''\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE foo [\n  <!ENTITY xxe SYSTEM \"file:///etc/passwd\">\n]>\n<usuario>\n  <nombre>&xxe;</nombre>\n  <email>test@test.com</email>\n</usuario>\n'''\n\n# Ejemplo de payload XXE para lectura de archivos\npayload_lectura = '''\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE data [\n  <!ENTITY file SYSTEM \"file:///etc/passwd\">\n]>\n<request>&file;</request>\n'''\n\n# Ejemplo de payload XXE para SSRF\npayload_ssrf = '''\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE data [\n  <!ENTITY ssrf SYSTEM \"http://169.254.169.254/latest/meta-data/\">\n]>\n<request>&ssrf;</request>\n'''\n\n# Ejemplo de payload XXE para DoS (Billion Laughs)\npayload_dos = '''\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE lolz [\n  <!ENTITY lol \"lol\">\n  <!ENTITY lol2 \"&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;\">\n  <!ENTITY lol3 \"&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;\">\n  <!ENTITY lol4 \"&lol3;&lol3;&lol3;&lol3;&lol3;&lol3;&lol3;&lol3;&lol3;&lol3;\">\n]>\n<root>&lol4;</root>\n'''\n\nprint('Vectores de ataque XXE:')\nprint('1. Lectura de archivos: file:///etc/passwd')\nprint('2. SSRF: http://metadata服务/')\nprint('3. DoS: Billion Laughs expansion')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Parser XML seguro con defusedxml",
+      "content": "La biblioteca defusedxml protege contra todos los tipos de ataques XXE. Es la forma más segura de procesar XML en Python.",
+      "code": "import defusedxml.ElementTree as ET\nfrom defusedxml import common\n\n# Configuración segura por defecto\ncommon.DEFAULT_DTD_PERMISSIONS = False  # Bloquear DTD externas\ncommon.DEFAULTENTITYLOADER = False      # No cargar entidades externas\n\n# XML seguro - procesa sin vulnerabilidades\nxml_seguro = '''\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<usuario>\n  <nombre>Carlos García</nombre>\n  <email>carlos@ejemplo.com</email>\n  <telefono>+34 612 345 678</telefono>\n</usuario>\n'''\n\ntry:\n    root = ET.fromstring(xml_seguro)\n    nombre = root.find('nombre').text\n    email = root.find('email').text\n    print(f'Nombre: {nombre}')\n    print(f'Email: {email}')\nexcept ET.ParseError as e:\n    print(f'Error de parseo: {e}')\n\n# Intento de XXE - bloqueado\nxml_con_xxe = '''\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE foo [\n  <!ENTITY xxe SYSTEM \"file:///etc/passwd\">\n]>\n<usuario>\n  <nombre>&xxe;</nombre>\n</usuario>\n'''\n\ntry:\n    root = ET.fromstring(xml_con_xxe)\nexcept ET.DefusedXmlException as e:\n    print(f'\\nXXE bloqueado: {e}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Validación de XML con esquema",
+      "content": "Valida el XML contra un esquema definido para rechazar documentos con estructura no esperada.",
+      "code": "from lxml import etree\nimport io\n\n# Esquema XML seguro\nesquema_xml = '''\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n  <xs:element name=\"usuario\">\n    <xs:complexType>\n      <xs:sequence>\n        <xs:element name=\"nombre\" type=\"xs:string\"/>\n        <xs:element name=\"email\" type=\"xs:string\"/>\n        <xs:element name=\"telefono\" type=\"xs:string\" minOccurs=\"0\"/>\n      </xs:sequence>\n      <xs:attribute name=\"id\" type=\"xs:positiveInteger\" use=\"required\"/>\n    </xs:complexType>\n  </xs:element>\n</xs:schema>\n'''\n\nclass ValidadorXML:\n    def __init__(self, esquema_str: str):\n        esquema_doc = etree.fromstring(esquema_str.encode())\n        self.esquema = etree.XMLSchema(esquema_doc)\n    \n    def validar(self, xml_str: str) -> dict:\n        try:\n            # Parsear sin entidades externas\n            parser = etree.XMLParser(\n                resolve_entities=False,\n                no_network=True,\n                dtd_validation=False,\n                load_dtd=False\n            )\n            doc = etree.fromstring(xml_str.encode(), parser)\n            \n            if self.esquema.validate(doc):\n                return {'valido': True, 'datos': self._extraer_datos(doc)}\n            else:\n                return {'valido': False, 'errores': self.esquema.error_log}\n        except etree.XMLSyntaxError as e:\n            return {'valido': False, 'errores': str(e)}\n    \n    def _extraer_datos(self, doc) -> dict:\n        datos = {}\n        for hijo in doc:\n            datos[hijo.tag] = hijo.text\n        return datos\n\n# Uso\nvalidador = ValidadorXML(esquema_xml)\nxml_usuario = '<usuario id=\"1\"><nombre>Ana</nombre><email>ana@test.com</email></usuario>'\n\nresultado = validador.validar(xml_usuario)\nif resultado['valido']:\n    print(f'Datos válidos: {resultado[\"datos\"]}')\nelse:\n    print(f'Errores: {resultado[\"errores\"]}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Desactivación de entidades externas en parsers",
+      "content": "Configura cada parser XML para deshabilitar entidades externas, DTDs y resolución de entidades.",
+      "code": "from xml.sax import make_parser\nfrom xml.sax.handler import feature_external_ges, feature_external_pes\nimport xml.sax\n\n# SAX Parser seguro\ndef crear_parser_seguro():\n    parser = make_parser()\n    # Deshabilitar entidades externas generales\n    parser.setFeature(feature_external_ges, False)\n    # Deshabilitar entidades externas parametrizadas\n    parser.setFeature(feature_external_pes, False)\n    # Deshabilitar namespaces (opcional, reduce superficie de ataque)\n    parser.setFeature(xml.sax.handler.feature_namespaces, 0)\n    return parser\n\n# xml.etree configurado de forma segura\nimport xml.etree.ElementTree as ET\n\ndef parsear_xml_seguro(xml_str: str):\n    # ElementTree moderno (Python 3.x) deshabilita XXE por defecto\n    # Pero es bueno ser explícito\n    try:\n        root = ET.fromstring(xml_str)\n        return root\n    except ET.ParseError as e:\n        raise ValueError(f'XML inválido: {e}')\n\n# lxml seguro\ndef parsear_lxml_seguro(xml_str: str):\n    from lxml import etree\n    \n    parser = etree.XMLParser(\n        resolve_entities=False,  # No resolver entidades\n        no_network=True,         # No hacer peticiones de red\n        dtd_validation=False,    # No validar contra DTD\n        load_dtd=False,          # No cargar DTD\n        no_dtd=False             # Rechazar DTD\n    )\n    \n    return etree.fromstring(xml_str.encode(), parser)\n\n# Ejemplo de uso\nxml_simple = '<datos><valor>test</valor></datos>'\nresultado = parsear_xml_seguro(xml_simple)\nprint(f'Elemento: {resultado.tag}')\nprint(f'Valor: {resultado.find(\"valor\").text}')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "XXE se previene deshabilitando entidades externas en todos los parsers XML. Usa defusedxml para protección automática o configura cada parser explícitamente. Nunca proceses XML de fuentes no confiables sin sanitizar.",
+  "faq": [
+    {
+      "question": "¿Todos los parsers XML son vulnerables a XXE?",
+      "answer": "No. defusedxml y parsers modernos de Python protegen por defecto. Pero parsers antiguos o mal configurados sí son vulnerables. Siempre verifica la configuración."
+    },
+    {
+      "question": "¿Necesito proteger contra XXE si solo proceso JSON?",
+      "answer": "Si tu aplicación nunca procesa XML, no necesitas protección XXE. Pero si tienes endpoints legacy que aceptan XML, debes protegerlos."
+    },
+    {
+      "question": "¿Qué es Billion Laughs Attack?",
+      "answer": "Es un ataque de denegación de servicio que usa entidades XML recursivas para expandir un documento pequeño a gigabytes de memoria, agotando los recursos del servidor."
+    }
+  ]
+}

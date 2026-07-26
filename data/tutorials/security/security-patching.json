@@ -1,0 +1,46 @@
+{
+  "id": "security-patching",
+  "title": "Parcheo de seguridad",
+  "introduction": "El parcheo regular corrige vulnerabilidades conocidas. Un proceso de parcheo bien gestionado minimiza el riesgo sin interrumpir servicios. Aprende a gestionar parches de forma automatizada y segura.",
+  "sections": [
+    {
+      "title": "Política de parcheo",
+      "content": "Define una política clara de parcheo que especifique tiempos, responsables y proceso de validación.",
+      "code": "# Política de parcheo de seguridad\ncat << 'EOF' > /politica-parcheo.md\n# Política de Parcheo de Seguridad\n\n## Clasificación de Parches\n\n### Parches Críticos (24-72 horas)\n- Vulnerabilidades con CVSS >= 9.0\n- Explotación activa en la naturaleza\n- Afecta sistemas expuestos a internet\n\n### Parches Altos (7 días)\n- Vulnerabilidades con CVSS 7.0-8.9\n- Requiere autenticación para explotar\n- Afecta sistemas internos críticos\n\n### Parches Medios (30 días)\n- Vulnerabilidades con CVSS 4.0-6.9\n- Requiere condiciones específicas\n- Afecta sistemas internos\n\n### Parches Bajos (90 días)\n- Vulnerabilidades con CVSS < 4.0\n- Difícil de explotar\n- Afecta sistemas no críticos\n\n## Proceso\n1. Detección automática de parches\n2. Evaluación en staging\n3. Aprobación de cambios\n4. Despliegue en producción\n5. Verificación post-parcheo\n\n## Excepciones\n- Los parches que puedan causar inestabilidad requieren aprobación adicional\n- Los sistemas legacy deben documentar plan de migración\nEOF\n\necho \"Política de parcheo creada\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Automatización de parcheo",
+      "content": "Automatiza la aplicación de parches de seguridad manteniendo control sobre el proceso.",
+      "code": "#!/bin/bash\n# Script de parcheo automatizado\n\nSISTEMA=$1\n\necho \"=== Proceso de Parcheo Automatizado ===\"\necho \"Sistema: $SISTEMA\"\necho \"Inicio: $(date)\"\n\n# 1. Backup antes de parchar\necho \"[1/5] Creando backup...\"\nsudo tar czf /backups/pre-parche-$(date +%Y%m%d).tar.gz /etc /var/lib 2>/dev/null\n\n# 2. Verificar parches disponibles\necho \"[2/5] Verificando parches...\"\nsudo apt update\nPARCHES=$(apt list --upgradable 2>/dev/null | grep -c upgradable)\necho \"Parches disponibles: $PARCHES\"\n\n# 3. Aplicar parches de seguridad\necho \"[3/5] Aplicando parches de seguridad...\"\nsudo apt upgrade -y -o Dir::Etc::SourceList=/etc/apt/sources.list.d/security.list\n\n# 4. Verificar\necho \"[4/5] Verificando servicios...\"\nfor servicio in nginx apache2 mysql postgresql; do\n    if systemctl is-active $servicio 2>/dev/null; then\n        echo \"  $servicio: $(systemctl is-active $servicio)\"\n    fi\ndone\n\n# 5. Registrar\necho \"[5/5] Registrando parcheo...\"\necho \"$(date): Parcheo completado. $PARCHES parches aplicados.\" >> /var/log/parcheo.log\n\necho \"Parcheo completado: $(date)\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Parcheo con Ansible",
+      "content": "Usa Ansible para gestionar parches en múltiples servidores de forma centralizada.",
+      "code": "# Playbook de parcheo con Ansible\ncat << 'YAML' > parcheo-seguridad.yml\n---\n- name: Parcheo de Seguridad\n  hosts: all\n  become: yes\n  vars:\n    nivel_parche: security\n  \n  tasks:\n    - name: Actualizar cache de paquetes\n      apt:\n        update_cache: yes\n        cache_valid_time: 3600\n      when: ansible_os_family == \"Debian\"\n    \n    - name: Aplicar parches de seguridad\n      apt:\n        upgrade: dist\n        security: yes\n        state: latest\n      register: parcheo\n      when: ansible_os_family == \"Debian\"\n    \n    - name: Verificar si es necesario reiniciar\n      stat:\n        path: /var/run/reboot-required\n      register: reboot_needed\n    \n    - name: Reiniciar servidor (si es necesario)\n      reboot:\n        msg: \"Reinicio por parcheo de seguridad\"\n        reboot_timeout: 300\n      when: reboot_needed.stat.exists\n    \n    - name: Verificar servicios\n      service:\n        name: \"{{ item }}\"\n        state: started\n      loop:\n        - nginx\n        - apache2\n        - ssh\n      ignore_errors: yes\n    \n    - name: Generar reporte\n      template:\n        src: reporte-parcheo.j2\n        dest: \"/var/log/parcheo-{{ ansible_date_time.date }}.txt\"\nYAML\n\n# Ejecutar playbook\n# ansible-playbook -i inventario parcheo-seguridad.yml\n\necho \"Playbook de Ansible creado\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Verificación post-parcheo",
+      "content": "Verifica que los parches se aplicaron correctamente y que los servicios funcionan.",
+      "code": "#!/bin/bash\n# Verificación post-parcheo\n\necho \"=== Verificación Post-Parcheo ===\"\necho \"Fecha: $(date)\"\necho \"\"\n\n# 1. Verificar parches aplicados\necho \"[1/4] Parches aplicados:\"\napt list --installed 2>/dev/null | grep -i security | tail -10\n\n# 2. Verificar servicios\necho \"\\n[2/4] Estado de servicios:\"\nfor servicio in nginx apache2 mysql postgresql ssh redis; do\n    if systemctl is-active $servicio 2>/dev/null; then\n        echo \"  ✅ $servicio: activo\"\n    elif systemctl list-unit-files | grep -q $servicio; then\n        echo \"  ⚠️  $servicio: inactivo\"\n    fi\ndone\n\n# 3. Verificar conectividad\necho \"\\n[3/4] Conectividad:\"\ncurl -s -o /dev/null -w \"HTTP: %{http_code}\\n\" http://localhost 2>/dev/null || echo \"  HTTP: no disponible\"\ncurl -s -o /dev/null -w \"HTTPS: %{http_code}\\n\" https://localhost -k 2>/dev/null || echo \"  HTTPS: no disponible\"\n\n# 4. Verificar logs de errores\necho \"\\n[4/4] Errores recientes:\"\njournalctl --since \"1 hour ago\" -p err --no-pager | tail -5\n\n# Guardar verificación\nVERIFICACION=\"/var/log/verificacion-post-parche-$(date +%Y%m%d).txt\"\n# (El output completo se guardaría aquí)\n\necho \"\\nVerificación completada. Revisar logs si hay errores.\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "El parcheo de seguridad es crítico. Define políticas claras, automatiza con Ansible, valida en staging y verifica post-parcheo. Nunca postergues parches críticos.",
+  "faq": [
+    {
+      "question": "¿Parcheo o actualización completa?",
+      "answer": "Para seguridad, aplica parches de seguridad específicos. Actualizaciones completas pueden introducir cambios breaking. En Ubuntu: apt upgrade -o Dir::Etc::SourceList=/etc/apt/sources.list.d/security.list"
+    },
+    {
+      "question": "¿Cómo parcheo sin downtime?",
+      "answer": "Usa rolling updates con Ansible/Kubernetes, mantén servidores redundantes y parcha en horarios de baja demanda. Para cero downtime, usa despliegue blue-green."
+    },
+    {
+      "question": "¿Qué hago si un parche rompe algo?",
+      "answer": "Ten siempre un plan de rollback: backup pre-parcheo, versión anterior del paquete documentada y proceso de reversión probado."
+    }
+  ]
+}

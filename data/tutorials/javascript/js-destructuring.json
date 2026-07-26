@@ -1,0 +1,46 @@
+{
+  "id": "js-destructuring",
+  "title": "Destructuring",
+  "introduction": "El destructuring permite extraer valores de arreglos y objetos de forma concisa, asignándolos directamente a variables. Es una de las características más utilizadas del JavaScript moderno.",
+  "sections": [
+    {
+      "title": "Destructuring de objetos",
+      "content": "Puedes extraer propiedades de un objeto y asignarlas a variables con los mismos nombres. También puedes renombrar y establecer valores por defecto.",
+      "code": "const usuario = {\n  nombre: 'Carlos',\n  edad: 30,\n  email: 'carlos@email.com',\n  direccion: {\n    ciudad: 'Madrid',\n    pais: 'España'\n  }\n};\n\n// Destructuring básico\nconst { nombre, edad } = usuario;\nconsole.log(nombre); // 'Carlos'\nconsole.log(edad);   // 30\n\n// Renombrar variables\nconst { nombre: userName, edad: userAge } = usuario;\nconsole.log(userName); // 'Carlos'\n\n// Valores por defecto\nconst { nombre, telefono = 'No disponible' } = usuario;\nconsole.log(telefono); // 'No disponible'\n\n// Destructuring anidado\nconst { direccion: { ciudad, pais } } = usuario;\nconsole.log(ciudad); // 'Madrid'\n\n// Rest con objetos\nconst { nombre: n, ...resto } = usuario;\nconsole.log(resto); // { edad: 30, email: 'carlos@email.com', direccion: {...} }",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Destructuring de arreglos",
+      "content": "El destructuring de arreglos usa corchetes y asigna valores por posición, no por nombre. Puedes omitir elementos y usar rest para capturar el resto.",
+      "code": "const colores = ['rojo', 'verde', 'azul', 'amarillo', 'púrpura'];\n\n// Destructuring básico\nconst [primero, segundo] = colores;\nconsole.log(primero);  // 'rojo'\nconsole.log(segundo);  // 'verde'\n\n// Omitir elementos\nconst [, , tercero] = colores;\nconsole.log(tercero);  // 'azul'\n\n// Rest operator\nconst [pri, ...resto] = colores;\nconsole.log(pri);    // 'rojo'\nconsole.log(resto);  // ['verde', 'azul', 'amarillo', 'púrpura']\n\n// Valores por defecto\nconst [a, b, c, d = 'default'] = [1, 2, 3];\nconsole.log(d); // 'default'\n\n// Intercambiar variables sin temporal\nlet x = 10;\nlet y = 20;\n[x, y] = [y, x];\nconsole.log(x, y); // 20, 10\n\n// Destructuring en bucles\nconst personas = [['Ana', 25], ['Luis', 30], ['María', 28]];\nfor (const [nombre, edad] of personas) {\n  console.log(`${nombre} tiene ${edad} años`);\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Destructuring en parámetros de funciones",
+      "content": "Puedes usar destructuring directamente en los parámetros de una función, haciendo el código más limpio y evitando acceder a propiedades individualmente.",
+      "code": "function crearUsuario({ nombre, email, rol = 'usuario', activo = true }) {\n  return {\n    nombre,\n    email,\n    rol,\n    activo,\n    fechaCreacion: new Date()\n  };\n}\n\nconst nuevoUsuario = crearUsuario({\n  nombre: 'Ana',\n  email: 'ana@email.com'\n});\nconsole.log(nuevoUsuario);\n\n// Función con arrays destructuring\nfunction mostrarCoordenadas([x, y, z = 0]) {\n  console.log(`X: ${x}, Y: ${y}, Z: ${z}`);\n}\n\nmostrarCoordenadas([10, 20]);      // X: 10, Y: 20, Z: 0\nmostrarCoordenadas([10, 20, 30]);  // X: 10, Y: 20, Z: 30\n\n// Destructuring con rename y default\nfunction procesarPedido({\n  id,\n  producto: item,\n  cantidad: qty = 1,\n  precio,\n  descuento = 0\n}) {\n  const total = (precio * qty) * (1 - descuento);\n  return { id, item, qty, total };\n}\n\nconsole.log(procesarPedido({\n  id: 1,\n  producto: 'Laptop',\n  cantidad: 2,\n  precio: 999,\n  descuento: 0.1\n}));",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Destructuring en imports y exports",
+      "content": "El destructuring se usa extensamente en módulos para importar y exportar elementos específicos, y en APIs que retornan objetos.",
+      "code": "// En imports (ya lo hemos visto)\nimport { useState, useEffect } from 'react';\nimport { sumar, restar } from './math.js';\n\n// En respuestas de API\nasync function obtenerUsuario(id) {\n  const respuesta = await fetch(`/api/usuarios/${id}`);\n  const { nombre, email, rol } = await respuesta.json();\n  return { nombre, email, rol };\n}\n\n// En Promise destructuring\nasync function cargarDatos() {\n  const [usuarios, productos] = await Promise.all([\n    fetch('/api/usuarios').then(r => r.json()),\n    fetch('/api/productos').then(r => r.json())\n  ]);\n  return { usuarios, productos };\n}\n\n// Con Object.entries\nconst persona = { nombre: 'Ana', edad: 25, ciudad: 'Madrid' };\nfor (const [clave, valor] of Object.entries(persona)) {\n  console.log(`${clave}: ${valor}`);\n}\n\n// Con Map\nconst mapa = new Map([['a', 1], ['b', 2], ['c', 3]]);\nfor (const [clave, valor] of mapa) {\n  console.log(`${clave} => ${valor}`);\n}",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "El destructuring hace que el código sea más conciso y legible. Úsalo para extraer propiedades de objetos, valores de arreglos, parámetros de funciones y en imports. Es una herramienta esencial del JavaScript moderno.",
+  "faq": [
+    {
+      "question": "¿Puedo hacer destructuring de algo que no existe?",
+      "answer": "Si intentas destructurar una propiedad de undefined, obtendrás un error. Usa valores por defecto o optional chaining: const { nombre = 'Anónimo' } = usuario || {}."
+    },
+    {
+      "question": "¿El destructuring muta el original?",
+      "answer": "No, el destructuring solo extrae valores. El objeto o arreglo original permanece intacto. Es una operación de solo lectura."
+    },
+    {
+      "question": "¿Puedo anidar destructuring de objetos y arreglos?",
+      "answer": "Sí, puedes combinar ambos: const { usuarios: [{ nombre }] } = data. Esto extrae el nombre del primer usuario. Pero no abuses del anidamiento porque dificulta la legibilidad."
+    }
+  ]
+}

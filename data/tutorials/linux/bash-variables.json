@@ -1,0 +1,42 @@
+{
+  "id": "bash-variables",
+  "title": "Variables en Bash",
+  "introduction": "Las variables almacenan datos en scripts Bash. Aprenderás a crear variables locales, globales y de entorno, así como a protegerlas con readonly y eliminarlas con unset.",
+  "sections": [
+    {
+      "title": "Crear y usar variables",
+      "content": "Las variables se asignan sin espacios alrededor del igual. Se accede a su valor con el prefijo $.",
+      "code": "NOMBRE=\"Carlos\"\nEDAD=30\necho \"Mi nombre es $NOMBRE y tengo $EDAD años\"\necho \"Mi nombre es ${NOMBRE} y tengo ${EDAD} años\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Variables locales vs globales",
+      "content": "Dentro de funciones, usa local para limitar el alcance de una variable. Sin local, la variable es global al script.",
+      "code": "mi_funcion() {\n  local TEMP=25\n  GLOBAL_VAR=\"soy global\"\n  echo \"Dentro: TEMP=$TEMP, GLOBAL=$GLOBAL_VAR\"\n}\nmi_funcion\necho \"Fuera: GLOBAL=$GLOBAL_VAR\"\necho \"Fuera: TEMP=$TEMP\"  # Vacío",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Variables de entorno",
+      "content": "Las variables de entorno están disponibles para el proceso actual y todos sus hijos. Export hace que una variable sea de entorno.",
+      "code": "export PATH=\"$PATH:/mi/ruta\"\nexport EDITOR=vim\necho $PATH\nprintenv | grep HOME\n# Definir en una línea:\nexport DB_HOST=localhost",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Variables de solo lectura",
+      "content": "Con readonly proteges una variable contra cambios accidentales. Si intentas modificarla, recibirás un error.",
+      "code": "readonly PI=3.14159\nPI=3.14  # Error: readonly variable\nreadonly -a COLORS=(\"rojo\" \"azul\" \"verde\")\n# No se puede hacer: COLORS[0]=\"verde\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar variables con unset",
+      "content": "unset elimina una variable del entorno. Ya no estará disponible después de eliminarla.",
+      "code": "TEMP=\"valor\"\necho $TEMP\nunset TEMP\necho $TEMP  # Vacío\n# Verificar si existe:\n[ -z \"$TEMP\" ] && echo \"TEMP no existe\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Las variables son fundamentales en Bash. Usa local en funciones, export para variables de entorno, readonly para constantes, y unset para limpiar.",
+  "faq": [
+    {"question": "¿Cuándo usar ${variable} en lugar de $variable?", "answer": "Usa ${variable} cuando necesites concatenar: ${NOMBRE}_archivo.txt. Sin llaves, Bash interpretaría $NOMBRE_archivo como una variable diferente."},
+    {"question": "¿Cómo ver todas las variables de entorno?", "answer": "Usa printenv, env, o declare -x para listar todas las variables de entorno exportadas."}
+  ]
+}

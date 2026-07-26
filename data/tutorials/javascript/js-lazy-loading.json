@@ -1,0 +1,46 @@
+{
+  "id": "js-lazy-loading",
+  "title": "Lazy loading",
+  "introduction": "Lazy loading es una técnica que carga recursos solo cuando son necesarios, mejorando el tiempo de carga inicial. Se aplica a imágenes, componentes, rutas y módulos JavaScript.",
+  "sections": [
+    {
+      "title": "Lazy loading de imágenes",
+      "content": "Las imágenes fuera del viewport no necesitan cargarse inmediatamente. Usa el atributo loading='lazy' o Intersection Observer para carga diferida.",
+      "code": "// Método 1: Atributo loading='lazy' (nativo)\n// <img src=\"imagen.jpg\" loading=\"lazy\" alt=\"Descripción\">\n\n// Método 2: Intersection Observer (más control)\nconst observer = new IntersectionObserver((entries) => {\n  entries.forEach(entry => {\n    if (entry.isIntersecting) {\n      const img = entry.target;\n      img.src = img.dataset.src;\n      img.classList.add('cargada');\n      observer.unobserve(img);\n    }\n  });\n}, {\n  rootMargin: '200px' // Cargar 200px antes de ser visible\n});\n\ndocument.querySelectorAll('img[data-src]').forEach(img => {\n  observer.observe(img);\n});\n\n// HTML\n// <img data-src=\"foto.jpg\" src=\"placeholder.jpg\" alt=\"Foto\">\n\n// Con fade-in\ndefault function lazyLoadImagenes() {\n  const imgs = document.querySelectorAll('img[data-src]');\n  \n  const imgObserver = new IntersectionObserver((entries) => {\n    entries.forEach(entry => {\n      if (entry.isIntersecting) {\n        const img = entry.target;\n        img.src = img.dataset.src;\n        img.onload = () => img.classList.add('visible');\n        imgObserver.unobserve(img);\n      }\n    });\n  });\n  \n  imgs.forEach(img => imgObserver.observe(img));\n}\n\n// CSS para fade-in\n// img { opacity: 0; transition: opacity 0.3s; }\n// img.visible { opacity: 1; }",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Lazy loading de componentes",
+      "content": "Carga componentes de UI solo cuando el usuario los necesita. Esto es especialmente útil para modales, paneles laterales y secciones ocultas.",
+      "code": "// Lazy loading de componentes con dynamic import\nclass LazyLoader {\n  constructor() {\n    this.cache = new Map();\n  }\n  \n  async cargar(nombre, ...args) {\n    if (this.cache.has(nombre)) {\n      return this.cache.get(nombre);\n    }\n    \n    try {\n      const modulo = await import(`./componentes/${nombre}.js`);\n      const componente = new modulo.default(...args);\n      this.cache.set(nombre, componente);\n      return componente;\n    } catch (error) {\n      console.error(`Error cargando componente ${nombre}:`, error);\n      return null;\n    }\n  }\n}\n\n// Uso\nconst loader = new LazyLoader();\n\ndocument.querySelector('#abrir-modal').addEventListener('click', async () => {\n  const Modal = await loader.cargar('Modal');\n  Modal.mostrar({ titulo: 'Título', contenido: '...' });\n});\n\n// Lazy loading condicional\nasync function cargarPanel(tipo) {\n  const modulos = {\n    graficos: () => import('./paneles/Graficos.js'),\n    tabla: () => import('./paneles/Tabla.js'),\n    formulario: () => import('./paneles/Formulario.js')\n  };\n  \n  const modulo = await modulos[tipo]();\n  return modulo.default;\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Route-based code splitting",
+      "content": "Divide tu aplicación por rutas para que cada página se cargue solo cuando el usuario navegue a ella. Esto reduce significativamente el bundle inicial.",
+      "code": "// Simulador de router con lazy loading\nconst rutas = new Map();\nlet rutaActual = null;\n\nfunction registrarRuta(path, importFn) {\n  rutas.set(path, { importFn, componente: null });\n}\n\nasync function navegarA(path) {\n  const ruta = rutas.get(path);\n  if (!ruta) return;\n  \n  // Cargar componente si no está cacheado\n  if (!ruta.componente) {\n    const modulo = await ruta.importFn();\n    ruta.componente = modulo.default;\n  }\n  \n  // Renderizar\n  const app = document.querySelector('#app');\n  app.innerHTML = '';\n  app.appendChild(ruta.componente.render());\n  rutaActual = path;\n}\n\n// Registrar rutas con lazy loading\nregistrarRuta('/', () => import('./paginas/Inicio.js'));\nregistrarRuta('/productos', () => import('./paginas/Productos.js'));\nregistrarRuta('/carrito', () => import('./paginas/Carrito.js'));\nregistrarRuta('/checkout', () => import('./paginas/Checkout.js'));\n\n// Navegación\ndocument.querySelectorAll('[data-ruta]').forEach(link => {\n  link.addEventListener('click', (e) => {\n    e.preventDefault();\n    navegarA(e.target.dataset.ruta);\n  });\n});\n\n// Prefetch de rutas probablemente necesarias\ndocument.querySelector('#productos').addEventListener('mouseenter', () => {\n  const ruta = rutas.get('/productos');\n  if (!ruta.componente) {\n    ruta.importFn().then(modulo => {\n      ruta.componente = modulo.default;\n    });\n  }\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Resource Hints y preload",
+      "content": "Los resource hints le dicen al navegador qué recursos cargará pronto, permitiendo precarga y mejora de rendimiento.",
+      "code": "// Prefetch - cargar recursos para futuras navegaciones\nconst link = document.createElement('link');\nlink.rel = 'prefetch';\nlink.href = '/datos/futuro.json';\ndocument.head.appendChild(link);\n\n// Preload - cargar recursos críticos inmediatamente\nconst linkPreload = document.createElement('link');\nlinkPreload.rel = 'preload';\nlinkPreload.href = '/css/critico.css';\nlinkPreload.as = 'style';\ndocument.head.appendChild(linkPreload);\n\n// DNS Prefetch - resolver DNS de antemano\nconst dnsLink = document.createElement('link');\ndnsLink.rel = 'dns-prefetch';\ndnsLink.href = 'https://api.ejemplo.com';\ndocument.head.appendChild(dnsLink);\n\n// Preconnect - establecer conexión completa\ndefault const preconnect = document.createElement('link');\npreconnect.rel = 'preconnect';\npreconnect.href = 'https://fonts.googleapis.com';\ndocument.head.appendChild(preconnect);\n\n// Estrategia completa de lazy loading\ndefault class EstrategiaCarga {\n  constructor() {\n    this.cola = [];\n    this.cargando = false;\n    this.maxConcurrente = 3;\n  }\n  \n  async cargar(url) {\n    this.cola.push(url);\n    if (!this.cargando) this.procesarCola();\n  }\n  \n  async procesarCola() {\n    this.cargando = true;\n    \n    while (this.cola.length > 0) {\n      const lote = this.cola.splice(0, this.maxConcurrente);\n      await Promise.all(lote.map(url => this.descargar(url)));\n    }\n    \n    this.cargando = false;\n  }\n  \n  async descargar(url) {\n    try {\n      const respuesta = await fetch(url);\n      return await respuesta.json();\n    } catch (error) {\n      console.error(`Error cargando ${url}:`, error);\n    }\n  }\n}",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Lazy loading mejora significativamente el rendimiento percibido de la aplicación. Carga imágenes con Intersection Observer, componentes con dynamic imports, y rutas con code splitting. Usa prefetch para precargar recursos que el usuario probablemente necesitará.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar lazy loading?",
+      "answer": "Úsalo para contenido below-the-fold (fuera del viewport), componentes que no se usan inmediatamente, rutas que el usuario podría no visitar, y módulos grandes que solo se necesitan en casos específicos."
+    },
+    {
+      "question": "¿Lazy loading afecta al SEO?",
+      "answer": "El lazy loading de imágenes con loading='lazy' es soportado por buscadores. Para contenido importante para SEO, asegúrate de que sea accesible sin JavaScript o inclúyelo en el HTML inicial."
+    },
+    {
+      "question": "¿Cómo medir el impacto del lazy loading?",
+      "answer": "Compara el tamaño del bundle inicial antes y después. Usa Lighthouse para medir First Contentful Paint y Largest Contentful Paint. El lazy loading efectivo reduce el tiempo de carga inicial significativamente."
+    }
+  ]
+}

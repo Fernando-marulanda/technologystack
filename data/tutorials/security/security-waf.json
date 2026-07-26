@@ -1,0 +1,46 @@
+{
+  "id": "security-waf",
+  "title": "Web Application Firewall",
+  "introduction": "Un WAF protege las aplicaciones web contra ataques como SQL Injection, XSS y CSRF. Aprende a configurar ModSecurity con OWASP Core Rule Set.",
+  "sections": [
+    {
+      "title": "Instalación de ModSecurity",
+      "content": "ModSecurity es el WAF open source más popular. Protege contra OWASP Top 10 y otras amenazas comunes.",
+      "code": "# Instalar ModSecurity con Nginx\nsudo apt install libmodsecurity3 libmodsecurity-dev\n\n# Clonar el repositorio\ncd /tmp\ngit clone --depth 1 -b v3/master https://github.com/SpiderLabs/ModSecurity.git\ncd ModSecurity\n\n# Compilar\nsudo ./build.sh\nsudo ./configure\nsudo make && sudo make install\n\n# Instalar connector para Nginx\ncd /tmp\ngit clone --depth 1 https://github.com/SpiderLabs/ModSecurity-nginx.git\ncd ModSecurity-nginx\n\n# Compilar con Nginx\nsudo apt install libnginx-mod-http-modsecurity\n\n# Verificar instalación\nnginx -V 2>&1 | grep -o modsecurity",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configuración de ModSecurity",
+      "content": "Configura ModSecurity con reglas OWASP para proteger contra las vulnerabilidades más comunes.",
+      "code": "# Habilitar ModSecurity en Nginx\nsudo tee /etc/nginx/modsec/modsecurity.conf << 'EOF'\n# Habilitar ModSecurity\nSecRuleEngine On\n\n# Modo DetectionOnly (recomendado para empezar)\n# SecRuleEngine DetectionOnly\n\n# Logging\nSecAuditLog /var/log/modsecurity/modsec_audit.log\nSecAuditLogParts ABCFHZ\nSecAuditLogType Serial\n\n# Archivo de reglas\nInclude /etc/nginx/modsec/*.conf\nInclude /etc/nginx/modsec/rules/*.conf\nEOF\n\n# Descargar OWASP CRS\ncd /tmp\ngit clone --depth 1 https://github.com/coreruleset/coreruleset.git\ncp -R coreruleset/rules/ /etc/nginx/modsec/rules/\ncp coreruleset/crs-setup.conf.example /etc/nginx/modsec/crs-setup.conf\n\n# Configurar CRS\nsudo tee /etc/nginx/modsec/crs-setup.conf << 'EOF'\n# Configuración CRS\nSecAction \\\n  \"id:900110, \\n   phase:1, \\n   nolog, \\n   pass, \\n   t:none, \\n   setvar:tx.blocking_paranoia_level=1\"\n\n# Excepciones específicas\nSecRule REQUEST_URI \"@beginsWith /api/public\" \"id:1000,phase:1,pass,nolog,ctl:ruleEngine=Off\"\nEOF\n\n# Configurar Nginx para usar ModSecurity\nsudo tee /etc/nginx/conf.d/modsecurity.conf << 'EOF'\nload_module modules/ngx_http_modsecurity_module.so;\nEOF\n\n# Recargar Nginx\nsudo nginx -t && sudo systemctl reload nginx",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Personalización de reglas WAF",
+      "content": "Crea reglas personalizadas para proteger endpoints específicos de tu aplicación.",
+      "code": "# Reglas personalizadas para API\ncat << 'EOF' > /etc/nginx/modsec/rules/custom-api.conf\n# Proteger contra inyección SQL en parámetros de API\nSecRule ARGS:search \"@rx (?:union\\s+select|insert\\s+into|delete\\s+from)\" \\\n  \"id:2000001,phase:2,deny,status:403, \\\\n   log,msg:'SQL Injection detectado en parámetro search', \\\n   severity:'CRITICAL',tag:'OWASP_CRS/SQL_INJECTION'\"\n\n# Proteger contra XSS en campos de formulario\nSecRule ARGS:comment \"@rx <script|javascript:|on\\w+=\" \\\n  \"id:2000002,phase:2,deny,status:403, \\\n   log,msg:'XSS detectado en comentario', \\\n   severity:'CRITICAL',tag:'OWASP_CRS/XSS'\"\n\n# Limitar tamaño de request body\nSecRequestBodyLimit 5242880\nSecRequestBodyNoFilesLimit 131072\n\n# Rate limiting por IP\nSecAction \"id:2000003,phase:1,pass,nolog, \\\\n  setvar:ip.block_counter=0, \\\\n  expirevar:ip.block_counter=60\"\n\nSecRule IP:BLOCK_COUNTER \"@ge 100\" \\\n  \"id:2000004,phase:1,deny,status:429, \\\\n   log,msg:'Rate limit excedido', \\\n   severity:'WARNING'\"\nEOF\n\n# Recargar configuración\nsudo nginx -t && sudo systemctl reload nginx\n\necho \"Reglas WAF personalizadas configuradas\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Monitoreo y análisis de logs WAF",
+      "content": "Analiza los logs del WAF para detectar patrones de ataque y ajustar reglas.",
+      "code": "# Ver alertas del WAF en tiempo real\ntail -f /var/log/modsecurity/modsec_audit.log\n\n# Contar alertas por tipo\ngrep -oP 'msg:\"\\K[^\"]+' /var/log/modsecurity/modsec_audit.log | sort | uniq -c | sort -rn | head -20\n\n# IPs más bloqueadas\ngrep 'Access denied' /var/log/modsecurity/modsec_audit.log | \\\n  grep -oP '\\d+\\.\\d+\\.\\d+\\.\\d+' | sort | uniq -c | sort -rn | head -10\n\n# Script de análisis semanal\ncat << 'SCRIPT' > /usr/local/bin/analizar-waf.sh\n#!/bin/bash\nLOG=/var/log/modsecurity/modsec_audit.log\nREPORTE=/tmp/waf-report.txt\n\n{\necho \"=== Reporte WAF - $(date) ===\"\necho \"\"\necho \"Total de alertas: $(grep -c 'Access denied' $LOG 2>/dev/null)\"\necho \"\"\necho \"Top 5 ataques:\"\ngrep -oP 'msg:\"\\K[^\"]+' $LOG | sort | uniq -c | sort -rn | head -5\necho \"\"\necho \"Top 5 IPs atacantes:\"\ngrep 'Access denied' $LOG | grep -oP '\\d+\\.\\d+\\.\\d+\\.\\d+' | sort | uniq -c | sort -rn | head -5\n} > \"$REPORTE\"\n\ncat \"$REPORTE\"\nSCRIPT\n\nsudo chmod +x /usr/local/bin/analizar-waf.sh\n\n# Ejecutar semanalmente\necho \"0 0 * * 0 /usr/local/bin/analizar-waf.sh\" | sudo crontab -\n\necho \"Monitoreo WAF configurado\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Un WAF protege contra ataques web comunes. ModSecurity con OWASP CRS es una solución open source robusta. Empieza en modo DetectionOnly y ajusta antes de bloquear.",
+  "faq": [
+    {
+      "question": "¿ModSecurity afecta el rendimiento?",
+      "answer": "Sí, pero generalmente es mínimo (<5% de overhead). Para alto tráfico, considera un WAF en la nube (Cloudflare, AWS WAF) o optimiza las reglas."
+    },
+    {
+      "question": "¿Debo empezar en modo bloqueo o detección?",
+      "answer": "Siempre empieza en DetectionOnly. Analiza las alertas durante semanas, crea excepciones para falsos positivos, y luego cambia a modo bloqueo."
+    },
+    {
+      "question": "¿Un WAF reemplaza un firewall?",
+      "answer": "No. Un firewall filtra tráfico de red. Un WAF analiza contenido de aplicaciones web. Son capas complementarias, no alternativas."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "python-classes",
+  "title": "Clases en Python",
+  "introduction": "Python es un lenguaje orientado a objetos. Las clases te permiten crear tipos de datos personalizados que combinan datos y comportamiento. En este tutorial aprenderás a crear y usar clases de forma práctica.",
+  "sections": [
+    {
+      "title": "Definir una clase",
+      "content": "Una clase se define con la palabra clave 'class'. El método __init__ se ejecuta automáticamente cuando se crea una nueva instancia de la clase.",
+      "code": "class Perro:\n    def __init__(self, nombre, raza, edad):\n        self.nombre = nombre\n        self.raza = raza\n        self.edad = edad\n\n    def ladrar(self):\n        return f'{self.nombre} dice: ¡Guau!'\n\n    def describir(self):\n        return f'{self.nombre} es un {self.raza} de {self.edad} años'\n\n# Crear instancias\ncan1 = Perro('Max', 'Labrador', 5)\ncan2 = Perro('Luna', 'Pastor Alemán', 3)\n\nprint(can1.ladrar())\nprint(can2.describir())",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Propiedades y métodos",
+      "content": "Las clases pueden tener propiedades de instancia (únicas por objeto) y propiedades de clase (compartidas por todas las instancias). Los métodos operan sobre los datos del objeto.",
+      "code": "class CuentaBancaria:\n    tasa_interes = 0.05  # Propiedad de clase\n\n    def __init__(self, titular, saldo=0):\n        self.titular = titular\n        self.saldo = saldo\n        self._transacciones = []  # Propiedad privada por convención\n\n    def depositar(self, monto):\n        if monto > 0:\n            self.saldo += monto\n            self._transacciones.append(f'Depósito: +{monto}')\n            return True\n        return False\n\n    def retirar(self, monto):\n        if 0 < monto <= self.saldo:\n            self.saldo -= monto\n            self._transacciones.append(f'Retiro: -{monto}')\n            return True\n        return False\n\n    def ver_historial(self):\n        return self._transacciones.copy()\n\ncuenta = CuentaBancaria('Pedro', 1000)\ncuenta.depositar(500)\ncuenta.retirar(200)\nprint(f'Saldo: {cuenta.saldo}')\nprint(f'Historial: {cuenta.ver_historial()}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Métodos especiales (dunder)",
+      "content": "Python tiene métodos especiales que permiten integrar tus clases con las operaciones built-in del lenguaje, como imprimir objetos, compararlos y usarlos en expresiones.",
+      "code": "class Producto:\n    def __init__(self, nombre, precio):\n        self.nombre = nombre\n        self.precio = precio\n\n    def __repr__(self):\n        return f\"Producto('{self.nombre}', {self.precio})\"\n\n    def __str__(self):\n        return f'{self.nombre} - ${self.precio:.2f}'\n\n    def __eq__(self, other):\n        return self.nombre == other.nombre and self.precio == other.precio\n\n    def __lt__(self, other):\n        return self.precio < other.precio\n\np1 = Producto('Laptop', 999.99)\np2 = Producto('Mouse', 25.50)\n\nprint(p1)              # Laptop - $999.99\nprint(repr(p2))        # Producto('Mouse', 25.50)\nprint(p1 > p2)         # True\nprint(sorted([p2, p1])) # [Mouse, Laptop]",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Propiedades con decorador",
+      "content": "El decorador @property permite crear atributos calculados que se comportan como propiedades pero ejecutan código al acceder a ellos.",
+      "code": "class Circulo:\n    def __init__(self, radio):\n        self._radio = radio\n\n    @property\n    def radio(self):\n        return self._radio\n\n    @radio.setter\n    def radio(self, valor):\n        if valor < 0:\n            raise ValueError('El radio no puede ser negativo')\n        self._radio = valor\n\n    @property\n    def area(self):\n        import math\n        return math.pi * self._radio ** 2\n\n    @property\n    def perimetro(self):\n        import math\n        return 2 * math.pi * self._radio\n\nc = Circulo(5)\nprint(f'Área: {c.area:.2f}')       # 78.54\nprint(f'Perímetro: {c.perimetro:.2f}')  # 31.42\nc.radio = 10\nprint(f'Nueva área: {c.area:.2f}')  # 314.16",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Las clases son la base de la programación orientada a objetos en Python. Ya sabes crear clases, usar métodos especiales y definir propiedades. Estos conceptos son esenciales para construir programas grandes y organizados.",
+  "faq": [
+    {
+      "question": "¿Qué hace 'self' en los métodos?",
+      "answer": "'self' es una referencia a la instancia actual del objeto. Permite acceder a las propiedades y métodos del objeto dentro de la clase. Siempre es el primer parámetro de cada método de instancia."
+    },
+    {
+      "question": "¿Qué significan los guiones bajos al inicio de un atributo?",
+      "answer": "Un guion bajo al inicio (_atributo) es una convención que indica que el atributo es 'protegido' o 'privado'. Python no lo oculta realmente, pero indica a los desarrolladores que no debe accederse directamente."
+    },
+    {
+      "question": "¿Cuándo debo usar @classmethod vs @staticmethod?",
+      "answer": "Usa @classmethod cuando necesites acceso a la clase misma (cls). Usa @staticmethod cuando la función no necesite acceso ni a la instancia ni a la clase, y solo tenga relación lógica con ella."
+    }
+  ]
+}

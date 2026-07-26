@@ -1,0 +1,42 @@
+{
+  "id": "delete-branches",
+  "title": "Eliminar ramas",
+  "introduction": "Eliminar ramas que ya no se necesitan mantiene el repositorio limpio y organizado. En este tutorial aprenderás a eliminar ramas locales y remotas de forma segura.",
+  "sections": [
+    {
+      "title": "Eliminar una rama local",
+      "content": "El comando git branch -d elimina una rama local de forma segura. Solo funciona si la rama ya fue fusionada en otra rama. Si no fue fusionada, Git te advertirá.",
+      "code": "git branch -d feature/terminada",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Forzar la eliminación de una rama",
+      "content": "Si necesitas eliminar una rama que no fue fusionada, puedes usar -D (mayúscula) para forzar la eliminación. Ten cuidado, podrías perder commits.",
+      "code": "git branch -D feature/cancelada",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar ramas remotas",
+      "content": "Para eliminar una rama en el repositorio remoto se usa git push con la flag --delete. Esto elimina la rama del servidor.",
+      "code": "git push origin --delete feature/terminada",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Listar ramas fusionadas para limpieza",
+      "content": "Puedes ver qué ramas locales ya fueron fusionadas en la rama actual para identificar cuáles pueden eliminarse de forma segura.",
+      "code": "git branch --merged main\ngit branch --no-merged main",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Eliminar ramas innecesarias es una buena práctica de mantenimiento. Usa -d para eliminación segura y -D solo cuando estés seguro de que no perderás trabajo.",
+  "faq": [
+    {
+      "question": "¿Qué pasa si elimino una rama que no fue fusionada?",
+      "answer": "Los commits de esa rama seguirán accesibles mediante el reflog y los hashes, pero será difícil encontrarlos sin la referencia de la rama."
+    },
+    {
+      "question": "¿Cómo elimino todas las ramas locales ya fusionadas?",
+      "answer": "Puedes usar: git branch --merged main | grep -v 'main\\|master' | xargs git branch -d"
+    }
+  ]
+}

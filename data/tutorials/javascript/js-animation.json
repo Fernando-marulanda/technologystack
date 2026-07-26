@@ -1,0 +1,46 @@
+{
+  "id": "js-animation",
+  "title": "Animaciones con JavaScript",
+  "introduction": "JavaScript ofrece múltiples formas de crear animaciones: CSS transitions, CSS animations, requestAnimationFrame y la Web Animations API. Elegir la herramienta adecuada depende de la complejidad y control que necesites.",
+  "sections": [
+    {
+      "title": "CSS Transitions con JavaScript",
+      "content": "Las transiciones CSS son ideales para cambios de estado simples. JavaScript puede agregar/quitar clases para activarlas, o manipular estilos directamente.",
+      "code": "<style>\n.caja {\n  width: 100px;\n  height: 100px;\n  background: #3498db;\n  transition: all 0.5s ease;\n}\n\n.caja.grande {\n  width: 200px;\n  height: 200px;\n  background: #e74c3c;\n  border-radius: 50%;\n}\n\n.caja.rotar {\n  transform: rotate(180deg) scale(1.5);\n}\n</style>\n\n<div class=\"caja\" id=\"caja\"></div>\n\n<script>\nconst caja = document.getElementById('caja');\n\n// Alternar clases para animar\ncaja.addEventListener('click', () => {\n  caja.classList.toggle('grande');\n  caja.classList.toggle('rotar');\n});\n\n// Animar con estilos directos\nfunction animarPropiedad(elemento, propiedad, valor, duracion = 500) {\n  return new Promise(resolve => {\n    const inicio = performance.now();\n    const valorInicial = getComputedStyle(elemento)[propiedad];\n    \n    function actualizar(timestamp) {\n      const progreso = Math.min((timestamp - inicio) / duracion, 1);\n      const eased = 1 - Math.pow(1 - progreso, 3);\n      \n      elemento.style[propiedad] = `${valor * eased}px`;\n      \n      if (progreso < 1) {\n        requestAnimationFrame(actualizar);\n      } else {\n        resolve();\n      }\n    }\n    \n    requestAnimationFrame(actualizar);\n  });\n}\n</script>",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "requestAnimationFrame",
+      "content": "requestAnimationFrame es la forma nativa de JavaScript para animaciones de alta frecuencia. Se sincroniza con el refresh rate del monitor (60fps) para animaciones suaves.",
+      "code": "function animar(elemento) {\n  let inicio = null;\n  const duracion = 2000; // 2 segundos\n  \n  function paso(timestamp) {\n    if (!inicio) inicio = timestamp;\n    const progreso = timestamp - inicio;\n    \n    // Easing functions\n    const easeInOutQuad = progreso < duracion / 2\n      ? 2 * (progreso / duracion) * (progreso / duracion)\n      : 1 - Math.pow(-2 * (progreso / duracion) + 2, 2) / 2;\n    \n    const x = easeInOutQuad * 400;\n    const rotacion = easeInOutQuad * 360;\n    const escala = 1 + Math.sin(easeInOutQuad * Math.PI) * 0.5;\n    \n    elemento.style.transform = \n      `translateX(${x}px) rotate(${rotacion}deg) scale(${escala})`;\n    \n    if (progreso < duracion) {\n      requestAnimationFrame(paso);\n    }\n  }\n  \n  requestAnimationFrame(paso);\n}\n\n// Easing library\nconst easings = {\n  linear: t => t,\n  easeInQuad: t => t * t,\n  easeOutQuad: t => t * (2 - t),\n  easeInOutQuad: t => t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t,\n  easeInCubic: t => t * t * t,\n  easeOutCubic: t => (--t) * t * t + 1,\n  easeInOutCubic: t => t < 0.5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1,\n  bounceOut: t => {\n    const n1 = 7.5625;\n    const d1 = 2.75;\n    if (t < 1 / d1) return n1 * t * t;\n    if (t < 2 / d1) return n1 * (t -= 1.5 / d1) * t + 0.75;\n    if (t < 2.5 / d1) return n1 * (t -= 2.25 / d1) * t + 0.9375;\n    return n1 * (t -= 2.625 / d1) * t + 0.984375;\n  }\n};",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Web Animations API",
+      "content": "La Web Animations API combina lo mejor de CSS y JavaScript para animaciones. Ofrece control preciso con una sintaxis más limpia que requestAnimationFrame manual.",
+      "code": "const elemento = document.querySelector('#animado');\n\n// Animación simple\nconst animacion = elemento.animate([\n  { transform: 'translateX(0)', opacity: 1 },\n  { transform: 'translateX(200px)', opacity: 0.5 },\n  { transform: 'translateX(0)', opacity: 1 }\n], {\n  duration: 1000,\n  easing: 'ease-in-out',\n  iterations: Infinity,\n  direction: 'alternate'\n});\n\n// Controlar animación\nanimacion.pause();\nanimacion.play();\nanimacion.reverse();\n\n// Múltiples keyframes con offset\nelemento.animate([\n  { offset: 0, transform: 'scale(1)', background: '#3498db' },\n  { offset: 0.3, transform: 'scale(1.2)', background: '#e74c3c' },\n  { offset: 0.7, transform: 'scale(0.8)', background: '#2ecc71' },\n  { offset: 1, transform: 'scale(1)', background: '#f39c12' }\n], {\n  duration: 2000,\n  easing: 'cubic-bezier(0.4, 0, 0.2, 1)'\n});\n\n// Animation Group - sincronizar múltiples animaciones\nfunction secuenciaAnimaciones(elementos) {\n  elementos.forEach((el, i) => {\n    el.animate([\n      { transform: 'translateY(20px)', opacity: 0 },\n      { transform: 'translateY(0)', opacity: 1 }\n    ], {\n      duration: 500,\n      delay: i * 100,\n      easing: 'ease-out',\n      fill: 'forwards'\n    });\n  });\n}\n\nsecuenciaAnimaciones(document.querySelectorAll('.item'));",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Animaciones con Canvas",
+      "content": "Para animaciones complejas con muchos elementos, Canvas es más eficiente que manipular el DOM. Ideal para juegos y efectos visuales.",
+      "code": "const canvas = document.getElementById('canvas');\nconst ctx = canvas.getContext('2d');\n\nconst particulas = [];\n\nclass Particula {\n  constructor(x, y) {\n    this.x = x;\n    this.y = y;\n    this.vx = (Math.random() - 0.5) * 10;\n    this.vy = (Math.random() - 0.5) * 10;\n    this.radio = Math.random() * 3 + 1;\n    this.color = `hsl(${Math.random() * 360}, 70%, 50%)`;\n    this.vida = 1;\n  }\n  \n  actualizar() {\n    this.x += this.vx;\n    this.y += this.vy;\n    this.vy += 0.1; // Gravedad\n    this.vida -= 0.02;\n    this.radio *= 0.99;\n  }\n  \n  dibujar() {\n    ctx.beginPath();\n    ctx.arc(this.x, this.y, this.radio, 0, Math.PI * 2);\n    ctx.fillStyle = this.color;\n    ctx.globalAlpha = this.vida;\n    ctx.fill();\n    ctx.globalAlpha = 1;\n  }\n}\n\ncanvas.addEventListener('click', (e) => {\n  for (let i = 0; i < 20; i++) {\n    particulas.push(new Particula(e.offsetX, e.offsetY));\n  }\n});\n\nfunction animar() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n  \n  particulas.forEach((p, i) => {\n    p.actualizar();\n    p.dibujar();\n    if (p.vida <= 0) particulas.splice(i, 1);\n  });\n  \n  requestAnimationFrame(animar);\n}\n\nanimar();",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "JavaScript ofrece múltiples herramientas para animaciones. CSS Transitions/Animations para cambios simples, requestAnimationFrame para control total, Web Animations API para un equilibrio, y Canvas para animaciones complejas con muchos elementos.",
+  "faq": [
+    {
+      "question": "¿CSS animation vs JavaScript animation?",
+      "answer": "CSS es más eficiente para animaciones simples (hover, transiciones). JavaScript da más control para animaciones complejas, interactivas o basadas en datos. Para la mayoría de casos de UI, CSS es suficiente."
+    },
+    {
+      "question": "¿Qué es easing?",
+      "answer": "Easing controla la velocidad de una animación a lo largo del tiempo. Linear es constante, ease-in empieza lento, ease-out termina lento, ease-in-out es suave. Los easing functions personalizadas crean movimientos más naturales."
+    },
+    {
+      "question": "¿Cómo optimizar animaciones?",
+      "content": "Usa transform y opacity (no top/left), evitar layout thrashing, usa will-change para hint al browser, reduce elementos animados, y considera usar Canvas para muchas partículas."
+    }
+  ]
+}

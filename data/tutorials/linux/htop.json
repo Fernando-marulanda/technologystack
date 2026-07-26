@@ -1,0 +1,42 @@
+{
+  "id": "htop",
+  "title": "Cómo usar htop",
+  "introduction": "htop es una alternativa mejorada a top con interfaz en color, soporte de ratón y vistas en árbol. Es más intuitivo y fácil de usar para el monitoreo de procesos en Linux.",
+  "sections": [
+    {
+      "title": "Instalar htop",
+      "content": "htop no siempre viene preinstalado. Puedes instalarlo fácilmente con el gestor de paquetes de tu distribución.",
+      "code": "sudo apt install htop",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Iniciar htop",
+      "content": "Ejecuta htop para ver la interfaz interactiva con barras de colores que muestran el uso de CPU y memoria.",
+      "code": "htop",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Vista en árbol",
+      "content": "Presiona F5 o la tecla 't' para cambiar a la vista en árbol, que muestra las relaciones padre-hijo entre procesos.",
+      "code": "# Dentro de htop, presiona F5 para vista en árbol",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Filtrar procesos",
+      "content": "Usa la tecla F3 para buscar por nombre o F4 para filtrar y mostrar solo los procesos que coincidan con un patrón.",
+      "code": "# Dentro de htop, presiona F3 y escribe el nombre del proceso",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar procesos",
+      "content": "Selecciona un proceso y presiona F9 o la tecla 'k' para enviar una señal. htop muestra un menú con las señales disponibles.",
+      "code": "# Dentro de htop, selecciona el proceso y presiona F9",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "htop hace el monitoreo de procesos más accesible y visual. Es recomendado como reemplazo de top en servidores de producción.",
+  "faq": [
+    {"question": "¿htop reemplaza a top?", "answer": "No necesariamente. Top viene preinstalado en la mayoría de sistemas y funciona en entornos sin interfaz gráfica. htop es una alternativa más cómoda cuando está disponible."},
+    {"question": "¿Cómo configurar htop para que muestre más columnas?", "answer": "Presiona F2 para acceder a la configuración y personalizar las columnas mostradas."}
+  ]
+}

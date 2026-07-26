@@ -1,0 +1,46 @@
+{
+  "id": "js-nullish",
+  "title": "Nullish coalescing (??)",
+  "introduction": "El nullish coalescing (??) es un operador lógico que retorna el operando derecho cuando el izquierdo es null o undefined. A diferencia de ||, no trata 0, '' o false como valores a reemplazar.",
+  "sections": [
+    {
+      "title": "Básico de nullish coalescing",
+      "content": "El operador ?? es ideal para establecer valores por defecto cuando queremos respetar 0, '' o false como valores válidos, a diferencia de || que los reemplazaría.",
+      "code": "// Con || (OR lógico) - problemas con 0 y strings vacíos\nconst valor1 = 0 || 'default';\nconsole.log(valor1); // 'default' (0 es falsy)\n\nconst valor2 = '' || 'default';\nconsole.log(valor2); // 'default' ('' es falsy)\n\nconst valor3 = false || 'default';\nconsole.log(valor3); // 'default' (false es falsy)\n\n// Con ?? (nullish coalescing) - solo reemplaza null/undefined\nconst valor4 = 0 ?? 'default';\nconsole.log(valor4); // 0\n\nconst valor5 = '' ?? 'default';\nconsole.log(valor5); // ''\n\nconst valor6 = false ?? 'default';\nconsole.log(valor6); // false\n\nconst valor7 = null ?? 'default';\nconsole.log(valor7); // 'default'\n\nconst valor8 = undefined ?? 'default';\nconsole.log(valor8); // 'default'",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Uso en configuraciones y APIs",
+      "content": "?? es especialmente útil cuando procesas datos de APIs donde 0 o '' son valores válidos que no deben ser reemplazados por defectos.",
+      "code": "function crearProducto({\n  nombre,\n  precio = 0,        // 0 es un precio válido\n  stock = 0,         // 0 stock es válido\n  descripcion = '',   // String vacío es válido\n  activo = true\n}) {\n  return {\n    nombre,\n    precio: precio ?? 999,\n    stock: stock ?? 10,\n    descripcion: descripcion ?? 'Sin descripción',\n    activo\n  };\n}\n\n// Si el precio es 0, se respeta\nconst producto1 = crearProducto({ nombre: 'Oferta', precio: 0 });\nconsole.log(producto1.precio); // 0 (correcto)\n\n// Si el precio no se envía (undefined), usa el default\nconst producto2 = crearProducto({ nombre: 'Regular' });\nconsole.log(producto2.precio); // 0 (default del parámetro)\n\n// Con datos de API\nfunction procesarUsuario(datosAPI) {\n  return {\n    nombre: datosAPI.nombre ?? 'Anónimo',\n    puntuacion: datosAPI.puntuacion ?? 0,\n    biografia: datosAPI.biografia ?? '',\n    activo: datosAPI.activo ?? true\n  };\n}\n\nconsole.log(procesarUsuario({}));\n// { nombre: 'Anónimo', puntuacion: 0, biografia: '', activo: true }",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Cadenas de nullish coalescing",
+      "content": "Puedes encadenar múltiples ?? para crear cascadas de valores por defecto. Solo el primer valor null/undefined activa el reemplazo.",
+      "code": "function obtenerConfiguracion(config) {\n  return {\n    tema: config.tema ?? config.prefijo ?? 'sistema',\n    idioma: config.idioma ?? navigator.language ?? 'es-ES',\n    fontSize: config.fontSize ?? 16\n  };\n}\n\n// Cadena con múltiples fuentes\nfunction buscarUsuario(id) {\n  const cache = null;\n  const memoria = { nombre: 'Ana' };\n  \n  return (\n    cache?.[id] ??\n    memoria?.[id] ??\n    { nombre: 'Desconocido' }\n  );\n}\n\nconsole.log(buscarUsuario('123'));\n// { nombre: 'Desconocido' }\n\n// Ejemplo práctico: configuración con herencia\ndefault function configuracionAplicacion() {\n  const configGlobal = {\n    timeout: 30,\n    reintentos: 3\n  };\n  \n  const configUsuario = {\n    timeout: 60\n  };\n  \n  const configLocal = {};\n  \n  return {\n    timeout: configLocal.timeout ?? configUsuario.timeout ?? configGlobal.timeout,\n    reintentos: configLocal.reintentos ?? configUsuario.reintentos ?? configGlobal.reintentos\n  };\n}\n\nconsole.log(configuracionAplicacion());\n// { timeout: 60, reintentos: 3 }",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "??= (Asignación nullish coalescing)",
+      "content": "El operador ??= asigna un valor solo si la variable actual es null o undefined. Es útil para inicializar variables condicionalmente.",
+      "code": "// Asignación condicional\nlet configuracion = null;\n\n// Solo asignar si es null/undefined\nconfiguracion ??= { tema: 'claro', idioma: 'es' };\nconsole.log(configuracion); // { tema: 'claro', idioma: 'es' }\n\n// No sobrescribir si ya tiene valor\nconfiguracion ??= { tema: 'oscuro' };\nconsole.log(configuracion); // { tema: 'claro', idioma: 'es' } (sin cambios)\n\n// Ejemplo práctico: inicializar estructuras\nfunction procesarDatos(datos) {\n  // Inicializar arrays si son null/undefined\n  datos.usuarios ??= [];\n  datos.productos ??= [];\n  datos.config ??= {};\n  \n  datos.usuarios.push({ nombre: 'Nuevo' });\n  \n  return datos;\n}\n\nconst resultado = procesarDatos({});\nconsole.log(resultado.usuarios); // [{ nombre: 'Nuevo' }]\n\n// Diferencia con = (asignación normal)\nlet a = null;\na ??= 10; // Asigna porque a es null\nconsole.log(a); // 10\n\nlet b = 0;\nb ??= 10; // No asigna porque b no es null/undefined\nconsole.log(b); // 0",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Nullish coalescing (??) es más preciso que || para establecer valores por defecto. Solo reemplaza null y undefined, respetando 0, '' y false como valores válidos. Combínalo con optional chaining para acceso seguro a datos anidados.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar ?? vs ||?",
+      "answer": "Usa ?? cuando 0, '' o false son valores válidos que no quieres reemplazar. Usa || cuando quieres que cualquier valor falsy sea reemplazado. En la práctica, ?? es más seguro porque no tiene efectos secundarios inesperados."
+    },
+    {
+      "question": "¿Puedo mezclar ?? con ||?",
+      "answer": "Sí, pero necesitas paréntesis porqueJavaScript no permite mezclarlos directamente. Ejemplo: (a ?? b) || c. Esto primero intenta a ?? b, y si el resultado es falsy, usa c."
+    },
+    {
+      "question": "¿??= funciona con valores 0?",
+      "answer": "Sí, ??= solo asigna si el valor actual es null o undefined. Si la variable es 0, '' o false, no se reasigna. Esto lo hace más preciso que ||= que sí reasigna con valores falsy."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "overlay-networks",
+  "title": "Overlay Networks: Redes Multi-Host",
+  "introduction": "Las redes Overlay permiten la comunicación entre contenedores en diferentes hosts físicos, son esenciales para Docker Swarm y aplicaciones distribuidas. Proporcionan un plano de red unificado que abstrae la complejidad de la infraestructura subyacente, incluyendo soporte para encriptación de tráfico.",
+  "sections": [
+    {
+      "title": "Redes Overlay en Docker Swarm",
+      "content": "Las redes Overlay son automáticas en Docker Swarm y permiten que los servicios se comuniquen independientemente del host en el que se ejecuten. Swarm crea automáticamente una red overlay cuando despliegas un servicio, pero puedes crear redes personalizadas para un control más granular.",
+      "code": "# Inicializar swarm\ndocker swarm init\n\n# Crear red overlay\ndocker network create --driver overlay mi_overlay\n\n# Ejecutar servicio en overlay\ndocker service create \\\n  --name web \\\n  --network mi_overlay \\\n  --replicas 3 \\\n  nginx\n\n# Verificar servicios en la red\ndocker service ls\n\n# Inspeccionar red overlay\ndocker network inspect mi_overlay",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Encriptación de tráfico overlay",
+      "content": "Docker Overlay soporta encriptación IPsec del tráfico entre nodos, proporcionando seguridad adicional para datos sensibles que viajan entre hosts. La encriptación se habilita al crear la red con el flag --opt encrypted. Esto es crucial para entornos de producción.",
+      "code": "# Crear red overlay con encriptación\ndocker network create --driver overlay \\\n  --opt encrypted \\\n  --subnet 10.10.0.0/24 \\\n  mi_overlay_seguro\n\n# Verificar encriptación\ndocker network inspect mi_overlay_seguro\n\n# Ejecutar servicio con red encriptada\ndocker service create \\\n  --name app_segura \\\n  --network mi_overlay_seguro \\\n  mi_app\n\n# Verificar conectividad\ndocker service ps app_segura",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Publish ports en servicios overlay",
+      "content": "Cuando usas redes overlay con servicios, puedes publicar puertos para acceder a los servicios desde fuera del cluster. Docker Swarm平衡a el tráfico automáticamente entre las réplicas del servicio. Puedes configurar pub y target ports diferentes.",
+      "code": "# Servicio con publicación de puertos\ndocker service create \\\n  --name web \\\n  --network mi_overlay \\\n  --publish published=8080,target=80 \\\n  --replicas 3 \\\n  nginx\n\n# Servicio con publish host mode\ndocker service create \\\n  --name web_host \\\n  --network mi_overlay \\\n  --publish published=8080,target=80,mode=host \\\n  nginx\n\n# Verificar publicación\ndocker service inspect web --format '{{ .Endpoint.Spec.Ports }}'\n\n# Acceder al servicio\ncurl http://localhost:8080",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Multi-host networking con overlay",
+      "content": "Las redes Overlay permiten que contenedores en diferentes hosts se comuniquen como si estuvieran en la misma red. Docker Swarm maneja automáticamente el descubrimiento de servicios y el balanceo de carga. Esto es fundamental para aplicaciones de microservicios distribuidos.",
+      "code": "# En el nodo manager\ndocker swarm init --advertise-addr 192.168.1.100\n\n# En los nodos worker\ndocker swarm join --token <token> 192.168.1.100:2377\n\n# Crear red overlay\ndocker network create --driver overlay multi_host\n\n# Ejecutar servicio distribuido\ndocker service create \\\n  --name microservicio \\\n  --network multi_host \\\n  --replicas 5 \\\n  mi_app\n\n# Verificar distribución\ndocker service ps microservicio\n\n# Verificar conectividad entre hosts\ndocker exec <container_id> ping -c 3 <otro_container>",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Las redes Overlay son esenciales para aplicaciones distribuidas y Docker Swarm. Proporcionan comunicación transparente entre hosts, encriptación opcional y balanceo de carga automático. Siempre considera la encriptación para datos sensibles y usa redes personalizadas para un mejor control de la red.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo usar redes Overlay vs Bridge?",
+      "answer": "Usa Overlay cuando necesites comunicación entre hosts físicos o en Docker Swarm. Usa Bridge para contenedores en el mismo host. Las redes Overlay son automáticas en Swarm."
+    },
+    {
+      "question": "¿La encriptación overlay afecta el rendimiento?",
+      "answer": "Sí, la encriptación IPsec tiene un impacto en el rendimiento debido al procesamiento adicional. Úsala solo cuando sea necesario para datos sensibles y considera el trade-off entre seguridad y rendimiento."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "images",
+  "title": "Imágenes",
+  "introduction": "Las imágenes son fundamentales para crear páginas web atractivas y efectivas. Aprenderás a insertar imágenes correctamente, optimizar su carga y usar técnicas modernas como picture y srcset para imágenes responsivas.",
+  "sections": [
+    {
+      "title": "Etiqueta img básica",
+      "content": "La etiqueta <img> inserta una imagen en la página. Es una etiqueta vacía (sin cierre). El atributo src especifica la ruta de la imagen y alt proporciona una descripción alternativa para accesibilidad y SEO. Siempre incluye el atributo alt incluso si está vacío.",
+      "code": "<!-- Imagen básica -->\n<img src=\"foto.jpg\" alt=\"Paisaje de montañas al atardecer\">\n\n<!-- Con dimensiones fijas -->\n<img src=\"logo.png\" alt=\"Logo de la empresa\" width=\"200\" height=\"100\">\n\n<!-- Imagen local y externa -->\n<img src=\"images/foto-local.jpg\" alt=\"Foto local\">\n<img src=\"https://ejemplo.com/imagen.jpg\" alt=\"Foto externa\">\n\n<!-- Imagen con ruta relativa -->\n<img src=\"../recursos/imagen.png\" alt=\"Imagen ascendente\">",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Atributos de imagen importantes",
+      "content": "Las imágenes de HTML5 soportan varios atributos útiles. loading='lazy' retrasa la carga hasta que la imagen esté cerca del viewport. El atributo title muestra un tooltip al pasar el mouse. Decoding controla cómo se decodifica la imagen y fetchpriority indica la prioridad de carga.",
+      "code": "<!-- Carga diferida para mejorar rendimiento -->\n<img src=\"imagen-grande.jpg\"\n     alt=\"Descripción de la imagen\"\n     loading=\"lazy\"\n     width=\"800\"\n     height=\"600\">\n\n<!-- Tooltip al pasar el mouse -->\n<img src=\"infografia.png\"\n     alt=\"Infografía de estadísticas\"\n     title=\"Haz clic para ampliar\">\n\n<!-- Decodificación asíncrona -->\n<img src=\"foto-carrusel.jpg\"\n     alt=\"Foto del carrusel\"\n     decoding=\"async\">\n\n<!-- Prioridad de carga -->\n<img src=\"hero-image.jpg\"\n     alt=\"Imagen principal\"\n     fetchpriority=\"high\">",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Elemento picture para imágenes responsivas",
+      "content": "El elemento <picture> permite servir diferentes versiones de una imagen según el tamaño de pantalla, densidad de píxeles o formato soportado. Es ideal para imágenes hero y banners que deben adaptarse a múltiples dispositivos. Cada <source> define una variante con sus propias condiciones.",
+      "code": "<picture>\n  <source media=\"(min-width: 1200px)\" srcset=\"imagen-desktop.jpg\">\n  <source media=\"(min-width: 768px)\" srcset=\"imagen-tablet.jpg\">\n  <source media=\"(min-width: 480px)\" srcset=\"imagen-mobile.jpg\">\n  <img src=\"imagen-pequeña.jpg\" alt=\"Imagen responsiva\">\n</picture>\n\n<!-- picture con soporte de formato -->\n<picture>\n  <source srcset=\"imagen.webp\" type=\"image/webp\">\n  <source srcset=\"imagen.avif\" type=\"image/avif\">\n  <img src=\"imagen.jpg\" alt=\"Imagen con fallback de formato\">\n</picture>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Atributo srcset para densidad de píxeles",
+      "content": "El atributo srcset en <img> permite especificar múltiples versiones de una imagen para diferentes densidades de pantalla (DPR). Los dispositivos con pantallas Retina necesitan imágenes con mayor resolución para verse nítidas. El navegador selecciona automáticamente la versión más adecuada.",
+      "code": "<!-- Para diferentes densidades de píxeles -->\n<img src=\"foto-1x.jpg\"\n     srcset=\"foto-1x.jpg 1x,\n             foto-2x.jpg 2x,\n             foto-3x.jpg 3x\"\n     alt=\"Foto adaptada a densidad de pantalla\"\n     width=\"400\"\n     height=\"300\">\n\n<!-- Para diferentes tamaños de pantalla -->\n<img src=\"imagen-400w.jpg\"\n     srcset=\"imagen-400w.jpg 400w,\n             imagen-800w.jpg 800w,\n             imagen-1200w.jpg 1200w\"\n     sizes=\"(max-width: 600px) 100vw,\n            (max-width: 1200px) 50vw,\n            33vw\"\n     alt=\"Imagen con tamaños responsivos\">",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Imágenes con figura y leyenda",
+      "content": "El elemento <figure> junto con <figcaption> permite crear imágenes con leyendas o descripciones asociadas de forma semántica. Esto es útil para fotografías, diagramas, ilustraciones y cualquier imagen que necesite una descripción visible adjunta.",
+      "code": "<figure>\n  <img src=\"diagrama.png\" alt=\"Diagrama de arquitectura del sistema\">\n  <figcaption>Figura 1: Arquitectura general del sistema web</figcaption>\n</figure>\n\n<figure>\n  <img src=\"comparativa.png\" alt=\"Comparativa de rendimiento entre opciones\">\n  <figcaption>\n    Comparativa de rendimiento entre las tres opciones evaluadas.\n    Fuente: Estudio interno 2026.\n  </figcaption>\n</figure>\n\n<!-- Imagen enlazada dentro de figure -->\n<figure>\n  <a href=\"imagen-grande.jpg\">\n    <img src=\"imagen-miniatura.jpg\" alt=\"Miniatura del proyecto\">\n  </a>\n  <figcaption>Proyecto final - Haz clic para ver la versión completa</figcaption>\n</figure>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "Las imágenes HTML5 ofrecen herramientas poderosas para crear experiencias visuales optimizadas. Siempre incluye atributos alt descriptivos, usa loading='lazy' para imágenes que no son críticas, y emplea picture/srcset para adaptar las imágenes a diferentes dispositivos.",
+  "faq": [
+    {
+      "question": "¿Qué pasa si no pongo el atributo alt en una imagen?",
+      "answer": "El atributo alt es obligatorio en HTML válido. Sin él, los lectores de pantalla no pueden describir la imagen a usuarios con discapacidad visual, y los motores de búsqueda no pueden indexarla correctamente."
+    },
+    {
+      "question": "¿Cuándo usar picture vs srcset?",
+      "answer": "Usa srcset cuando solo necesitas diferentes versiones de la misma imagen para distintas densidades o anchos. Usa picture cuando necesites diferentes recortes, formatos o imágenes completamente distintas según la condición."
+    },
+    {
+      "question": "¿Qué formato de imagen debo usar en la web?",
+      "answer": "Para fotografías usa WebP o AVIF con fallback a JPEG. Para gráficos y logos usa SVG o PNG. WebP ofrece mejor compresión manteniendo calidad. AVIF es aún más eficiente pero con menor soporte en navegadores antiguos."
+    }
+  ]
+}

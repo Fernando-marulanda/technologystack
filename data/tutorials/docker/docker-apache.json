@@ -1,0 +1,42 @@
+{
+  "id": "docker-apache",
+  "title": "Ejecutar Apache en Docker",
+  "introduction": "Apache HTTP Server es uno de los servidores web más utilizados del mundo, conocido por su flexibilidad y extensibilidad. Ejecutar Apache en Docker te permite configurar servidores web robustos con soporte para múltiples lenguajes, módulos y configuraciones de virtual hosts.",
+  "sections": [
+    {
+      "title": "Ejecutar Apache básico",
+      "content": "La imagen oficial de Apache (httpd) viene preconfigurada para servir contenido estático. Puedes ejecutarla directamente y acceder al servidor web en el puerto 80. Es ideal para servir páginas web estáticas y como base para aplicaciones más complejas.",
+      "code": "# Ejecutar Apache\ndocker run --name mi_apache -p 80:80 -d httpd\n\n# Verificar funcionamiento\ncurl http://localhost\n\n# Ejecutar con directorio personalizado\ndocker run --name mi_apache \\\n  -p 80:80 \\\n  -v ./html:/usr/local/apache2/htdocs:ro \\\n  -d httpd\n\n# Acceder al contenedor\ndocker exec -it mi_apache bash\n\n# Ver logs\ndocker logs mi_apache",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Virtual hosts",
+      "content": "Apache permite alojar múltiples sitios web en un mismo servidor usando virtual hosts. Puedes configurar diferentes dominios y direcciones IP para servir contenido diferente. Esto es esencial para alojar múltiples aplicaciones en un mismo servidor.",
+      "code": "# Crear configuración de virtual host\n# <VirtualHost *:80>\n#     ServerName www.ejemplo.com\n#     DocumentRoot /usr/local/apache2/htdocs/ejemplo\n# </VirtualHost>\n\n# Ejecutar con virtual hosts\ndocker run --name mi_apache \\\n  -p 80:80 \\\n  -v ./vhosts:/usr/local/apache2/conf/extra \\\n  -v ./html:/usr/local/apache2/htdocs \\\n  -d httpd\n\n# Habilitar virtual hosts en httpd.conf\n# Include conf/extra/httpd-vhosts.conf\n\n# Verificar configuración\ndocker exec mi_apache apachectl configtest",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Apache con PHP",
+      "content": "Apache puede ejecutar código PHP usando mod_php o a través de PHP-FPM. Para aplicaciones PHP, es recomendable usar la imagen con PHP integrado o configurar PHP-FPM por separado. Esto permite ejecutar WordPress, Laravel y otras aplicaciones PHP.",
+      "code": "# Ejecutar Apache con PHP\ndocker run --name mi_apache_php \\\n  -p 80:80 \\\n  -v ./php-app:/var/www/html \\\n  -d php:8.2-apache\n\n# Ejecutar con PHP-FPM\nversion: '3.8'\nservices:\n  apache:\n    image: httpd\n    ports:\n      - \"80:80\"\n    volumes:\n      - ./php-app:/usr/local/apache2/htdocs\n    depends_on:\n      - php\n\n  php:\n    image: php:8.2-fpm\n    volumes:\n      - ./php-app:/var/www/html\n\n# Verificar PHP\ncurl http://localhost/info.php",
+      "codeLanguage": "yaml"
+    },
+    {
+      "title": "Configuración y módulos",
+      "content": "Apache es altamente configurable a través de módulos y archivos de configuración. Puedes habilitar módulos como mod_rewrite, mod_ssl y mod_proxy según tus necesidades. La configuración se realiza en httpd.conf y archivos adicionales.",
+      "code": "# Ejecutar con módulos habilitados\ndocker run --name mi_apache \\\n  -p 80:80 \\\n  -v ./httpd.conf:/usr/local/apache2/conf/httpd.conf \\\n  -d httpd\n\n# Ver módulos habilitados\ndocker exec mi_apache apachectl -M\n\n# Habilitar mod_rewrite\n# LoadModule rewrite_module modules/mod_rewrite.so\n\n# Habilitar mod_ssl\n# LoadModule ssl_module modules/mod_ssl.so\n\n# Verificar configuración\ndocker exec mi_apache apachectl configtest\n\n# Recargar configuración\ndocker exec mi_apache apachectl graceful",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Apache en Docker es una solución flexible y madura para servir aplicaciones web. Su amplio soporte de módulos y configuraciones lo hace ideal para aplicaciones PHP, sitios web estáticos y proxy inverso. Siempre verifica la configuración antes de usar en producción.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre Apache y Nginx en Docker?",
+      "answer": "Apache es más flexible con su sistema de módulos y .htaccess, ideal para PHP. Nginx es más rápido para contenido estático y proxy inverso. Para nuevas aplicaciones, Nginx suele ser preferido, pero Apache sigue siendo excelente para aplicaciones PHP existentes."
+    },
+    {
+      "question": "¿Cómo configuro HTTPS en Apache?",
+      "answer": "Habilita mod_ssl, monta tus certificados SSL y configura un VirtualHost en el puerto 443. Usa la directriz SSLCertificateFile y SSLCertificateKeyFile para especificar los certificados."
+    }
+  ]
+}

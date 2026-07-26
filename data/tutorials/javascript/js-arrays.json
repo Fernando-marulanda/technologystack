@@ -1,0 +1,46 @@
+{
+  "id": "js-arrays",
+  "title": "Arreglos en JavaScript",
+  "introduction": "Los arreglos (arrays) son colecciones ordenadas de elementos. JavaScript ofrece una gran cantidad de métodos para manipular arreglos, desde agregar y eliminar elementos hasta transformarlos y buscar dentro de ellos.",
+  "sections": [
+    {
+      "title": "Crear y acceder a arreglos",
+      "content": "Los arreglos se crean con corchetes y pueden contener cualquier tipo de dato. Los índices comienzan en 0 y puedes acceder a elementos con la notación de corchetes.",
+      "code": "// Crear arreglos\nconst numeros = [1, 2, 3, 4, 5];\nconst frutas = ['manzana', 'plátano', 'naranja'];\nconst mixto = [1, 'texto', true, null, { clave: 'valor' }];\n\n// Acceder a elementos\nconsole.log(numeros[0]);     // 1 (primer elemento)\nconsole.log(frutas.length);  // 3 (cantidad de elementos)\nconsole.log(frutas.at(-1));  // 'naranja' (último elemento)\nconsole.log(frutas.at(-2));  // 'plátano'\n\n// Modificar elementos\nfrutas[1] = 'fresa';\nconsole.log(frutas); // ['manzana', 'fresa', 'naranja']\n\n// Arreglo vacío\nconst vacio = [];",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Agregar y eliminar elementos",
+      "content": "JavaScript ofrece múltiples métodos para modificar la estructura de un arreglo: push, pop, shift, unshift, splice y slice.",
+      "code": "let animales = ['perro', 'gato'];\n\n// push - agrega al final\nanimales.push('pájaro');\nconsole.log(animales); // ['perro', 'gato', 'pájaro']\n\n// pop - elimina del final\nconst ultimo = animales.pop();\nconsole.log(ultimo); // 'pájaro'\n\n// unshift - agrega al inicio\nanimales.unshift('pez');\nconsole.log(animales); // ['pez', 'perro', 'gato']\n\n// shift - elimina del inicio\nconst primero = animales.shift();\nconsole.log(primero); // 'pez'\n\n// splice - agrega/elimina en cualquier posición\nanimales.splice(1, 0, 'conejo', 'hamster'); // Insertar\nconsole.log(animales); // ['perro', 'conejo', 'hamster', 'gato']\n\nanimales.splice(1, 1); // Eliminar 1 elemento en posición 1\nconsole.log(animales); // ['perro', 'hamster', 'gato']",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Buscar y ordenar",
+      "content": "JavaScript incluye métodos para buscar elementos, verificar existencia y ordenar arreglos de diversas maneras.",
+      "code": "const notas = [85, 92, 78, 95, 88, 76, 92];\n\n// indexOf - posición de un elemento\nconsole.log(notas.indexOf(92)); // 1 (primera ocurrencia)\n\n// includes - verificar existencia\nconsole.log(notas.includes(95)); // true\n\n// find - primer elemento que cumple condición\nconst primeraNotaAlta = notas.find(nota => nota >= 90);\nconsole.log(primeraNotaAlta); // 92\n\n// findIndex - índice del primer elemento que cumple\nconst indice = notas.findIndex(nota => nota < 80);\nconsole.log(indice); // 2\n\n// some - ¿alguno cumple?\nconsole.log(notas.some(n => n > 90)); // true\n\n// every - ¿todos cumplen?\nconsole.log(notas.every(n => n >= 50)); // true\n\n// sort - ordenar (modifica el original)\nlet letras = ['c', 'a', 'b', 'd'];\nletras.sort();\nconsole.log(letras); // ['a', 'b', 'c', 'd']\n\n// Numeros - sort con comparador\nlet nums = [10, 1, 21, 2];\nnums.sort((a, b) => a - b); // Ascendente\nconsole.log(nums); // [1, 2, 10, 21]",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Transformar arreglos",
+      "content": "Los métodos map, filter y reduce son esenciales para transformar datos en JavaScript. Cada uno tiene un propósito específico y son inmutables (no modifican el original).",
+      "code": "const precios = [10, 20, 30, 40, 50];\n\n// map - transforma cada elemento\nconst preciosConIva = precios.map(precio => precio * 1.16);\nconsole.log(preciosConIva); // [11.6, 23.2, 34.8, 46.4, 58]\n\n// filter - selecciona elementos\nconst preciosAltos = precios.filter(precio => precio >= 30);\nconsole.log(preciosAltos); // [30, 40, 50]\n\n// reduce - acumula en un solo valor\nconst total = precios.reduce((acumulador, precio) => {\n  return acumulador + precio;\n}, 0);\nconsole.log(total); // 150\n\n// Encadenando métodos\nconst resultado = precios\n  .filter(p => p >= 20)\n  .map(p => p * 0.9) // 10% descuento\n  .reduce((sum, p) => sum + p, 0);\nconsole.log(resultado); // 126",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Los arreglos son esenciales para trabajar con colecciones de datos. Domina los métodos básicos de manipulación y luego avanza con map, filter y reduce para transformar datos de forma funcional y elegante.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre slice y splice?",
+      "answer": "slice no modifica el original, solo extrae una porción. splice modifica el original: puede eliminar, insertar o reemplazar elementos. slice es inmutable, splice es mutable."
+    },
+    {
+      "question": "¿Por qué sort() no ordena números correctamente?",
+      "answer": "Por defecto, sort() convierte los elementos a strings y los ordena alfabéticamente. Para ordenar números, debes pasar una función comparadora: arr.sort((a, b) => a - b)."
+    },
+    {
+      "question": "¿Es mejor usar for o métodos del array?",
+      "answer": "Los métodos del array (map, filter, reduce) son más declarativos y fáciles de leer. Usa for cuando necesites más control sobre el flujo (break, continue) o rendimiento máximo con arreglos muy grandes."
+    }
+  ]
+}

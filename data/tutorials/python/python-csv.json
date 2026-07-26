@@ -1,0 +1,52 @@
+{
+  "id": "python-csv",
+  "title": "CSV en Python",
+  "introduction": "Los archivos CSV son uno de los formatos más comunes para almacenar datos tabulares. Python incluye el módulo csv y también puedes usar pandas para análisis más avanzado. En este tutorial aprenderás a leer y escribir archivos CSV.",
+  "sections": [
+    {
+      "title": "Leer archivos CSV",
+      "content": "El módulo csv de Python ofrece csv.reader para leer archivos CSV de forma sencilla. Puedes personalizar el delimitador y otras opciones.",
+      "code": "import csv\n\n# Leer CSV básico\nwith open('datos.csv', 'r', encoding='utf-8') as f:\n    lector = csv.reader(f, delimiter=',')\n    encabezados = next(lector)  # Primera fila\n    print(f'Columnas: {encabezados}')\n    for fila in lector:\n        print(fila)\n\n# Leer como diccionario\nwith open('datos.csv', 'r', encoding='utf-8') as f:\n    lector = csv.DictReader(f)\n    for fila in lector:\n        print(f'{fila[\"nombre\"]} - {fila[\"email\"]}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Escribir archivos CSV",
+      "content": "csv.writer permite crear archivos CSV formateados correctamente. Usa DictWriter para escribir desde diccionarios con nombres de columna.",
+      "code": "import csv\n\n# Escribir CSV básico\nwith open('salida.csv', 'w', newline='', encoding='utf-8') as f:\n    escritor = csv.writer(f)\n    escritor.writerow(['nombre', 'edad', 'ciudad'])\n    escritor.writerow(['Ana', 25, 'Madrid'])\n    escritor.writerow(['Carlos', 30, 'Barcelona'])\n\n# Escribir múltiples filas\n datos = [\n    ['nombre', 'email', 'telefono'],\n    ['Pedro', 'pedro@email.com', '555-0101'],\n    ['Laura', 'laura@email.com', '555-0102']\n]\nwith open('contactos.csv', 'w', newline='', encoding='utf-8') as f:\n    escritor = csv.writer(f)\n    escritor.writerows(datos)\n\n# Escribir con DictWriter\nwith open('usuarios.csv', 'w', newline='', encoding='utf-8') as f:\n    campos = ['nombre', 'email', 'rol']\n    escritor = csv.DictWriter(f, fieldnames=campos)\n    escritor.writeheader()\n    escritor.writerow({'nombre': 'Ana', 'email': 'ana@email.com', 'rol': 'admin'})\n    escritor.writerow({'nombre': 'Luis', 'email': 'luis@email.com', 'rol': 'usuario'})",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Procesar CSV con pandas",
+      "content": "pandas ofrece funcionalidades más potentes para trabajar con CSV, incluyendo filtrado, agrupación y transformación de datos.",
+      "code": "import pandas as pd\n\n# Crear DataFrame desde CSV\ntry:\n    df = pd.read_csv('datos.csv')\n    print(df.head())\n    print(f'Columnas: {list(df.columns)}')\n    print(f'Filas: {len(df)}')\nexcept FileNotFoundError:\n    # Crear datos de ejemplo\n    datos = {\n        'nombre': ['Ana', 'Carlos', 'María', 'Pedro', 'Laura'],\n        'edad': [25, 30, 28, 35, 22],\n        'ciudad': ['Madrid', 'Barcelona', 'Valencia', 'Sevilla', 'Bilbao']\n    }\n    df = pd.DataFrame(datos)\n    df.write_csv('datos_ejemplo.csv', index=False)\n\n# Filtrar datos\nmayores_28 = df[df['edad'] > 28]\nprint(f'Mayores de 28:\\n{mayores_28}')\n\n# Estadísticas básicas\nprint(f'Edad promedio: {df[\"edad\"].mean():.1f}')\nprint(f'Edad máxima: {df[\"edad\"].max()}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "CSV con delimitador personalizado",
+      "content": "No todos los archivos CSV usan comas. Algunos usan punto y coma, tabuladores u otros delimitadores. Python maneja estos casos fácilmente.",
+      "code": "import csv\n\n# Delimitador punto y coma\nwith open('datos_eu.csv', 'r', encoding='utf-8') as f:\n    lector = csv.reader(f, delimiter=';')\n    for fila in lector:\n        print(fila)\n\n# Delimitador de tabulación (TSV)\nwith open('datos.tsv', 'r', encoding='utf-8') as f:\n    lector = csv.reader(f, delimiter='\\t')\n    for fila in lector:\n        print(fila)\n\n# Manejar comillas y caracteres especiales\ntexto = 'nombre,descripcion\\nLaptop,\"Portátil, 15 pulgadas\"\\nMouse,\"Simple, inalámbrico\"'\nwith open('productos.csv', 'w', encoding='utf-8') as f:\n    f.write(texto)\n\nwith open('productos.csv', 'r', encoding='utf-8') as f:\n    lector = csv.reader(f)\n    next(lector)  # Saltar encabezado\n    for fila in lector:\n        print(f'Producto: {fila[0]}, Desc: {fila[1]}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Validar y transformar datos CSV",
+      "content": "Es importante validar los datos al leer archivos CSV para evitar errores. Puedes crear funciones de validación y transformación.",
+      "code": "import csv\nfrom datetime import datetime\n\ndef validar_fila(fila, campos_requeridos):\n    \"\"\"Valida que una fila tenga todos los campos requeridos.\"\"\"\n    for campo in campos_requeridos:\n        if campo not in fila or not fila[campo].strip():\n            return False, f'Campo vacío: {campo}'\n    return True, None\n\ndef transformar_fecha(fecha_str):\n    \"\"\"Convierte string de fecha a objeto datetime.\"\"\"\n    try:\n        return datetime.strptime(fecha_str, '%Y-%m-%d')\n    except ValueError:\n        return None\n\n# Procesar CSV con validación\nresultado = {'validas': 0, 'invalidas': 0, 'errores': []}\n\nwith open('ventas.csv', 'r', encoding='utf-8') as f:\n    lector = csv.DictReader(f)\n    for i, fila in enumerate(lector, 1):\n        valida, error = validar_fila(fila, ['fecha', 'producto', 'monto'])\n        if valida:\n            resultado['validas'] += 1\n            fecha = transformar_fecha(fila['fecha'])\n            if fecha:\n                print(f'Venta {i}: {fila[\"producto\"]} - ${fila[\"monto\"]}')\n        else:\n            resultado['invalidas'] += 1\n            resultado['errores'].append(f'Línea {i}: {error}')\n\nprint(f'Resumen: {resultado[\"validas\"]} válidas, {resultado[\"invalidas\"]} inválidas')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Los archivos CSV son fundamentales para el intercambio de datos. Ya sabes leer, escribir y procesar CSV con el módulo estándar y con pandas. Siempre valida los datos al procesar archivos externos.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar csv.reader vs pandas?",
+      "answer": "Usa csv.reader para archivos simples o cuando no quieras instalar dependencias. Usa pandas para análisis de datos, archivos grandes o cuando necesites operaciones como groupby, merge o estadísticas."
+    },
+    {
+      "question": "¿Por qué debo usar newline='' al escribir?",
+      "answer": "En Windows, sin newline='', cada salto de línea se duplica al escribir. Con newline='', Python maneja los saltos de línea correctamente en todas las plataformas."
+    },
+    {
+      "question": "¿Cómo manejo archivos CSV muy grandes?",
+      "content": "Para archivos grandes, usa chunksize en pandas: pd.read_csv('archivo.csv', chunksize=10000). Esto carga el archivo por partes sin agotar la memoria."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "json-vs-xml",
+  "title": "JSON vs XML",
+  "category": "Data",
+  "summary": "JSON es ligero y facil de parsear. XML es mas expresivo con esquemas y soporte nativo para namespaces.",
+  "a": {
+    "name": "JSON",
+    "description": "JavaScript Object Notation - formato ligero de intercambio de datos.",
+    "advantages": [
+      "Sintaxis compacta y legible",
+      "Parsing nativo en JavaScript (JSON.parse)",
+      "Ampliamente usado en APIs REST",
+      "Tipos de datos nativos (string, number, boolean, null, array, object)",
+      "Menor tamano de payload"
+    ],
+    "disadvantages": [
+      "Sin soporte nativo para comentarios",
+      "Menos expresivo para documentos complejos",
+      "No tiene sistema de esquemas nativo"
+    ]
+  },
+  "b": {
+    "name": "XML",
+    "description": "eXtended Markup Language - formato de marcado para documentos estructurados.",
+    "advantages": [
+      "Soporte para esquemas (XSD, DTD)",
+      "Namespaces nativos para evitar conflictos",
+      "Comentarios y CDATA",
+      "XSLT para transformaciones",
+      "Soporte nativo en SOAP y RSS"
+    ],
+    "disadvantages": [
+      "Sintaxis verbosa (etiquetas de apertura y cierre)",
+      "Parsing mas complejo (DOMParser, SAX)",
+      "Mayor peso en传输",
+      "Todos los valores son strings (necesita XSD para tipos)"
+    ]
+  },
+  "items": [
+    {"aspect": "Sintaxis", "a": "{} y [] (compacto)", "b": "<tag> (verbose)"},
+    {"aspect": "Tamano", "a": "Mas ligero", "b": "Mas pesado (etiquetas)"},
+    {"aspect": "Parsing", "a": "JSON.parse() nativo", "b": "DOMParser / SAX"},
+    {"aspect": "Tipos de datos", "a": "string, number, bool, null, array, object", "b": "Todo es string (necesita XSD)"},
+    {"aspect": "Esquema", "a": "JSON Schema (opcional)", "b": "XSD / DTD (nativo)"},
+    {"aspect": "Comentarios", "a": "No soportados", "b": "Soportados"},
+    {"aspect": "Uso ideal", "a": "APIs REST, configuracion", "b": "Documentos, SOAP, RSS"}
+  ],
+  "whenToUseA": "APIs REST, configuracion de aplicaciones, intercambio de datos estructurados simples, almacenamiento de datos en NoSQL databases.",
+  "whenToUseB": "Documentos complejos con metadatos, SOAP APIs, RSS/Atom feeds, cuando necesitas validacion estricta de esquemas, transformaciones XSLT.",
+  "examples": [
+    {"title": "Estructura JSON", "code": "{\n  \"nombre\": \"TechStack\",\n  \"version\": 3,\n  \"features\": [\"tools\", \"cheatsheets\"]\n}"},
+    {"title": "Estructura XML", "code": "<?xml version=\"1.0\"?>\n<proyecto>\n  <nombre>TechStack</nombre>\n  <version>3</version>\n  <features>\n    <feature>tools</feature>\n    <feature>cheatsheets</feature>\n  </features>\n</proyecto>"}
+  ],
+  "faq": [
+    {"question": "JSON reemplazara a XML completamente?", "answer": "No. XML sigue siendo fundamental en enterprise, SOAP, y documentos complejos. JSON domina en APIs REST y web moderna."},
+    {"question": "Cual es mas rapido de parsear?", "answer": "JSON es generalmente mas rapido porque JSON.parse() esta optimizado nativamente en los motores JavaScript."},
+    {"question": "Puedo usar ambos en el mismo proyecto?", "answer": "Si. Es comun usar JSON para APIs y XML para documentos de configuracion o integraciones con sistemas legacy."}
+  ],
+  "tags": ["data", "format", "api", "web"],
+  "relatedGlossary": ["json", "xml"],
+  "relatedTools": ["json-formatter", "xml-formatter"],
+  "relatedTutorials": ["json-best-practices"],
+  "relatedCheatsheets": ["json"],
+  "relatedPlaygrounds": ["json", "xml"]
+}

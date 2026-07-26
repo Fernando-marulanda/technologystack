@@ -1,0 +1,42 @@
+{
+  "id": "inner-join",
+  "title": "INNER JOIN",
+  "introduction": "INNER JOIN combina registros de dos o más tablas basándose en una condición de relación, retornando solo las filas donde hay coincidencia en ambas tablas. Es el tipo de join más utilizado en SQL.",
+  "sections": [
+    {
+      "title": "Sintaxis básica de INNER JOIN",
+      "content": "INNER JOIN selecciona solo las filas donde el valor de la columna de unión coincide en ambas tablas. Si no hay coincidencia, la fila no aparece en los resultados.",
+      "code": "SELECT usuarios.nombre, pedidos.fecha, pedidos.total\nFROM usuarios\nINNER JOIN pedidos ON usuarios.id = pedidos.usuario_id;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Aliases en JOINs",
+      "content": "Los aliases simplifican la escritura de consultas con JOINs, especialmente cuando se referencian múltiples columnas de diferentes tablas.",
+      "code": "SELECT u.nombre, u.email, p.fecha, p.total\nFROM usuarios u\nINNER JOIN pedidos p ON u.id = p.usuario_id\nWHERE p.total > 100;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Múltiples JOINs",
+      "content": "Puedes unir más de dos tablas encadenando múltiples INNER JOIN, creando consultas que combinan datos de varias fuentes relacionadas.",
+      "code": "SELECT u.nombre, p.fecha, d.producto, d.cantidad, d.precio\nFROM usuarios u\nINNER JOIN pedidos p ON u.id = p.usuario_id\nINNER JOIN detalles_pedido d ON p.id = d.pedido_id\nWHERE u.estado = 'activo';",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "INNER JOIN con condiciones adicionales",
+      "content": "Además de la condición de unión, puedes agregar filtros adicionales en la cláusula ON o en WHERE para refinar los resultados de la unión.",
+      "code": "SELECT u.nombre, p.fecha, p.total\nFROM usuarios u\nINNER JOIN pedidos p ON u.id = p.usuario_id AND p.total > 100\nINNER JOIN productos pr ON p.producto_id = pr.id\nWHERE pr.categoria = 'Electrónica' AND p.fecha >= '2024-01-01';",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "INNER JOIN es fundamental para combinar datos de múltiples tablas relacionadas. Dominar los JOINs te permitirá realizar consultas complejas y potentes.",
+  "faq": [
+    {
+      "question": "¿Qué pasa si no hay coincidencias en el JOIN?",
+      "answer": "Si no hay filas que cumplan la condición de unión, esas filas no aparecerán en los resultados del INNER JOIN."
+    },
+    {
+      "question": "¿Puedo hacer JOIN sin usar la palabra INNER?",
+      "answer": "Sí, la palabra INNER es opcional. Escribir JOIN es equivalente a escribir INNER JOIN en MySQL."
+    }
+  ]
+}

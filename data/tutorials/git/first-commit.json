@@ -1,0 +1,42 @@
+{
+  "id": "first-commit",
+  "title": "Hacer el primer commit",
+  "introduction": "Un commit es una instantánea de los cambios realizados en tu proyecto. En este tutorial aprenderás a agregar archivos al área de preparación, a crear commits y a revisar el historial de cambios.",
+  "sections": [
+    {
+      "title": "Agregar archivos al staging area",
+      "content": "Antes de hacer un commit, debes agregar los archivos al área de preparación (staging area) con el comando git add. Puedes agregar archivos individuales o todos a la vez.",
+      "code": "git add archivo.txt\ngit add .",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear un commit",
+      "content": "El commit guarda los cambios del staging area en el historial del repositorio. Es importante escribir un mensaje descriptivo que explique qué se hizo.",
+      "code": "git commit -m \"Mi primer commit: agregar archivo inicial\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Verificar el estado del repositorio",
+      "content": "El comando git status muestra el estado actual del repositorio: qué archivos están modificados, cuáles están en staging y cuáles no están rastreados por Git.",
+      "code": "git status",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Revisar el historial de commits",
+      "content": "El comando git log muestra el historial completo de commits del repositorio. Cada commit muestra el autor, la fecha y el mensaje.",
+      "code": "git log --oneline --graph --all",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Ya realizaste tu primer commit. Recuerda que cada commit debe ser una unidad lógica de cambios con un mensaje claro y descriptivo.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre git add y git commit?",
+      "answer": "git add prepara los archivos para el siguiente commit, mientras que git commit guarda definitivamente los cambios preparados en el historial."
+    },
+    {
+      "question": "¿Qué pasa si hago commit sin agregar archivos primero?",
+      "answer": "No se guardará ningún cambio. Debes usar git add para preparar los archivos antes de hacer commit."
+    }
+  ]
+}

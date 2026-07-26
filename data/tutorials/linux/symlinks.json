@@ -1,0 +1,43 @@
+{
+  "id": "symlinks",
+  "title": "Cómo crear enlaces simbólicos",
+  "introduction": "Los enlaces simbólicos (soft links) son atajos que apuntan a otros archivos o directorios en Linux. En este tutorial aprenderás a crear enlaces simbólicos y a diferenciarlos de los enlaces duros.",
+  "sections": [
+    {
+      "title": "Crear enlace simbólico",
+      "content": "Un enlace simbólico es un archivo especial que contiene la ruta al archivo original. Si eliminas el archivo original, el enlace simbólico queda roto. Es como un acceso directo en Windows.",
+      "code": "# Crear enlace simbólico a un archivo\nln -s /var/www/html/index.html /home/carlos/index_link.html\n\n# Crear enlace simbólico a un directorio\nln -s /var/log /home/carlos/logs_link\n\n# Verificar que el enlace fue creado\nls -la /home/carlos/index_link.html\nls -la /home/carlos/logs_link",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear enlace duro",
+      "content": "Un enlace duro apunta directamente al inode del archivo original. A diferencia del simbólico, el enlace duro sigue funcionando incluso si eliminas el archivo original, ya que ambos apuntan al mismo dato en disco.",
+      "code": "# Crear enlace duro a un archivo\nln /var/www/html/archivo.html /home/carlos/archivo_link.html\n\n# Verificar enlaces duros con ls -li (mismo inode)\nls -li /var/www/html/archivo.html /home/carlos/archivo_link.html\n\n# Ver número de enlaces duros\ngrep archivo.html /var/www/html/*.html | wc -l",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Enlaces simbólicos relativos y absolutos",
+      "content": "Puedes crear enlaces simbólicos usando rutas absolutas o relativas. Las rutas relativas son más portables pero dependen de la ubicación del enlace. Las absolutas siempre funcionan sin importar dónde estés.",
+      "code": "# Enlace con ruta absoluta (siempre funciona)\nln -s /etc/nginx/nginx.conf /home/carlos/nginx.conf\n\n# Enlace con ruta relativa (desde /home/carlos)\nln -s ../etc/nginx/nginx.conf /home/carlos/nginx_rel.conf\n\n# Verificar el destino del enlace\nreadlink -f /home/carlos/nginx.conf\nreadlink -f /home/carlos/nginx_rel.conf",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar y gestionar enlaces",
+      "content": "Para eliminar enlaces simplemente usa rm. Eliminar un enlace simbólico no afecta al archivo original. Ten cuidado de no eliminar el archivo original al borrar enlaces.",
+      "code": "# Eliminar enlace simbólico (no afecta al original)\nrm /home/carlos/nginx.conf\n\n# Eliminar enlace duro\nrm /home/carlos/archivo_link.html\n\n# Verificar si un archivo es un enlace\nfile /home/carlos/nginx.conf\n\n# Buscar todos los enlaces simbólicos en un directorio\nfind /home/carlos -type l -ls",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usos prácticos de enlaces simbólicos",
+      "content": "Los enlaces simbólicos son muy útiles para organizar archivos, crear versiones alternativas y configurar servidores. Aquí tienes ejemplos de uso práctico en administración de sistemas.",
+      "code": "# Enlazar configuración de nginx del sistema a un directorio personal\nln -s /etc/nginx/sites-available /home/carlos/nginx-sites\n\n# Crear acceso rápido al directorio de logs\nln -s /var/log /home/carlos/logs\n\n# Enlazar versión actual de una aplicación\nln -s /opt/app-v2.1 /opt/app-current\n\n# Ver todos los enlaces rotos del sistema\nfind / -xtype l 2>/dev/null",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los enlaces simbólicos son herramientas poderosas para la organización de archivos. Úsalos para crear atajos, configuraciones flexibles y para manejar versiones de software sin duplicar archivos.",
+  "faq": [
+    {"question": "¿Cuándo usar enlace simbólico vs duro?", "answer": "Usa enlaces simbólicos para atajos y cuando necesites enlazar directorios. Usa enlaces duros para crear copias de respaldo del mismo archivo, ya que sobreviven eliminación del original y son más eficientes en disco."},
+    {"question": "¿Por qué mi enlace simbólico está roto?", "answer": "Un enlace simbólico se rompe cuando el archivo o directorio original al que apunta es movido o eliminado. Usa readlink -f para verificar el destino y readlink -f para detectar enlaces rotos."},
+    {"question": "¿Puedo crear un enlace a un archivo en otra partición?", "answer": "Sí, los enlaces simbólicos funcionan entre particiones diferentes. Los enlaces duros solo funcionan dentro de la misma partición del sistema de archivos."}
+  ]
+}

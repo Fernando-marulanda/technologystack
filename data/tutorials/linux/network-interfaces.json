@@ -1,0 +1,36 @@
+{
+  "id": "network-interfaces",
+  "title": "Cómo ver interfaces de red",
+  "introduction": "Ver y configurar las interfaces de red es esencial para diagnosticar problemas de conectividad. En este tutorial aprenderás a usar ip, ifconfig y ip link para inspeccionar la red.",
+  "sections": [
+    {
+      "title": "Ver direcciones IP con ip addr",
+      "content": "El comando ip addr muestra todas las interfaces de red y sus direcciones IP, tanto IPv4 como IPv6.",
+      "code": "ip addr\nip addr show eth0",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usar ifconfig (clásico)",
+      "content": "ifconfig es el comando tradicional. Aunque está obsoleto, muchos administradores lo siguen usando. Puede que necesites instalarlo.",
+      "code": "ifconfig\nifconfig eth0\nsudo apt install net-tools",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ver estado de interfaces con ip link",
+      "content": "ip link muestra el estado de las interfaces (UP/DOWN) y su dirección MAC sin mostrar las IPs.",
+      "code": "ip link show\nip link set eth0 up\nip link set eth0 down",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ver rutas de red",
+      "content": "Puedes ver la tabla de enrutamiento para entender cómo se enrutan los paquetes en tu sistema.",
+      "code": "ip route show\nip route get 8.8.8.8",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Conocer tus interfaces de red es el primer paso para diagnosticar problemas de conectividad. ip es la herramienta moderna y recomendada.",
+  "faq": [
+    {"question": "¿ip o ifconfig, cuál debo usar?", "answer": "Usa ip que es la herramienta moderna y está activamente mantenida. ifconfig está obsoleto pero sigue funcionando."},
+    {"question": "¿Cómo asignar una IP temporal?", "answer": "Usa: sudo ip addr add 192.168.1.50/24 dev eth0"}
+  ]
+}

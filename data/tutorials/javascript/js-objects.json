@@ -1,0 +1,46 @@
+{
+  "id": "js-objects",
+  "title": "Objetos en JavaScript",
+  "introduction": "Los objetos son colecciones de pares clave-valor. Son la estructura de datos más fundamental en JavaScript y se utilizan para representar entidades del mundo real con propiedades y métodos.",
+  "sections": [
+    {
+      "title": "Crear objetos",
+      "content": "Existen varias formas de crear objetos en JavaScript: literales de objeto, constructor Object, y la clase Object. El literal es la forma más común y concisa.",
+      "code": "// Literal de objeto\nconst persona = {\n  nombre: 'Carlos',\n  edad: 30,\n  profesion: 'Desarrollador',\n  activo: true\n};\n\n// Acceder a propiedades\nconsole.log(persona.nombre);      // 'Carlos'\nconsole.log(persona['edad']);     // 30\n\n// Añadir propiedades\npersona.email = 'carlos@email.com';\npersona['telefono'] = '1234567890';\n\n// Eliminar propiedades\ndelete persona.activo;\n\nconsole.log(persona);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Métodos en objetos",
+      "content": "Los objetos pueden contener funciones como propiedades, llamadas métodos. Las arrow functions no son ideales para métodos porque no tienen su propio 'this'.",
+      "code": "const calculadora = {\n  resultado: 0,\n  \n  sumar(valor) {\n    this.resultado += valor;\n    return this; // Permite encadenamiento\n  },\n  \n  restar(valor) {\n    this.resultado -= valor;\n    return this;\n  },\n  \n  multiplicar(valor) {\n    this.resultado *= valor;\n    return this;\n  },\n  \n  reset() {\n    this.resultado = 0;\n    return this;\n  },\n  \n  obtener() {\n    return this.resultado;\n  }\n};\n\n// Encadenamiento de métodos\nconst resultado = calculadora\n  .sumar(10)\n  .sumar(5)\n  .multiplicar(2)\n  .restar(3)\n  .obtener();\n\nconsole.log(resultado); // 27",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Propiedades computadas y abreviación",
+      "content": "ES6 introdujo la abreviatura de propiedades y las propiedades computadas, que hacen la creación de objetos más concisa y flexible.",
+      "code": "// Abreviatura de propiedades\nlet nombre = 'Ana';\nlet edad = 25;\nlet profesion = 'Diseñadora';\n\nconst usuario = { nombre, edad, profesion };\nconsole.log(usuario); // { nombre: 'Ana', edad: 25, profesion: 'Diseñadora' }\n\n// Propiedades computadas\nlet campo = 'colorFavorito';\nlet valor = 'azul';\n\nconst preferences = {\n  [campo]: valor,\n  [`edad_${campo}`]: 25,\n  ['get_' + campo]() {\n    return this[campo];\n  }\n};\n\nconsole.log(preferences.colorFavorito); // 'azul'\nconsole.log(preferences.get_colorFavorito()); // 'azul'",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Iterar sobre objetos",
+      "content": "JavaScript ofrece varias formas de recorrer las propiedades de un objeto: Object.keys(), Object.values(), Object.entries() y for...in.",
+      "code": "const producto = {\n  nombre: 'Laptop',\n  precio: 999,\n  stock: 15,\n  categorias: ['electrónica', 'computadoras']\n};\n\n// Object.keys() - retorna un array de claves\nconsole.log(Object.keys(producto));\n// ['nombre', 'precio', 'stock', 'categorias']\n\n// Object.values() - retorna un array de valores\nconsole.log(Object.values(producto));\n// ['Laptop', 999, 15, ['electrónica', 'computadoras']]\n\n// Object.entries() - retorna array de pares [clave, valor]\nconsole.log(Object.entries(producto));\n// [['nombre', 'Laptop'], ['precio', 999], ...]\n\n// for...in - recorre todas las propiedades enumerables\nfor (let clave in producto) {\n  if (producto.hasOwnProperty(clave)) {\n    console.log(`${clave}: ${producto[clave]}`);\n  }\n}\n\n// Uso práctico: clonar un objeto\nconst copia = Object.assign({}, producto);\n// O con spread\nconst copia2 = { ...producto };",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Los objetos son la estructura central de JavaScript. Domina la creación de objetos con literales, el uso de métodos con 'this', las propiedades computadas y cómo iterar sobre sus elementos para manipular datos de forma efectiva.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre Object.assign y spread operator?",
+      "answer": "Ambos crean una copia superficial del objeto. El spread ({...obj}) es más conciso y se prefiere en código moderno. Object.assign puede mergear múltiples objetos en uno. Ambos solo copian el primer nivel."
+    },
+    {
+      "question": "¿Qué es 'this' en un método de objeto?",
+      "answer": "this se refiere al objeto que contiene el método. Sin embargo, su valor puede cambiar dependiendo de cómo se llame al método. Las arrow functions no tienen su propio this, heredan el del ámbito exterior."
+    },
+    {
+      "question": "¿Cómo clonar un objeto profundamente?",
+      "answer": "Para clonación profunda, puedes usar structuredClone(objeto) disponible en navegadores modernos, o JSON.parse(JSON.stringify(objeto)) como alternativa, aunque esta última no maneja funciones, undefined, ni referencias circulares."
+    }
+  ]
+}

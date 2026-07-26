@@ -1,0 +1,46 @@
+{
+  "id": "security-hashing",
+  "title": "Hashing de contraseñas",
+  "introduction": "El hashing convierte datos en una huella digital fija que no puede revertirse. Es esencial para almacenar contraseñas de forma segura. Aprende a usar los algoritmos de hash más seguros y sus implementaciones en Python.",
+  "sections": [
+    {
+      "title": "Hash con bcrypt",
+      "content": "bcrypt es uno de los algoritmos más seguros para hashing de contraseñas. Incluye un factor de coste que hace los ataques de fuerza bruta más lentos.",
+      "code": "import bcrypt\n\n# Hash de una contraseña\npassword = b'mi_contraseña_segura_123'\nhashed = bcrypt.hashpw(password, bcrypt.gensalt(rounds=12))\nprint(f'Hash: {hashed.decode()}')\n\n# Verificar una contraseña\nif bcrypt.checkpw(password, hashed):\n    print('Contraseña correcta')\nelse:\n    print('Contraseña incorrecta')\n\n# Verificar con contraseña incorrecta\nif not bcrypt.checkpw(b'contraseña_equivocada', hashed):\n    print('Verificación rechazada correctamente')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Hash con Argon2",
+      "content": "Argon2 es el ganador del Password Hashing Competition. Ofrece la mejor resistencia contra ataques de fuerza bruta y es resistente a GPU.",
+      "code": "from argon2 import PasswordHasher\nfrom argon2.exceptions import VerifyMismatchError\n\n# Crear hasher con configuración personalizada\nph = PasswordHasher(\n    time_cost=3,        # Número de iteraciones\n    memory_cost=65536,   # 64MB de memoria\n    parallelism=4        # Hilos paralelos\n)\n\n# Generar hash\npassword = 'mi_contraseña_ultra_segura'\nhash_generado = ph.hash(password)\nprint(f'Hash: {hash_generado}')\n\n# Verificar contraseña\ntry:\n    ph.verify(hash_generado, password)\n    print('Contraseña verificada exitosamente')\nexcept VerifyMismatchError:\n    print('Contraseña incorrecta')\n\n# Verificar si el hash necesita rehashing\nif ph.check_needs_rehash(hash_generado):\n    nuevo_hash = ph.hash(password)\n    print('Hash actualizado a nueva configuración')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Hash con PBKDF2",
+      "content": "PBKDF2 es una opción estándar y ampliamente compatible. Usa múltiples iteraciones de una función de hash para dificultar los ataques.",
+      "code": "import hashlib\nimport os\n\ndef hash_password_pbkdf2(password: str, salt: bytes = None) -> tuple:\n    if salt is None:\n        salt = os.urandom(32)\n    \n    dk = hashlib.pbkdf2_hmac(\n        'sha256',\n        password.encode(),\n        salt,\n        iterations=310000,  # OWASP recomienda mínimo 210,000\n        dklen=32\n    )\n    return salt, dk\n\ndef verificar_password_pbkdf2(password: str, salt: bytes, hash_almacenado: bytes) -> bool:\n    _, hash_calculado = hash_password_pbkdf2(password, salt)\n    return hash_calculado == hash_almacenado\n\n# Uso\npassword = 'ContraseñaSegura456'\nsalt, hash_val = hash_password_pbkdf2(password)\nprint(f'Sal: {salt.hex()}')\nprint(f'Hash: {hash_val.hex()}')\n\n# Verificar\nes_correcta = verificar_password_pbkdf2(password, salt, hash_val)\nprint(f'Verificación: {es_correcta}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Almacenamiento seguro en base de datos",
+      "content": "Nunca almacenes contraseñas en texto plano o con hash simple. Usa un esquema que incluya algoritmo, iteraciones, salt y hash.",
+      "code": "import bcrypt\nimport json\nfrom datetime import datetime\n\ndef crear_hash_para_almacenamiento(password: str) -> dict:\n    \"\"\"Crea un hash completo para almacenar en BD\"\"\"\n    hashed = bcrypt.hashpw(password.encode(), bcrypt.gensalt(rounds=12))\n    return {\n        'algoritmo': 'bcrypt',\n        'version': '2b',\n        'coste': 12,\n        'hash': hashed.decode(),\n        'fecha_creacion': datetime.now().isoformat()\n    }\n\ndef verificar_con_almacenamiento(password: str, registro: dict) -> bool:\n    \"\"\"Verifica contra el hash almacenado\"\"\"\n    return bcrypt.checkpw(\n        password.encode(),\n        registro['hash'].encode()\n    )\n\n# Simular almacenamiento en BD\nusuario = {\n    'username': 'admin',\n    'password_data': crear_hash_para_almacenamiento('MiContraseñaSegura!')\n}\nprint(json.dumps(usuario, indent=2))\n\n# Verificar login\nes_valido = verificar_con_almacenamiento('MiContraseñaSegura!', usuario['password_data'])\nprint(f'Credenciales válidas: {es_valido}')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Nunca almacenes contraseñas en texto plano. Usa algoritmos modernos como Argon2 o bcrypt con factores de coste adecuados. Implementa verificación de contraseñas en cada intento de login.",
+  "faq": [
+    {
+      "question": "¿Por qué no usar MD5 o SHA-256 directamente para contraseñas?",
+      "answer": "MD5 y SHA-256 son rápidos por diseño, lo que facilita ataques de fuerza bruta. Los algoritmos de hashing de contraseñas como bcrypt, Argon2 y PBKDF2 están diseñados para ser lentos y consumir muchos recursos."
+    },
+    {
+      "question": "¿Qué factor de coste debo usar en bcrypt?",
+      "answer": "OWASP recomienda un mínimo de 10. En 2024, el valor recomendado es 12. Ajusta el coste según tu hardware: más alto = más seguro pero más lento."
+    },
+    {
+      "question": "¿Debo migrar hashes antiguos de MD5 a bcrypt?",
+      "answer": "Sí. Cuando un usuario inicie sesión, verifica con MD5, luego genera un nuevo hash con bcrypt y actualiza la BD. Esto se conoce como migración por rodamiento."
+    }
+  ]
+}

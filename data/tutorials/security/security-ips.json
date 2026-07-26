@@ -1,0 +1,46 @@
+{
+  "id": "security-ips",
+  "title": "IDS/IPS",
+  "introduction": "IDS (Intrusion Detection System) detecta actividad sospechosa mientras que IPS (Intrusion Prevention System) la bloquea automáticamente. Aprende a configurar Snort y Suricata para proteger tu red.",
+  "sections": [
+    {
+      "title": "Instalación de Snort",
+      "content": "Snort es uno de los IDS/IPS más populares. Detecta intrusiones mediante análisis de patrones en el tráfico de red.",
+      "code": "# Instalar Snort en Ubuntu/Debian\nsudo apt update\nsudo apt install snort\n\n# Durante la instalación, configura:\n# - Red a monitorear (ej: 192.168.1.0/24)\n# - Interfaz de red\n\n# Verificar instalación\nsnort --version\n\n# Verificar configuración\nsudo snort -T -c /etc/snort/snort.conf\n\n# Iniciar Snort en modo IDS\nsudo snort -A console -q -u snort -g snort -c /etc/snort/snort.conf -i eth0\n\n# Ejecutar en modo test\nsudo snort -c /etc/snort/snort.conf -l /var/log/snort -A console",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configuración de reglas Snort",
+      "content": "Las reglas definen qué patrones de tráfico son sospechosos. Snort viene con reglas predefinidas que puedes personalizar.",
+      "code": "# Ejemplo de regla Snort personalizada\n# Detectar intento de acceso a /etc/passwd\nsudo tee /etc/snort/rules/local.rules << 'EOF'\nalert tcp $EXTERNAL_NET any -> $HTTP_SERVERS 80 (\n  msg:\"Intento de acceso a /etc/passwd\";\n  content:\"/etc/passwd\"; nocase;\n  classtype:web-application-attack;\n  sid:1000001; rev:1;\n)\n\n# Detectar escaneo de puertos\nalert tcp $EXTERNAL_NET any -> $HOME_NET any (\n  msg:\"Escaneo de puertos detectado\";\n  flags:S;\n  threshold: type both, track by_src, count 20, seconds 60;\n  classtype:network-scan;\n  sid:1000002; rev:1;\n)\n\n# Detectar transferencia de archivos ZIP\nalert tcp $HOME_NET any -> $EXTERNAL_NET 443 (\n  msg:\"Transferencia de archivo ZIP por HTTPS\";\n  content:\"PK\"; depth:2;\n  classtype:policy-violation;\n  sid:1000003; rev:1;\n)\nEOF\n\n# Verificar reglas\nsudo snort -T -c /etc/snort/snort.conf\n\n# Reiniciar Snort\nsudo systemctl restart snort",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Instalación de Suricata",
+      "content": "Suricata es un IDS/IPS de alto rendimiento que soporta multiprocesamiento y análisis de protocolos.",
+      "code": "# Instalar Suricata\nsudo apt install suricata\n\n# Descargar reglas actualizadas\nsudo suricata-update\n\n# Verificar configuración\nsudo suricata -T -c /etc/suricata/suricata.yaml\n\n# Iniciar Suricata\nsudo systemctl enable suricata\nsudo systemctl start suricata\n\n# Ver estado\nsudo systemctl status suricata\n\n# Ver logs\nsudo tail -f /var/log/suricata/fast.log\n\n# Actualizar reglas\nsudo suricata-update\nsudo systemctl restart suricata",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Monitoreo y alertas",
+      "content": "Configura el monitoreo continuo de IDS/IPS para detectar y responder a amenazas en tiempo real.",
+      "code": "# Monitorear alertas Snort en tiempo real\ntail -f /var/log/snort/alert\n\n# Analizar logs con awk\nawk '/alert/ {print $0}' /var/log/snort/alert | tail -20\n\n# Contar alertas por tipo\ncat /var/log/snort/alert | grep -oP 'msg:\"\\K[^\"]+' | sort | uniq -c | sort -rn\n\n# Script de monitoreo\ncat << 'SCRIPT' > /usr/local/bin/monitor-ids.sh\n#!/bin/bash\nLOG_S=/var/log/snort/alert\nLOG_U=/var/log/suricata/fast.log\n\n# Contar alertas última hora\nHORA=$(date -d '1 hour ago' '+%Y-%m-%d %H')\nALERTAS_S=$(grep -c \"$HORA\" $LOG_S 2>/dev/null || echo 0)\nALERTAS_U=$(grep -c \"$HORA\" $LOG_U 2>/dev/null || echo 0)\nTOTAL=$((ALERTAS_S + ALERTAS_U))\n\nif [ $TOTAL -gt 100 ]; then\n    echo \"$(date): ALERTA - $TOTAL alertas en la última hora\" >> /var/log/ids-monitor.log\nfi\n\necho \"$(date): $TOTAL alertas totales\" >> /var/log/ids-monitor.log\nSCRIPT\n\nsudo chmod +x /usr/local/bin/monitor-ids.sh\necho \"0 * * * * /usr/local/bin/monitor-ids.sh\" | sudo crontab -\n\necho \"Monitoreo IDS/IPS configurado\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "IDS/IPS proporciona detección y prevención de intrusiones. Snort es ideal para entornos pequeños, Suricata para alto rendimiento. Mantén las reglas actualizadas y monitorea las alertas.",
+  "faq": [
+    {
+      "question": "¿IDS o IPS, cuál es mejor?",
+      "answer": "IDS solo detecta y alarma. IPS detecta y bloquea. Para máxima seguridad, usa IPS. Para entornos donde falsos positivos son críticos, usa IDS y revisa manualmente."
+    },
+    {
+      "question": "¿Cuántas alertas son normales?",
+      "answer": "Depende del entorno. Un servidor web puede generar cientos de alertas benignas al día. Lo importante es establecer una línea base y alertar sobre desviaciones."
+    },
+    {
+      "question": "¿Suricata es mejor que Snort?",
+      "answer": "Suricata es más rápido y soporta multihilo. Snort tiene más comunidad y reglas disponibles. Para alto tráfico, Suricata es preferible."
+    }
+  ]
+}

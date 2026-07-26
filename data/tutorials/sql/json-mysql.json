@@ -1,0 +1,42 @@
+{
+  "id": "json-mysql",
+  "title": "JSON en MySQL",
+  "introduction": "MySQL 5.7 y superiores soportan el tipo de datos JSON nativo, permitiendo almacenar, consultar y manipular documentos JSON de forma eficiente directamente en la base de datos.",
+  "sections": [
+    {
+      "title": "Crear tabla con columna JSON",
+      "content": "El tipo de datos JSON permite almacenar documentos JSON válidos directamente en columnas, con validación automática del formato.",
+      "code": "CREATE TABLE productos (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    nombre VARCHAR(100) NOT NULL,\n    atributos JSON NOT NULL\n);\n\nINSERT INTO productos (nombre, atributos) VALUES\n('Laptop', '{\"marca\": \"Dell\", \"ram\": 16, \"almacenamiento\": \"512GB SSD\", \"gpu\": \"RTX 3060\"}');",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Extraer valores con JSON_EXTRACT",
+      "content": "JSON_EXTRACT y el operador -> permiten extraer valores específicos de un documento JSON usando rutas de acceso.",
+      "code": "SELECT \n    nombre,\n    JSON_EXTRACT(atributos, '$.marca') AS marca,\n    atributos->'$.ram' AS ram,\n    atributos->>'$.almacenamiento' AS almacenamiento_texto\nFROM productos\nWHERE JSON_EXTRACT(atributos, '$.ram') > 8;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Modificar JSON con JSON_SET",
+      "content": "JSON_SET, JSON_REPLACE y JSON_REMOVE permiten modificar documentos JSON existentes sin reemplazar el documento completo.",
+      "code": "UPDATE productos\nSET atributos = JSON_SET(atributos, '$.precio', 1299.99, '$.garantia', '2 años')\nWHERE id = 1;\n\nUPDATE productos\nSET atributos = JSON_REPLACE(atributos, '$.ram', 32)\nWHERE id = 1;\n\nUPDATE productos\nSET atributos = JSON_REMOVE(atributos, '$.gpu')\nWHERE id = 1;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Funciones JSON avanzadas",
+      "content": "MySQL ofrece múltiples funciones para trabajar con JSON: JSON_LENGTH, JSON_KEYS, JSON_ARRAY y JSON_OBJECT para construir y analizar documentos.",
+      "code": "SELECT \n    nombre,\n    JSON_LENGTH(atributos) AS total_atributos,\n    JSON_KEYS(atributos) AS claves,\n    JSON_CONTAINS(atributos, '\"Dell\"', '$.marca') AS es_dell\nFROM productos;\n\nINSERT INTO productos (nombre, atributos) VALUES\n('Tablet', JSON_OBJECT('marca', 'Apple', 'modelo', 'iPad Pro', 'tamano', '11 pulgadas'));",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "El soporte JSON nativo en MySQL permite flexibilidad en el diseño de esquemas, siendo ideal para datos semi-estructurados sin perder la potencia de las consultas SQL.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar JSON vs columnas regulares?",
+      "answer": "Usa JSON para datos semi-estructurados que varían entre registros. Usa columnas regulares para datos estructurados con esquema fijo que necesitan índices y rendimiento óptimo."
+    },
+    {
+      "question": "¿Se pueden indexar columnas JSON?",
+      "answer": "Sí, MySQL permite crear índices virtuales sobre valores extraídos de columnas JSON usando CAST o expresiones generadas."
+    }
+  ]
+}

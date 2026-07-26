@@ -1,0 +1,46 @@
+{
+  "id": "js-bigint",
+  "title": "BigInt en JavaScript",
+  "introduction": "BigInt es un tipo de dato numérico que representa enteros de precisión arbitraria. Permite trabajar con números más grandes que el límite de Number.MAX_SAFE_INTEGER (2^53 - 1), lo que es esencial para criptografía, IDs grandes y cálculos financieros.",
+  "sections": [
+    {
+      "title": "Crear y usar BigInt",
+      "content": "BigInt se crea añadiendo 'n' al final de un número entero o usando la función BigInt(). Es un tipo primitivo separado de Number, por lo que no se puede mezclar directamente en operaciones aritméticas.",
+      "code": "// Crear BigInt\nconst grande1 = 9007199254740991n; // Usando sufijo 'n'\nconst grande2 = BigInt(9007199254740991); // Usando función\nconst grande3 = BigInt('9007199254740991'); // Desde string\nconst grande4 = BigInt('0xFFFFFFFFFFFFFF'); // Desde hexadecimal\n\nconsole.log(grande1); // 9007199254740991n\nconsole.log(typeof grande1); // 'bigint'\n\n// Comparación con Number.MAX_SAFE_INTEGER\nconsole.log(Number.MAX_SAFE_INTEGER); // 9007199254740991\nconsole.log(grande1 === BigInt(Number.MAX_SAFE_INTEGER)); // true\n\n// Números grandes reales\nconst criptografia = BigInt(\n  '295147905179352825856'\n);\nconst potencia = 2n ** 100n;\nconsole.log(potencia.toString()); // 1267650600228229401496703205376\n\n// Operaciones aritméticas\nconst a = 123456789012345678901234567890n;\nconst b = 987654321098765432109876543210n;\n\nconsole.log(a + b); // 1111111110111111111011111111100n\nconsole.log(a * b); // Resultado muy grande\nconsole.log(a / b); // 0n (división entera)\nconsole.log(a % b); // 123456789012345678901234567890n\n\n// ¡No se puede mezclar con Number!\ntry {\n  console.log(grande1 + 1); // TypeError\n} catch (e) {\n  console.log(e.message); // Cannot mix BigInt and other types\n}\n\n// Solución: convertir explícitamente\nconsole.log(Number(grande1) + 1); // 9007199254740992",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Operaciones con BigInt",
+      "content": "BigInt soporta todas las operaciones aritméticas de Number excepto la división decimal. La división entre BigInt siempre retorna un BigInt (trunca el resultado). También se puede usar con operadores de comparación y bitwise.",
+      "code": "const big1 = 1000000000000000000n;\nconst big2 = 3000000000000000000n;\n\n// División entera\nconsole.log(big2 / big1); // 3n\nconsole.log(7n / 2n); // 3n (no 3.5)\nconsole.log(-7n / 2n); // -3n (redondea hacia cero)\n\n// Potencia\nconsole.log(2n ** 32n); // 4294967296n\n\n// Operaciones bitwise\nconst binario = 0xFFn;\nconsole.log(binario >> 4n); // 15n\nconsole.log(binario & 0x0Fn); // 15n\n\n// Comparaciones\nconsole.log(1n < 2n); // true\nconsole.log(1n === 1n); // true\nconsole.log(1n == 1); // true (igualdad flexible)\nconsole.log(1n === 1); // false (tipos diferentes)\n\n// Absoluto y signo\nfunction absBigInt(n) {\n  return n < 0n ? -n : n;\n}\n\nfunction signBigInt(n) {\n  if (n > 0n) return 1n;\n  if (n < 0n) return -1n;\n  return 0n;\n}\n\nconsole.log(absBigInt(-123n)); // 123n\nconsole.log(signBigInt(-42n)); // -1n\n\n// Máximo y mínimo\nfunction maxBigInt(...valores) {\n  return valores.reduce((max, v) => v > max ? v : max);\n}\n\nconsole.log(maxBigInt(10n, 5n, 8n, 12n, 3n)); // 12n",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "BigInt con JSON y serialización",
+      "content": "BigInt no es serializable directamente con JSON.stringify porque no tiene una representación JSON estándar. Existen varias estrategias para manejar esto, incluyendo transformadores personalizados y formato string.",
+      "code": "// JSON.stringify falla con BigInt\nconst datos = {\n  id: 9007199254740993n,\n  nombre: 'Transacción grande',\n  monto: 12345678901234567890n\n};\n\ntry {\n  JSON.stringify(datos);\n} catch (e) {\n  console.log(e.message); // Do not know how to serialize a BigInt\n}\n\n// Solución 1: Replacer personalizado\nfunction bigIntReplacer(clave, valor) {\n  if (typeof valor === 'bigint') {\n    return { __bigint__: valor.toString() };\n  }\n  return valor;\n}\n\nfunction bigIntReviver(clave, valor) {\n  if (valor && valor.__bigint__) {\n    return BigInt(valor.__bigint__);\n  }\n  return valor;\n}\n\nconst serializado = JSON.stringify(datos, bigIntReplacer, 2);\nconsole.log(serializado);\n// {\n//   \"id\": { \"__bigint__\": \"9007199254740993\" },\n//   \"nombre\": \"Transacción grande\",\n//   \"monto\": { \"__bigint__\": \"12345678901234567890\" }\n// }\n\nconst deserializado = JSON.parse(serializado, bigIntReviver);\nconsole.log(deserializado.id === 9007199254740993n); // true\n\n// Solución 2: Convertir a string para APIs\nfunction paraAPI(datos) {\n  const resultado = {};\n  for (const [clave, valor] of Object.entries(datos)) {\n    resultado[clave] = typeof valor === 'bigint'\n      ? valor.toString()\n      : valor;\n  }\n  return resultado;\n}\n\nconsole.log(paraAPI(datos));\n// { id: '9007199254740993', nombre: '...', monto: '12345678901234567890' }",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "BigInt en aplicaciones reales",
+      "content": "BigInt es útil en criptografía, generación de IDs únicos, cálculos financieros con precisión exacta y manejo de hashes. Aquí vemos ejemplos prácticos de su uso en aplicaciones del mundo real.",
+      "code": "// Generador de IDs únicos con BigInt\nclass GeneradorIDs {\n  constructor() {\n    this.contador = 0n;\n    this.epoch = BigInt(Date.now());\n  }\n\n  generar() {\n    this.contador++;\n    const timestamp = BigInt(Date.now()) - this.epoch;\n    // Combinar timestamp (41 bits) + contador (22 bits)\n    return (timestamp << 22n) | this.contador;\n  }\n\n  parsear(id) {\n    const timestamp = Number((id >> 22n) + this.epoch);\n    const contador = Number(id & 0x3FFFFFn);\n    return {\n      fecha: new Date(timestamp),\n      contador: contador\n    };\n  }\n}\n\nconst gen = new GeneradorIDs();\nconst id1 = gen.generar();\nconst id2 = gen.generar();\n\nconsole.log(`ID 1: ${id1}`);\nconsole.log(`ID 2: ${id2}`);\nconsole.log(`Diferencia: ${id2 - id1}`);\nconsole.log(`Parseado:`, gen.parsear(id1));\n\n// Cálculos financieros con precisión exacta\ncalculoPreciso(100, 3, 7); // 100 * 3 / 7 = 42.857...\n\nfunction calculoPreciso(base, multiplicador, divisor) {\n  const b = BigInt(base);\n  const m = BigInt(multiplicador);\n  const d = BigInt(divisor);\n\n  const resultado = (b * m) / d;\n  const resto = (b * m) % d;\n\n  console.log(`${base} × ${multiplicador} ÷ ${divisor} = ${resultado}`);\n  console.log(`Resto: ${resto}`);\n}\n\n// Hash simple con BigInt\nfunction hashSimple(texto) {\n  let hash = 0n;\n  for (let i = 0; i < texto.length; i++) {\n    hash = ((hash << 5n) - hash) + BigInt(texto.charCodeAt(i));\n    hash = hash & hash; // Convertir a 32 bits\n  }\n  return hash < 0n ? -hash : hash;\n}\n\nconsole.log(hashSimple('Hola Mundo').toString(16)); // Hash en hexadecimal\nconsole.log(hashSimple('Hola Mundo').toString()); // Hash en decimal",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "BigInt resuelve una limitación histórica de JavaScript al permitir el trabajo con enteros de precisión arbitraria. Es esencial para criptografía, IDs únicos y cálculos que requieren exactitud. Recuerda que no se puede mezclar con Number, y siempre maneja la serialización de forma explícita.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar BigInt en lugar de Number?",
+      "answer": "Usa BigInt cuando necesitas trabajar con enteros mayores a 2^53 - 1 (9007199254740991), cuando necesitas precisión exacta en cálculos enteros, o en criptografía. Para cálculos matemáticos generales, Number es más rápido y soporta decimales."
+    },
+    {
+      "question": "¿BigInt es compatible con todos los navegadores?",
+      "answer": "BigInt es soportado por Chrome 67+, Firefox 68+, Safari 14+ y Edge 79+. No es soportado por IE11. Para compatibilidad, verifica con 'typeof BigInt === \"function\"' antes de usar."
+    },
+    {
+      "question": "¿Puedo convertir BigInt a Float?",
+      "answer": "Sí, usando Number(bigint) o parseFloat(bigint.toString()). Sin embargo, la conversión puede perder precisión si el BigInt es muy grande. Para mantener precisión, trabaja con BigInt y solo convierte cuando sea necesario para mostrar al usuario."
+    }
+  ]
+}

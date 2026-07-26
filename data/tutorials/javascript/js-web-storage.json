@@ -1,0 +1,46 @@
+{
+  "id": "js-web-storage",
+  "title": "Web Storage API",
+  "introduction": "Web Storage API agrupa LocalStorage y SessionStorage, proporcionando una interfaz simple para almacenar pares clave-valor en el navegador. Es la solución más sencilla para persistencia del lado del cliente.",
+  "sections": [
+    {
+      "title": "Interfaz unificada",
+      "content": "LocalStorage y SessionStorage comparten la misma interfaz. Puedes crear una capa abstracta que funcione con ambos, seleccionando el tipo según la necesidad.",
+      "code": "class StorageManager {\n  constructor(tipo = 'local') {\n    this.storage = tipo === 'session' \n      ? sessionStorage \n      : localStorage;\n  }\n  \n  set(clave, valor) {\n    try {\n      const datos = JSON.stringify({\n        valor,\n        timestamp: Date.now()\n      });\n      this.storage.setItem(clave, datos);\n      return true;\n    } catch (error) {\n      console.error('Error al guardar:', error);\n      return false;\n    }\n  }\n  \n  get(clave, valorDefecto = null) {\n    try {\n      const datos = this.storage.getItem(clave);\n      if (!datos) return valorDefecto;\n      const parsed = JSON.parse(datos);\n      return parsed.valor;\n    } catch {\n      return valorDefecto;\n    }\n  }\n  \n  remove(clave) {\n    this.storage.removeItem(clave);\n  }\n  \n  clear() {\n    this.storage.clear();\n  }\n  \n  keys() {\n    return Object.keys(this.storage);\n  }\n  \n  size() {\n    let total = 0;\n    for (let i = 0; i < this.storage.length; i++) {\n      const key = this.storage.key(i);\n      total += this.storage.getItem(key).length;\n    }\n    return total;\n  }\n}\n\n// Uso\nconst local = new StorageManager('local');\nconst session = new StorageManager('session');\n\nlocal.set('preferencias', { tema: 'oscuro' });\nsession.set('csrf_token', 'abc123');",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Sincronización entre pestañas",
+      "content": "LocalStorage emite eventos cuando cambia en otra pestaña. Esto permite sincronizar el estado de la aplicación entre múltiples ventanas del mismo dominio.",
+      "code": "class SincronizadorStorage {\n  constructor(nombreStorage) {\n    this.nombre = nombreStorage;\n    this.listeners = new Map();\n    \n    window.addEventListener('storage', (event) => {\n      if (event.key?.startsWith(this.nombre)) {\n        const clave = event.key.replace(`${this.nombre}_`, '');\n        const oldValue = event.oldValue ? JSON.parse(event.oldValue) : null;\n        const newValue = event.newValue ? JSON.parse(event.newValue) : null;\n        \n        this.notificar(clave, newValue, oldValue);\n      }\n    });\n  }\n  \n  on(clave, callback) {\n    if (!this.listeners.has(clave)) {\n      this.listeners.set(clave, []);\n    }\n    this.listeners.get(clave).push(callback);\n  }\n  \n  notificar(clave, nuevo, viejo) {\n    const callbacks = this.listeners.get(clave) || [];\n    callbacks.forEach(cb => cb(nuevo, viejo));\n  }\n  \n  set(clave, valor) {\n    localStorage.setItem(\n      `${this.nombre}_${clave}`,\n      JSON.stringify(valor)\n    );\n  }\n}\n\n// Uso\nconst sync = new SincronizadorStorage('app');\n\nsync.on('usuario', (nuevo, viejo) => {\n  console.log('Usuario actualizado en otra pestaña:', nuevo);\n  actualizarUI(nuevo);\n});\n\nsync.on('tema', (nuevo) => {\n  document.body.className = `tema-${nuevo}`;\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Gestión de caché",
+      "content": "Web Storage es ideal para cachear datos de API, reduciendo peticiones al servidor y mejorando el rendimiento de la aplicación.",
+      "code": "class CacheStorage {\n  constructor(storage, TTL = 300000) {\n    this.storage = storage;\n    this.TTL = TTL; // 5 minutos por defecto\n  }\n  \n  set(clave, datos, ttl = this.TTL) {\n    const cacheEntry = {\n      datos,\n      expiracion: Date.now() + ttl\n    };\n    this.storage.setItem(`cache_${clave}`, JSON.stringify(cacheEntry));\n  }\n  \n  get(clave) {\n    try {\n      const raw = this.storage.getItem(`cache_${clave}`);\n      if (!raw) return null;\n      \n      const entry = JSON.parse(raw);\n      \n      if (Date.now() > entry.expiracion) {\n        this.storage.removeItem(`cache_${clave}`);\n        return null;\n      }\n      \n      return entry.datos;\n    } catch {\n      return null;\n    }\n  }\n  \n  invalidate(clave) {\n    this.storage.removeItem(`cache_${clave}`);\n  }\n  \n  invalidateAll() {\n    const keys = [];\n    for (let i = 0; i < this.storage.length; i++) {\n      const key = this.storage.key(i);\n      if (key.startsWith('cache_')) keys.push(key);\n    }\n    keys.forEach(k => this.storage.removeItem(k));\n  }\n}\n\n// Uso\nconst cache = new CacheStorage(localStorage, 600000); // 10 minutos\n\nasync function fetchConCache(url) {\n  const datosCache = cache.get(url);\n  if (datosCache) return datosCache;\n  \n  const respuesta = await fetch(url);\n  const datos = await respuesta.json();\n  cache.set(url, datos);\n  return datos;\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Límites y manejo de errores",
+      "content": "Web Storage tiene límites de capacidad y puede lanzar errores al excederlos. Es importante manejar estos errores gracefully.",
+      "code": "function verificarCapacidad() {\n  const testKey = '__size_test__';\n  let tamano = 0;\n  \n  try {\n    // Probar con 1KB incrementos\n    for (let i = 0; i < 10240; i++) {\n      localStorage.setItem(testKey, 'a'.repeat(1024));\n      tamano = i + 1;\n    }\n  } catch (e) {\n    console.log(`Capacidad máxima: ~${tamano}KB`);\n  } finally {\n    localStorage.removeItem(testKey);\n  }\n}\n\n// Manejar QuotaExceededError\nfunction guardarSeguro(clave, valor) {\n  try {\n    localStorage.setItem(clave, JSON.stringify(valor));\n    return true;\n  } catch (error) {\n    if (error.name === 'QuotaExceededError') {\n      console.warn('Storage lleno, limpiando caché...');\n      limpiarCachéAntiguo();\n      \n      // Reintentar\n      try {\n        localStorage.setItem(clave, JSON.stringify(valor));\n        return true;\n      } catch {\n        console.error('No se pudo guardar después de limpiar');\n        return false;\n      }\n    }\n    throw error;\n  }\n}\n\nfunction limpiarCachéAntiguo() {\n  const entradas = [];\n  for (let i = 0; i < localStorage.length; i++) {\n    const key = localStorage.key(i);\n    if (key.startsWith('cache_')) {\n      try {\n        const datos = JSON.parse(localStorage.getItem(key));\n        entradas.push({ key, expiracion: datos.expiracion || 0 });\n      } catch {\n        entradas.push({ key, expiracion: 0 });\n      }\n    }\n  }\n  \n  entradas.sort((a, b) => a.expiracion - b.expiracion);\n  entradas.slice(0, Math.ceil(entradas.length / 2))\n    .forEach(e => localStorage.removeItem(e.key));\n}",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Web Storage API es la forma más simple de persistir datos en el navegador. Usa LocalStorage para persistencia y SessionStorage para datos temporales. Siempre maneja errores, implementa TTL para caché y crea capas abstractas para mayor mantenibilidad.",
+  "faq": [
+    {
+      "question": "¿Web Storage es thread-safe?",
+      "answer": "Sí, Web Storage opera en el mismo thread principal de JavaScript. Las operaciones son síncronas y bloqueantes. Para operaciones pesadas, considera usar Web Workers con IndexedDB."
+    },
+    {
+      "question": "¿Puedo usar Web Storage en móviles?",
+      "answer": "Sí, Web Storage está soportado en todos los navegadores modernos, incluyendo móviles. Sin embargo, algunos navegadores móviles en modo privado pueden limitar o deshabilitar el almacenamiento."
+    },
+    {
+      "question": "¿Cómo migrar datos de LocalStorage a IndexedDB?",
+      "answer": "Crea una función que lea todas las claves de LocalStorage, las procese y las guarde en IndexedDB. Ejecuta esta migración una vez y luego elimina los datos de LocalStorage."
+    }
+  ]
+}

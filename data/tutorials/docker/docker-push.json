@@ -1,0 +1,36 @@
+{
+  "id": "docker-push",
+  "title": "Docker Push",
+  "introduction": "Docker Push permite subir imágenes locales a un registro de contenedores como Docker Hub, GitHub Container Registry o un registro privado. Es el paso final para compartir tus imágenes con tu equipo o el mundo.",
+  "sections": [
+    {
+      "title": "Etiquetar para el registro",
+      "content": "Antes de hacer push, debes etiquetar la imagen con el formato registro/usuario/repositorio:tag. Esta etiqueta indica a Docker dónde enviar la imagen.",
+      "code": "docker tag mi-app:latest usuario/mi-app:latest\ndocker tag mi-app:latest usuario/mi-app:v1.0\ndocker tag mi-app:latest ghcr.io/usuario/mi-app:latest",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Autenticarse en el registro",
+      "content": "Debes autenticarte en el registro antes de hacer push. Para Docker Hub usa docker login. Para otros registros, especifica el servidor completo.",
+      "code": "docker login\ndocker login ghcr.io\ndocker login registry.empresa.com\n\n# Logout\ndocker logout",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Subir imágenes",
+      "content": "El comando docker push sube la imagen etiquetada al registro especificado. Puedes subir múltiples tags de la imagen con docker push --all-tags.",
+      "code": "docker push usuario/mi-app:latest\ndocker push usuario/mi-app:v1.0\ndocker push --all-tags usuario/mi-app",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Registros privados",
+      "content": "Los registros privados permiten almacenar imágenes internas de tu organización. Puedes configurar un registro privado con autenticación y certificados SSL.",
+      "code": "docker login registry.empresa.com\n\n# Usar imagen de registro privado\ndocker run -d registry.empresa.com/mi-app:latest\n\n# En Dockerfile\nFROM registry.empresa.com/base:latest",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Docker Push te permite compartir y distribuir tus imágenes. Etiqueta correctamente, autentícate y usa registros apropiados según tu caso de uso.",
+  "faq": [
+    {"question": "¿Cómo puedo hacer push a GitHub Container Registry?", "answer": "Etiqueta con ghcr.io/usuario/repositorio, autentícate con docker login ghcr.io y usa un token de GitHub personal."},
+    {"question": "¿Puedo eliminar imágenes del registro?", "answer": "Sí, desde la interfaz web del registro o usando la API. Docker Hub permite eliminar etiquetas específicas."}
+  ]
+}

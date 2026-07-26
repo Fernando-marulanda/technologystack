@@ -1,0 +1,46 @@
+{
+  "id": "bash-traps",
+  "title": "Traps",
+  "introduction": "Los traps permiten ejecutar código cuando se reciben señales específicas. En este tutorial aprenderás a usar traps para limpiar recursos, manejar errores y crear scripts robustos.",
+  "sections": [
+    {
+      "title": "Sintaxis básica de trap",
+      "content": "El comando trap captura señales y ejecuta código cuando se reciben.",
+      "code": "#!/bin/bash\n\n# Trap para Ctrl+C\ntrap 'echo \"Ctrl+C presionado - Saliendo\"; exit 1' INT\n\n# Trap para todas las señales de terminación\ntrap 'echo \"Señal recibida - Limpiando...\"; exit 1' SIGTERM SIGQUIT\n\n# Ejemplo de uso\necho \"Script ejecutándose...\"\necho \"Presiona Ctrl+C para probar\"\n\nwhile true; do\n    sleep 2\n    echo \"Trabajando...\"\ndone",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Limpiar recursos con trap EXIT",
+      "content": "El trap EXIT se ejecuta cuando el script termina, sin importar la causa.",
+      "code": "#!/bin/bash\n\n# Crear archivos temporales\nTMPFILE1=$(mktemp)\nTMPFILE2=$(mktemp)\nTMPDIR=$(mktemp -d)\n\n# Limpiar al salir\ntrap 'rm -f $TMPFILE1 $TMPFILE2; rm -rf $TMPDIR; echo \"Limpieza completada\"' EXIT\n\necho \"Archivos temporales creados:\"\necho \"  $TMPFILE1\"\necho \"  $TMPFILE2\"\necho \"  $TMPDIR\"\n\n# Simular trabajo\necho \"Trabajando...\"\nsleep 5\n\n# Los archivos se eliminarán automáticamente al salir",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Trap con funciones",
+      "content": "Puedes usar funciones complejas dentro de traps para manejar señales de forma estructurada.",
+      "code": "#!/bin/bash\n\n# Función de limpieza\ncleanup() {\n    local exit_code=$?\n    echo \"\\n=== Limpiando ===\"\n    echo \"Código de salida: $exit_code\"\n    \n    # Eliminar archivos temporales\n    rm -f /tmp/script_*.tmp 2>/dev/null\n    \n    # Detener procesos en background\n    jobs -p | xargs -r kill 2>/dev/null\n    \n    echo \"Limpieza completada\"\n    exit $exit_code\n}\n\n# Configurar traps\ntrap cleanup EXIT\ntrap 'echo \"Interrupción recibida\"; cleanup' SIGINT SIGTERM\n\n# Crear archivos de ejemplo\ntouch /tmp/script_prueba.tmp\n\necho \"Script ejecutándose (PID: $$)\"\necho \"Los archivos temporales se eliminarán al salir\"\n\nwhile true; do\n    echo \"Trabajando...\"\n    sleep 3\ndone",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Traps avanzados y DEBUG",
+      "content": "El trap DEBUG se ejecuta antes de cada comando, útil para debugging.",
+      "code": "#!/bin/bash\n\n# Trap DEBUG para debugging\ntrap 'echo \"[DEBUG] Ejecutando: $BASH_COMMAND\"' DEBUG\n\n# Trap ERR para errores\ntrap 'echo \"[ERROR] Comando falló en línea $LINENO\"' ERR\n\n# Ejemplo de uso\nfunction proceso_con_error() {\n    echo \"Iniciando proceso...\"\n    cp archivo_que_no_existe.txt /tmp/ 2>/dev/null\n    echo \"Continuando después del error...\"\n}\n\n# Configurar trap para errores\ntrap 'echo \"Error en línea $LINENO: $?\" >&2' ERR\n\nproceso_con_error\n\n# Trap personalizado para logging\ndeclare -A LOG_LEVELS\nLOG_LEVELS[DEBUG]=0\nLOG_LEVELS[INFO]=1\nLOG_LEVELS[WARN]=2\nLOG_LEVELS[ERROR]=3\n\nlog() {\n    local level=$1\n    shift\n    echo \"[$(date +\"%Y-%m-%d %H:%M:%S\")] [$level] $*\"\n}\n\n# Trap para logging de comandos\ntrap 'log DEBUG \"Ejecutando: $BASH_COMMAND\"' DEBUG",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los traps son herramientas esenciales para crear scripts profesionales y robustos. Con trap EXIT, INT, ERR y DEBUG, puedes manejar limpieza de recursos, errores y debugging de forma efectiva.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar trap EXIT vs trap INT?",
+      "answer": "Usa EXIT para limpieza que debe ocurrir siempre (archivos temporales). Usa INT solo para manejar Ctrl+C. EXIT es más confiable porque se ejecuta en cualquier terminación."
+    },
+    {
+      "question": "¿Cómo evito que un trap se ejecute múltiples veces?",
+      "answer": "Guarda el estado en una variable: if [ -z \"$CLEANED\" ]; then CLEANED=1; # limpiar; fi. Así solo se ejecuta una vez."
+    },
+    {
+      "question": "¿Puedo desactivar un trap temporalmente?",
+      "answer": "Sí, usa trap - SEÑAL para restaurar el comportamiento por defecto. Ejemplo: trap - INT para desactivar el manejo de Ctrl+C."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "compose-prod",
+  "title": "Docker Compose para Producción",
+  "introduction": "Docker Compose en producción requiere configuraciones específicas para escalabilidad, seguridad y rendimiento. Con replicas, límites de recursos, políticas de reinicio y configuraciones de red, puedes desplegar aplicaciones resilientes y optimizadas para entornos productivos.",
+  "sections": [
+    {
+      "title": "Configuración de producción",
+      "content": "Un archivo docker-compose.prod.yml debe incluir configuraciones de seguridad, límites de recursos, políticas de reinicio y redes aisladas. Evita exponer puertos innecesarios y usa variables de entorno para configuración sensible.",
+      "code": "# docker-compose.prod.yml\nversion: '3.8'\nservices:\n  app:\n    build:\n      context: .\n      dockerfile: Dockerfile\n    restart: always\n    environment:\n      - NODE_ENV=production\n      - DATABASE_URL=postgresql://user:pass@db:5432/prod\n    depends_on:\n      db:\n        condition: service_healthy\n    networks:\n      - backend\n    deploy:\n      resources:\n        limits:\n          cpus: '0.5'\n          memory: 512M\n        reservations:\n          cpus: '0.25'\n          memory: 256M\n    healthcheck:\n      test: [\"CMD\", \"curl\", \"-f\", \"http://localhost:3000/health\"]\n      interval: 30s\n      timeout: 10s\n      retries: 3\n\n  db:\n    image: postgres:14\n    restart: always\n    environment:\n      POSTGRES_PASSWORD_FILE: /run/secrets/db_password\n    volumes:\n      - postgres_data:/var/lib/postgresql/data\n    networks:\n      - backend\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n    secrets:\n      - db_password\n\n  nginx:\n    image: nginx:alpine\n    restart: always\n    ports:\n      - \"80:80\"\n      - \"443:443\"\n    volumes:\n      - ./nginx.conf:/etc/nginx/nginx.conf:ro\n      - ./certs:/etc/nginx/certs:ro\n    depends_on:\n      - app\n    networks:\n      - backend\n\nnetworks:\n  backend:\n\nvolumes:\n  postgres_data:\n\nsecrets:\n  db_password:\n    file: ./secrets/db_password.txt",
+      "codeLanguage": "yaml"
+    },
+    {
+      "title": "Escalabilidad con replicas",
+      "content": "Docker Compose soporta múltiples réplicas de un servicio para mejorar la disponibilidad y distribuir la carga. Usa la directriz replicas en la sección deploy para especificar el número de instancias. Docker Swarm o Kubernetes orquestan las réplicas automáticamente.",
+      "code": "# Servicio con múltiples réplicas\nversion: '3.8'\nservices:\n  app:\n    image: mi_app:latest\n    deploy:\n      replicas: 3\n      restart_policy:\n        condition: on-failure\n        delay: 5s\n        max_attempts: 3\n        window: 120s\n      update_config:\n        parallelism: 1\n        delay: 10s\n        failure_action: rollback\n        order: start-first\n    ports:\n      - \"3000:3000\"\n    networks:\n      - backend\n\nnetworks:\n  backend:",
+      "codeLanguage": "yaml"
+    },
+    {
+      "title": "Gestión de despliegues",
+      "content": "Para desplegar en producción, usa docker compose up -d con las configuraciones apropiadas. Puedes hacer rolling updates, rollback y monitoreo de servicios. Es importante verificar el estado de los servicios después del despliegue.",
+      "code": "# Desplegar en producción\ndocker compose -f docker-compose.prod.yml up -d\n\n# Verificar estado\ndocker compose -f docker-compose.prod.yml ps\n\n# Ver logs\ndocker compose -f docker-compose.prod.yml logs -f\n\n# Actualizar servicio específico\ndocker compose -f docker-compose.prod.yml up -d --no-deps app\n\n# Rolling update\ndocker compose -f docker-compose.prod.yml pull\ndocker compose -f docker-compose.prod.yml up -d --remove-orphans\n\n# Rollback en caso de error\ndocker compose -f docker-compose.prod.yml rollback app",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Monitoreo y salud",
+      "content": "En producción, es fundamental monitorear el estado de los servicios y configurar health checks. Docker Compose te permite definir pruebas de salud que verifican que los servicios estén funcionando correctamente. Esto permite la detección temprana de problemas.",
+      "code": "# Verificar salud de servicios\ndocker compose -f docker-compose.prod.yml ps\n\n# Verificar health checks\ndocker inspect --format '{{ .State.Health.Status }}' $(docker compose -f docker-compose.prod.yml ps -q app)\n\n# Ver métricas de recursos\ndocker stats $(docker compose -f docker-compose.prod.yml ps -q)\n\n# Script de verificación\n#!/bin/bash\necho \"Verificando servicios...\"\ndocker compose -f docker-compose.prod.yml ps\n\necho \"Verificando salud...\"\nfor service in $(docker compose -f docker-compose.prod.yml ps -q); do\n  health=$(docker inspect --format '{{ .State.Health.Status }}' $service)\n  echo \"Service $service: $health\"\ndone",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Docker Compose para producción requiere una configuración cuidadosa que incluya seguridad, escalabilidad y monitoreo. Usa replicas para alta disponibilidad, health checks para detección de problemas, y configuraciones de red aisladas. Siempre prueba las configuraciones en staging antes de producción.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo usar Docker Compose vs Docker Swarm/Kubernetes?",
+      "answer": "Docker Compose es ideal para una sola máquina o despliegues simples. Usa Docker Swarm para clústeres Docker nativos y Kubernetes para orquestación compleja con múltiples nodos y características avanzadas."
+    },
+    {
+      "question": "¿Cómo actualizo un servicio en producción sin downtime?",
+      "answer": "Configura update_config con parallelism: 1, order: start-first y failure_action: rollback. Esto actualiza un contenedor a la vez, iniciando el nuevo antes de detener el antiguo."
+    }
+  ]
+}

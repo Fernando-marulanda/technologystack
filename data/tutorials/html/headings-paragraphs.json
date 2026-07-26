@@ -1,0 +1,52 @@
+{
+  "id": "headings-paragraphs",
+  "title": "Encabezados y párrafos",
+  "introduction": "Los encabezados y párrafos son los elementos básicos de contenido textual en HTML. Aprender a usarlos correctamente es esencial para estructurar tu contenido de forma clara y accesible.",
+  "sections": [
+    {
+      "title": "Encabezados h1 a h6",
+      "content": "HTML ofrece seis niveles de encabezados, desde <h1> (el más importante) hasta <h6> (el menos importante). El encabezado <h1> debe usarse una sola vez por página y representa el tema principal. Los demás encabezados se usan para organizar subsecciones jerárquicamente.",
+      "code": "<h1>Título Principal de la Página</h1>\n<h2>Subtítulo o Sección Principal</h2>\n<h3>Subsección del Tema</h3>\n<h4>Detalle del Subtema</h4>\n<h5>Subdetalle</h5>\n<h6>Nivel más bajo de encabezado</h6>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Párrafos de texto",
+      "content": "La etiqueta <p> define un párrafos de texto. Los párrafos se separan automáticamente con espacios en el navegador. Puedes formatear el texto dentro de los párrafos usando etiquetas semánticas que indican la importancia o el tipo de contenido.",
+      "code": "<p>Este es un párrafo básico de texto en HTML.</p>\n<p>Los párrafos se separan con espacio vertical automáticamente.\nCada vez que usas una etiqueta p, comienza un nuevo párrafo.</p>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Etiquetas de formato de texto",
+      "content": "HTML ofrece varias etiquetas para dar formato semántico al texto. <strong> indica texto con importancia fuerte (negrita semántica), <em> indica énfasis (cursiva semántica), <br> crea un salto de línea dentro de un párrafo, y <hr> crea una línea horizontal separadora.",
+      "code": "<p>Este texto tiene <strong>negrita semántica</strong> y <em>cursiva semántica</em>.</p>\n<p>Texto en <b>negrita visual</b> y en <i>cursiva visual</i>.</p>\n<p>Texto con <mark>resaltado</mark>, <small>texto pequeño</small> y <del>texto eliminado</del>.</p>\n<p>Primera línea.<br>Segunda línea después del salto.</p>\n<hr>\n<p>Contenido después de la línea horizontal.</p>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Agrupación de contenido con div y span",
+      "content": "Las etiquetas <div> y <span> son contenedores genéricos. <div> es un bloque que se usa para agrupar secciones de contenido, mientras que <span> es inline y se usa para agrupar porciones de texto dentro de un bloque. Ambas se usan principalmente para aplicar estilos CSS o comportamiento JavaScript.",
+      "code": "<div class=\"tarjeta\">\n  <h3>Título de la Tarjeta</h3>\n  <p>Descripción de la tarjeta con <span class=\"destacado\">texto destacado</span> en rojo.</p>\n</div>\n\n<div class=\"alerta\">\n  <strong>¡Atención!</strong> Este es un mensaje importante.\n</div>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Elementos de cita y código",
+      "content": "HTML proporciona etiquetas semánticas para diferentes tipos de contenido textual. Las citas (<blockquote>, <cite>, <q>) se usan para referencias, las abreviaciones (<abbr>) para términos técnicos, y las etiquetas de código (<code>, <pre>) para mostrar fragmentos de código fuente.",
+      "code": "<blockquote cite=\"https://ejemplo.com\">\n  <p>Esta es una cita extendida de una fuente externa.</p>\n</blockquote>\n\n<p>Como dijo <q cite=\"https://ejemplo.com\">esta es una cita corta dentro del texto</q>.</p>\n\n<p>La palabra <abbr title=\"Hypertext Markup Language\">HTML</abbr> significa Lenguaje de Marcado de Hipertexto.</p>\n\n<p>Usa la función <code>console.log()</code> para depurar.</p>\n\n<pre>\nfunction saludar() {\n  console.log(\"¡Hola!\");\n  return true;\n}\n</pre>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "Dominar los encabezados y párrafos te permite crear contenido bien estructurado y semántico. Siempre usa los encabezados en orden jerárquico y elige las etiquetas de formato según el significado, no solo por la apariencia visual.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre <strong> y <b>?",
+      "answer": "<strong> tiene un significado semántico de importancia fuerte, mientras que <b> solo cambia la apariencia visual a negrita sin dar significado adicional. Usa <strong> para texto que es semánticamente importante."
+    },
+    {
+      "question": "¿Cuántos <h1> debo poner en mi página?",
+      "answer": "Se recomienda usar un solo <h1> por página que describa el tema principal. Los motores de búsqueda dan más peso al primer <h1> para entender el contenido de la página."
+    },
+    {
+      "question": "¿Cuándo usar <div> vs <section>?",
+      "answer": "Usa <section> cuando el contenido tiene un tema o agrupación semántica clara. Usa <div> cuando necesitas un contenedor genérico sin significado semántico particular, generalmente para aplicar estilos CSS."
+    }
+  ]
+}

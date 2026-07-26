@@ -1,0 +1,46 @@
+{
+  "id": "security-mitre-attack",
+  "title": "MITRE ATT&CK",
+  "introduction": "MITRE ATT&CK es un framework que documenta tácticas, técnicas y procedimientos (TTPs) de atacantes. Aprende a mapear amenazas y mejorar tu defensa usando este framework.",
+  "sections": [
+    {
+      "title": "Comprensión del framework ATT&CK",
+      "content": "ATT&CK organiza el comportamiento de atacantes en 14 tácticas del ciclo de vida de un ataque.",
+      "code": "# Las 14 tácticas de MITRE ATT&CK\necho \"=== MITRE ATT&CK - Tácticas ===\"\necho \"\"\necho \"1. Reconnaissance     - Recopilar información\"\necho \"2. Resource Development - Establecer infraestructura\"\necho \"3. Initial Access     - Obtener acceso inicial\"\necho \"4. Execution           - Ejecutar código malicioso\"\necho \"5. Persistence         - Mantener acceso\"\necho \"6. Privilege Escalation - Obtener privilegios elevados\"\necho \"7. Defense Evasion     - Evadir defensas\"\necho \"8. Credential Access   - Robar credenciales\"\necho \"9. Discovery           - Descubrir entorno\"\necho \"10. Lateral Movement   - Moverse lateralmente\"\necho \"11. Collection         - Recopilar datos\"\necho \"12. Command and Control - Comunicarse con C2\"\necho \"13. Exfiltration       - Exfiltrar datos\"\necho \"14. Impact             - Causar impacto\"\n\n# Ejemplo de técnicas por táctica\ncat << 'EOF'\n\n=== Ejemplo de TTPs ===\n\nTáctica: Initial Access\n├── T1566.001 - Spearphishing Attachment\n├── T1190    - Exploit Public-Facing App\n└── T1133    - External Remote Services\n\nTáctica: Execution\n├── T1059.001 - PowerShell\n├── T1059.006 - Python\n└── T1204    - User Execution\n\nTáctica: Persistence\n├── T1547.001 - Registry Run Keys\n├── T1136    - Create Account\n└── T1098    - Account Manipulation\nEOF",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Mapeo de técnicas a controles",
+      "content": "Mapea las técnicas de ATT&CK a controles de seguridad específicos para identificar brechas en tu defensa.",
+      "code": "# Mapa de técnicas a controles\ncat << 'EOF' > mapeo_attck_controles.sh\n#!/bin/bash\necho \"=== Mapeo ATT&CK -> Controles ===\"\necho \"\"\n\necho \"Técnica: T1566.001 (Spearphishing)\"\necho \"  Control 1: Capacitación de usuarios\"\necho \"  Control 2: Filtro de email (anti-spam)\"\necho \"  Control 3: Sandbox de attachments\"\necho \"  Control 4: DMARC/DKIM/SPF\"\necho \"\"\n\necho \"Técnica: T1190 (Exploit Public App)\"\necho \"  Control 1: WAF (ModSecurity)\"\necho \"  Control 2: Parcheo regular\"\necho \"  Control 3: Code review\"\necho \"  Control 4: Escaneo de vulnerabilidades\"\necho \"\"\n\necho \"Técnica: T1059.001 (PowerShell)\"\necho \"  Control 1: AppLocker/WDAC\"\necho \"  Control 2: Logging de PowerShell\"\necho \"  Control 3: Constrained Language Mode\"\necho \"  Control 4: EDR\"\necho \"\"\n\necho \"Técnica: T1003 (Credential Dumping)\"\necho \"  Control 1: Credential Guard\"\necho \"  Control 2: LAPS\"\necho \"  Control 3: Privileged Access Workstations\"\necho \"  Control 4: Monitorización de LSASS\"\nEOF\n\nchmod +x mapeo_attck_controles.sh\n./mapeo_attck_controles.sh",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Detección con reglas Sigma",
+      "content": "Sigma es un formato estándar para reglas de detección que funciona con múltiples herramientas SIEM.",
+      "code": "# Regla Sigma para detectar PowerShell sospechoso\ncat << 'YAML' > sigma_rules/powershell_suspicious.yml\ntitle: PowerShell Sospechoso\nstatus: experimental\ndescription: Detecta ejecución sospechosa de PowerShell\nreferences:\n  - https://attack.mitre.org/techniques/T1059/001/\nauthor: Security Team\nlogsource:\n  product: windows\n  service: powershell\ndetection:\n  selection:\n    EventID: 4104\n    ScriptBlockText|contains:\n      - 'Invoke-Expression'\n      - 'IEX('\n      - 'DownloadString'\n      - 'DownloadFile'\n      - 'Start-Process'\n      - 'Invoke-WebRequest'\n      - 'Net.WebClient'\n      - 'EncodedCommand'\n      - '-enc'\n  condition: selection\nlevel: high\ntags:\n  - attack.execution\n  - attack.t1059.001\nYAML\n\n# Regla para detectar lateral movement\ncat << 'YAML' > sigma_rules/lateral_movement.yml\ntitle: Movimiento Lateral Detectado\nstatus: experimental\ndescription: Detecta intentos de movimiento lateral\nlogsource:\n  product: windows\n  service: security\ndetection:\n  selection:\n    EventID: 4624\n    LogonType: 3\n    LogonProcessName: NtLmSsp\n  filter:\n    TargetUserName|endswith: '$'\n  condition: selection and not filter\nlevel: medium\ntags:\n  - attack.lateral_movement\n  - attack.t1021\nYAML\n\n# Convertir Sigma a formato Splunk\npip install sigmac\nsigmac -t splunk -c sysmon sigma_rules/powershell_suspicious.yml",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Reporte de cobertura ATT&CK",
+      "content": "Genera un reporte de cobertura de defensas contra las técnicas de ATT&CK.",
+      "code": "#!/bin/bash\n# Reporte de cobertura ATT&CK\n\necho \"=== Reporte de Cobertura ATT&CK ===\"\necho \"Fecha: $(date)\"\necho \"\"\n\n# Tácticas y controles implementados\ncat << 'EOF'\n\nTáctica: Initial Access\n✅ T1566.001 - Filtro de email (controlado)\n✅ T1190 - WAF activo\n❌ T1133 - Sin VPN dedicada\n\nTáctica: Execution\n✅ T1059.001 - PowerShell logging habilitado\n⚠️ T1204 - Capacitación de usuarios en progreso\n❌ T1059.006 - Sin restricción de Python\n\nTáctica: Persistence\n✅ T1547.001 - Monitoreo de registro\n✅ T1136 - Control de creación de cuentas\n⚠️ T1098 - Auditoría parcial\n\nTáctica: Credential Access\n✅ T1003 - Credential Guard habilitado\n✅ T1110 - Bloqueo por intentos fallidos\n❌ T1558 - Sin monitoreo de Kerberoasting\n\nTáctica: Lateral Movement\n✅ T1021 - SSH con llaves\n⚠️ T1570 - Monitoreo parcial de archivos\n❌ T1550 - Sin segmentación de red\n\nResumen:\n✅ Controles implementados: 7/15\n⚠️ Controles parciales: 3/15\n❌ Controles faltantes: 5/15\n\nCobertura: 47%\nObjetivo mínimo: 80%\nEOF\n\n# Guardar reporte\necho \"Reporte generado. Cobertura: 47%. Objetivo: 80%\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "MITRE ATT&CK proporciona un lenguaje común para describir amenazas. Usa el framework para mapear técnicas, identificar brechas y priorizar mejoras de defensa.",
+  "faq": [
+    {
+      "question": "¿Cómo empiezo a usar MITRE ATT&CK?",
+      "answer": "Identifica las técnicas más relevantes para tu sector, mapea tus controles existentes contra ATT&CK y prioriza las brechas. Usa herramientas como ATT&CK Navigator para visualizar."
+    },
+    {
+      "question": "¿ATT&CK cubre malware específico?",
+      "answer": "Sí. ATT&CK documenta comportamientos, no malware específico. Puedes mapear el comportamiento de cualquier malware a las técnicas de ATT&CK."
+    },
+    {
+      "question": "¿Cuál es la diferencia entre MITRE ATT&CK y CVE?",
+      "answer": "CVE documenta vulnerabilidades específicas. ATT&CK documenta cómo los atacantes usan esas vulnerabilidades en la práctica. Son complementarios."
+    }
+  ]
+}

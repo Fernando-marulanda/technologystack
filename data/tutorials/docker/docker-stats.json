@@ -1,0 +1,36 @@
+{
+  "id": "docker-stats",
+  "title": "Docker Stats",
+  "introduction": "Docker Stats muestra métricas de uso de recursos de tus contenedores en tiempo real: CPU, memoria, red y disco. Es esencial para el monitoreo de rendimiento y la detección de problemas de recursos en tus contenedores.",
+  "sections": [
+    {
+      "title": "Ver estadísticas en tiempo real",
+      "content": "El comando docker stats muestra un panel en vivo con el uso de recursos de todos los contenedores en ejecución. Actualiza cada segundo mostrando CPU, memoria, red y disco.",
+      "code": "docker stats\ndocker stats mi-contenedor\ndocker stats contenedor1 contenedor2",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Estadísticas sin streaming",
+      "content": "El flag --no-stream muestra las estadísticas actuales sin actualizar. Útil para scripts o para obtener un snapshot rápido del uso de recursos.",
+      "code": "docker stats --no-stream\ndocker stats --no-stream --format \"table {{.Name}}\\t{{.CPUPerc}}\\t{{.MemUsage}}\"\ndocker stats --no-stream mi-contenedor",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Limitar recursos de contenedores",
+      "content": "Puedes limitar el uso de CPU y memoria al ejecutar un contenedor. Esto evita que un contenedor consuma todos los recursos del sistema y afecte a otros servicios.",
+      "code": "docker run -d \\\n  --memory=512m \\\n  --cpus=1.5 \\\n  --memory-swap=1g \\\n  --name app-limited mi-app",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Límites en Docker Compose",
+      "content": "Docker Compose permite definir límites de recursos para cada servicio. Esto es esencial en entornos de producción para garantizar la estabilidad del sistema.",
+      "code": "services:\n  app:\n    image: mi-app\n    deploy:\n      resources:\n        limits:\n          cpus: '2.0'\n          memory: 1G\n        reservations:\n          cpus: '0.5'\n          memory: 256M",
+      "codeLanguage": "yaml"
+    }
+  ],
+  "conclusion": "Docker Stats te da visibilidad completa sobre el uso de recursos de tus contenedores. Combínalo con límites de recursos para mantener la estabilidad del sistema.",
+  "faq": [
+    {"question": "¿Cómo monitoreo contenedores en producción?", "answer": "Usa herramientas como Prometheus + Grafana con cAdvisor, o Docker Enterprise para métricas avanzadas y alertas."},
+    {"question": "¿Qué significan los campos de docker stats?", "answer": "CPU% es el porcentaje de CPU, MEM USAGE/LIMIT es uso/memoria máxima, NET I/O es tráfico de red, BLOCK I/O es disco."}
+  ]
+}

@@ -1,0 +1,9 @@
+[
+  {"version":"v2.0","status":"completed","title":"Plataforma Base","description":"50+ herramientas core, cheatsheets, tema dark/light, SPA Router.","date":"2026-07-21"},
+  {"version":"v2.1","status":"in-progress","title":"Contenido Expandido","description":"Nuevas secciones: estadísticas, herramientas populares, comando del día, tips, roadmap.","date":"2026-07-24"},
+  {"version":"v2.2","status":"planned","title":"Playgrounds Interactivos","description":"HTML, CSS, JS, Regex, JSON, Markdown y SQL Playgrounds con editor en vivo.","date":"2026-08-01"},
+  {"version":"v2.3","status":"planned","title":"Calculadoras Dev","description":"Subnet Calculator, CIDR Calculator, Unix Timestamp, Password Entropy, Color Contrast y más.","date":"2026-08-08"},
+  {"version":"v2.4","status":"planned","title":"Sección IA","description":"Prompt Generator, Commit Generator, Regex Generator, README Generator, Docker Compose Generator.","date":"2026-08-15"},
+  {"version":"v2.5","status":"planned","title":"Diccionario Técnico","description":"Glosario interactivo con 100+ términos de desarrollo, DevOps y seguridad.","date":"2026-08-22"},
+  {"version":"v3.0","status":"planned","title":"Comparativas","description":"Páginas dedicadas: MD5 vs SHA256, JWT vs Sessions, Docker vs Podman, JSON vs XML.","date":"2026-09-01"}
+]

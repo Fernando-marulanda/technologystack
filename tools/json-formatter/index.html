@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON Formatter - Technology Stack</title>
+</head>
+<body>
+  <main>
+    <div class="container mt-8 fade-in">
+      <header class="mb-8 flex justify-between items-end">
+        <div>
+          <h1 class="text-gradient mb-2">JSON Formatter & Validator</h1>
+          <p class="mb-0">Formatea, valida y minifica objetos JSON al instante.</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-json-format" class="btn btn-primary ripple">Formatear</button>
+          <button id="btn-json-minify" class="btn btn-outline ripple">Minificar</button>
+        </div>
+      </header>
+
+      <div class="grid gap-6 lg:grid-cols-2" style="height: 60vh;">
+        <!-- Entrada -->
+        <div class="glass-panel p-4 flex flex-col">
+          <div class="flex justify-between items-center mb-2">
+            <label class="form-label mb-0">JSON de Entrada</label>
+            <button id="btn-json-clear" class="btn btn-sm btn-outline" style="border:none;">Limpiar</button>
+          </div>
+          <textarea id="json-input" class="form-control flex-1" style="font-family: var(--font-family-mono); font-size: 13px; resize:none;" placeholder='{"ejemplo": "Pega tu JSON aquí..."}'></textarea>
+        </div>
+
+        <!-- Salida -->
+        <div class="glass-panel p-4 flex flex-col">
+          <div class="flex justify-between items-center mb-2">
+            <label class="form-label mb-0">Resultado <span id="json-status" class="badge ml-2 hidden"></span></label>
+            <button id="btn-json-copy" class="btn btn-sm btn-secondary">Copiar Salida</button>
+          </div>
+          <textarea id="json-output" class="form-control flex-1" style="font-family: var(--font-family-mono); font-size: 13px; resize:none; background: var(--color-input-bg);" readonly></textarea>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

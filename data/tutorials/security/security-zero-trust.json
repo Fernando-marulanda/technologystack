@@ -1,0 +1,46 @@
+{
+  "id": "security-zero-trust",
+  "title": "Confianza cero (Zero Trust)",
+  "introduction": "Zero Trust asume que ninguna entidad (usuario, dispositivo o red) es confiable por defecto. Siempre verifica, nunca confíes. Aprende a implementar este modelo de seguridad moderno.",
+  "sections": [
+    {
+      "title": "Principios de Zero Trust",
+      "content": "Zero Trust se basa en verificar explícitamente, usar acceso de mínimo privilegio y asumir brecha.",
+      "code": "# Principios de Zero Trust implementados\ncat << 'EOF'\n\n=== MODELO ZERO TRUST ===\n\nPrincipio 1: VERIFICAR EXPLÍCITAMENTE\n├── Autenticación robusta (MFA)\n├── Verificación de dispositivo\n├── Evaluación de contexto (ubicación, hora)\n└── Continua (no solo al login)\n\nPrincipio 2: ACCESO DE MÍNIMO PRIVILEGIO\n├── JIT (Just-In-Time) access\n├── JEA (Just-Enough-Access)\n├── Temporal y revocable\n└── Basado en riesgo\n\nPrincipio 3: ASUMIR BRECHA\n├── Segmentación de red\n├── Micro-segmentación\n├── Cifrado end-to-end\n└── Monitorización continua\n\nPrincipio 4: VERIFICAR EN CADA PETICIÓN\n├── No confiar en la red interna\n├── Validar token en cada request\n├── Re-evaluar riesgo continuamente\n└── Logs y auditoría completa\nEOF",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Implementación de Zero Trust con identity-aware proxy",
+      "content": "Usa un proxy que verifique identidad antes de permitir acceso a cualquier recurso.",
+      "code": "# Ejemplo con OAuth2 Proxy\ncat << 'YAML' > oauth2-proxy-config.yml\n# Configuración de OAuth2 Proxy (Zero Trust)\nprovider: google\nclient_id: YOUR_CLIENT_ID\nclient_secret: YOUR_CLIENT_SECRET\nredirect_url: https://auth.ejemplo.com/callback\n\n# Autenticación requerida para todos\nemail_domains:\n  - ejemplo.com\n\n# Reglas de acceso por email\ntemplate:\n  domain: ejemplo.com\n\n# Cookie segura\ncookie_secret: RANDOM_SECRET\ncookie_secure: true\ncookie_httponly: true\ncookie_samesite: lax\n\n# Redis para sesiones\nredis_connection_url: redis://localhost:6379\n\n# Upstream (servicio protegido)\nupstreams:\n  - https://app.ejemplo.com\n\n# Configuración de seguridad\nsilence_ping_logging: true\nskip_provider_button: false\nset_xauthrequest: true\nEOF\n\n# Docker Compose para Zero Trust Stack\ncat << 'YAML' > docker-compose.yml\nversion: '3.8'\nservices:\n  oauth2-proxy:\n    image: quay.io/oauth2-proxy/oauth2-proxy:latest\n    ports:\n      - \"4180:4180\"\n    volumes:\n      - ./oauth2-proxy-config.yml:/etc/oauth2-proxy/config.yml\n    command: --config=/etc/oauth2-proxy/config.yml\n\n  redis:\n    image: redis:alpine\n    command: redis-server --requirepass REDIS_PASSWORD\n\n  app:\n    image: nginx:alpine\n    # Solo accesible a través de oauth2-proxy\n    networks:\n      - internal\n\nnetworks:\n  internal:\n    internal: true\nYAML",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Micro-segmentación de red",
+      "content": "Segmenta la red a nivel de aplicación para contener movimientos laterales.",
+      "code": "# Configuración con Calico para Kubernetes\ncat << 'YAML' > network-policy.yml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: zero-trust-policy\n  namespace: production\nspec:\n  podSelector: {}\n  policyTypes:\n    - Ingress\n    - Egress\n  # Por defecto denegar todo\n  ingress: []\n  egress: []\n---\n# Permitir solo lo necesario\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-web-to-api\n  namespace: production\nspec:\n  podSelector:\n    matchLabels:\n      app: api\n  policyTypes:\n    - Ingress\n  ingress:\n    - from:\n        - podSelector:\n            matchLabels:\n              app: web\n      ports:\n        - port: 8080\n          protocol: TCP\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-api-to-db\n  namespace: production\nspec:\n  podSelector:\n    matchLabels:\n      app: database\n  policyTypes:\n    - Ingress\n  ingress:\n    - from:\n        - podSelector:\n            matchLabels:\n              app: api\n      ports:\n        - port: 5432\n          protocol: TCP\nYAML\n\n# Aplicar políticas\n# kubectl apply -f network-policy.yml",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Verificación continua de confianza",
+      "content": "Implementa verificación continua de la postura de seguridad de dispositivos y usuarios.",
+      "code": "#!/bin/bash\n# Verificación continua de confianza\n\nverificar_dispositivo() {\n    DISPOSITIVO=$1\n    \n    echo \"Verificando dispositivo: $DISPOSITIVO\"\n    \n    # Verificar que el dispositivo tiene parches\n    ULTIMO_PARCHE=$(ssh $DISPOSITIVO 'stat -c %Y /var/cache/apt/pkgcache.bin 2>/dev/null || echo 0')\n    AHORA=$(date +%s)\n    DIAS_SIN_PARCHES=$(( (AHORA - ULTIMO_PARCHE) / 86400 ))\n    \n    if [ $DIAS_SIN_PARCHES -gt 7 ]; then\n        echo \"  ⚠️  Dispositivo sin parchar por $DIAS_SIN_PARCHES días\"\n        return 1\n    fi\n    \n    # Verificar que el antivirus está activo\n    if ! ssh $DISPOSITIVO 'systemctl is-active clamav-daemon' >/dev/null 2>&1; then\n        echo \"  ⚠️  Antivirus inactivo\"\n        return 1\n    fi\n    \n    # Verificar que el firewall está activo\n    if ! ssh $DISPOSITIVO 'sudo iptables -L -n | grep -q DROP' 2>/dev/null; then\n        echo \"  ⚠️  Firewall inactivo\"\n        return 1\n    fi\n    \n    echo \"  ✅ Dispositivo confiable\"\n    return 0\n}\n\n# Verificar todos los dispositivos\necho \"=== Verificación de Confianza ===\"\nfor dispositivo in web01 app01 db01; do\n    verificar_dispositivo $dispositivo\ndone",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Zero Trust es el modelo de seguridad moderno. Verifica cada petición, usa mínimo privilegio y asume que la red está comprometida. Implementa verificación continua.",
+  "faq": [
+    {
+      "question": "¿Zero Trust es solo para la nube?",
+      "answer": "No. Aplica a cualquier entorno: on-premise, nube, híbrido. El principio es el mismo: nunca confíes, siempre verifica, sin importar la ubicación."
+    },
+    {
+      "question": "¿Cómo implemento Zero Trust con presupuesto limitado?",
+      "answer": "Empieza con lo básico: MFA en todo, mínimo privilegio, segmentación de red. Herramientas open source como Keycloak, Calico y OAuth2 Proxy ayudan."
+    },
+    {
+      "question": "¿Zero Trust reemplaza el firewall?",
+      "answer": "No. Zero Trust complementa firewalls y otras defensas. El firewall sigue siendo importante en la capa de perímetro, pero Zero Trust agrega verificación en cada capa."
+    }
+  ]
+}

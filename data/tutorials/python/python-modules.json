@@ -1,0 +1,52 @@
+{
+  "id": "python-modules",
+  "title": "Módulos en Python",
+  "introduction": "Los módulos te permiten organizar tu código en archivos separados y reutilizar funcionalidades. En este tutorial aprenderás a crear, importar y usar módulos en tus proyectos de Python.",
+  "sections": [
+    {
+      "title": "Importar módulos",
+      "content": "Python ofrece varias formas de importar módulos. Cada método tiene ventajas según el contexto y la cantidad de funciones que necesites usar.",
+      "code": "# Importar todo el módulo\nimport math\nprint(math.sqrt(16))   # 4.0\nprint(math.pi)         # 3.14159...\n\n# Importar funciones específicas\nfrom datetime import datetime, timedelta\nahora = datetime.now()\nmanana = ahora + timedelta(days=1)\n\n# Importar con alias\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Importar todo (no recomendado en producción)\nfrom os import *\n# Esto puede causar conflictos de nombres",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Crear tu propio módulo",
+      "content": "Cualquier archivo .py puede ser un módulo. El nombre del archivo (sin .py) será el nombre del módulo. Puedes organizar tu código en módulos para mantenerlo limpio y reutilizable.",
+      "code": "# archivo: utilidades.py\n\ndef calcular_descuento(precio, porcentaje):\n    \"\"\"Calcula el precio con descuento aplicado.\"\"\"\n    return precio * (1 - porcentaje / 100)\n\ndef formatear_moneda(cantidad, moneda='USD'):\n    \"\"\"Formatea una cantidad como moneda.\"\"\"\n    simbolos = {'USD': '$', 'EUR': '€', 'GBP': '£'}\n    simbolo = simbolos.get(moneda, moneda)\n    return f'{simbolo}{cantidad:,.2f}'\n\nLISTA_PRECIOS = [10.99, 25.50, 99.99, 150.00]\n\n# Usar el módulo:\n# import utilidades\n# precio_final = utilidades.calcular_descuento(100, 15)\n# print(utilidades.formatear_moneda(precio_final))",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "El bloque if __name__",
+      "content": "Este bloque especial permite que un archivo funcione tanto como módulo importable como script ejecutable directamente. Es una práctica estándar en Python.",
+      "code": "# archivo: calculadora.py\n\ndef sumar(a, b):\n    return a + b\n\ndef restar(a, b):\n    return a - b\n\ndef multiplicar(a, b):\n    return a * b\n\n# Este código solo se ejecuta si el archivo se corre directamente\n# No se ejecuta cuando se importa como módulo\nif __name__ == '__main__':\n    print('Ejecutando pruebas de la calculadora...')\n    assert sumar(2, 3) == 5\n    assert restar(5, 3) == 2\n    assert multiplicar(4, 3) == 12\n    print('¡Todas las pruebas pasaron!')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Paquetes y __init__.py",
+      "content": "Un paquete es un directorio que contiene módulos y un archivo __init__.py. Este archivo marca el directorio como paquete y puede definir qué se importa con 'from paquete import *'.",
+      "code": "# Estructura de un paquete:\n# mi_paquete/\n#     __init__.py\n#     base_datos.py\n#     autenticacion.py\n#     utils/\n#         __init__.py\n#         fechas.py\n\n# mi_paquete/__init__.py\n# from .base_datos import ConexionDB\n# from .autenticacion import login\n\n# Uso:\n# from mi_paquete import ConexionDB, login\n# from mi_paquete.utils.fechas import formato_fecha\n\n# Ejemplo de __init__.py con control de exports\n__all__ = [' ConexionDB', 'login']\n\nprint('Paquete mi_paquete cargado correctamente')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Módulos estándar útiles",
+      "content": "Python incluye una amplia biblioteca estándar con módulos para casi cualquier tarea. Conocer estos módulos te ahorrará mucho tiempo de desarrollo.",
+      "code": "import os\nimport sys\nimport json\nimport hashlib\nimport collections\n\n# os - interactuar con el sistema operativo\nprint(f'Directorio actual: {os.getcwd()}')\nprint(f'Archivos: {os.listdir(\".\")[:3]}')\n\n# sys - información del sistema\nprint(f'Versión de Python: {sys.version}')\nprint(f'Plataforma: {sys.platform}')\n\n# hashlib - hashes\nmensaje = 'Hola Mundo'\nhash_md5 = hashlib.md5(mensaje.encode()).hexdigest()\nprint(f'Hash MD5: {hash_md5}')\n\n# collections - estructuras de datos avanzadas\ncontador = collections.Counter(['manzana', 'banana', 'manzana', 'naranja'])\nprint(f'Conteo: {contador}')  # Counter({'manzana': 2, ...})",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Los módulos son la forma natural de organizar código en Python. Ya sabes importar, crear y estructurar módulos y paquetes. Aprovecha la biblioteca estándar antes de buscar soluciones externas.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre import y from...import?",
+      "answer": "import módulo carga el módulo completo y necesitas usar módulo.función. from módulo import función trae la función directamente al namespace actual, permitiendo usarla sin el prefijo."
+    },
+    {
+      "question": "¿Dónde busca Python los módulos al importar?",
+      "answer": "Python busca en: directorio actual, PYTHONPATH, directorios de instalación predeterminados y site-packages. Puedes ver la ruta con sys.path."
+    },
+    {
+      "question": "¿Qué pasa si cambio un módulo importado?",
+      "answer": "Si modificas un módulo después de importarlo, los cambios no se reflejarán hasta que reinicies el intérprete o uses importlib.reload(). Para desarrollo, reinicia el script."
+    }
+  ]
+}

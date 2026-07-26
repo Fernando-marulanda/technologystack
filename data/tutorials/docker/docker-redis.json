@@ -1,0 +1,42 @@
+{
+  "id": "docker-redis",
+  "title": "Ejecutar Redis en Docker",
+  "introduction": "Redis es una base de datos en memoria ultra rápida utilizada como caché, sesión y mensaje broker. Ejecutar Redis en Docker te permite tener instancias ligeras y de alto rendimiento, ideal para aplicaciones que requieren acceso rápido a datos en memoria.",
+  "sections": [
+    {
+      "title": "Ejecutar Redis básico",
+      "content": "Redis es extremadamente ligero y fácil de ejecutar en Docker. La imagen oficial de Redis no requiere configuración adicional para funcionar. Puedes ejecutarlo con configuración por defecto o personalizarlo según tus necesidades.",
+      "code": "# Ejecutar Redis\ndocker run --name mi_redis -p 6379:6379 -d redis\n\n# Ejecutar con contraseña\ndocker run --name mi_redis \\\n  -p 6379:6379 \\\n  -e REDIS_PASSWORD=mi_password \\\n  -d redis redis-server --requirepass mi_password\n\n# Conectar con redis-cli\ndocker exec -it mi_redis redis-cli\n\n# Conectar con contraseña\ndocker exec -it mi_redis redis-cli -a mi_password\n\n# Verificar estado\ndocker ps\ndocker logs mi_redis",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Persistencia de datos",
+      "content": "Redis soporta persistencia de datos a través de RDB (snapshots) y AOF (append-only file). Para que los datos persistan en Docker, debes montar un volumen en /data. Redis ejecuta automáticamente el volcado de datos en el volumen.",
+      "code": "# Ejecutar con persistencia\ndocker run --name mi_redis \\\n  -v redis_data:/data \\\n  -p 6379:6379 \\\n  -d redis redis-server --appendonly yes\n\n# Ejecutar con Bind Mount\ndocker run --name mi_redis \\\n  -v /mi/host/redis:/data \\\n  -p 6379:6379 \\\n  -d redis redis-server --appendonly yes\n\n# Verificar persistencia\ndocker exec mi_redis redis-cli BGSAVE\n\n# Ver archivos de persistencia\ndocker exec mi_redis ls -la /data\n\n# Backup de datos\ndocker cp mi_redis:/data /mi/backup/redis",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Uso de redis-cli",
+      "content": "redis-cli es la herramienta de línea de comandos oficial para interactuar con Redis. Puedes ejecutar comandos directamente o usar la interfaz interactiva. Es fundamental para verificar el estado, ejecutar comandos de administración y debug.",
+      "code": "# Conexión interactiva\ndocker exec -it mi_redis redis-cli\n\n# Ejecutar comando directamente\ndocker exec mi_redis redis-cli SET mi_clave \"mi_valor\"\ndocker exec mi_redis redis-cli GET mi_clave\n\n# Comandos de administración\ndocker exec mi_redis redis-cli INFO\n\ndocker exec mi_redis redis-cli DBSIZE\n\ndocker exec mi_redis redis-cli FLUSHALL\n\n# Verificar uso de memoria\ndocker exec mi_redis redis-cli INFO memory | grep used_memory_human\n\n# Monitorear comandos en tiempo real\ndocker exec mi_redis redis-cli MONITOR",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configuración personalizada",
+      "content": "Redis permite una configuración muy detallada a través del archivo redis.conf. Puedes montar un archivo de configuración personalizado para ajustar memoria, persistencia, red y seguridad según tus necesidades.",
+      "code": "# Crear archivo redis.conf personalizado\n# maxmemory 256mb\n# maxmemory-policy allkeys-lru\n# appendonly yes\n# requirepass mi_password_segura\n\n# Ejecutar con configuración personalizada\ndocker run --name mi_redis \\\n  -v redis_data:/data \\\n  -v ./redis.conf:/usr/local/etc/redis/redis.conf \\\n  -p 6379:6379 \\\n  -d redis redis-server /usr/local/etc/redis/redis.conf\n\n# Verificar configuración\ndocker exec mi_redis redis-cli CONFIG GET maxmemory\n\ndocker exec mi_redis redis-cli CONFIG GET maxmemory-policy",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Redis en Docker es perfecto para aplicaciones que requieren alto rendimiento y baja latencia. Siempre usa volúmenes para persistencia si los datos son importantes, configura una contraseña para seguridad, y utiliza redis-cli para monitorear y administrar tu instancia.",
+  "faq": [
+    {
+      "question": "¿Cómo me conecto a Redis desde otro contenedor?",
+      "answer": "Usa la IP del contenedor o el nombre del servicio en Docker Compose. Ejemplo: redis-cli -h mi_redis -p 6379 -a mi_password. Asegúrate de que ambos contenedores estén en la misma red."
+    },
+    {
+      "question": "¿Cómo verifico que Redis está funcionando correctamente?",
+      "answer": "Usa: docker exec mi_redis redis-cli ping. Debería responder PONG. También puedes usar docker logs mi_redis para ver los logs del servidor."
+    }
+  ]
+}

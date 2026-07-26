@@ -1,0 +1,52 @@
+{
+  "id": "css-selectors",
+  "title": "Selectores CSS",
+  "introduction": "Los selectores CSS son el mecanismo que usamos para 'apuntar' a los elementos HTML que queremos estilizar. Dominar los selectores te permite escribir CSS más eficiente, limpio y potente.",
+  "sections": [
+    {
+      "title": "Selectores básicos",
+      "content": "Los selectores básicos incluyen el selector de elemento (etiqueta), clase (.) e id (#). Cada uno tiene un nivel de especificidad diferente y se usa en distintos contextos según la necesidad.",
+      "code": "/* Selector de elemento - afecta todos los <a> */\na {\n  text-decoration: none;\n  color: #2980b9;\n}\n\n/* Selector de clase - afecta elementos con class=\"boton\" */\n.boton {\n  display: inline-block;\n  padding: 10px 24px;\n  background-color: #3498db;\n  color: white;\n  border: none;\n  border-radius: 4px;\n  cursor: pointer;\n}\n\n/* Selector de id - afecta solo un elemento */\n#navegacion-principal {\n  display: flex;\n  gap: 1rem;\n  background-color: #2c3e50;\n  padding: 0.75rem 1.5rem;\n}\n\n/* Selector universal - afecta todo */\n* {\n  margin: 0;\n  padding: 0;\n}\n\n/* Selector de grupo - aplica la misma regla a varios selectores */\nh1, h2, h3 {\n  font-family: 'Helvetica Neue', sans-serif;\n  color: #2c3e50;\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Selectores combinadores",
+      "content": "Los combinadores definen la relación entre dos selectores. Los más comunes son el descendiente (espacio), hijo directo (>), hermano adyacente (+) y hermano general (~).",
+      "code": "/* Descendiente: cualquier <p> dentro de .articulo */\n.articulo p {\n  font-size: 1rem;\n  line-height: 1.8;\n  margin-bottom: 1em;\n}\n\n/* Hijo directo: solo <li> hijos directos de <ul> */\nnav > ul > li {\n  display: inline-block;\n  margin-right: 1.5rem;\n}\n\n/* Hermano adyacente: <h2> seguido directamente por <p> */\nh2 + p {\n  font-size: 1.1rem;\n  color: #555;\n  font-weight: 500;\n}\n\n/* Hermano general: todo <p> que venga después de <h2> dentro del padre */\nh2 ~ p {\n  margin-left: 1rem;\n  border-left: 3px solid #3498db;\n  padding-left: 1rem;\n}\n\n/* Selector vacío: <div> que no tienen hijos */\n.contenedor:empty {\n  display: none;\n}\n\n/* Selector de negación: todo excepto los <p> dentro de .articulo */\n.articulo > :not(p) {\n  margin-bottom: 2rem;\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Selectores de atributos",
+      "content": "Los selectores de atributos permiten estilizar elementos según sus atributos HTML. Son muy útiles para formularios, enlaces externos y elementos con datos personalizados.",
+      "code": "/* Elementos con atributo href */\na[href] {\n  color: #2980b9;\n}\n\n/* Enlace a PDF */\na[href$=\".pdf\"]::after {\n  content: \" 📄\";\n}\n\n/* Enlace externo */\na[href^=\"https\"]::after {\n  content: \" ↗\";\n  font-size: 0.8em;\n}\n\n/* Input de tipo texto */\ninput[type=\"text\"] {\n  border: 1px solid #bdc3c7;\n  border-radius: 4px;\n  padding: 8px 12px;\n  font-size: 1rem;\n}\n\n/* Input required */\ninput[required] {\n  border-left: 3px solid #e74c3c;\n}\n\n/* Elemento con atributo exacto */\n[data-estado=\"activo\"] {\n  background-color: #27ae60;\n  color: white;\n}\n\n/* Atributo que contiene una palabra */\n[class*=\"grid\"] {\n  display: grid;\n}\n\n/* Atributo con valor que contiene subcadena */\n[href*=\"youtube\"] {\n  color: #e74c3c;\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Pseudo-clases",
+      "content": "Las pseudo-clases permiten estilizar elementos en estados especiales o según su posición en el DOM. Son esenciales para crear interfaces interactivas y accesibles sin necesidad de JavaScript.",
+      "code": "/* Estado hover */\n.boton:hover {\n  background-color: #2980b9;\n  transform: translateY(-2px);\n}\n\n/* Estado focus (accesibilidad) */\ninput:focus {\n  outline: none;\n  border-color: #3498db;\n  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);\n}\n\n/* Primer y último hijo */\n.lista-items li:first-child {\n  font-weight: bold;\n}\n\n.lista-items li:last-child {\n  border-bottom: none;\n}\n\n/* Elementos pares e impares (rayas en tabla) */\n.tabla-striped tr:nth-child(even) {\n  background-color: #f8f9fa;\n}\n\n/* Elementos de una posición específica */\n.lista-items li:nth-child(3) {\n  color: #e74c3c;\n}\n\n/* Negación y validación */\ninput:invalid {\n  border-color: #e74c3c;\n}\n\ninput:valid {\n  border-color: #27ae60;\n}\n\n/* El elemento vacío más cercano al cursor */\ninput:not(:placeholder-shown) + label {\n  transform: translateY(-1.5em);\n  font-size: 0.85em;\n  color: #3498db;\n}\n\n/*nth-of-type */\n.parrafos p:nth-of-type(2) {\n  font-style: italic;\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Pseudo-elementos",
+      "content": "Los pseudo-elementos crean elementos virtuales que no existen en el HTML pero se renderizan en la página. Son útiles para decoraciones, contenido generado y estilos avanzados.",
+      "code": "/* Línea decorativa antes del título */\ntitulo::before {\n  content: \"— \";\n  color: #e74c3c;\n}\n\n/* Añadir contenido después de un enlace externo */\na[href^=\"http\"]::after {\n  content: \" ↗\";\n  font-size: 0.75em;\n  vertical-align: super;\n}\n\n/* Primera línea con estilo diferente */\n.articulo p:first-line {\n  font-weight: bold;\n  color: #2c3e50;\n}\n\n/* Primera letra decorativa */\n.articulo p:first-letter {\n  font-size: 3em;\n  float: left;\n  line-height: 1;\n  margin-right: 0.1em;\n  color: #3498db;\n  font-weight: bold;\n}\n\n/* Selección de texto */\n::selection {\n  background-color: #3498db;\n  color: white;\n}\n\n/* Placeholder personalizado */\ninput::placeholder {\n  color: #95a5a6;\n  font-style: italic;\n}\n\n/* Tooltip con data-attr */\n.tooltip[data-tip]::after {\n  content: attr(data-tip);\n  position: absolute;\n  bottom: 100%;\n  background: #2c3e50;\n  color: white;\n  padding: 4px 8px;\n  border-radius: 4px;\n  font-size: 0.85rem;\n  white-space: nowrap;\n}",
+      "codeLanguage": "css"
+    }
+  ],
+  "conclusion": "Los selectores CSS son una herramienta poderosa que va mucho más allá de elegir elementos por etiqueta. Con selectores de atributos, pseudo-clases y pseudo-elementos, puedes crear estilos precisos y dinámicos sin necesidad de JavaScript adicional.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre :nth-child() y :nth-of-type()?",
+      "answer": ":nth-child() cuenta todos los hermanos, sin importar el tipo de elemento, mientras que :nth-of-type() solo cuenta los hermanos del mismo tipo de elemento. Por ejemplo, p:nth-child(2) busca el segundo hijo entre todos los hermanos, mientras p:nth-of-type(2) busca el segundo <p> entre sus hermanos <p>."
+    },
+    {
+      "question": "¿Los pseudo-elementos requieren contenido con content?",
+      "answer": "Sí, la propiedad content es obligatoria para ::before y ::after. Puede ser una cadena de texto, una imagen (url()) o una cadena vacía ''. Los pseudo-elementos ::first-line, ::first-letter y ::selection no requieren content."
+    },
+    {
+      "question": "¿Cómo afecta la especificidad de los selectores de id vs clases?",
+      "answer": "Un selector de id tiene especificidad 1,0,0,0 (1000), una clase tiene 0,1,0,0 (100) y un elemento tiene 0,0,1,0 (10). Esto significa que un solo id siempre ganará sobre cualquier número de clases."
+    }
+  ]
+}

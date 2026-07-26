@@ -1,0 +1,46 @@
+{
+  "id": "bash-cron",
+  "title": "Cron",
+  "introduction": "Cron es el programador de tareas de Unix/Linux. En este tutorial aprenderás a crear tareas programadas para ejecutar scripts y comandos automáticamente.",
+  "sections": [
+    {
+      "title": "Conceptos básicos de cron",
+      "content": "Cron ejecuta comandos en horarios específicos usando el formato de expresión cron.",
+      "code": "#!/bin/bash\n\n# Ver tareas programadas\ncrontab -l\n\n# Editar tareas programadas\ncrontab -e\n\n# Sintaxis de cron:\n# minuto hora día_del_mes mes día_de_la_semana comando\n# * * * * * comando\n\n# Ejemplos:\n# Cada minuto: * * * * *\n# Cada hora: 0 * * * *\n# Cada día a medianoche: 0 0 * * *\n# Cada lunes a las 9:00: 0 9 * * 1\n# De lunes a viernes a las 8:30: 30 8 * * 1-5",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear tareas cron",
+      "content": "Puedes agregar tareas cron de varias maneras.",
+      "code": "#!/bin/bash\n\n# Agregar tarea cron\n(echo \"0 2 * * * /home/usuario/backup.sh\") | crontab -\n\n# Agregar múltiples tareas\ncat << 'EOF' | crontab -\n# Backup diario a las 2 AM\n0 2 * * * /home/usuario/backup.sh\n\n# Limpiar logs cada domingo a las 3 AM\n0 3 * * 0 /home/usuario/clean_logs.sh\n\n# Verificar servicios cada 5 minutos\n*/5 * * * * /home/usuario/check_services.sh\nEOF\n\n# Ver tareas configuradas\ncrontab -l",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Expresiones cron especiales",
+      "content": "Cron ofrece atajos para expresiones comunes.",
+      "code": "#!/bin/bash\n\n# Atajos de cron:\n# @reboot    - Al inicio del sistema\n# @yearly    - 0 0 1 1 *\n# @monthly   - 0 0 1 *\n# @weekly    - 0 0 * * 0\n# @daily     - 0 0 * * *\n# @hourly    - 0 * * * *\n\n# Ejemplos con atajos\ncat << 'EOF' | crontab -\n@reboot /home/usuario/start_service.sh\n@daily /home/usuario/backup.sh\n@weekly /home/usuario/cleanup.sh\n@hourly /home/usuario/check_health.sh\nEOF\n\n# Rangos y listas\n# */5 * * * *    - Cada 5 minutos\n# 0 9-17 * * *   - De 9 AM a 5 PM cada hora\n# 0 0 1,15 * *   - El día 1 y 15 de cada mes\n# 0 0 * * 1-5    - De lunes a viernes\n\n# Ejemplo práctico: monitoreo del sistema\ncat << 'EOF' > /home/usuario/monitor.sh\n#!/bin/bash\nLOG=\"/var/log/system_monitor.log\"\n\necho \"[$(date +\"%Y-%m-%d %H:%M:%S\")] Verificación del sistema\" >> \"$LOG\"\necho \"Uso de CPU:\" >> \"$LOG\"\ntop -bn1 | head -5 >> \"$LOG\"\necho \"Uso de memoria:\" >> \"$LOG\"\nfree -h >> \"$LOG\"\nEOF\n\nchmod +x /home/usuario/monitor.sh",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Cron en producción",
+      "content": "Configuraciones recomendadas para cron en entornos de producción.",
+      "code": "#!/bin/bash\n\n# Configurar variables de entorno en crontab\ncat << 'EOF' | crontab -\nSHELL=/bin/bash\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\nMAILTO=admin@ejemplo.com\n\n# Backup de base de datos\n0 2 * * * /scripts/backup_db.sh >> /var/log/backup.log 2>&1\n\n# Rotación de logs\n0 3 * * 0 /scripts/rotate_logs.sh\n\n# Verificación de certificados SSL\n0 9 * * 1 /scripts/check_ssl.sh\nEOF\n\n# Logging de cron\necho \"Cron configurado correctamente\"\necho \"Logs en /var/log/syslog o /var/log/cron\"\n\n# Verificar errores de cron\n# grep CRON /var/log/syslog",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Cron es esencial para automatizar tareas de administración de sistemas. Con expresiones cron flexibles, puedes programar cualquier tarea para ejecutarse automáticamente.",
+  "faq": [
+    {
+      "question": "¿Dónde veo los logs de cron?",
+      "answer": "En Debian/Ubuntu: /var/log/syslog. En CentOS/RHEL: /var/log/cron. También puedes configurar logging personalizado en tu script."
+    },
+    {
+      "question": "¿Por qué mi tarea cron no se ejecuta?",
+      "answer": "Verifica: 1) El script tiene permisos de ejecución, 2) Los paths están correctos, 3) Las variables de entorno están configuradas, 4) El servicio cron está activo (systemctl status cron)."
+    },
+    {
+      "question": "¿Cómo evito que cron envíe emails?",
+      "answer": "Agrega '>/dev/null 2>&1' al final del comando en crontab, o configura MAILTO vacío: MAILTO=\"\""
+    }
+  ]
+}

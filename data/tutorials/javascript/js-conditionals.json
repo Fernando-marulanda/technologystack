@@ -1,0 +1,46 @@
+{
+  "id": "js-conditionals",
+  "title": "Condicionales",
+  "introduction": "Los condicionales permiten tomar decisiones en tu código. JavaScript ofrece if, else if, else, switch y el operador ternario para controlar el flujo de ejecución según diferentes condiciones.",
+  "sections": [
+    {
+      "title": "if, else if y else",
+      "content": "La estructura if/else es el condicional más básico. Evalúa una condición y ejecuta el código correspondiente. Puedes encadenar múltiples condiciones con else if.",
+      "code": "let hora = 14;\nlet mensaje;\n\nif (hora < 12) {\n  mensaje = 'Buenos días';\n} else if (hora < 18) {\n  mensaje = 'Buenas tardes';\n} else {\n  mensaje = 'Buenas noches';\n}\n\nconsole.log(mensaje); // 'Buenas tardes'\n\n// Condiciones compuestas\nlet edad = 25;\nlet tienePermiso = true;\n\nif (edad >= 18 && tienePermiso) {\n  console.log('Puede conducir');\n} else if (edad >= 18 || tienePermiso) {\n  console.log('Revisa los requisitos');\n} else {\n  console.log('No puede conducir');\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Operador ternario",
+      "content": "El operador ternario es una forma concisa de escribir un condicional if/else en una línea. Es ideal para asignaciones simples y renderizado condicional.",
+      "code": "let edad = 17;\nlet estado = edad >= 18 ? 'Mayor de edad' : 'Menor de edad';\nconsole.log(estado); // 'Menor de edad'\n\n// Ternario anidado (usar con moderación)\nlet nota = 75;\nlet calificacion =\n  nota >= 90 ? 'Sobresaliente' :\n  nota >= 70 ? 'Notable' :\n  nota >= 50 ? 'Aprobado' :\n  'Suspenso';\nconsole.log(calificacion); // 'Notable'\n\n// Uso en template literals\nlet usuario = { nombre: 'Ana', admin: false };\nconsole.log(`Rol: ${usuario.admin ? 'Administrador' : 'Usuario'}`);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Operador switch",
+      "content": "switch es útil cuando necesitas comparar una variable contra múltiples valores. Recuerda usar break para evitar la ejecución en cascada, o return para salir de una función.",
+      "code": "let diaSemana = 'miércoles';\nlet tipo;\n\nswitch (diaSemana) {\n  case 'lunes':\n  case 'martes':\n  case 'miércoles':\n  case 'jueves':\n  case 'viernes':\n    tipo = 'Día laborable';\n    break;\n  case 'sábado':\n  case 'domingo':\n    tipo = 'Fin de semana';\n    break;\n  default:\n    tipo = 'Día no válido';\n}\n\nconsole.log(tipo); // 'Día laborable'\n\n// Switch con expresiones\nfunction obtenerHTTPStatus(codigo) {\n  switch (codigo) {\n    case 200: return 'OK';\n    case 201: return 'Created';\n    case 400: return 'Bad Request';\n    case 404: return 'Not Found';\n    case 500: return 'Internal Server Error';\n    default: return 'Código desconocido';\n  }\n}\n\nconsole.log(obtenerHTTPStatus(404)); // 'Not Found'",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Verdad y falsedad (Truthy/Falsy)",
+      "content": "JavaScript tiene valores que se evalúan como true o false en contexto booleano. Conocer estos valores es esencial para写出 condicionales limpios.",
+      "code": "// Valores falsy en JavaScript\nconst valoresFalsy = [\n  false, 0, -0, 0n, '', null, undefined, NaN\n];\n\nvaloresFalsy.forEach(valor => {\n  console.log(`${JSON.stringify(valor)}: ${Boolean(valor)}`);\n});\n\n// Valores truthy (todo lo demás)\nconst valoresTruthy = [\n  true, 1, -1, '0', 'false', [], {}, function() {}, 42\n];\n\n// Verificaciones prácticas\nlet nombre = '';\nif (nombre) {\n  console.log('Tiene nombre');\n} else {\n  console.log('Nombre vacío'); // Se ejecuta\n}\n\nlet lista = [];\nif (lista.length) {\n  console.log('Tiene elementos');\n} else {\n  console.log('Lista vacía'); // Se ejecuta\n}\n\n// Uso práctico con valor por defecto\nlet usuario = null;\nlet nombreUsuario = (usuario && usuario.nombre) || 'Anónimo';\nconsole.log(nombreUsuario); // 'Anónimo'",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Los condicionales son fundamentales para el control de flujo. Usa if/else para condiciones complejas, switch para comparaciones múltiples, y el operador ternario para expresiones concisas. Recuerda que JavaScript tiene valores truthy y falsy que simplifican las verificaciones.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar switch vs if/else?",
+      "answer": "switch es mejor cuando comparas una variable contra muchos valores exactos (igualdad). if/else es más flexible para condiciones complejas (mayor que, menor que, rangos). switch también puede ser más legible y rápido con muchos casos."
+    },
+    {
+      "question": "¿Qué es la igualdad abstracta (==) vs estricta (===)?",
+      "answer": "== compara valores con coerción de tipo ('5' == 5 es true). === compara valor y tipo sin coerción ('5' === 5 es false). Siempre usa === para evitar comportamientos inesperados."
+    },
+    {
+      "question": "¿Puedo usar objetos en un switch?",
+      "answer": "Sí, pero switch usa comparación estricta (===), así que los objetos solo coinciden consigo mismos (misma referencia). No funciona para comparar estructura o contenido de objetos."
+    }
+  ]
+}

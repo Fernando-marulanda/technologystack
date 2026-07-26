@@ -1,0 +1,111 @@
+/**
+ * components/header.css
+ * Barra de navegación superior fija (Navbar).
+ */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 70px;
+  background-color: var(--color-bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--color-border-glass);
+  /* z-index: var(--z-header); */
+  display: flex;
+  align-items: center;
+}
+
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xl);
+  color: var(--color-text-main);
+  letter-spacing: -0.5px;
+}
+
+.navbar-brand-logo {
+  width: 32px;
+  height: 32px;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.navbar-brand-logo svg {
+  width: 100%;
+  height: 100%;
+}
+
+.navbar-search {
+  flex: 1;
+  max-width: 500px;
+  margin: 0 var(--space-6);
+  position: relative;
+}
+
+/* Simulación de barra de búsqueda rápida (Estilo CMD+K) */
+.search-input-fake {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--space-4);
+  background-color: var(--color-border-glass);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  cursor: text;
+  transition: border-color var(--transition-fast);
+}
+
+.search-input-fake:hover {
+  border-color: var(--color-primary);
+}
+
+.search-shortcut {
+  display: flex;
+  gap: 4px;
+}
+
+.search-key {
+  background-color: var(--color-bg-base);
+  border: 1px solid var(--color-border);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.navbar-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .navbar-search {
+    display: none; /* Ocultar en móvil y mostrar icono de búsqueda en actions */
+  }
+
+  .navbar-toggle {
+    display: inline-flex;
+  }
+}

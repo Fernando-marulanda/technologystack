@@ -1,0 +1,52 @@
+{
+  "id": "bash-strings",
+  "title": "Cadenas de texto en Bash",
+  "introduction": "Las cadenas de texto son uno de los tipos de datos más utilizados en Bash. En este tutorial aprenderás a manipular cadenas con operaciones de conversión, extracción y formato.",
+  "sections": [
+    {
+      "title": "Declarar y usar cadenas",
+      "content": "Las cadenas se pueden declarar con comillas simples o dobles, y cada tipo tiene comportamiento diferente.",
+      "code": "#!/bin/bash\n\n# Cadenas con comillas dobles - interpretan variables\nnombre=\"Juan\"\necho \"Hola, $nombre\"\necho \"Ruta: /home/$nombre/docs\"\n\n# Cadenas con comillas simples - literales\necho 'Esta $variable NO se interpreta'\necho 'Ruta literal: /home/$nombre/docs'\n\n# Cadenas con escapes\necho \"Salto de línea\\nY tabulación\\t\"\necho \"Comillas \\\"dentro\\\" de la cadena\"\n\n# Cadenas multilínea\ncadena_multilinea=\"Esta es una\ncadena que ocupa\nmúltiples líneas\"\necho \"$cadena_multilinea\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Longitud de cadenas",
+      "content": "Puedes obtener la longitud de una cadena usando la expansión ${#variable}.",
+      "code": "texto=\"¡Hola Mundo!\"\necho \"Longitud: ${#texto}\"  # 12\n\n# Cadenas vacías y espacios\ncadena_vacia=\"\"\ncadena_con_espacios=\"  Hola  \"\necho \"Vacía: ${#cadena_vacia}\"  # 0\n\n# Longitud de cada palabra\npalabras=\"uno dos tres cuatro\"\nfor palabra in $palabras; do\n    echo \"$palabra: ${#palabra} caracteres\"\ndone",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Extracción de subcadenas",
+      "content": "Puedes extraer partes de una cadena usando la sintaxis ${variable:inicio:longitud}.",
+      "code": "cadena=\"Hello World Programming\"\n\n# Extraer desde posición\n\"${cadena:6}\"  # \"World Programming\"\n\n# Extraer con longitud\n\"${cadena:0:5}\"  # \"Hello\"\n\n# Extraer desde el final (números negativos)\n\"${cadena: -10}\"  # \"gramming\"\n\n# Extraer con longitud desde el final\n\"${cadena: -5}\"  # \"ogram\"\n\n# Longitud total\necho \"Longitud total: ${#cadena}\"\n\n# Ejemplo práctico\narchivo=\"/home/usuario/documentos/archivo.txt\"\necho \"Directorio: ${archivo%/*}\"  # /home/usuario/documentos\necho \"Nombre: ${archivo##*/}\"  # archivo.txt\necho \"Extensión: ${archivo##*.}\"  # txt\necho \"Sin extensión: ${archivo%.*}\"  # /home/usuario/documentos/archivo",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Reemplazo y eliminación de patrones",
+      "content": "Bash ofrece operadores para reemplazar o eliminar patrones dentro de cadenas.",
+      "code": "texto=\"Hola Mundo, Hola Bash\"\n\n# Reemplazar primer occurrencia\necho \"${texto/Hola/Adiós}\"  # \"Adiós Mundo, Hola Bash\"\n\n# Reemplazar todas las occurrencias\necho \"${texto//Hola/Adiós}\"  # \"Adiós Mundo, Adiós Bash\"\n\n# Eliminar desde el inicio\necho \"${texto#Hola }\"  # \"Mundo, Hola Bash\"\n\n# Eliminar desde el final\necho \"${texto% Bash}\"  # \"Hola Mundo, Hola\"\n\n# Eliminar patrón más específico\narchivo=\"documento.backup.tar.gz\"\necho \"${archivo%%.*}\"  # \"documento\"\necho \"${archivo#*.}\"  # \"backup.tar.gz\"\n\n# Ejemplo práctico: limpiar ruta\nruta=\"/home//usuario///documento.txt\"\necho \"Limpia: ${ruta//\/\//\\//}\"  # Reemplaza múltiples slashes",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Transformación de cadenas",
+      "content": "Bash permite convertir cadenas a mayúsculas, minúsculas y otras transformaciones útiles.",
+      "code": "texto=\"Hola Mundo\"\n\n# Mayúsculas\necho \"${texto^^}\"  # \"HOLA MUNDO\"\necho \"${texto^}\"  # \"Hola Mundo\" (solo primera letra)\n\n# Minúsculas\necho \"${texto,,}\"  # \"hola mundo\"\necho \"${texto,}\"  # \"hola Mundo\" (solo primera letra)\n\n# Intercambiar mayúsculas/minúsculas\ntexto2=\"hola MUNDO\"\necho \"${texto2~}\"  # \"Hola MUNDO\"\necho \"${texto2~~}\"  # \"HOLA mundo\"\n\n# Longitud con formato\nnumero=42\necho \"Con ceros: $(printf '%05d' $numero)\"  # \"00042\"\necho \"Con espacios: $(printf '%10s' 'derecha')\"  # \"     derecha\"\n\n# Reemplazo con patrón regular (usando parameter expansion)\nemail=\"usuario@ejemplo.com\"\necho \"Dominio: ${email#*@}\"  # \"ejemplo.com\"\necho \"Usuario: ${email%%@*}\"  # \"usuario\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Las operaciones con cadenas de texto son fundamentales para procesar datos en Bash. Con las herramientas de manipulación de cadenas, puedes extraer, reemplazar y transformar texto de forma eficiente. En el siguiente tutorial veremos arreglos avanzados.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar comillas simples vs dobles?",
+      "answer": "Usa comillas dobles cuando necesites que las variables y comandos sean interpretados. Usa comillas simples cuando quieras tratar todo como texto literal, incluyendo variables y signos especiales."
+    },
+    {
+      "question": "¿Cómo extraer el nombre de archivo sin la ruta?",
+      "answer": "Usa ${variable##*/} para obtener solo el nombre del archivo. Si necesitas sin extensión, combina: ${variable##*/%.*}"
+    },
+    {
+      "question": "¿Puedo usar expresiones regulares con cadenas en Bash?",
+      "answer": "Sí, Bash soporta expresiones regulares con [[ variable =~ patron ]]. El resultado se almacena en BASH_REMATCH, donde BASH_REMATCH[0] es la coincidencia completa y BASH_REMATCH[1] es el primer grupo de captura."
+    }
+  ]
+}

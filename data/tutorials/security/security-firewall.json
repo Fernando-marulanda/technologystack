@@ -1,0 +1,46 @@
+{
+  "id": "security-firewall",
+  "title": "Configuración de Firewall",
+  "introduction": "El firewall es la primera línea de defensa del sistema. Configúralo para permitir solo el tráfico necesario. Aprende a configurar iptables, UFW y firewalld.",
+  "sections": [
+    {
+      "title": "Configuración básica con UFW",
+      "content": "UFW (Uncomplicated Firewall) simplifica la configuración de iptables. Es la forma más fácil de configurar un firewall en Ubuntu/Debian.",
+      "code": "# Instalar UFW\nsudo apt install ufw\n\n# Configurar política por defecto\nsudo ufw default deny incoming\nsudo ufw default allow outgoing\n\n# Permitir SSH (IMPORTANTE: hacer esto ANTES de habilitar)\nsudo ufw allow 22/tcp\n\n# Permitir HTTP y HTTPS\nsudo ufw allow 80/tcp\nsudo ufw allow 443/tcp\n\n# Permitir un puerto específico\nsudo ufw allow 8080/tcp\n\n# Habilitar UFW\nsudo ufw enable\n\n# Ver estado\nsudo ufw status verbose\n\n# Ver reglas numeradas\nsudo ufw status numbered",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Reglas avanzadas de firewall",
+      "content": "Configura reglas específicas por IP, rango de IPs y servicios para un control más granular del tráfico.",
+      "code": "# Bloquear una IP específica\nsudo ufw deny from 192.168.1.100\n\n# Permitir solo una IP para un servicio\nsudo ufw allow from 10.0.0.0/24 to any port 22\n\n# Bloquear un rango de IPs\nsudo ufw deny from 192.168.1.0/24\n\n# Permitir tráfico de red interna\nsudo ufw allow from 10.0.0.0/8\n\n# Regla con logging\nsudo ufw deny log to syslog 22\n\n# Regla específica para MySQL\nsudo ufw allow from 10.0.0.0/24 to any port 3306 proto tcp\n\n# Eliminar una regla\nsudo ufw status numbered\nsudo ufw delete 3\n\n# Editar reglas manualmente\nsudo nano /etc/ufw/user.rules",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configuración de iptables directamente",
+      "content": "Para control total, configura iptables directamente. Útil cuando necesitas funcionalidad que UFW no ofrece.",
+      "code": "# Limpiar reglas existentes\nsudo iptables -F\nsudo iptables -X\n\n# Política por defecto: denegar todo\nsudo iptables -P INPUT DROP\nsudo iptables -P FORWARD DROP\nsudo iptables -P OUTPUT ACCEPT\n\n# Permitir conexiones establecidas\nsudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT\n\n# Permitir loopback\nsudo iptables -A INPUT -i lo -j ACCEPT\n\n# Permitir SSH desde cualquier lugar\nsudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT\n\n# Permitir HTTP/HTTPS\nsudo iptables -A INPUT -p tcp -m multiport --dports 80,443 -j ACCEPT\n\n# Permitir ping (limitado)\nsudo iptables -A INPUT -p icmp --icmp-type echo-request -m limit --limit 1/s -j ACCEPT\n\n# Bloquear escaneo de puertos\nsudo iptables -A INPUT -p tcp --tcp-flags ALL NONE -j DROP\nsudo iptables -A INPUT -p tcp --tcp-flags ALL ALL -j DROP\n\n# Guardar reglas\nsudo iptables-save | sudo tee /etc/iptables/rules.v4\n\n# Ver reglas\nsudo iptables -L -v -n",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Firewalld para CentOS/RHEL",
+      "content": "Firewalld es el gestor de firewall predeterminado en CentOS/RHEL/Fedora. Usa zonas para gestionar reglas.",
+      "code": "# Ver estado\nsudo systemctl status firewalld\n\n# Ver zonas disponibles\nsudo firewall-cmd --get-zones\n\n# Ver zona activa\nsudo firewall-cmd --get-active-zones\n\n# Permitir servicio HTTP\nsudo firewall-cmd --permanent --add-service=http\n\n# Permitir servicio HTTPS\nsudo firewall-cmd --permanent --add-service=https\n\n# Permitir puerto específico\nsudo firewall-cmd --permanent --add-port=8080/tcp\n\n# Permitir rango de puertos\nsudo firewall-cmd --permanent --add-port=3000-3100/tcp\n\n# Bloquear IP\nsudo firewall-cmd --permanent --add-rich-rule='rule family=\"ipv4\" source address=\"192.168.1.100\" drop'\n\n# Recargar configuración\nsudo firewall-cmd --reload\n\n# Ver reglas\nsudo firewall-cmd --list-all\n\n# Verificar configuración\nsudo firewall-cmd --check-config",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "El firewall es esencial para filtrar tráfico no deseado. Configura políticas de denegación por defecto y permite solo lo necesario. Mantén las reglas actualizadas y documentadas.",
+  "faq": [
+    {
+      "question": "¿UFW o iptables directamente?",
+      "answer": "UFW es más fácil de usar y suficiente para la mayoría de servidores. Usa iptables directamente solo si necesitas funcionalidad avanzada que UFW no ofrece."
+    },
+    {
+      "question": "¿Debo bloquear todo el tráfico saliente?",
+      "answer": "En servidores de alta seguridad, sí. En servidores normales, permitir todo el tráfico saliente es aceptable. Lo crítico es controlar el tráfico entrante."
+    },
+    {
+      "question": "¿Cómo pruebo que mi firewall funciona?",
+      "answer": "Usa nmap desde otra máquina para escanear puertos. Solo deben aparecer los puertos que intencionalmente abriste."
+    }
+  ]
+}

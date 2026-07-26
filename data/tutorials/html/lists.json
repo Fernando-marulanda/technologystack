@@ -1,0 +1,52 @@
+{
+  "id": "lists",
+  "title": "Listas",
+  "introduction": "Las listas son una forma esencial de organizar información en HTML. Existen listas ordenadas, no ordenadas y de definición, cada una con un propósito específico. Aprenderás a crear listas simples y anidadas con estructura semántica correcta.",
+  "sections": [
+    {
+      "title": "Listas no ordenadas (ul)",
+      "content": "La lista no ordenada (<ul>) muestra elementos en una lista con viñetas por defecto. Cada elemento se define con <li>. Este tipo de lista se usa cuando el orden de los elementos no importa, como características de un producto, menús de navegación o listas de tareas pendientes.",
+      "code": "<ul>\n  <li>HTML - Estructura de la página</li>\n  <li>CSS - Estilos visuales</li>\n  <li>JavaScript - Comportamiento interactivo</li>\n  <li>React - Framework de componentes</li>\n</ul>\n\n<!-- Lista con clase para estilos personalizados -->\n<ul class=\"lista-caracteristicas\">\n  <li>Rápido y ligero</li>\n  <li>Fácil de aprender</li>\n  <li>Amplia documentación</li>\n</ul>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Listas ordenadas (ol)",
+      "content": "La lista ordenada (<ol>) numera automáticamente sus elementos. El tipo de numeración se puede cambiar con el atributo type (1, A, a, I, i). El atributo start define el número inicial y value en cada <li> permite establecer un valor específico para un elemento.",
+      "code": "<!-- Numeración decimal por defecto -->\n<ol>\n  <li>Primero: Instalar Node.js</li>\n  <li>Segundo: Crear el proyecto</li>\n  <li>Tercero: Instalar dependencias</li>\n</ol>\n\n<!-- Con tipo de letra mayúscula -->\n<ol type=\"A\">\n  <li>Opción A</li>\n  <li>Opción B</li>\n  <li>Opción C</li>\n</ol>\n\n<!-- Con valor inicial personalizado -->\n<ol start=\"5\">\n  <li>Quinto lugar</li>\n  <li>Sexto lugar</li>\n  <li>Séptimo lugar</li>\n</ol>\n\n<!-- Con valores individuales -->\n<ol>\n  <li value=\"10\">Punto diez</li>\n  <li value=\"20\">Punto veinte</li>\n  <li value=\"30\">Punto treinta</li>\n</ol>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Listas anidadas",
+      "content": "Las listas pueden anidarse colocando una lista completa dentro de un elemento <li>. Esto permite crear jerarquías de información como subcategorías, subtareas o menús con submenús. El nivel de anidamiento es ilimitado pero se recomienda no exceder 3-4 niveles.",
+      "code": "<ul>\n  <li>Frontend\n    <ul>\n      <li>HTML</li>\n      <li>CSS\n        <ul>\n          <li>Flexbox</li>\n          <li>Grid</li>\n          <li>Variables CSS</li>\n        </ul>\n      </li>\n      <li>JavaScript</li>\n    </ul>\n  </li>\n  <li>Backend\n    <ol>\n      <li>Node.js</li>\n      <li>Python</li>\n      <li>PHP</li>\n    </ol>\n  </li>\n  <li>Base de datos\n    <ul>\n      <li>MySQL</li>\n      <li>MongoDB</li>\n    </ul>\n  </li>\n</ul>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Listas de definición (dl)",
+      "content": "La lista de definición (<dl>) se usa para pares de término-definición. El término se marca con <dt> y su definición con <dd>. Es ideal para glosarios, FAQs, metadatos y cualquier contenido que asocie un concepto con su descripción.",
+      "code": "<dl>\n  <dt>HTML</dt>\n  <dd>Lenguaje de marcado que estructura el contenido web.</dd>\n\n  <dt>CSS</dt>\n  <dd>Hojas de estilo que definen la apariencia visual.</dd>\n  <dd>También controla el layout y la disposición de elementos.</dd>\n\n  <dt>JavaScript</dt>\n  <dd>Lenguaje de programación que añade interactividad.</dd>\n</dl>\n\n<!-- Dl para metadatos -->\n<dl>\n  <dt>Autor</dt>\n  <dd>Juan Pérez</dd>\n\n  <dt>Fecha de publicación</dt>\n  <dd>24 de julio de 2026</dd>\n\n  <dt>Categorías</dt>\n  <dd>Programación</dd>\n  <dd>Web Development</dd>\n  <dd>Tutorial</dd>\n</dl>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Listas de navegación y menús",
+      "content": "Las listas son la estructura semántica ideal para menús de navegación. Combina ul con anclas <a> dentro de cada <li> para crear navegación accesible. Los lectores de pantalla identifican las listas y permiten al usuario navegar por elementos rápidamente.",
+      "code": "<!-- Menú de navegación principal -->\n<nav>\n  <ul>\n    <li><a href=\"/\">Inicio</a></li>\n    <li><a href=\"/productos\">Productos\n      <ul>\n        <li><a href=\"/productos/web\">Desarrollo Web</a></li>\n        <li><a href=\"/productos/mobile\">Apps Móviles</a></li>\n        <li><a href=\"/productos/consultoria\">Consultoría</a></li>\n      </ul>\n    </a></li>\n    <li><a href=\"/blog\">Blog</a></li>\n    <li><a href=\"/contacto\">Contacto</a></li>\n  </ul>\n</nav>\n\n<!-- Lista de pasos -->\n<ol>\n  <li>Regístrate en la plataforma</li>\n  <li>Verifica tu correo electrónico</li>\n  <li>Completa tu perfil</li>\n  <li>Empieza a usar la herramienta</li>\n</ol>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "Las listas son elementos semánticos poderosos para organizar cualquier tipo de información. Usa ul para elementos sin orden, ol cuando el orden importe, y dl para pares de término-definición. Las listas anidadas son perfectas para menús y jerarquías.",
+  "faq": [
+    {
+      "question": "¿Puedo mezclar ul y ol en listas anidadas?",
+      "answer": "Sí, puedes anidar cualquier tipo de lista dentro de otra. Por ejemplo, una lista ordenada puede contener sub-listas no ordenadas. Esto es útil para estructuras jerárquicas mixtas."
+    },
+    {
+      "question": "¿Cómo elimino las viñetas o numeración por defecto?",
+      "answer": "Con CSS puedes usar list-style: none para eliminar las viñetas de ul, y list-style: none o list-style-type: none para ol. También puedes personalizar el estilo con list-style-type."
+    },
+    {
+      "question": "¿Cuándo usar dl en lugar de ul o ol?",
+      "answer": "Usa dl cuando cada elemento tiene un término y una descripción asociada, como glosarios, FAQs o metadatos. No lo uses para listas simples de elementos."
+    }
+  ]
+}

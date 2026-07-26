@@ -1,0 +1,52 @@
+{
+  "id": "bash-find",
+  "title": "Find",
+  "introduction": "El comando find es una herramienta poderosa para buscar archivos y directorios en el sistema de archivos. En este tutorial aprenderás a encontrar archivos por nombre, tamaño, fecha y otros criterios.",
+  "sections": [
+    {
+      "title": "Búsqueda básica de archivos",
+      "content": "Find busca archivos recursivamente en un directorio y sus subdirectorios.",
+      "code": "#!/bin/bash\n\n# Buscar archivos por nombre\nfind /home -name \"*.txt\"\n\n# Ignorar mayúsculas/minúsculas\nfind /home -iname \"documento.TXT\"\n\n# Buscar en el directorio actual\nfind . -name \"*.sh\"\n\n# Buscar solo archivos (no directorios)\nfind . -type f -name \"*.log\"\n\n# Buscar solo directorios\nfind . -type d -name \"backup\"\n\n# Buscar archivos con permisos específicos\nfind . -type f -perm 0755",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Filtros por tamaño y fecha",
+      "content": "Puedes filtrar archivos por tamaño, fecha de modificación, acceso o creación.",
+      "code": "#!/bin/bash\n\n# Archivos mayores a 100MB\nfind / -type f -size +100M\n\n# Archivos menores a 1KB\nfind . -type f -size -1k\n\n# Archivos entre 10MB y 50MB\nfind . -type f -size +10M -size -50M\n\n# Archivos modificados en los últimos 7 días\nfind . -type f -mtime -7\n\n# Archivos modificados en los últimos 24 horas\nfind . -type f -mmin -1440\n\n# Archivos accedidos en la última hora\nfind . -type f -amin -60\n\n# Archivos creados en el último día\nfind . -type f -ctime -1",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Acciones con archivos encontrados",
+      "content": "Puedes ejecutar comandos sobre los archivos encontrados usando -exec o -execdir.",
+      "code": "#!/bin/bash\n\n# Ejecutar comando en cada archivo\nfind . -name \"*.txt\" -exec cat {} \\;\n\n# Ejecutar comando con batch\nfind . -name \"*.jpg\" -exec convert {} -resize 800x600 {}.resized \\;\n\n# Eliminar archivos encontrados\nfind . -name \"*.tmp\" -exec rm {} \\;\n\n# Copiar archivos encontrados\nfind . -name \"*.log\" -exec cp {} /backup/logs/ \\;\n\n# Ejecutar comando solo si hay resultados\nfind . -name \"*.conf\" -exec grep -l \"debug\" {} \\; -print\n\n# Usar xargs en lugar de -exec (más eficiente)\nfind . -name \"*.txt\" | xargs wc -l\n\n# Ejemplo práctico: limpiar archivos antiguos\nfind /tmp -type f -mtime +30 -exec rm -f {} \\;\necho \"Archivos mayores a 30 días eliminados de /tmp\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Búsquedas complejas con operadores",
+      "content": "Combina múltiples condiciones usando operadores lógicos (-and, -or, -not).",
+      "code": "#!/bin/bash\n\n# AND implícito\nfind . -name \"*.txt\" -size +1k\n\n# AND explícito\nfind . -name \"*.txt\" -and -size +1k\n\n# OR\nfind . -name \"*.txt\" -o -name \"*.md\"\n\n# NOT\nfind . -not -name \"*.log\"\nfind . ! -name \"*.log\"\n\n# Combinaciones complejas\nfind . \\( -name \"*.txt\" -o -name \"*.md\" \\) -size +1k\n\n# Excluir directorios\nfind . -type f -name \"*.sh\" ! -path \"*/node_modules/*\"\n\n# Buscar por contenido (usando grep)\nfind . -type f -name \"*.sh\" -exec grep -l \"#!/bin/bash\" {} \\;\n\n# Ejemplo práctico: encontrar archivos vacíos\nfind . -type f -empty -exec ls -la {} \\;\n\necho \"Archivos vacíos encontrados:\"\nfind . -type f -empty | wc -l",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Optimización y ejecución",
+      "content": "Optimiza las búsquedas con opciones de rendimiento y ejecución condicional.",
+      "code": "#!/bin/bash\n\n# Limitar profundidad\nfind . -maxdepth 2 -name \"*.txt\"\n\n# Buscar en múltiples directorios\nfind /home /tmp /var -name \"*.log\" 2>/dev/null\n\n# Ejecutar comando solo una vez por directorio\nfind . -type d -execdir sh -c 'echo \"Directorio: {}\"' \\;\n\n# Contar archivos por tipo\necho \"Archivos por tipo:\"\nfind . -type f | sed 's/.*\\.//' | sort | uniq -c | sort -rn\n\n# Encontrar archivos más recientes\nfind . -type f -printf \"%T+ %p\\n\" | sort -r | head -10\n\n# Ejemplo práctico: reporte del sistema\necho \"=== Reporte de archivos ===\"\necho \"Archivos .txt: $(find . -name '*.txt' | wc -l)\"\necho \"Archivos .sh: $(find . -name '*.sh' | wc -l)\"\necho \"Archivos .log: $(find . -name '*.log' | wc -l)\"\necho \"Directorios: $(find . -type d | wc -l)\"\necho \"Tamaño total: $(find . -type f -exec du -ch {} + | tail -1 | cut -f1)\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "El comando find es una herramienta esencial para la administración de sistemas. Con sus múltiples opciones de filtrado y ejecución, puedes automatizar tareas de mantenimiento y gestión de archivos de forma eficiente.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre -mtime y -ctime?",
+      "answer": "-mtime verifica la fecha de modificación del contenido del archivo. -ctime verifica la fecha de cambio del inode (permisos, propietario, etc.). Para fechas de acceso usa -atime."
+    },
+    {
+      "question": "¿Cómo evito el error \"Argument list too long\"?",
+      "answer": "Usa xargs en lugar de -exec con +: find . -name '*.txt' | xargs rm. O usa find con -exec ... \\; que ejecuta el comando por cada archivo encontrado."
+    },
+    {
+      "question": "¿Cómo busco archivos por propietario?",
+      "answer": "Usa -user: find . -type f -user usuario o -group: find . -type f -group grupo. También puedes usar -uid y -gid con números."
+    }
+  ]
+}

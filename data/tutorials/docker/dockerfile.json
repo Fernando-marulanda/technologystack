@@ -1,0 +1,42 @@
+{
+  "id": "dockerfile",
+  "title": "Dockerfile básico",
+  "introduction": "Un Dockerfile es un archivo de texto que contiene las instrucciones para construir una imagen Docker. Cada instrucción crea una capa en la imagen. En este tutorial aprenderás las instrucciones fundamentales: FROM, RUN, COPY, CMD y EXPOSE.",
+  "sections": [
+    {
+      "title": "FROM - Imagen base",
+      "content": "La instrucción FROM define la imagen base sobre la cual se construirá tu imagen. Siempre debe ser la primera instrucción en el Dockerfile. Puedes usar imágenes oficiales o imágenes propias.",
+      "code": "FROM node:18-alpine\nFROM python:3.11-slim\nFROM ubuntu:22.04",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "RUN - Ejecutar comandos",
+      "content": "RUN ejecuta comandos durante la construcción de la imagen. Se usa para instalar paquetes, compilar código o configurar el entorno. Cada RUN crea una nueva capa.",
+      "code": "RUN apt-get update && apt-get install -y curl\nRUN npm install\nRUN mkdir -p /app/src",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "COPY - Copiar archivos",
+      "content": "COPY transfiere archivos desde el sistema de archivos del host al sistema de archivos del contenedor. Es la forma principal de incluir tu código en la imagen.",
+      "code": "COPY package.json ./\nCOPY . /app\nCOPY --chown=node:node ./src /app/src",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "CMD y EXPOSE",
+      "content": "CMD define el comando que se ejecutará cuando el contenedor inicie. EXPOSE documenta los puertos que el contenedor utilizará. Solo hay un CMD por Dockerfile.",
+      "code": "EXPOSE 3000\nCMD [\"node\", \"server.js\"]\nCMD [\"python\", \"app.py\"]",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "Ejemplo completo",
+      "content": "Aquí tienes un Dockerfile completo para una aplicación Node.js simple. Este ejemplo muestra cómo combinar todas las instrucciones aprendidas en un caso práctico.",
+      "code": "FROM node:18-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --only=production\nCOPY . .\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]",
+      "codeLanguage": "dockerfile"
+    }
+  ],
+  "conclusion": "Con las instrucciones FROM, RUN, COPY, CMD y EXPOSE puedes crear Dockerfiles para la mayoría de aplicaciones. En tutoriales avanzados veremos WORKDIR, ENTRYPOINT, ARG y más.",
+  "faq": [
+    {"question": "¿Cuál es la diferencia entre CMD y ENTRYPOINT?", "answer": "CMD establece un comando por defecto que puede ser sobrescrito. ENTRYPOINT establece un comando fijo que siempre se ejecuta."},
+    {"question": "¿Por qué usar alpine como base?", "answer": "Las imágenes Alpine son significativamente más pequeñas (5MB vs 200MB+), lo que reduce el tamaño final de tus imágenes."}
+  ]
+}

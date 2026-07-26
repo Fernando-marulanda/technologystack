@@ -1,0 +1,46 @@
+{
+  "id": "security-salting",
+  "title": "Salting en hash",
+  "introduction": "El salting agrega datos aleatorios al hash para evitar que contraseñas idénticas tengan el mismo hash. Es una práctica obligatoria en el almacenamiento seguro de contraseñas. Aprende a implementar salting correctamente en Python.",
+  "sections": [
+    {
+      "title": "¿Por qué es necesario el salting?",
+      "content": "Sin salt, dos usuarios con la misma contraseña tendrían el mismo hash. Esto permite ataques de rainbow tables. El salt garantiza unicidad en cada hash.",
+      "code": "import hashlib\n\n# SIN salting - problema de seguridad\npassword1 = 'password123'\npassword2 = 'password123'\n\nhash1 = hashlib.sha256(password1.encode()).hexdigest()\nhash2 = hashlib.sha256(password2.encode()).hexdigest()\n\nprint(f'Hash 1: {hash1}')\nprint(f'Hash 2: {hash2}')\nprint(f'Iguales (INSEGURO): {hash1 == hash2}')\n\n# CON salting - cada hash es único\nimport os\nsalt1 = os.urandom(16)\nsalt2 = os.urandom(16)\n\nhash_salt1 = hashlib.sha256(salt1 + password1.encode()).hexdigest()\nhash_salt2 = hashlib.sha256(salt2 + password2.encode()).hexdigest()\n\nprint(f'\\nCon salt:')\nprint(f'Hash 1: {hash_salt1}')\nprint(f'Hash 2: {hash_salt2}')\nprint(f'Iguales (SEGURO): {hash_salt1 == hash_salt2}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Generación de salts criptográficamente seguros",
+      "content": "El salt debe ser generado con un generador de números aleatorios criptográficamente seguro. Nunca uses valores predecibles o incrementales.",
+      "code": "import os\nimport secrets\n\n# Método 1: os.urandom (recomendado)\nsalt_os = os.urandom(16)\nprint(f'os.urandom: {salt_os.hex()}')\n\n# Método 2: secrets (Python 3.6+)\nsalt_secrets = secrets.token_bytes(16)\nprint(f'secrets.token_bytes: {salt_secrets.hex()}')\n\n# Método 3: secrets.token_hex para representación hexadecimal\nsalt_hex = secrets.token_hex(16)\nprint(f'secrets.token_hex: {salt_hex}')\n\n# NUNCA usar estos métodos (INSEGUROS)\nimport random\nsalt_mala = random.random()  # NO USAR - predecible\nprint(f'\\n⚠ Ejemplo INSEGURO (no usar): {salt_mala}')\n\n# Longitud recomendada del salt: 16 bytes (128 bits)\nprint(f'\\nLongitud recomendada: 16 bytes = {16*8} bits')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Implementación completa con salting",
+      "content": "Implementa un sistema completo de hashing con salt que incluya generación, verificación y almacenamiento.",
+      "code": "import hashlib\nimport os\nimport json\n\ndef generar_salt(longitud: int = 16) -> bytes:\n    \"\"\"Genera un salt criptográficamente seguro\"\"\"\n    return os.urandom(longitud)\n\ndef hash_con_salt(password: str, salt: bytes = None) -> dict:\n    \"\"\"Crea hash con salt\"\"\"\n    if salt is None:\n        salt = generar_salt()\n    \n    # Usar PBKDF2 con 310,000 iteraciones\n    dk = hashlib.pbkdf2_hmac(\n        'sha256',\n        password.encode('utf-8'),\n        salt,\n        iterations=310000,\n        dklen=32\n    )\n    \n    return {\n        'salt': salt.hex(),\n        'hash': dk.hex(),\n        'algoritmo': 'pbkdf2_sha256',\n        'iteraciones': 310000\n    }\n\ndef verificar_con_salt(password: str, registro: dict) -> bool:\n    \"\"\"Verifica contraseña contra hash almacenado\"\"\"\n    salt_bytes = bytes.fromhex(registro['salt'])\n    resultado = hash_con_salt(password, salt_bytes)\n    return resultado['hash'] == registro['hash']\n\n# Ejemplo de uso\npassword = 'MiContraseñaSegura456!'\nregistro = hash_con_salt(password)\nprint(f'Registro almacenado: {json.dumps(registro, indent=2)}')\n\n# Verificar login\nes_correcta = verificar_con_salt(password, registro)\nprint(f'\\nVerificación: {es_correcta}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Almacenamiento en base de datos",
+      "content": "Almacena el salt junto con el hash en la misma tabla. El salt no es secreto, solo el hash lo es.",
+      "code": "import sqlite3\nimport hashlib\nimport os\nfrom datetime import datetime\n\n# Crear base de datos de ejemplo\nconn = sqlite3.connect('usuarios.db')\ncursor = conn.cursor()\n\ncursor.execute('''\n    CREATE TABLE IF NOT EXISTS usuarios (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        username TEXT UNIQUE NOT NULL,\n        password_hash TEXT NOT NULL,\n        salt TEXT NOT NULL,\n        algoritmo TEXT DEFAULT 'pbkdf2_sha256',\n        iteraciones INTEGER DEFAULT 310000,\n        fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n    )\n''')\n\ndef registrar_usuario(username: str, password: str):\n    salt = os.urandom(16)\n    dk = hashlib.pbkdf2_hmac('sha256', password.encode(), salt, 310000, 32)\n    \n    cursor.execute(\n        'INSERT INTO usuarios (username, password_hash, salt) VALUES (?, ?, ?)',\n        (username, dk.hex(), salt.hex())\n    )\n    conn.commit()\n    print(f'Usuario {username} registrado')\n\ndef verificar_usuario(username: str, password: str) -> bool:\n    cursor.execute('SELECT password_hash, salt FROM usuarios WHERE username = ?', (username,))\n    resultado = cursor.fetchone()\n    \n    if not resultado:\n        return False\n    \n    salt_bytes = bytes.fromhex(resultado[1])\n    dk = hashlib.pbkdf2_hmac('sha256', password.encode(), salt_bytes, 310000, 32)\n    return dk.hex() == resultado[0]\n\n# Registrar y verificar\nregistrar_usuario('admin', 'SeguraPass123!')\nprint(f'Verificar: {verificar_usuario(\"admin\", \"SeguraPass123!\")}')\nprint(f'Verificar incorrecta: {verificar_usuario(\"admin\", \"wrong\")}')\nconn.close()",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "El salting es obligatorio para el almacenamiento seguro de contraseñas. Usa salts de al menos 16 bytes generados criptográficamente y nunca reutilices el mismo salt para múltiples usuarios.",
+  "faq": [
+    {
+      "question": "¿Cuánto debe medir un salt?",
+      "answer": "Mínimo 16 bytes (128 bits). Esto garantiza que cada hash sea único incluso para millones de usuarios con la misma contraseña."
+    },
+    {
+      "question": "¿El salt debe mantenerse secreto?",
+      "answer": "No. El salt se almacena junto con el hash en la base de datos. Su propósito es hacer que cada hash sea único, no ser secreto. Solo el hash debe ser protegido."
+    },
+    {
+      "question": "¿Puedo usar un solo salt para todos los usuarios?",
+      "answer": "No. Cada usuario debe tener su propio salt aleatorio. Un solo salt global (pepper) puede complementar el salt individual pero no reemplazarlo."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "env-variables",
+  "title": "Variables de entorno",
+  "introduction": "Las variables de entorno permiten configurar contenedores Docker sin modificar la imagen. Son esenciales para adaptar el comportamiento de una aplicación a diferentes entornos como desarrollo, testing y producción.",
+  "sections": [
+    {
+      "title": "Usar -e para definir variables",
+      "content": "El flag -e permite definir variables de entorno directamente al ejecutar un contenedor. Puedes usar tantas instancias de -e como variables necesites.",
+      "code": "docker run -d \\\n  -e MYSQL_ROOT_PASSWORD=secreto \\\n  -e MYSQL_DATABASE=miapp \\\n  -e MYSQL_USER=usuario \\\n  --name db mysql:8",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usar archivos .env",
+      "content": "Los archivos .env contienen pares de variable=valor y son ideales para gestionar múltiples variables. Puedes pasarlos con --env-file o en docker-compose.",
+      "code": "# archivo .env\nDB_HOST=localhost\nDB_PORT=5432\nDB_PASSWORD=secreto\nAPI_KEY=abc123\n\n# Ejecutar con el archivo\ndocker run -d --env-file .env mi-app",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "ENV en el Dockerfile",
+      "content": "La instrucción ENV en el Dockerfile define variables de entorno que estarán disponibles tanto durante la construcción como en el contenedor resultante.",
+      "code": "FROM node:18-alpine\nENV NODE_ENV=production\nENV PORT=3000\nWORKDIR /app\nCOPY . .\nEXPOSE ${PORT}\nCMD [\"node\", \"server.js\"]",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "Variables en Docker Compose",
+      "content": "Docker Compose ofrece múltiples formas de gestionar variables de entorno: sección environment, archivo .env y variable_file para mayor flexibilidad.",
+      "code": "services:\n  app:\n    image: mi-app\n    env_file:\n      - .env\n    environment:\n      - NODE_ENV=production\n      - LOG_LEVEL=info\n    volumes:\n      - ./.env.production:/app/.env",
+      "codeLanguage": "yaml"
+    }
+  ],
+  "conclusion": "Las variables de entorno son la forma estándar de configurar contenedores Docker. Nunca guardes secretos en las imágenes; usa variables de entorno o secretos de Docker.",
+  "faq": [
+    {"question": "¿Cómo veo las variables de un contenedor?", "answer": "Usa docker inspect --format='{{range .Config.Env}}{{println .}}{{end}}' nombre_contenedor"},
+    {"question": "¿Cuál es la diferencia entre ENV y ARG en Dockerfile?", "answer": "ENV define variables para el runtime del contenedor. ARG solo existe durante la construcción y no persiste en la imagen final."}
+  ]
+}

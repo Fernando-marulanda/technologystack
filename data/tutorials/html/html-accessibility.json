@@ -1,0 +1,52 @@
+{
+  "id": "html-accessibility",
+  "title": "Accesibilidad HTML (a11y)",
+  "introduction": "La accesibilidad web garantiza que todas las personas, incluyendo aquellas con discapacidades, puedan usar tu sitio. Este tutorial cubre las prácticas esenciales de accesibilidad en HTML para crear experiencias inclusivas.",
+  "sections": [
+    {
+      "title": "Atributos ARIA esenciales",
+      "content": "Los atributos ARIA (Accessible Rich Internet Applications) complementan el HTML semántico para describir roles, estados y propiedades a los lectores de pantalla. Úsalos cuando los elementos nativos no proporcionan suficiente información.",
+      "code": "<!-- Botón con descripción ARIA -->\n<button\n  aria-label=\"Cerrar diálogo\"\n  aria-describedby=\"cerrar-info\"\n>\n  ✕\n</button>\n<span id=\"cerrar-info\" class=\"sr-only\">\n  Presiona para cerrar esta ventana\n</span>\n\n<!-- Región en vivo para actualizaciones dinámicas -->\n<div aria-live=\"polite\" aria-atomic=\"true\" id=\"notificaciones\">\n  <p>Tienes 3 mensajes nuevos</p>\n</div>\n\n<!-- Navegación con landmark -->\n<nav aria-label=\"Menú principal\">\n  <ul>\n    <li><a href=\"/inicio\">Inicio</a></li>\n    <li><a href=\"/productos\">Productos</a></li>\n  </ul>\n</nav>\n\n<nav aria-label=\"Breadcrumbs\">\n  <ol>\n    <li><a href=\"/\">Inicio</a></li>\n    <li><a href=\"/productos\">Productos</a></li>\n    <li aria-current=\"page\">Laptop Pro</li>\n  </ol>\n</nav>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Imágenes y contenido alternativo",
+      "content": "El atributo alt en las imágenes es fundamental para la accesibilidad. Describe el contenido visual para personas que usan lectores de pantalla o cuando la imagen no se carga. Para imágenes decorativas, usa alt vacío.",
+      "code": "<!-- Imagen informativa con descripción -->\n<img src=\"grafico-ventas.png\"\n     alt=\"Gráfico de ventas trimestrales: Q1 $50k, Q2 $75k, Q3 $120k, Q4 $95k\"\n     width=\"600\" height=\"400\">\n\n<!-- Imagen decorativa (sin valor informativo) -->\n<img src=\"decoration.svg\"\n     alt=\"\"\n     role=\"presentation\"\n     width=\"50\" height=\"50\">\n\n<!-- Imagen compleja con descripción detallada -->\n<figure>\n  <img src=\"arquitectura.png\"\n       alt=\"Diagrama de arquitectura de microservicios\"\n       aria-describedby=\"desc-arquitectura\">\n  <figcaption id=\"desc-arquitectura\">\n    El diagrama muestra 3 microservicios: Auth, API Gateway y Base de datos,\n    conectados mediante colas de mensajes RabbitMQ.\n  </figcaption>\n</figure>\n\n<!-- Icono accesible -->\n<button aria-label=\"Buscar\">\n  <svg aria-hidden=\"true\" focusable=\"false\" width=\"24\" height=\"24\">\n    <use href=\"#icono-buscar\"/>\n  </svg>\n</button>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Formularios accesibles",
+      "content": "Los formularios accesibles requieren etiquetas claras, mensajes de error descriptivos y agrupación lógica de campos. Cada campo debe tener una etiqueta visible asociada y los errores deben comunicarse de forma comprensible.",
+      "code": "<form aria-labelledby=\"form-titulo\">\n  <h2 id=\"form-titulo\">Crear cuenta</h2>\n\n  <!-- Campo con descripción y error -->\n  <div>\n    <label for=\"username\">\n      Nombre de usuario\n      <span aria-hidden=\"true\">*</span>\n    </label>\n    <input type=\"text\" id=\"username\" name=\"username\"\n           required\n           aria-required=\"true\"\n           aria-describedby=\"username-ayuda username-error\"\n           aria-invalid=\"false\">\n    <small id=\"username-ayuda\">\n      3-20 caracteres, solo letras y números\n    </small>\n    <small id=\"username-error\" class=\"error\" role=\"alert\" hidden>\n      El nombre de usuario debe tener entre 3 y 20 caracteres\n    </small>\n  </div>\n\n  <!-- Grupo de radio buttons accesible -->\n  <fieldset>\n    <legend>Tipo de cuenta</legend>\n    <div>\n      <input type=\"radio\" id=\"personal\" name=\"tipo\" value=\"personal\" checked>\n      <label for=\"personal\">Personal</label>\n    </div>\n    <div>\n      <input type=\"radio\" id=\"empresa\" name=\"tipo\" value=\"empresa\">\n      <label for=\"empresa\">Empresa</label>\n    </div>\n  </fieldset>\n\n  <!-- Checkbox accesible -->\n  <div>\n    <input type=\"checkbox\" id=\"terminos\" name=\"terminos\" required\n           aria-required=\"true\">\n    <label for=\"terminos\">\n      Acepto los\n      <a href=\"/terminos\" target=\"_blank\">términos y condiciones</a>\n    </label>\n  </div>\n\n  <button type=\"submit\">Crear cuenta</button>\n</form>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Navegación por teclado y foco",
+      "content": "Todos los elementos interactivos deben ser accesibles con el teclado. El orden de tabulación debe ser lógico, los elementos interactuables deben ser enfocables y los atajos de teclado no deben interferir con los del sistema.",
+      "code": "<!-- Skip link para saltar al contenido principal -->\n<a href=\"#contenido-principal\" class=\"skip-link\">\n  Saltar al contenido principal\n</a>\n\n<style>\n  .skip-link {\n    position: absolute;\n    top: -40px;\n    left: 0;\n    padding: 8px;\n    background: #000;\n    color: #fff;\n    z-index: 100;\n  }\n  .skip-link:focus {\n    top: 0;\n  }\n</style>\n\n<!-- Elemento con tabindex correcto -->\n<nav aria-label=\"Accesos rápidos\">\n  <a href=\"/inicio\" tabindex=\"0\">Inicio</a>\n  <a href=\"/buscar\" tabindex=\"0\">Buscar</a>\n</nav>\n\n<!-- Evitar tabindex positivos -->\n<!-- MAL: <div tabindex=\"3\"> -->\n<!-- BIEN: <div tabindex=\"0\"> o usar orden natural -->\n\n<!-- Diálogo modal accesible -->\n<dialog id=\"modal\" aria-labelledby=\"modal-titulo\" aria-modal=\"true\">\n  <h2 id=\"modal-titulo\">Confirmar acción</h2>\n  <p>¿Estás seguro de que deseas continuar?</p>\n  <div>\n    <button onclick=\"document.getElementById('modal').close()\">Cancelar</button>\n    <button onclick=\"confirmarAccion()\">Confirmar</button>\n  </div>\n</dialog>\n\n<main id=\"contenido-principal\">\n  <h1>Contenido de la página</h1>\n</main>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Clases utilitarias para accesibilidad",
+      "content": "Existen patrones de clases CSS que mejoran la accesibilidad, como la clase sr-only para contenido visible solo para lectores de pantalla, y las clases de foco visibles para navegación por teclado.",
+      "code": "<!-- Clase sr-only: contenido solo para lectores de pantalla -->\n<style>\n  .sr-only {\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    padding: 0;\n    margin: -1px;\n    overflow: hidden;\n    clip: rect(0, 0, 0, 0);\n    white-space: nowrap;\n    border: 0;\n  }\n\n  /* Foco visible para navegación por teclado */\n  :focus-visible {\n    outline: 3px solid #4A90D9;\n    outline-offset: 2px;\n  }\n\n  /* Ocultar outline solo para clics del ratón */\n  :focus:not(:focus-visible) {\n    outline: none;\n  }\n</style>\n\n<!-- Indicador de estado accesible -->\n<div role=\"status\" aria-live=\"polite\">\n  <span class=\"sr-only\">Cargando resultados...</span>\n  <div class=\"spinner\" aria-hidden=\"true\"></div>\n</div>\n\n<!-- Texto con contraste adecuado -->\n<p style=\"color: #333333; background: #FFFFFF; font-size: 16px;\">\n  Este texto cumple con ratio de contraste 4.5:1 (WCAG AA)\n</p>\n\n<!-- Etiquetas de estado -->\n<span role=\"img\" aria-label=\"Valoración: 4 de 5 estrellas\">\n  ★★★★☆\n</span>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "La accesibilidad no es opcional, es esencial. Al implementar ARIA correctamente, proporcionar alternativas de texto, asegurar la navegación por teclado y usar un contraste adecuado, creas una web que funciona para todos. Recuerda: el 15% de la población mundial tiene algún tipo de discapacidad.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar ARIA y cuándo usar HTML semántico?",
+      "answer": "Siempre prefieren los elementos HTML nativos semánticos antes de usar ARIA. Por ejemplo, usa <button> en lugar de <div role='button'>. ARIA es un complemento, no un sustituto. Solo úsalo cuando el HTML semántico no proporciona la semántica necesaria."
+    },
+    {
+      "question": "¿Cómo verifico si mi página es accesible?",
+      "answer": "Herramientas como Lighthouse de Chrome DevTools, axe DevTools y WAVE proporcionan auditorías automáticas. También prueba navegando solo con teclado y usa un lector de pantalla como NVDA o VoiceOver para verificar que el contenido se interpreta correctamente."
+    },
+    {
+      "question": "¿Qué es WCAG y por qué importa?",
+      "answer": "WCAG (Web Content Accessibility Guidelines) es el estándar internacional para la accesibilidad web. Define tres niveles de conformidad: A, AA y AAA. La mayoría de organizaciones apuntan al nivel AA, que incluye requisitos como contraste mínimo de 4.5:1 y alternativas de texto para imágenes."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "bash-arrays",
+  "title": "Arreglos en Bash",
+  "introduction": "Los arreglos permiten almacenar múltiples valores en una sola variable. En este tutorial aprenderás a declarar, acceder y manipular arreglos indexados y asociativos en Bash.",
+  "sections": [
+    {
+      "title": "Declarar arreglos indexados",
+      "content": "Los arreglos indexados usan números enteros como índices, comenzando desde 0.",
+      "code": "#!/bin/bash\n\n# Declarar arreglo con valores iniciales\nfrutas=(\"manzana\" \"plátano\" \"naranja\" \"uva\" \"fresa\")\n\n# Declarar arreglo vacío y agregar elementos\nnumeros=()\nnumeros+=(10)\nnumeros+=(20)\nnumeros+=(30)\n\n# Declarar con rango\ncolores=({rojo..azul..2})\n\n# Imprimir todo el arreglo\necho \"Frutas: ${frutas[@]}\"\necho \"Números: ${numeros[@]}\"\necho \"Colores: ${colores[@]}\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Acceder a elementos del arreglo",
+      "content": "Puedes acceder a elementos individuales usando su índice o recorrer todo el arreglo.",
+      "code": "frutas=(\"manzana\" \"plátano\" \"naranja\" \"uva\" \"fresa\")\n\n# Acceder por índice (comienza en 0)\necho \"Primer elemento: ${frutas[0]}\"\necho \"Tercer elemento: ${frutas[2]}\"\necho \"Último elemento: ${frutas[-1]}\"\n\n# Todos los elementos\necho \"Todos: ${frutas[@]}\"\necho \"Sin comillas: ${frutas[*]}\"\n\n# Longitud del arregloecho \"Longitud: ${#frutas[@]}\"\n\n# Índice del último elemento\necho \"Último índice: ${#frutas[@]} - 1 = $((${#frutas[@]} - 1))\"\n\n# Elementos desde una posición\necho \"Desde índice 2: ${frutas[@]:2}\"\necho \"3 elementos desde índice 1: ${frutas[@]:1:3}\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Modificar arreglos",
+      "content": "Puedes agregar, eliminar y modificar elementos de un arreglo de varias maneras.",
+      "code": "frutas=(\"manzana\" \"plátano\" \"naranja\")\n\n# Agregar elemento al final\nfrutas+=(\"uva\")\necho \"Después de agregar: ${frutas[@]}\"\n\n# Sobrescribir elemento\nfrutas[1]=\"plátano verde\"\necho \"Después de modificar: ${frutas[@]}\"\n\n# Eliminar elemento por índice (deja un hueco)\nunset frutas[1]\necho \"Después de eliminar: ${frutas[@]}\"\n\n# Eliminar y reorganizar\nfrutas=(\"manzana\" \"plátano\" \"naranja\" \"uva\")\ndelete_from_array() {\n    local -n array_ref=$1\n    local valor_a_eliminar=$2\n    local nuevos_elementos=()\n    \n    for elem in \"${array_ref[@]}\"; do\n        if [ \"$elem\" != \"$valor_a_eliminar\" ]; then\n            nuevos_elementos+=(\"$elem\")\n        fi\n    done\n    \n    array_ref=(\"${nuevos_elementos[@]}\")\n}\n\ndelete_from_array frutas \"plátano\"\necho \"Sin plátano: ${frutas[@]}\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Iterar sobre arreglos",
+      "content": "Existen varias formas de recorrer los elementos de un arreglo en Bash.",
+      "code": "frutas=(\"manzana\" \"plátano\" \"naranja\" \"uva\" \"fresa\")\n\n# Iterar con for in\necho \"=== Método 1: for in ===\"\nfor fruta in \"${frutas[@]}\"; do\n    echo \"Fruta: $fruta\"\ndone\n\n# Iterar con for por índice\necho \"\\n=== Método 2: por índice ===\"\nfor ((i=0; i<${#frutas[@]}; i++)); do\n    echo \"Índice $i: ${frutas[$i]}\"\ndone\n\n# Iterar con while\necho \"\\n=== Método 3: while ===\"\ncontador=0\nwhile [ $contador -lt ${#frutas[@]} ]; do\n    echo \"[$contador] ${frutas[$contador]}\"\n    ((contador++))\ndone",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Arreglos asociativos",
+      "content": "Los arreglos asociativos permiten usar cadenas como índices, similar a los diccionarios en otros lenguajes.",
+      "code": "#!/bin/bash\n\n# Declarar arreglo asociativo\ndeclare -A usuario\nusuario[nombre]=\"Carlos\"\nusuario[edad]=30\ndeusuario[email]=\"carlos@ejemplo.com\"\nusuario[ciudad]=\"Madrid\"\n\n# Acceder a elementos\necho \"Nombre: ${usuario[nombre]}\"\necho \"Edad: ${usuario[edad]}\"\n\n# Todos los valores\necho \"Todos los valores: ${usuario[@]}\"\n\n# Todas las claves\necho \"Todas las claves: ${!usuario[@]}\"\n\n# Iterar sobre arreglos asociativos\nfor clave in \"${!usuario[@]}\"; do\n    echo \"$clave: ${usuario[$clave]}\"\ndone\n\n# Ejemplo práctico: configuración\ndeclare -A config\nconfig[host]=\"localhost\"\nconfig[port]=\"8080\"\nconfig[debug]=\"true\"\nconfig[log_level]=\"info\"\n\n# Función para mostrar configuración\nfunction mostrar_config() {\n    for clave in \"${!config[@]}\"; do\n        echo \"$clave: ${config[$clave]}\"\n    done\n}\n\nmostrar_config",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los arreglos son herramientas poderosas para manejar colecciones de datos en Bash. Los arreglos indexados son ideales para listas, mientras que los asociativos son perfectos para datos tipo diccionario. En el próximo tutorial veremos operaciones avanzadas con cadenas de texto.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre ${array[@]} y ${array[*]}?",
+      "answer": "Ambos expanden todos los elementos del arreglo. La diferencia es cuando los usas entre comillas: \"${array[@]}\" mantiene cada elemento como palabra separada, mientras que \"${array[*]}\" los une en una sola cadena usando IFS como separador."
+    },
+    {
+      "question": "¿Cómo puedo copiar un arreglo completo?",
+      "answer": "No hay una forma directa. Debes crear uno nuevo: new_array=(\"${old_array[@]}\"). Para arreglos asociativos, primero declara declare -A new_array y luego new_array=(\"${old_array[@]}\")."
+    },
+    {
+      "question": "¿Los arreglos asociaivos mantienen el orden?",
+      "answer": "No, los arreglos asociativos en Bash no garantizan un orden específico. Si necesitas mantener el orden, usa arreglos indexados con pares de clave-valor en posiciones alternas."
+    }
+  ]
+}

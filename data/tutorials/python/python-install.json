@@ -1,0 +1,52 @@
+{
+  "id": "python-install",
+  "title": "Instalar Python",
+  "introduction": "Python es uno de los lenguajes de programación más populares del mundo. En este tutorial aprenderás a instalar Python en tu sistema operativo y configurar tu entorno de desarrollo para empezar a programar.",
+  "sections": [
+    {
+      "title": "Descargar Python",
+      "content": "Ve al sitio oficial de Python en python.org y descarga la última versión estable disponible para tu sistema operativo. Selecciona la opción que incluye pip y añade Python al PATH.",
+      "code": "# Puedes verificar la versión de Python después de la instalación\n# Abrir una terminal y ejecutar:\n# python --version\n# Debería mostrar algo como: Python 3.12.0",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Instalar en Windows",
+      "content": "En Windows, ejecuta el instalador descargado. Es importante marcar la casilla 'Add Python to PATH' antes de hacer clic en 'Install Now'. Esto permite ejecutar Python desde cualquier carpeta en la terminal.",
+      "code": "# Después de la instalación, verifica en PowerShell:\nimport sys\nprint(sys.version)\nprint(sys.executable)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Instalar en Linux y macOS",
+      "content": "En macOS puedes usar Homebrew para instalar Python. En la mayoría de distribuciones de Linux, Python ya viene preinstalado o se puede instalar con el gestor de paquetes del sistema.",
+      "code": "# En macOS con Homebrew:\n# brew install python3\n\n# En Ubuntu/Debian:\n# sudo apt update\n# sudo apt install python3 python3-pip\n\n# Verificar instalación:\n# python3 --version",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Configurar un entorno virtual",
+      "content": "Los entornos virtuales permiten aislar las dependencias de tus proyectos. Es una práctica recomendada crear un entorno virtual por cada proyecto que desarrolles.",
+      "code": "# Crear un entorno virtual\n# python -m venv mi_entorno\n\n# Activar en Windows:\n# mi_entorno\\Scripts\\activate\n\n# Activar en Linux/macOS:\n# source mi_entorno/bin/activate\n\n# Verificar que pip está disponible en el entorno:\n# pip --version",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Verificar la instalación completa",
+      "content": "Una vez instalado Python y configurado el entorno virtual, verifica que todo funciona correctamente ejecutando un script simple de prueba.",
+      "code": "# script_prueba.py\nprint('¡Hola, mundo!')\nprint('Python está correctamente instalado.')\n\n# Ejecutar desde terminal:\n# python script_prueba.py",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Ya tienes Python instalado y configurado en tu sistema. En el siguiente tutorial aprenderás los conceptos básicos del lenguaje para empezar a programar.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre python y python3?",
+      "answer": "En sistemas más antiguos, 'python' podría referirse a Python 2 y 'python3' a Python 3. En sistemas modernos, 'python' generalmente se refiere a Python 3. Lo más seguro es usar 'python3' si tu sistema tiene ambas versiones."
+    },
+    {
+      "question": "¿Por qué debo usar entornos virtuales?",
+      "answer": "Los entornos virtuales evitan conflictos entre dependencias de diferentes proyectos. Cada proyecto puede tener sus propias versiones de librerías sin afectar a otros proyectos o al sistema operativo."
+    },
+    {
+      "question": "¿Qué hago si 'python' no se reconoce en la terminal?",
+      "answer": "Esto significa que Python no está en el PATH del sistema. En Windows, reinstala Python marcando 'Add Python to PATH'. En Linux/macOS, verifica la instalación o agrega manualmente la ruta de Python al archivo de configuración de tu shell."
+    }
+  ]
+}

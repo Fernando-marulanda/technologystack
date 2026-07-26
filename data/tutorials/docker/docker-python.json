@@ -1,0 +1,42 @@
+{
+  "id": "docker-python",
+  "title": "Docker con Python: Desarrollo de Aplicaciones",
+  "introduction": "Python es uno de los lenguajes más populares para desarrollo web, ciencia de datos e inteligencia artificial. Docker proporciona imágenes oficiales de Python optimizadas que facilitan la gestión de dependencias, virtual environments y el despliegue de aplicaciones Python de forma consistente.",
+  "sections": [
+    {
+      "title": "Imágenes de Python",
+      "content": "Python ofrece múltiples variantes de imagen: full (completa), slim (reducida) y alpine (mínima). Para producción, usa slim o alpine para reducir el tamaño. Cada versión de Python tiene su propia imagen oficial con diferentes compiladores y herramientas del sistema.",
+      "code": "# Ejecutar Python directamente\ndocker run -it python:3.11-slim python -c \"print('Hola Docker')\"\n\n# Ejecutar script\ndocker run -it -v $(pwd):/app -w /app python:3.11-slim python app.py\n\n# Verificar versión\ndocker run --rm python:3.11-slim python --version\n\n# Ejecutar pip commands\ndocker run --rm python:3.11-slim pip --version",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Gestión de dependencias con pip",
+      "content": "Python utiliza requirements.txt para gestionar dependencias. Docker ejecuta pip install para instalar paquetes. Es importante copiar requirements.txt primero para aprovechar la caché de Docker, similar a Node.js con package.json.",
+      "code": "# Instalar dependencias\ndocker run --rm \\\n  -v $(pwd):/app \\\n  -w /app \\\n  python:3.11-slim pip install -r requirements.txt\n\n# Instalar paquete específico\ndocker run --rm \\\n  -v $(pwd):/app \\\n  -w /app \\\n  python:3.11-slim pip install flask\n\n# Generar requirements.txt\ndocker run --rm \\\n  -v $(pwd):/app \\\n  -w /app \\\n  python:3.11-slim pip freeze > requirements.txt\n\n# Instalar desde requirements.txt\ndocker run --rm \\\n  -v $(pwd):/app \\\n  -w /app \\\n  python:3.11-slim pip install -r requirements.txt --no-cache-dir",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Dockerfile para Python",
+      "content": "Un Dockerfile optimizado para Python copia requirements.txt primero para caché, luego instala dependencias y finalmente copia el código. Usa virtual environments para aislar dependencias y reduce el tamaño de la imagen.",
+      "code": "# Dockerfile optimizado para Python\nFROM python:3.11-slim\n\nWORKDIR /app\n\n# Instalar dependencias del sistema\nRUN apt-get update && apt-get install -y \\\n    gcc \\\n    && rm -rf /var/lib/apt/lists/*\n\n# Crear virtual environment\nRUN python -m venv /opt/venv\nENV PATH=\"/opt/venv/bin:$PATH\"\n\n# Copiar requirements.txt primero para caché\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\n# Copiar código fuente\nCOPY . .\n\n# Exponer puerto\nEXPOSE 8000\n\n# Comando de inicio\nCMD [\"python\", \"app.py\"]",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "Desarrollo con Python en Docker",
+      "content": "Para desarrollo, usa Docker Compose con volúmenes para hot-reload. Python tiene herramientas como watchfiles o uvicorn que permiten recarga automática. Esto mejora significativamente la experiencia de desarrollo.",
+      "code": "# Docker Compose para desarrollo\ndocker-compose up -d\n\n# Ejecutar comandos Python\ndocker-compose exec web python manage.py migrate\n\ndocker-compose exec web python manage.py createsuperuser\n\n# Ejecutar tests\ndocker-compose exec web pytest\n\n# Ver logs\ndocker-compose logs -f web\n\n# Hot-reload con uvicorn\ndocker-compose exec web uvicorn main:app --reload --host 0.0.0.0 --port 8000",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Docker con Python proporciona un entorno de desarrollo consistente y portátil. Usa imágenes slim para producción, virtual environments para aislar dependencias, y multi-stage builds para optimizar. Docker Compose simplifica la orquestación de servicios Python con bases de datos.",
+  "faq": [
+    {
+      "question": "¿Por qué usar python:slim en lugar de python:latest?",
+      "answer": "Las imágenes slim son significativamente más pequeñas (alrededor de 150MB vs 900MB), reduciendo tiempos de build y superficie de ataque. Incluyen las herramientas esenciales pero omiten paquetes innecesarios."
+    },
+    {
+      "question": "¿Cómo ejecuto Python con hot-reload en Docker?",
+      "answer": "Usa Docker Compose con volúmenes montados y uvicorn --reload o flask --reload. Ejemplo: command: uvicorn main:app --reload. Los cambios en el código se reflejarán automáticamente."
+    }
+  ]
+}

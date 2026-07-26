@@ -1,0 +1,52 @@
+{
+  "id": "css-box-model",
+  "title": "Modelo de caja",
+  "introduction": "El modelo de caja (box model) es el sistema que CSS usa para calcular el tamaño y el espaciado de cada elemento. Comprenderlo a fondo es esencial para controlar el diseño de tu página web con precisión.",
+  "sections": [
+    {
+      "title": "Las capas del modelo de caja",
+      "content": "Cada elemento HTML se compone de cuatro capas: contenido (content), relleno (padding), borde (border) y margen (margin). El contenido muestra el texto o imagen, el padding crea espacio interno, el borde encierra el elemento y el margen crea espacio externo entre elementos.",
+      "code": ".modelo-caja {\n  /* Capa de contenido */\n  width: 300px;\n  height: 150px;\n\n  /* Capa de relleno (interior) */\n  padding: 20px;\n\n  /* Capa de borde */\n  border: 3px solid #333;\n  border-radius: 8px;\n\n  /* Capa de margen (exterior) */\n  margin: 24px;\n\n  /* Visualización */\n  background-color: #eaf2f8;\n  color: #2c3e50;\n}\n\n/* Sin box-sizing: el ancho total = 300 + 40 + 6 = 346px */\n/* Con box-sizing: el ancho total = 300px (padding y border incluidos) */",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Box-sizing: border-box vs content-box",
+      "content": "El valor content-box (por defecto) calcula el ancho y alto solo del contenido, sin incluir padding ni border. border-box incluye todo en las dimensiones, lo que hace el cálculo mucho más intuitivo. La mayoría de los desarrolladores prefieren border-box globalmente.",
+      "code": "/* Reset global recomendado */\n*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n/* Con border-box, width=300px siempre mide 300px total */\n.caja-border-box {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 20px;\n  border: 3px solid #333;\n  /* Ancho total real: 300px */\n}\n\n/* Sin border-box (por defecto), crece con el padding */\n.caja-content-box {\n  box-sizing: content-box;\n  width: 300px;\n  padding: 20px;\n  border: 3px solid #333;\n  /* Ancho total real: 300 + 40 + 6 = 346px */\n}\n\n/* Comparación visual */\n.comparacion {\n  display: flex;\n  gap: 20px;\n  padding: 20px;\n  background: #f8f9fa;\n}\n\n.comparacion .caja {\n  width: 200px;\n  height: 100px;\n  padding: 20px;\n  border: 4px solid #e74c3c;\n  background: #fadbd8;\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Margen: colapsamiento y centering",
+      "content": "Los márgenes verticales se 'colapsan' (se fusionan) entre elementos adyacentes, quedándose con el mayor de los dos. Esto es un comportamiento normal de CSS. Para centrar un elemento, usar margin: auto es la forma más sencilla con un ancho definido.",
+      "code": "/* Colapsamiento de márgenes */\n.titulo {\n  margin-bottom: 30px;   /* margen inferior de 30px */\n}\n\n.parrafo {\n  margin-top: 20px;      /* no suma 50px, se queda con 30px (el mayor) */\n}\n\n/* Centrar horizontalmente */\n.contenedor-centrado {\n  width: 600px;\n  margin: 0 auto;        /* auto en los lados = centrado */\n}\n\n/* Margen negativo para superposición */\n.elemento-superpuesto {\n  margin-top: -10px;     /* sube el elemento 10px */\n  position: relative;\n  z-index: 1;\n}\n\n/* Margen colapsado dentro de un contenedor con border/padding */\n.contenedor-con-border {\n  border: 1px solid #ccc;\n  padding: 1px;          /* o overflow: hidden evita el colapso */\n}\n\n/* Alternativa: usar padding o border en el padre */\n.padre-sin-colapso {\n  padding-top: 1px;\n  border-top: 1px solid transparent;\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Padding: relleno interior efectivo",
+      "content": "El padding crea espacio entre el contenido y el borde del elemento. Es fundamental para la legibilidad y la apariencia de componentes como tarjetas, botones y campos de formulario.",
+      "code": "/* Padding uniforme */\n.boton {\n  padding: 12px 24px;    /* arriba/abajo 12px, izquierda/derecha 24px */\n  background-color: #3498db;\n  color: white;\n  border: none;\n  border-radius: 6px;\n  font-size: 1rem;\n}\n\n/* Padding asimétrico */\n.tarjeta {\n  padding: 16px 24px 32px 16px;  /* arriba derecha abajo izquierda */\n  background: white;\n  border-radius: 8px;\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);\n}\n\n/* Padding con porcentaje (se basa en el ancho del padre) */\n.hero-seccion {\n  padding: 10% 5%;       /* crea un ratio de aspecto con padding */\n  background: linear-gradient(135deg, #667eea, #764ba2);\n  color: white;\n  text-align: center;\n}\n\n/* Padding negativo: técnicamente válido pero no recomendado */\n/* Mejor usar margin o ajustar el diseño */\n\n/* Eliminar padding en listas */\n.lista-sin-padding {\n  padding: 0;\n  list-style: none;\n}\n\n/* Padding-top con porcentaje para ratio de aspecto */\n.contenedor-ratio {\n  width: 100%;\n  padding-top: 56.25%;   /* 16:9 */\n  position: relative;\n  background: #333;\n}\n\n.contenedor-ratio .contenido {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Ancho y alto: min, max y calculado",
+      "content": "CSS ofrece propiedades para controlar dimensiones con límites: width, min-width, max-width, height, min-height y max-height. La función calc() permite realizar cálculos combinando diferentes unidades.",
+      "code": "/* Ancho responsive con límites */\n.contenedor-flexible {\n  width: 90%;\n  max-width: 1200px;\n  min-width: 320px;\n  margin: 0 auto;\n}\n\n/* Altura mínima para secciones */\n.seccion-hero {\n  min-height: 100vh;     /* al menos pantalla completa */\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n\n/* Altura fija con mínimo */\n.sidebar {\n  width: 250px;\n  min-height: 100vh;\n  background: #2c3e50;\n  color: white;\n  padding: 20px;\n}\n\n/* Usando calc() para combinaciones */\n.barra-lateral {\n  width: calc(100% - 250px);  /* ancho total menos sidebar */\n}\n\n.seccion-con-header {\n  height: calc(100vh - 80px); /* pantalla menos header */\n  padding: calc(2rem + 10px); /* combinando unidades */\n}\n\n/* Aspect ratio moderno */\n.imagen-proporcion {\n  width: 100%;\n  aspect-ratio: 16 / 9;  /* mantiene proporción */\n  object-fit: cover;\n  border-radius: 8px;\n}\n\n/* Overflow control */\n.texto-truncado {\n  width: 200px;\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}",
+      "codeLanguage": "css"
+    }
+  ],
+  "conclusion": "Dominar el modelo de caja es el cimiento para un diseño CSS preciso. Usa border-box como estándar, entiende el colapsamiento de márgenes y aprovecha calc() y las dimensiones flexibles para layouts modernos.",
+  "faq": [
+    {
+      "question": "¿Por qué se colapsan los márgenes verticales?",
+      "answer": "El colapsamiento de márgenes es un diseño intencional de CSS para que el espaciado entre párrafos y otros bloques sea consistente. Ocurre entre hermanos adyacentes y entre un hijo y el padding-top del padre. Se puede evitar usando padding, border, overflow: hidden, o display: flex/grid en el padre."
+    },
+    {
+      "question": "¿Cuándo usar content-box vs border-box?",
+      "answer": "La mayoría de los desarrolladores usan border-box globalmente porque hace el cálculo de dimensiones más intuitivo. content-box puede ser útil cuando necesitas que el contenido tenga un tamaño exacto sin importar el padding o border, pero estos casos son poco comunes."
+    },
+    {
+      "question": "¿Qué pasa si no defino width o height?",
+      "answer": "Si no defines width, el elemento ocupará el 100% del ancho disponible (block elements). Si no defines height, se ajustará automáticamente al contenido. Esto es el comportamiento por defecto y es lo que hace que los diseños sean flexibles."
+    }
+  ]
+}

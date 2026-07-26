@@ -1,0 +1,46 @@
+{
+  "id": "js-functions",
+  "title": "Funciones en JavaScript",
+  "introduction": "Las funciones son bloques de código reutilizables que realizan una tarea específica. En JavaScript existen múltiples formas de crear funciones, cada una con ventajas y casos de uso particulares.",
+  "sections": [
+    {
+      "title": "Declaración de funciones",
+      "content": "La forma más básica de crear una función es usando la palabra clave function. Estas funciones se elevan (hoisting), lo que significa que puedes llamarlas antes de su declaración.",
+      "code": "// Declaración de función (con hoisting)\nfunction sumar(a, b) {\n  return a + b;\n}\n\nconsole.log(sumar(5, 3)); // 8\n\n// Función con valor por defecto\nfunction saludar(nombre = 'Visitante') {\n  return `¡Hola, ${nombre}!`;\n}\n\nconsole.log(saludar());        // ¡Hola, Visitante!\nconsole.log(saludar('Pedro')); // ¡Hola, Pedro!",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Expresiones de función",
+      "content": "Una expresión de función asigna una función a una variable. A diferencia de la declaración, no se eleva, por lo que no puedes llamarla antes de su definición.",
+      "code": "// Expresión de función\nconst multiplicar = function(a, b) {\n  return a * b;\n};\n\nconsole.log(multiplicar(4, 5)); // 20\n\n// Función anónima como argumento\nconst numeros = [1, 2, 3, 4, 5];\nconst dobles = numeros.map(function(n) {\n  return n * 2;\n});\n\nconsole.log(dobles); // [2, 4, 6, 8, 10]",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Arrow functions",
+      "content": "Las arrow functions (funciones flecha) son una sintaxis más concisa introducida en ES6. Son especialmente útiles para funciones cortas y callbacks.",
+      "code": "// Arrow function básica\nconst dividir = (a, b) => a / b;\nconsole.log(dividir(10, 2)); // 5\n\n// Con un solo parámetro (paréntesis opcional)\nconst cuadrado = x => x * x;\nconsole.log(cuadrado(4)); // 16\n\n// Con cuerpo de función (requiere return explícito)\nconst calcularIMC = (peso, altura) => {\n  const imc = peso / (altura * altura);\n  return imc.toFixed(2);\n};\nconsole.log(calcularIMC(70, 1.75)); // '22.86'\n\n// Como callback de array\nconst frutas = ['manzana', 'plátano', 'naranja'];\nconst mayusculas = frutas.map(f => f.toUpperCase());\nconsole.log(mayusculas); // ['MANZANA', 'PLÁTANO', 'NARANJA']",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Parámetros rest y callbacks",
+      "content": "El parámetro rest (...) permite recibir un número indefinido de argumentos como un array. Los callbacks son funciones que se pasan como argumentos a otras funciones.",
+      "code": "// Parámetro rest\nfunction sumarTodos(...numeros) {\n  return numeros.reduce((total, num) => total + num, 0);\n}\n\nconsole.log(sumarTodos(1, 2, 3, 4, 5)); // 15\n\n// Función de orden superior (recibe callback)\nfunction ejecutarOperacion(a, b, operacion) {\n  return operacion(a, b);\n}\n\nconst resultado1 = ejecutarOperacion(10, 5, (a, b) => a + b);\nconst resultado2 = ejecutarOperacion(10, 5, (a, b) => a * b);\n\nconsole.log(resultado1); // 15\nconsole.log(resultado2); // 50",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Las funciones son fundamentales en JavaScript. Las arrow functions ofrecen una sintaxis más concisa, mientras que las declaraciones clásicas son útiles cuando necesitas hoisting. Los callbacks y el parámetro rest te dan flexibilidad para crear código reutilizable y modular.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar arrow functions vs funciones normales?",
+      "answer": "Usa arrow functions para callbacks y funciones cortas. Usa funciones normales cuando necesites 'this' dinámico o cuando vayas a usar 'arguments'. Las arrow functions no tienen su propio 'this'."
+    },
+    {
+      "question": "¿Qué es el hoisting?",
+      "answer": "El hoisting es el comportamiento de JavaScript de mover las declaraciones de funciones y variables al inicio de su ámbito durante la compilación. Las declaraciones de función se elevan completamente, pero las variables con let/const solo se elevan parcialmente."
+    },
+    {
+      "question": "¿Puedo pasar una función como argumento a otra función?",
+      "answer": "Sí, en JavaScript las funciones son 'ciudadanos de primera clase', lo que significa que pueden pasarse como argumentos, retornarse y asignarse a variables."
+    }
+  ]
+}

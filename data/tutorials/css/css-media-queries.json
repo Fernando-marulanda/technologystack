@@ -1,0 +1,46 @@
+{
+  "id": "css-media-queries",
+  "title": "Media queries",
+  "introduction": "Las media queries son la herramienta fundamental del diseño responsive. Permiten aplicar estilos diferentes según las características del dispositivo, como ancho, altura, orientación y resolución de pantalla.",
+  "sections": [
+    {
+      "title": "Sintaxis básica de media queries",
+      "content": "Una media query consta de un tipo de medio (screen, print, all) y una condición entre paréntesis. Cuando la condición se cumple, los estilos dentro de la media query se aplican. Puedes combinar múltiples condiciones con 'and'.",
+      "code": "/* Media query básica por ancho */\n@media (min-width: 768px) {\n  .contenedor {\n    max-width: 720px;\n  }\n}\n\n/* Combinando condiciones */\n@media (min-width: 768px) and (max-width: 1023px) {\n  .sidebar {\n    display: none;\n  }\n}\n\n/* Orientación */\n@media (orientation: landscape) {\n  .hero {\n    height: 60vh;\n  }\n}\n\n@media (orientation: portrait) {\n  .hero {\n    height: 80vh;\n  }\n}\n\n/* Solo print */\n@media print {\n  .no-imprimir {\n    display: none;\n  }\n  body {\n    font-size: 12pt;\n    color: black;\n  }\n}\n\n/* Tipo de medio: pantalla */\n@media screen and (min-width: 1024px) {\n  .layout-grid {\n    display: grid;\n    grid-template-columns: 250px 1fr;\n  }\n}\n\n/* prefers-color-scheme */\n@media (prefers-color-scheme: dark) {\n  body {\n    background-color: #1a1a2e;\n    color: #e0e0e0;\n  }\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Breakpoints comunes y estrategia",
+      "content": "Los breakpoints son los puntos donde el diseño cambia. No existen breakpoints 'correctos universales', pero hay rangos comunes: móvil (< 640px), tablet (640-1024px), desktop (1024-1280px) y grande (> 1280px). Diseña según el contenido, no según dispositivos específicos.",
+      "code": "/* Estrategia mobile-first con breakpoints comunes */\n\n/* Base: móvil (< 640px) */\n.grid-galeria {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 1rem;\n  padding: 1rem;\n}\n\n/* Tablet (≥ 640px) */\n@media (min-width: 640px) {\n  .grid-galeria {\n    grid-template-columns: repeat(2, 1fr);\n    padding: 1.5rem;\n  }\n}\n\n/* Desktop (≥ 1024px) */\n@media (min-width: 1024px) {\n  .grid-galeria {\n    grid-template-columns: repeat(3, 1fr);\n    gap: 1.5rem;\n  }\n}\n\n/* Desktop grande (≥ 1280px) */\n@media (min-width: 1280px) {\n  .grid-galeria {\n    grid-template-columns: repeat(4, 1fr);\n    max-width: 1400px;\n    margin: 0 auto;\n  }\n}\n\n/* Tipografía responsiva por breakpoints */\n.titulo {\n  font-size: 1.5rem;\n  line-height: 1.2;\n}\n\n@media (min-width: 640px) {\n  .titulo {\n    font-size: 2rem;\n  }\n}\n\n@media (min-width: 1024px) {\n  .titulo {\n    font-size: 2.75rem;\n  }\n}\n\n/* Alternativa moderna con clamp */\n.titulo-moderno {\n  font-size: clamp(1.5rem, 1rem + 2vw, 2.75rem);\n  line-height: 1.2;\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Media queries avanzadas",
+      "content": "Las media queries modernas van más allá del ancho de pantalla. Pueden detectar preferencias del usuario, características del hardware y capacidades del dispositivo para mejorar la experiencia de forma automática.",
+      "code": "/* Preferencia de movimiento reducido */\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    animation-duration: 0.01ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.01ms !important;\n  }\n}\n\n/* Preferencia de color */\n@media (prefers-color-scheme: dark) {\n  :root {\n    --bg-primary: #1a1a2e;\n    --bg-secondary: #16213e;\n    --text-primary: #e0e0e0;\n    --text-secondary: #a0a0a0;\n    --accent: #4fc3f7;\n  }\n}\n\n@media (prefers-color-scheme: light) {\n  :root {\n    --bg-primary: #ffffff;\n    --bg-secondary: #f5f5f5;\n    --text-primary: #333333;\n    --text-secondary: #666666;\n    --accent: #1976d2;\n  }\n}\n\n/* Resolución de pantalla */\n@media (min-resolution: 2dppx) {\n  .logo {\n    background-image: url('logo-2x.png');\n  }\n}\n\n/* Hover disponible (no táctil) */\n@media (hover: hover) and (pointer: fine) {\n  .boton:hover {\n    transform: translateY(-2px);\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);\n  }\n}\n\n/* Sin hover (táctil) */\n@media (hover: none) and (pointer: coarse) {\n  .boton {\n    min-height: 48px;\n    min-width: 48px;\n  }\n}\n\n/* Forzar colores de alto contraste */\n@media (forced-colors: active) {\n  .boton {\n    border: 2px solid ButtonText;\n  }\n}\n\n/* Imagen oscura */\n@media (prefers-contrast: more) {\n  :root {\n    --bg-primary: #000000;\n    --text-primary: #ffffff;\n  }\n}\n\n/* Punto de interrupción basado en contenido */\n@media (min-width: 40em) {\n  .tarjeta {\n    display: flex;\n    gap: 1.5rem;\n  }\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Patrones de layout con media queries",
+      "content": "Las media queries permiten transformar completamente la estructura de un diseño según el tamaño de pantalla. Un layout de una columna en móvil puede convertirse en un complejo grid de varias columnas en desktop.",
+      "code": "/* Layout de dashboard responsive */\n.dashboard {\n  display: grid;\n  gap: 1rem;\n  padding: 1rem;\n  min-height: 100vh;\n}\n\n/* Móvil: todo apilado */\n.dashboard {\n  grid-template-columns: 1fr;\n  grid-template-areas:\n    \"header\"\n    \"stats\"\n    \"chart\"\n    \"table\"\n    \"sidebar\";\n}\n\n/* Tablet: dos columnas */\n@media (min-width: 768px) {\n  .dashboard {\n    grid-template-columns: 1fr 1fr;\n    grid-template-areas:\n      \"header  header\"\n      \"stats   stats\"\n      \"chart   sidebar\"\n      \"table   table\";\n    padding: 1.5rem;\n  }\n}\n\n/* Desktop: tres columnas */\n@media (min-width: 1200px) {\n  .dashboard {\n    grid-template-columns: 200px 1fr 250px;\n    grid-template-areas:\n      \"header  header  header\"\n      \"sidebar stats   stats\"\n      \"sidebar chart  sidebar-derecha\"\n      \"sidebar table  sidebar-derecha\";\n    gap: 1.5rem;\n  }\n}\n\n/* Header responsive */\n.header {\n  grid-area: header;\n  display: flex;\n  flex-direction: column;\n  gap: 0.5rem;\n  padding: 1rem;\n  background: #2c3e50;\n  color: white;\n}\n\n@media (min-width: 768px) {\n  .header {\n    flex-direction: row;\n    align-items: center;\n    justify-content: space-between;\n  }\n}\n\n/* Menú oculto en móvil */\n.menu-nav {\n  display: none;\n}\n\n@media (min-width: 768px) {\n  .menu-nav {\n    display: flex;\n    gap: 1.5rem;\n    list-style: none;\n  }\n}\n\n/* Mostrar botón hamburguesa solo en móvil */\n.hamburger {\n  display: block;\n}\n\n@media (min-width: 768px) {\n  .hamburger {\n    display: none;\n  }\n}\n\n.stats, .chart, .table, .sidebar, .sidebar-derecha {\n  background: white;\n  border-radius: 8px;\n  padding: 1.5rem;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);\n}\n\n.stats  { grid-area: stats; }\n.chart  { grid-area: chart; }\n.table  { grid-area: table; overflow-x: auto; }\n.sidebar { grid-area: sidebar; }\n.sidebar-derecha { grid-area: sidebar-derecha; }\n",
+      "codeLanguage": "css"
+    }
+  ],
+  "conclusion": "Las media queries son una herramienta poderosa que va más allá del ancho de pantalla. Con preferencias del usuario como prefers-color-scheme y prefers-reduced-motion, puedes crear experiencias que se adaptan no solo al dispositivo, sino a las preferencias individuales del usuario.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre min-width y max-width?",
+      "answer": "min-width aplica los estilos cuando el ancho es IGUAL O MAYOR al valor indicado (para escalar hacia arriba). max-width aplica cuando es IGUAL O MENOR (para escalar hacia abajo). El enfoque mobile-first usa min-width."
+    },
+    {
+      "question": "¿Puedo usar unidades de em en los breakpoints?",
+      "answer": "Sí, y es una práctica recomendada. Los breakpoints en em se basan en el font-size del usuario, lo que hace que tu diseño sea más accesible. Por ejemplo, @media (min-width: 40em) equivale a ~640px con font-size base de 16px."
+    },
+    {
+      "question": "¿Cómo manejo las imágenes en diferentes breakpoints?",
+      "answer": "Usa el atributo srcset en el HTML para servir diferentes tamaños de imagen. En CSS, asegúrate de que las imágenes tengan max-width: 100% y height: auto. El elemento <picture> permite servir diferentes formatos y tamaños según la resolución."
+    }
+  ]
+}

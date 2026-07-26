@@ -1,0 +1,37 @@
+{
+  "id": "common-errors",
+  "title": "Resolver errores comunes de Git",
+  "introduction": "Todos los usuarios de Git enfrentan errores comunes al trabajar con ramas, merges y el historial. Aprenderás a resolver detached HEAD, conflictos de merge, push rechazado y problemas con Git LFS.",
+  "sections": [
+    {
+      "title": "Detached HEAD",
+      "content": "El estado detached HEAD ocurre cuando checkout un commit específico en lugar de una rama. Los commits hechos aquí no pertenecen a ninguna rama y pueden perderse.",
+      "code": "# Diagnosticar:\ngit status\n# HEAD detached at abc1234\n\n# Solución 1: Crear una rama desde HEAD\ngit checkout -b mi-nueva-rama\n\n# Solución 2: Volver a una rama existente\ngit checkout main",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Conflictos de Merge",
+      "content": "Los conflictos ocurren cuando dos ramas modifican las mismas líneas. Git no puede decidir automáticamente qué cambio mantener, así que necesitas resolverlo manualmente.",
+      "code": "# Iniciar merge que produce conflictos\ngit merge feature\n# Git marca conflictos en los archivos\n# Resolver manualmente los archivos con conflictos\n# Buscar los marcadores <<<<<<< y >>>>>>>\n\n# Marcar como resuelto:\ngit add .\ngit commit -m \"merge: resuelve conflictos con feature\"\n\n# O abortar el merge:\ngit merge --abort",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Push Rechazado",
+      "content": "El push es rechazado cuando el remote tiene commits que no están en tu rama local. Necesitas pull los cambios antes de poder push.",
+      "code": "# Error: rejected push\n# Solución 1: Pull con rebase\ngit pull origin main --rebase\ngit push origin main\n\n# Solución 2: Force push (¡con precaución!)\ngit push --force-with-lease origin main\n# --force-with-lease es más seguro que --force",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Problemas con Git LFS",
+      "content": "Git LFS (Large File Storage) maneja archivos grandes. Los errores comunes incluyen archivos no rastreados por LFS y problemas de migración.",
+      "code": "# Instalar Git LFS\ngit lfs install\n\n# Rastrear tipos de archivos\ngit lfs track \"*.psd\"\ngit lfs track \"*.zip\"\ngit add .gitattributes\n\n# Migrar archivos existentes\ngit lfs migrate import --include=\"*.psd,*.zip\"\n\n# Verificar archivos LFS\ngit lfs ls-files",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los errores de Git son oportunidades de aprendizaje. Con práctica, reconocerás y resolverás estos problemas rápidamente. Mantén calma y analiza el estado del repositorio antes de actuar.",
+  "faq": [
+    {"question": "¿Cómo deshago un merge que ya hice push?", "answer": "Usa 'git revert -m 1 <hash-del-merge>' para crear un commit que deshace el merge sin perder historial."},
+    {"question": "¿Cómo recupero un commit perdido en detached HEAD?", "answer": "Usa 'git reflog' para encontrar el hash del commit y luego 'git checkout <hash>' o 'git branch nueva-rama <hash>'."},
+    {"question": "¿Qué es --force-with-lease?", "answer": "Es una versión segura de --force que verifica que el remote no tenga commits que tú no conoces, evitando sobreescribir trabajo ajeno."}
+  ]
+}

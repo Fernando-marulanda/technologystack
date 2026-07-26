@@ -1,0 +1,42 @@
+{
+  "id": "create-tags",
+  "title": "Crear tags",
+  "introduction": "Las etiquetas (tags) marcan momentos específicos en el historial de un proyecto, como versiones de software. Son esenciales para gestionar releases y facilitar la navegación del historial.",
+  "sections": [
+    {
+      "title": "Crear una etiqueta ligera",
+      "content": "Una etiqueta ligera es solo un puntero a un commit. No almacena información adicional como el autor o un mensaje detallado. Es rápida y sencilla de crear.",
+      "code": "git tag v1.0.0",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear una etiqueta anotada",
+      "content": "Una etiqueta anotada almacena información completa incluyendo el autor, la fecha y un mensaje. Es la forma recomendada para etiquetar versiones de software.",
+      "code": "git tag -a v1.0.0 -m \"Versión estable 1.0.0: funcionalidad completa del módulo de usuarios\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Etiquetar un commit anterior",
+      "content": "Puedes aplicar una etiqueta a cualquier commit del historial proporcionando su hash. No es necesario estar en el commit para etiquetarlo.",
+      "code": "git tag -a v0.9.0 a1b2c3d -m \"Versión beta 0.9.0\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Publicar etiquetas en el remoto",
+      "content": "Por defecto, las etiquetas no se envían al remoto con git push. Debes enviarlas explícitamente o usar --tags para enviar todas.",
+      "code": "git push origin v1.0.0\ngit push origin --tags",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Las etiquetas te ayudan a marcar y organizar versiones de tu proyecto. Usa etiquetas anotadas para versiones oficiales y ligeras para marcos temporales temporales.",
+  "faq": [
+    {
+      "question": "¿Puedo eliminar una etiqueta?",
+      "answer": "Sí, con 'git tag -d nombre' para local y 'git push origin --delete nombre' para remota."
+    },
+    {
+      "question": "¿Qué convención de nombres debo seguir para tags?",
+      "answer": "La más común es Semantic Versioning: vMAJOR.MINOR.PATCH (ej: v1.2.3)."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "fork",
+  "title": "GitHub Fork",
+  "introduction": "Aprenderás a crear un fork de un repositorio en GitHub, sincronizar cambios con el repositorio original y configurar un remote upstream. El fork es esencial para contribuir a proyectos open source sin afectar el código original.",
+  "sections": [
+    {
+      "title": "Crear un Fork desde GitHub",
+      "content": "Un fork crea una copia completa de un repositorio en tu cuenta de GitHub. Puedes hacerlo desde la interfaz web haciendo clic en el botón 'Fork' en la esquina superior derecha del repositorio.",
+      "code": "gh repo fork owner/repo --clone=false",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Clonar tu Fork localmente",
+      "content": "Una vez creado el fork, necesitas clonarlo en tu máquina local para trabajar en él.",
+      "code": "git clone https://github.com/TU_USUARIO/repo-forked.git\ncd repo-forked",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar el remote upstream",
+      "content": "El remote upstream apunta al repositorio original. Esto permite sincronizar tu fork con los últimos cambios del proyecto original.",
+      "code": "git remote add upstream https://github.com/owner/repo.git\ngit remote -v",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Sincronizar tu fork con upstream",
+      "content": "Para mantener tu fork actualizado, obtén los cambios del upstream y mergesítelos en tu rama principal.",
+      "code": "git fetch upstream\ngit checkout main\ngit merge upstream/main\ngit push origin main",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar un remote upstream",
+      "content": "Si ya no necesitas mantener sincronizado tu fork con el repositorio original, puedes eliminar el remote upstream.",
+      "code": "git remote remove upstream\ngit remote -v",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "El fork y la sincronización con upstream son fundamentales para contribuir a proyectos open source. Mantén tu fork siempre actualizado para evitar conflictos al crear pull requests.",
+  "faq": [
+    {"question": "¿Cuál es la diferencia entre fork y clone?", "answer": "El fork crea una copia en tu cuenta de GitHub, mientras que el clone crea una copia en tu máquina local. Puedes clonar tu fork después de crearlo."},
+    {"question": "¿Puedo hacer fork de un repositorio privado?", "answer": "Solo si tienes permisos de acceso al repositorio privado original. Los forks de repositorios privados también serán privados."},
+    {"question": "¿Cómo actualizo mi fork después de un tiempo?", "answer": "Usa git fetch upstream seguido de git merge upstream/main para traer los últimos cambios del repositorio original."}
+  ]
+}

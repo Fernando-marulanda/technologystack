@@ -1,0 +1,46 @@
+{
+  "id": "security-basics",
+  "title": "Seguridad básica en informática",
+  "introduction": "La seguridad informática es fundamental para proteger datos y sistemas contra amenazas. En este tutorial aprenderás los conceptos básicos y comandos esenciales para asegurar tu entorno. Estos conocimientos son la base para todas las prácticas de seguridad avanzadas.",
+  "sections": [
+    {
+      "title": "Verificación de usuarios del sistema",
+      "content": "El primer paso en seguridad es conocer quién tiene acceso al sistema. Puedes consultar los usuarios activos y sus privilegios para detectar cuentas inusuales.",
+      "code": "# Listar todos los usuarios del sistema\ngetent passwd | awk -F: '$3 >= 1000 {print $1, $3, $7}'\n\n# Verificar usuarios con shell activo\ngrep -v '/nologin\\|/false' /etc/passwd",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Permisos de archivos y directorios",
+      "content": "Los permisos de archivos son una barrera crítica. Un mal uso de permisos puede exponer información sensible. Revisa y corrige permisos regularmente.",
+      "code": "# Ver permisos de archivos sensibles\nls -la /etc/shadow /etc/passwd\n\n# Corregir permisos de un archivo de configuración\nchmod 600 /etc/ssh/sshd_config\nchown root:root /etc/ssh/sshd_config\n\n# Encontrar archivos con permisos excesivos\nfind / -type f -perm -007 2>/dev/null",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Actualización del sistema operativo",
+      "content": "Mantener el sistema actualizado corrige vulnerabilidades conocidas. Las actualizaciones de seguridad deben aplicarse tan pronto como estén disponibles.",
+      "code": "# En Debian/Ubuntu\nsudo apt update && sudo apt upgrade -y\n\n# En CentOS/RHEL\nsudo yum update -y\n\n# Verificar actualizaciones de seguridad pendientes\nsudo apt list --upgradable 2>/dev/null | grep -i security",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Auditoría básica de seguridad",
+      "content": "Una auditoría rápida puede revelar debilidades en la configuración del sistema. Usa herramientas integradas para evaluar el estado actual.",
+      "code": "# Verificar puertos abiertos\nsudo netstat -tuln\n\n# Listar procesos en ejecución\nps aux --sort=-%mem | head -20\n\n# Revisar logs de intentos de acceso fallidos\ngrep 'Failed password' /var/log/auth.log | tail -20",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "La seguridad informática comienza con buenas prácticas básicas. Mantén tu sistema actualizado, revisa permisos regularmente y monitorea la actividad sospechosa. Estos pasos forman la base de una postura de seguridad sólida.",
+  "faq": [
+    {
+      "question": "¿Con qué frecuencia debo actualizar mi sistema?",
+      "answer": "Debes aplicar actualizaciones de seguridad tan pronto como estén disponibles. Para actualizaciones generales, revisa semanalmente. Configura actualizaciones automáticas para parches críticos."
+    },
+    {
+      "question": "¿Qué hacer si detecto un usuario sospechoso?",
+      "answer": "Desactiva la cuenta inmediatamente con 'sudo passwd -l usuario', revisa los logs de actividad, verifica archivos modificados recientemente y cambia todas las contraseñas relacionadas."
+    },
+    {
+      "question": "¿Es suficiente solo usar firewall para proteger el sistema?",
+      "answer": "No, el firewall es solo una capa de protección. Debes combinarlo con actualizaciones, gestión de permisos, monitoreo de logs y prácticas seguras de autenticación."
+    }
+  ]
+}

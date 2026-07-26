@@ -1,0 +1,53 @@
+{
+  "id": "bash-loops",
+  "title": "Bucles en Bash",
+  "introduction": "Los bucles permiten repetir tareas de forma eficiente en Bash. Aprenderás a usar for, while y until para automatizar procesos repetitivos en tus scripts.",
+  "sections": [
+    {
+      "title": "Bucle for con lista de valores",
+      "content": "El bucle for itera sobre una lista de valores, ejecutando el código para cada uno de ellos.",
+      "code": "#!/bin/bash\n\n# Iterar sobre una lista de valores\nfor fruta in manzana plátano naranja uva; do\n    echo \"Fruta: $fruta\"\ndone\n\n# Iterar sobre una lista con números\nfor num in 1 2 3 4 5; do\n    echo \"Número: $num\"\ndone",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Bucle for con rango de números",
+      "content": "Puedes generar secuencias de números usando la sintaxis {inicio..fin} o comandos como seq.",
+      "code": "# Rango con llaves\nfor i in {1..10}; do\n    echo \"Número: $i\"\ndone\n\n# Rango con paso\nfor i in {0..20..2}; do\n    echo \"Par: $i\"\ndone\n\n# Usando seq\nfor i in $(seq 1 5); do\n    echo \"Contador: $i\"\ndone\n\nfor i in $(seq 1 0.5 3); do\n    echo \"Decimal: $i\"\ndone",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Bucle for con C-style",
+      "content": "La sintaxis C-style de for permite usar inicialización, condición e incremento como en C/C++.",
+      "code": "# Sintaxis C-style\nfor ((i=0; i<10; i++)); do\n    echo \"Índice: $i\"\ndone\n\n# Decrementando\nfor ((i=10; i>=0; i--)); do\n    echo \"Cuenta regresiva: $i\"\ndone\n\n# Con expresiones complejas\nfor ((i=1; i<=100; i+=5)); do\n    echo \"Multiplo de 5: $i\"\ndone",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Bucle while",
+      "content": "El bucle while ejecuta código mientras una condición sea verdadera. Es útil cuando no conoces el número de iteraciones.",
+      "code": "#!/bin/bash\n\n# Contador simple\ncounter=1\nwhile [ $counter -le 5 ]; do\n    echo \"Iteración: $counter\"\n    ((counter++))\ndone\n\n# Leer archivo línea por línea\nwhile IFS= read -r linea; do\n    echo \"Línea: $linea\"\ndone < archivo.txt\n\n# Menú interactivo\nwhile true; do\n    echo \"\\n=== Menú ===\"\n    echo \"1. Opción uno\"\n    echo \"2. Opción dos\"\n    echo \"3. Salir\"\n    read -p \"Selecciona: \" opcion\n    \n    case $opcion in\n        1) echo \"Seleccionaste opción uno\" ;;\n        2) echo \"Seleccionaste opción dos\" ;;\n        3) echo \"Adiós\"; exit 0 ;;\n        *) echo \"Opción inválida\" ;;\n    esac\ndone",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Bucle until y break/continue",
+      "content": "El bucle until ejecuta código hasta que una condición sea verdadera. Break interrumpe el bucle y continue salta a la siguiente iteración.",
+      "content": "El bucle until ejecuta código hasta que una condición sea verdadera. El comando break sale del bucle y continue salta a la siguiente iteración.",
+      "code": "#!/bin/bash\n\n# Bucle until\ncounter=1\nuntil [ $counter -gt 5 ]; do\n    echo \"Contador: $counter\"\n    ((counter++))\ndone\n\n# Usando break\nfor i in {1..100}; do\n    if [ $i -gt 10 ]; then\n        echo \"Saliendo en $i\"\n        break\n    fi\n    echo \"$i\"\ndone\n\n# Usando continue\nfor i in {1..10}; do\n    if [ $((i % 2)) -eq 0 ]; then\n        continue  # Saltar números pares\n    fi\n    echo \"Impar: $i\"\ndone\n\n# Bucles anidados\nfor i in {1..3}; do\n    for j in {a..c}; do\n        echo \"$i-$j\"\n    done\ndone",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los bucles son herramientas fundamentales para automatizar tareas repetitivas. For es ideal cuando conoces el número de iteraciones, mientras que while es mejor cuando la condición determina cuándo parar. En el siguiente tutorial veremos funciones para organizar nuestro código.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar for vs while?",
+      "answer": "Usa for cuando conoces exactamente cuántas iteraciones necesitas o tienes una lista definida. Usa while cuando el número de iteraciones depende de una condición que puede cambiar durante la ejecución."
+    },
+    {
+      "question": "¿Cómo recorro un directorio con archivos en un bucle for?",
+      "content": "for archivo in /ruta/directorio/*; do echo \"$archivo\"; done. Para manejar espacios en nombres, usa: for archivo in /ruta/directorio/*.txt; do echo \"$archivo\"; done."
+    },
+    {
+      "question": "¿Cómo puedo optimizar un bucle lento?",
+      "answer": "Evita llamadas al sistema innecesarias dentro del bucle, usa aritmética nativa (( )) en lugar de expr, y considera agrupar operaciones I/O. También puedes usar xargs para paralelizar tareas."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "mysql-users",
+  "title": "Usuarios MySQL",
+  "introduction": "La gestión de usuarios en MySQL es fundamental para la seguridad de la base de datos. Cada usuario tiene credenciales únicas y permisos específicos que determinan qué operaciones puede realizar.",
+  "sections": [
+    {
+      "title": "Crear un usuario",
+      "content": "Los usuarios se crean con CREATE USER, definiendo nombre, contraseña y host de conexión permitido.",
+      "code": "CREATE USER 'usuario_nuevo'@'localhost' IDENTIFIED BY 'contraseña_segura123';\n\nCREATE USER 'remoto'@'%' IDENTIFIED BY 'otra_contraseña'\n PASSWORD EXPIRE INTERVAL 90 DAY;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Cambiar contraseña",
+      "content": "Las contraseñas se pueden cambiar con ALTER USER, tanto para el usuario actual como por un administrador.",
+      "code": "ALTER USER 'usuario_nuevo'@'localhost'\n IDENTIFIED BY 'nueva_contraseña_segura456';\n\n-- Cambiar contraseña del usuario actual\nALTER USER USER() IDENTIFIED BY 'mi_nueva_contraseña';",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Eliminar un usuario",
+      "content": "Los usuarios se eliminan con DROP USER, lo que revierte todos sus permisos y elimina su cuenta del servidor.",
+      "code": "DROP USER 'usuario_nuevo'@'localhost';\n\n-- Verificar que fue eliminado\nSELECT user, host FROM mysql.user WHERE user = 'usuario_nuevo';",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Gestionar usuarios existentes",
+      "content": "Se pueden consultar los usuarios existentes, renombrarlos y configurar opciones de seguridad como bloqueo de cuenta.",
+      "code": "SELECT user, host, plugin, password_expired, account_locked\nFROM mysql.user;\n\nRENAME USER 'usuario_viejo'@'localhost' TO 'usuario_nuevo'@'localhost';\n\nALTER USER 'usuario_inactivo'@'localhost' ACCOUNT LOCK;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Una gestión adecuada de usuarios con principios de mínimo privilegio es esencial para mantener la seguridad y integridad de la base de datos.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre 'localhost' y '%' en el host?",
+      "answer": "'localhost' permite conexiones solo desde el servidor local. '%' permite conexiones desde cualquier host, lo cual es menos seguro pero necesario para acceso remoto."
+    },
+    {
+      "question": "¿Qué plugin de autenticación debo usar?",
+      "answer": "Se recomienda usar auth_socket para usuarios locales o caching_sha2_password para autenticación basada en contraseña, que es más segura que mysql_native_password."
+    }
+  ]
+}

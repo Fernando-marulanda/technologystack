@@ -1,0 +1,46 @@
+{
+  "id": "bash-sort",
+  "title": "Sort",
+  "introduction": "El comando sort ordena líneas de texto de diversas formas. En este tutorial aprenderás a ordenar archivos y datos usando diferentes criterios y opciones.",
+  "sections": [
+    {
+      "title": "Ordenamiento básico",
+      "content": "Sort ordena las líneas de un archivo o entrada estándar alfabéticamente por defecto.",
+      "code": "#!/bin/bash\n\n# Crear archivo de ejemplo\ncat << 'EOF' > frutas.txt\nnaranja\nmanzana\nuva\nplátano\nfresa\nkiwi\nEOF\n\n# Ordenar alfabéticamente\nsort frutas.txt\n\n# Ordenar en reverso\nsort -r frutas.txt\n\n# Ordenar sin sensibilidad a mayúsculas\nsort -f frutas.txt\n\n# Guardar resultado ordenado\nsort -o ordenado.txt frutas.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ordenamiento numérico",
+      "content": "Por defecto, sort ordena alfabéticamente (10 antes que 2). Usa -n para ordenamiento numérico.",
+      "code": "#!/bin/bash\n\n# Crear archivo con números\ncat << 'EOF' > numeros.txt\n10\n2\n5\n100\n30\n1\nEOF\n\n# Ordenamiento alfabéticamente (incorrecto para números)\necho \"=== Alfabético ===\"\nsort numeros.txt\n\n# Ordenamiento numérico (correcto)\necho \"\\n=== Numérico ===\"\nsort -n numeros.txt\n\n# Ordenamiento numérico inverso\nsort -rn numeros.txt\n\n# Ordenar por columna numérica\ncat << 'EOF' > ventas.txt\nJuan 500\nMaría 1200\nCarlos 800\nAna 3000\nPedro 150\nEOF\n\n# Ordenar por segunda columna numéricamente\nsort -k2 -n ventas.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ordenamiento por campos y columnas",
+      "content": "Puedes ordenar por campos específicos usando -k y especificar el delimitador con -t.",
+      "code": "#!/bin/bash\n\n# Crear archivo CSV\ncat << 'EOF' > datos.csv\nJuan,Madrid,25\nMaría,Barcelona,30\nCarlos,Valencia,28\nAna,Sevilla,22\nPedro,Madrid,35\nEOF\n\n# Ordenar por segunda columna (ciudad)\nsort -t',' -k2 datos.csv\n\n# Ordenar por tercera columna numérica\nsort -t',' -k3 -n datos.csv\n\n# Ordenar por múltiples columnas\nsort -t',' -k1,1 -k3 -n datos.csv\n\n# Ordenar por longitud de línea\nsort -u datos.csv  # Eliminar duplicados\n\n# Ejemplo práctico: ordenar archivos por tamaño\nls -l | sort -k5 -n",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Opciones avanzadas de sort",
+      "content": "Sort ofrece muchas opciones para controlar el ordenamiento.",
+      "code": "#!/bin/bash\n\n# Eliminar duplicados\nsort -u archivo.txt\n\n# Ordenar por mes\necho -e \"Ene\\nMar\\nFeb\\nAbr\" | sort -M\n\n# Ordenar por tamaño human-readable\nls -lhS | sort -k5 -h\n\n# Verificar si está ordenado\nsort -c archivo.txt && echo \"Ordenado\" || echo \"No ordenado\"\n\n# Ordenar solo líneas únicas\nsort -u archivo.txt\n\n# Ejemplo práctico: análisis de logs\necho -e \"ERROR\\nINFO\\nWARNING\\nERROR\\nINFO\" | sort | uniq -c | sort -rn\n\n# Ordenar por fecha en logs\nsort -k1,1 -k2,2 log.txt",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Sort es una herramienta fundamental para organizar datos en Bash. Con sus múltiples opciones, puedes ordenar por diferentes criterios y combinarlo con otros comandos para análisis de datos.",
+  "faq": [
+    {
+      "question": "¿Cómo ordeno archivos por fecha de modificación?",
+      "answer": "Usa ls -lt para listar por fecha, o sort con la opción -k para una columna específica que contenga fechas."
+    },
+    {
+      "question": "¿Cómo elimino duplicados mientras ordeno?",
+      "answer": "Usa sort -u o sort | uniq. La opción -u es más eficiente para eliminar duplicados y ordenar simultáneamente."
+    },
+    {
+      "question": "¿Puedo ordenar por múltiples columnas?",
+      "answer": "Sí, usa -k para especificar cada columna: sort -k1,1 -k2,2n ordena por primera columna y luego por segunda numéricamente."
+    }
+  ]
+}

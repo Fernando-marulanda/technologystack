@@ -1,0 +1,46 @@
+{
+  "id": "js-inheritance",
+  "title": "Herencia en JavaScript",
+  "introduction": "La herencia permite crear nuevas clases basadas en otras existentes, reutilizando código y estableciendo relaciones jerárquicas. JavaScript usa herencia basada en prototipos con la palabra clave extends.",
+  "sections": [
+    {
+      "title": "Herencia con extends",
+      "content": "La palabra clave extends establece una relación de herencia. La clase hija hereda todas las propiedades y métodos de la clase padre, y puede agregar nuevos o sobrescribir los existentes.",
+      "code": "class Animal {\n  constructor(nombre, tipo) {\n    this.nombre = nombre;\n    this.tipo = tipo;\n    this.energia = 100;\n  }\n  \n  comer(comida) {\n    this.energia += 10;\n    return `${this.nombre} come ${comida}. Energía: ${this.energia}`;\n  }\n  \n  dormir(horas) {\n    this.energia += horas * 5;\n    return `${this.nombre} duerme ${horas} horas`;\n  }\n  \n  toString() {\n    return `${this.nombre} (${this.tipo})`;\n  }\n}\n\nclass Perro extends Animal {\n  constructor(nombre, raza) {\n    super(nombre, 'Perro'); // Llamar al constructor padre\n    this.raza = raza;\n    this.trucos = [];\n  }\n  \n  ladrar() {\n    return `${this.nombre} dice: ¡Guau!`;\n  }\n  \n  aprenderTruco(truco) {\n    this.trucos.push(truco);\n    return `${this.nombre} aprendió: ${truco}`;\n  }\n}\n\nconst max = new Perro('Max', 'Labrador');\nconsole.log(max.comer('croquetas')); // Heredado\nconsole.log(max.ladrar());           // Propio\nconsole.log(max.aprenderTruco('sentar'));\nconsole.log(max.trucos);            // ['sentar']",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Sobrescribir métodos",
+      "content": "Las clases hijas pueden sobrescribir métodos de la clase padre. Puedes acceder al método del padre con super para extender su comportamiento en lugar de reemplazarlo completamente.",
+      "code": "class Vehiculo {\n  constructor(marca, modelo) {\n    this.marca = marca;\n    this.modelo = modelo;\n    this.encendido = false;\n    this.velocidad = 0;\n  }\n  \n  encender() {\n    this.encendido = true;\n    return `${this.marca} ${this.modelo} encendido`;\n  }\n  \n  acelerar(incremento) {\n    if (!this.encendido) return 'Primero enciende el motor';\n    this.velocidad += incremento;\n    return `Velocidad: ${this.velocidad} km/h`;\n  }\n}\n\nclass Electrico extends Vehiculo {\n  constructor(marca, modelo, bateria) {\n    super(marca, modelo);\n    this.bateria = bateria;\n  }\n  \n  // Sobrescribir método\n  encender() {\n    const resultado = super.encender(); // Llamar método padre\n    return `${resultado} (modo eléctrico)`;\n  }\n  \n  // Sobrescribir con comportamiento adicional\n  acelerar(incremento) {\n    if (this.bateria <= 0) return 'Batería agotada';\n    this.bateria -= incremento * 0.5;\n    return `${super.acelerar(incremento)} | Batería: ${this.bateria}%`;\n  }\n  \n  cargar(cantidad) {\n    this.bateria = Math.min(100, this.bateria + cantidad);\n    return `Batería: ${this.bateria}%`;\n  }\n}\n\nconst tesla = new Electrico('Tesla', 'Model 3', 100);\nconsole.log(tesla.encender());\nconsole.log(tesla.acelerar(50));\nconsole.log(tesla.cargar(20));",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Jerarquías de herencia",
+      "content": "Puedes crear jerarquías profundas donde cada nivel hereda del anterior. Esto modela relaciones del mundo real pero debe usarse con moderación para evitar complejidad excesiva.",
+      "code": "class Figura {\n  constructor(color) {\n    this.color = color;\n  }\n  \n  descripcion() {\n    return `Figura ${this.color}`;\n  }\n}\n\nclass Figura2D extends Figura {\n  constructor(color, ancho, alto) {\n    super(color);\n    this.ancho = ancho;\n    this.alto = alto;\n  }\n  \n  area() {\n    return this.ancho * this.alto;\n  }\n}\n\nclass Rectangulo extends Figura2D {\n  constructor(color, ancho, alto) {\n    super(color, ancho, alto);\n  }\n  \n  descripcion() {\n    return `Rectangulo ${this.color} (${this.ancho}x${this.alto})`;\n  }\n}\n\nclass Cuadrado extends Rectangulo {\n  constructor(color, lado) {\n    super(color, lado, lado);\n  }\n  \n  descripcion() {\n    return `Cuadrado ${this.color} (${this.ancho})`;\n  }\n}\n\nconst rect = new Rectangulo('azul', 10, 5);\nconsole.log(rect.descripcion()); // 'Rectangulo azul (10x5)'\nconsole.log(rect.area());         // 50\n\nconst cuad = new Cuadrado('rojo', 8);\nconsole.log(cuad.descripcion()); // 'Cuadrado rojo (8)'\nconsole.log(cuad.area());         // 64",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "instanceof y tipos",
+      "content": "El operador instanceof verifica si un objeto es instancia de una clase específica. Es útil para verificar tipos en tiempo de ejecución y tomar decisiones basadas en la jerarquía.",
+      "code": "class Base { }\nclass Derivada extends Base { }\nclass Otra extends Base { }\n\nconst obj = new Derivada();\n\nconsole.log(obj instanceof Derivada); // true\nconsole.log(obj instanceof Base);     // true (herencia)\nconsole.log(obj instanceof Otra);     // false\n\n// Uso práctico con polymorfism\nfunction procesarFigura(figura) {\n  if (figura instanceof Rectangulo) {\n    console.log(`Área del rectángulo: ${figura.area()}`);\n  } else if (figura instanceof Circulo) {\n    console.log(`Área del círculo: ${figura.area()}`);\n  } else {\n    console.log('Figura desconocida');\n  }\n}\n\n// Verificar tipo con Symbol.hasInstance\n\nclass Numerico {\n  static [Symbol.hasInstance](objeto) {\n    return typeof objeto === 'number';\n  }\n}\n\nconsole.log(42 instanceof Numerico);  // true\nconsole.log('hola' instanceof Numerico); // false",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "La herencia en JavaScript permite crear jerarquías de clases reutilizando código. Usa extends y super correctamente, sobrescribe métodos cuando necesites comportamiento personalizado, y mantén las jerarquías simples para código mantenible.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar herencia vs composición?",
+      "answer": "Usa herencia cuando existe una relación 'es-un' clara (Perro es un Animal). Usa composición cuando la relación es 'tiene-un' (Auto tiene un Motor). La composición generalmente es más flexible y evita jerarquías rígidas."
+    },
+    {
+      "question": "¿Qué pasa si no llamo a super() en el constructor?",
+      "answer": "Si la clase hija tiene constructor, debe llamar a super() antes de usar this. Si no lo haces, JavaScript lanzará un ReferenceError. El padre debe estar inicializado antes de que el hijo acceda a propiedades heredadas."
+    },
+    {
+      "question": "¿Puedo heredar de múltiples clases?",
+      "answer": "No, JavaScript no soporta herencia múltiple directa. Una clase solo puede extender de una. Puedes usar mixins o composición para compartir funcionalidad entre múltiples fuentes."
+    }
+  ]
+}

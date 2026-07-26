@@ -1,0 +1,43 @@
+{
+  "id": "install-debian",
+  "title": "Cómo instalar Debian",
+  "introduction": "Debian es conocida por su estabilidad y es la base de muchas otras distribuciones como Ubuntu. En este tutorial aprenderás a instalar Debian usando netinst y a configurar los paquetes esenciales del sistema.",
+  "sections": [
+    {
+      "title": "Descargar Debian Netinst",
+      "content": "La imagen netinst de Debian descarga solo los paquetes esenciales durante la instalación y el resto se obtiene por internet. Es la forma más ligera y recomendada de instalar Debian.",
+      "code": "# Verificar la imagen ISO descargada\nmd5sum debian-12.4.0-amd64-netinst.iso\n# Comparar el hash con el publicado en la web oficial de Debian",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Proceso de instalación",
+      "content": "El instalador de Debian es interactivo y te guía por cada paso: selección de idioma, configuración de red, particionado de disco, configuración de usuarios y selección de software. Durante la instalación se te pedirá configurar el gestor de arranque GRUB.",
+      "code": "# Si instalas desde una sesión Live, puedes iniciar el instalador con\ndebian-installer\n\n# Para verificar que el disco está listo después del particionado\nlsblk",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar las fuentes de paquetes",
+      "content": "Debian utiliza el archivo /etc/apt/sources.list para definir los repositorios. Es importante configurar los repositorios correctos según tu versión de Debian para recibir actualizaciones y paquetes.",
+      "code": "# Ver los repositorios actuales\ncat /etc/apt/sources.list\n\n# Agregar repositorios stable, updates y security\necho 'deb http://deb.debian.org/debian stable main contrib non-free non-free-firmware' | sudo tee /etc/apt/sources.list\necho 'deb http://security.debian.org/debian-security stable-security main contrib non-free non-free-firmware' | sudo tee -a /etc/apt/sources.list",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Actualizar e instalar paquetes",
+      "content": "Una vez instalado Debian, es fundamental actualizar el índice de paquetes e instalar las actualizaciones disponibles. Luego puedes instalar paquetes adicionales según tus necesidades.",
+      "code": "# Actualizar índice e instalar actualizaciones\nsudo apt update && sudo apt upgrade -y\n\n# Instalar paquetes esenciales\nsudo apt install -y sudo curl wget git vim build-essential",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar sudo en Debian",
+      "content": "En Debian el usuario creado durante la instalación puede no estar en el grupo sudo por defecto. Necesitas agregarlo manualmente o usar su para obtener privilegios de administrador.",
+      "code": "# Cambiar al usuario root\nsu -\n\n# Agregar tu usuario al grupo sudo\nusermod -aG sudo tu_usuario\n\n# Verificar que el usuario tiene permisos sudo\ngroups tu_usuario",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Debian es una distribución extremadamente estable y confiable, ideal para servidores y usuarios que valoran la solidez del sistema. Con la configuración adecuada de repositorios y paquetes tendrás un sistema robusto.",
+  "faq": [
+    {"question": "¿Cuál es la diferencia entre Debian stable y testing?", "answer": "Stable es la versión de lanzamiento verificada y lista para producción, con actualizaciones de seguridad. Testing contiene paquetes más recientes pero puede tener bugs pendientes de resolver."},
+    {"question": "¿Por qué Debian no incluye software propietario por defecto?", "answer": "Debian sigue una estricta filosofía de software libre. Los paquetes propietarios están disponibles en los repositorios 'contrib' y 'non-free' que debes habilitar manualmente."},
+    {"question": "¿Es Debian difícil de instalar para principiantes?", "answer": "El instalador de Debian es bastante guiado. Aunque no es tan pulido como el de Ubuntu, un principiantes puede completar la instalación siguiendo las instrucciones paso a paso."}
+  ]
+}

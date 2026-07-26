@@ -1,0 +1,46 @@
+{
+  "id": "js-async",
+  "title": "Async/Await",
+  "introduction": "async/await es syntactic sugar sobre las Promesas que hace que el código asíncrono se vea y se comporte como código sincrónico. Es la forma moderna y preferida de escribir código asíncrono en JavaScript.",
+  "sections": [
+    {
+      "title": "Funciones async",
+      "content": "Al colocar 'async' antes de una función, esta siempre retorna una Promise. Dentro de una función async, puedes usar 'await' para esperar que una Promise se resuelva.",
+      "code": "// Función async básica\nasync function obtenerDatos() {\n  return 'Hola, soy una función async';\n}\n\n// Retorna una Promise\nobtenerDatos().then(datos => console.log(datos));\n\n// await dentro de async\nasync function obtenerUsuario(id) {\n  const respuesta = await fetch(\n    `https://jsonplaceholder.typicode.com/users/${id}`\n  );\n  const usuario = await respuesta.json();\n  console.log('Usuario:', usuario.name);\n  return usuario;\n}\n\nobtenerUsuario(1);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Manejo de errores con try/catch",
+      "content": "Con async/await, los errores se manejan con try/catch, igual que código síncrono. Esto hace el código más legible que el encadenamiento de .then().catch().",
+      "code": "async function buscarProducto(id) {\n  try {\n    const respuesta = await fetch(\n      `https://api.tienda.com/productos/${id}`\n    );\n    \n    if (!respuesta.ok) {\n      throw new Error(`Producto no encontrado: ${respuesta.status}`);\n    }\n    \n    const producto = await respuesta.json();\n    console.log('Producto:', producto.nombre);\n    return producto;\n  } catch (error) {\n    console.error('Error:', error.message);\n    // Retornar valor por defecto\n    return { nombre: 'Producto no disponible', precio: 0 };\n  } finally {\n    console.log('Búsqueda completada');\n  }\n}\n\nbuscarProducto(1);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Ejecución paralela",
+      "content": "Cuando tienes múltiples operaciones independientes, ejecútalas en paralelo con Promise.all en lugar de esperar cada una secuencialmente. Esto mejora significativamente el rendimiento.",
+      "code": "// ❌ MAL: Secuencial (lento)\nasync function cargarDatosSecuencial() {\n  const usuarios = await fetch('/api/usuarios').then(r => r.json());\n  const posts = await fetch('/api/posts').then(r => r.json());\n  const comentarios = await fetch('/api/comentarios').then(r => r.json());\n  return { usuarios, posts, comentarios };\n}\n\n// ✅ BIEN: Paralelo (rápido)\nasync function cargarDatosParalelo() {\n  const [usuariosRes, postsRes, comentariosRes] = await Promise.all([\n    fetch('/api/usuarios'),\n    fetch('/api/posts'),\n    fetch('/api/comentarios')\n  ]);\n  \n  const [usuarios, posts, comentarios] = await Promise.all([\n    usuariosRes.json(),\n    postsRes.json(),\n    comentariosRes.json()\n  ]);\n  \n  return { usuarios, posts, comentarios };\n}\n\n// Promise.allSettled - no falla si una petición falla\nasync function cargarDatosSeguro() {\n  const resultados = await Promise.allSettled([\n    fetch('/api/usuarios'),\n    fetch('/api/posts'),\n    fetch('/api/no-existe') // Esta puede fallar\n  ]);\n  \n  resultados.forEach((resultado, i) => {\n    if (resultado.status === 'fulfilled') {\n      console.log(`Peticion ${i}: Éxito`);\n    } else {\n      console.log(`Peticion ${i}: Error -`, resultado.reason);\n    }\n  });\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Bucles asíncronos",
+      "content": "Los bucles con async/await requieren atención especial. for...of funciona bien, pero forEach con async no espera a que cada iteración termine antes de pasar a la siguiente.",
+      "code": "// ✅ for...of con async (funciona correctamente)\nasync function procesarElementos(elementos) {\n  for (const elemento of elementos) {\n    const resultado = await procesar(elemento);\n    console.log(resultado);\n  }\n}\n\n// ✅ Para paralelo dentro de un bucle\nasync function procesarEnParalelo(elementos) {\n  const promesas = elementos.map(async (elemento) => {\n    const resultado = await procesar(elemento);\n    return resultado;\n  });\n  \n  const resultados = await Promise.all(promesas);\n  return resultados;\n}\n\n// ❌ forEach NO espera\nasync function malEjemplo() {\n  const ids = [1, 2, 3, 4, 5];\n  \n  ids.forEach(async (id) => {\n    const dato = await fetch(`/api/${id}`);\n    console.log(dato); // Se ejecuta en orden pero NO espera\n  });\n  \n  console.log('Esto se imprime ANTES de que termine todo');\n}\n\n// Helper async con retraso\nfunction esperar(ms) {\n  return new Promise(resolve => setTimeout(resolve, ms));\n}\n\nasync function demo() {\n  console.log('Inicio');\n  await esperar(1000);\n  console.log('Después de 1 segundo');\n}",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "async/await hace que el código asíncrono sea más legible y mantenible. Usa try/catch para errores, Promise.all para paralelismo, y ten cuidado con los bucles forEach asíncronos. Es el estándar actual para código asíncrono en JavaScript.",
+  "faq": [
+    {
+      "question": "¿async/await es mejor que .then()?",
+      "answer": "async/await generalmente es más legible y fácil de depurar, especialmente con múltiples pasos asíncronos. .then() puede ser mejor para operaciones simples o cuando necesitas encadenamiento funcional. Ambos son válidos."
+    },
+    {
+      "question": "¿Puedo usar await fuera de una función async?",
+      "answer": "No, await solo puede usarse dentro de una función async o en el scope top-level si el navegador lo soporta (módulos ES6). Fuera de ese contexto, usa .then() en su lugar."
+    },
+    {
+      "question": "¿Qué diferencia hay entre Promise.all y Promise.allSettled?",
+      "answer": "Promise.all falla si alguna Promise falla. Promise.allSettled nunca falla, retorna el estado de cada Promise (fulfilled o rejected). Usa Promise.all cuando todas las operaciones son críticas, y Promise.allSettled cuando quieres resultados parciales."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "python-regex",
+  "title": "Expresiones regulares",
+  "introduction": "Las expresiones regulares son patrones de búsqueda textuales muy poderosos. Python incluye el módulo re para trabajar con regex. En este tutorial aprenderás a buscar, reemplazar y validar texto usando expresiones regulares.",
+  "sections": [
+    {
+      "title": "Patrones básicos",
+      "content": "Las expresiones regulares usan una sintaxis especial para definir patrones de búsqueda. Aprender los patrones básicos te permitirá resolver muchos problemas comunes.",
+      "code": "import re\n\n# Buscar coincidencia exacta\ntexto = 'Mi número es 555-1234'\nresultado = re.search(r'\\d{3}-\\d{4}', texto)\nif resultado:\n    print(f'Encontrado: {resultado.group()}')  # 555-1234\n\n# Patrones comunes\n# \\d - dígito (0-9)\n# \\w - palabra (letra, número, guión bajo)\n# \\s - espacio en blanco\n# . - cualquier carácter\n# * - cero o más repeticiones\n# + - una o más repeticiones\n# ? - cero o una repetición\n# {n} - exactamente n repeticiones\n# [abc] - conjunto de caracteres\n# ^ - inicio de línea\n# $ - fin de línea\n\nemail = 'usuario@dominio.com'\nif re.match(r'^[\\w.+-]+@[\\w-]+\\.[\\w.]+$', email):\n    print(f'Email válido: {email}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Funciones principales de re",
+      "content": "El módulo re ofrece varias funciones para buscar y manipular texto. Conoce las diferencias entre search, match, findall y sub.",
+      "code": "import re\n\n# re.search - busca en toda la cadena\ntexto = 'Precio: $29.99, Descuento: $5.00'\nmatches = re.findall(r'\\$\\d+\\.\\d{2}', texto)\nprint(f'Precios: {matches}')  # ['$29.99', '$5.00']\n\n# re.match - solo al inicio\nresultado = re.match(r'\\d+', '123abc')\nprint(f'Match inicio: {resultado.group()}')  # 123\n\n# re.sub - reemplazar\ntexto_limpio = re.sub(r'\\d+', 'NÚMERO', 'Hay 3 gatos y 5 perros')\nprint(texto_limpio)  # Hay NÚMERO gatos y NÚMERO perros\n\n# re.split - dividir\ntexto = 'uno, dos; tres: cuatro'\npartes = re.split(r'[,;:]', texto)\nprint(f'Partes: {[p.strip() for p in partes]}')\n\n# re.findall - todas las coincidencias\nhtml = '<p>Hola</p><p>Mundo</p>'\ntextos = re.findall(r'<p>(.*?)</p>', html)\nprint(f'Textos: {textos}')  # ['Hola', 'Mundo']",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Grupos de captura",
+      "content": "Los paréntesis en regex crean grupos de captura que permiten extraer partes específicas del texto coincidente.",
+      "code": "import re\n\n# Grupo simple\nfecha = '2024-01-15'\nmatch = re.match(r'(\\d{4})-(\\d{2})-(\\d{2})', fecha)\nif match:\n    anio, mes, dia = match.groups()\n    print(f'Año: {anio}, Mes: {mes}, Día: {dia}')\n\n# Grupo con nombre\ntexto = 'Juan García, 25 años'\nmatch = re.search(r'(?P<nombre>\\w+ \\w+), (?P<edad>\\d+) años', texto)\nif match:\n    print(f'Nombre: {match.group(\"nombre\")}')\n    print(f'Edad: {match.group(\"edad\")}')\n\n# Extraer datos de una URL\nurl = 'https://ejemplo.com:8080/ruta/page?id=42&lang=es'\nmatch = re.match(\n    r'(?P<protocolo>https?)://(?P<dominio>[^:]+):(?P<puerto>\\d+)(?P<ruta>/[^?]*)',\n    url\n)\nif match:\n    print(f'Protocolo: {match.group(\"protocolo\")}')\n    print(f'Dominio: {match.group(\"dominio\")}')\n    print(f'Puerto: {match.group(\"puerto\")}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Validación con regex",
+      "content": "Las regex son ideales para validar formatos de datos como emails, teléfonos, direcciones IP y otros patrones comunes.",
+      "code": "import re\n\ndef validar_email(email):\n    patron = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n    return bool(re.match(patron, email))\n\ndef validar_telefono(telefono):\n    # Formato: +34 612 345 678 o 612345678\n    patron = r'^(\\+\\d{1,3}\\s?)?(\\d{3}\\s?){2}\\d{3}$'\n    return bool(re.match(patron, telefono))\n\ndef validar_ip(ip):\n    octeto = r'([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])'\n    patron = f'^{octeto}\\.{octeto}\\.{octeto}\\.{octeto}$'\n    return bool(re.match(patron, ip))\n\n# Probar validaciones\nprint(validar_email('ana@email.com'))      # True\nprint(validar_email('email_invalido'))      # False\nprint(validar_telefono('+34 612 345 678')) # True\nprint(validar_ip('192.168.1.1'))           # True\nprint(validar_ip('256.1.1.1'))            # False",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Banderas y patrones avanzados",
+      "content": "Las banderas modifican el comportamiento de las regex. Flags como re.IGNORECASE y re.MULTILINE son muy útiles en búsquedas complejas.",
+      "code": "import re\n\n# Banderas comunes\n# re.IGNORECASE (re.I) - no distingue mayúsculas\n# re.MULTILINE (re.M) - ^ y $ por línea\n# re.DOTALL (re.S) - . incluye saltos de línea\n\n# Búsqueda sin importar mayúsculas\ntexto = 'Python es GENIAL y python es divertido'\nresultado = re.findall(r'python', texto, re.IGNORECASE)\nprint(f'Coincidencias: {resultado}')  # ['Python', 'python']\n\n# Búsqueda multiline\ntexto_multilinea = '''\nLínea 1: importante\nLínea 2: normal\nLínea 3: importante\n'''\nimportante = re.findall(r'^Línea \\d+: importante', texto_multilinea, re.MULTILINE)\nprint(f'Importantes: {importante}')\n\n# Lookahead y Lookbehind (aserciones)\ntexto = '100€ 200$ 300€ 400$'\n# Buscar cantidad antes de € (lookbehind)\neuros = re.findall(r'\\d+(?=€)', texto)\nprint(f'Euros: {euros}')  # ['100', '300']\n\n# Buscar cantidad después de número (lookbehind)\ndespues_100 = re.findall(r'(?<=100)\\S', texto)\nprint(f'Después de 100: {despues_100}')  # ['€']\n\n# Compilar patrón reutilizable\npatron_email = re.compile(r'[\\w.+-]+@[\\w-]+\\.[\\w.]+')\ntexto = 'Contacta a ana@email.com o carlos@empresa.org'\nemails = patron_email.findall(texto)\nprint(f'Emails: {emails}')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Las expresiones regulares son una herramienta poderosa para manipular texto. Ya sabes los patrones básicos, funciones de búsqueda, grupos de captura y validación. Practica con ejemplos reales para dominarlas.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar regex vs métodos de string?",
+      "answer": "Usa métodos de string para operaciones simples (split, replace, find). Usa regex para patrones complejos, validación de formatos y búsquedas que involucren múltiples condiciones."
+    },
+    {
+      "question": "¿Qué significa r delante del string?",
+      "answer": "El prefijo r indica un 'raw string' donde las barras invertidas se tratan literamente. Sin r, \\d se interpreta como d. Con r, \\d se interpreta como el patrón regex de dígito."
+    },
+    {
+      "question": "¿Cómo depuro expresiones regulares complejas?",
+      "answer": "Usa re.compile() con VERBOSE para escribir el patrón en múltiples líneas con comentarios. También existen herramientas online como regex101.com para probar patrones."
+    }
+  ]
+}

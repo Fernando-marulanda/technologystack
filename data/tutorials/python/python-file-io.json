@@ -1,0 +1,52 @@
+{
+  "id": "python-file-io",
+  "title": "E/S de archivos",
+  "introduction": "Trabajar con archivos es una tarea fundamental en programación. Python ofrece una forma simple y segura de leer y escribir archivos usando gestores de contexto. En este tutorial aprenderás a gestionar archivos de texto y binarios.",
+  "sections": [
+    {
+      "title": "Leer archivos",
+      "content": "Python proporciona múltiples formas de leer archivos. Usa with open() para garantizar que el archivo se cierre correctamente después de usarlo.",
+      "code": "# Leer todo el contenido\nwith open('ejemplo.txt', 'r', encoding='utf-8') as f:\n    contenido = f.read()\n    print(f'Contenido completo:\\n{contenido}')\n\n# Leer línea por línea\nwith open('ejemplo.txt', 'r', encoding='utf-8') as f:\n    for i, linea in enumerate(f, 1):\n        print(f'Línea {i}: {linea.strip()}')\n\n# Leer todas las líneas en una lista\nwith open('ejemplo.txt', 'r', encoding='utf-8') as f:\n    lineas = f.readlines()\n    print(f'Número de líneas: {len(lineas)}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Escribir archivos",
+      "content": "Puedes escribir en archivos usando write(), writelines() o print() con el argumento file. El modo 'w' sobrescribe el archivo, 'a' añade al final.",
+      "code": "# Sobrescribir archivo\nwith open('salida.txt', 'w', encoding='utf-8') as f:\n    f.write('Línea nueva\\n')\n    f.write('Fecha: 2024\\n')\n\n# Añadir al final (append)\nwith open('salida.txt', 'a', encoding='utf-8') as f:\n    f.write('Línea añadida\\n')\n    f.write('Última línea\\n')\n\n# Usar print para escribir\nwith open('reporte.txt', 'w', encoding='utf-8') as f:\n    print('=== REPORTE ===', file=f)\n    print('Estado: Completado', file=f)\n    print('Total: 42 elementos', file=f)\n\n# Escribir múltiples líneas\nlineas = ['Línea 1\\n', 'Línea 2\\n', 'Línea 3\\n']\nwith open('lista.txt', 'w', encoding='utf-8') as f:\n    f.writelines(lineas)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Modos de apertura",
+      "content": "Python soporta varios modos para abrir archivos: lectura, escritura, binario y combinaciones. Conocerlos te permite trabajar con diferentes tipos de archivos.",
+      "code": "# 'r' - Lectura (por defecto)\n# 'w' - Escritura (sobrescribe)\n# 'a' - Añadir al final\n# 'x' - Crear (error si existe)\n# 'b' - Binario\n# 't' - Texto (por defecto)\n# '+' - Lectura y escritura\n\n# Ejemplo de modo 'x' (creación exclusiva)\ntry:\n    with open('nuevo_archivo.txt', 'x', encoding='utf-8') as f:\n        f.write('Archivo creado por primera vez')\nexcept FileExistsError:\n    print('El archivo ya existe')\n\nprint('Modos de archivo demostrados')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Trabajar con rutas",
+      "content": "El módulo pathlib ofrece una interfaz orientada a objetos para trabajar con rutas de archivos, siendo más intuitivo que os.path.",
+      "code": "from pathlib import Path\n\n# Crear objeto Path\nruta = Path('.')\nprint(f'Directorio actual: {ruta.absolute()}')\n\n# Listar archivos Python\narchivos_py = list(ruta.glob('*.py'))\nprint(f'Archivos .py: {archivos_py}')\n\n# Crear directorios\nnuevo_dir = Path('proyecto/src')\nnuevo_dir.mkdir(parents=True, exist_ok=True)\nprint(f'Directorio creado: {nuevo_dir}')\n\n# Trabajar con archivos\narchivo = nuevo_dir / 'main.txt'\narchivo.write_text('Hola desde pathlib', encoding='utf-8')\ncontenido = archivo.read_text(encoding='utf-8')\nprint(f'Contenido: {contenido}')\n\n# Información del archivo\nprint(f'Nombre: {archivo.name}')\nprint(f'Extensión: {archivo.suffix}')\nprint(f'Existe: {archivo.exists()}')\nprint(f'Tamaño: {archivo.stat().st_size} bytes')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Manejo de errores en archivos",
+      "content": "Siempre maneja excepciones al trabajar con archivos, ya que pueden fallar por permisos, espacio en disco o archivos inexistentes.",
+      "code": "from pathlib import Path\n\ndef leer_archivo_seguro(ruta):\n    ruta = Path(ruta)\n    try:\n        if not ruta.exists():\n            raise FileNotFoundError(f'Archivo no encontrado: {ruta}')\n        if not ruta.is_file():\n            raise ValueError(f'No es un archivo: {ruta}')\n        if ruta.stat().st_size == 0:\n            return ''\n        with open(ruta, 'r', encoding='utf-8') as f:\n            return f.read()\n    except PermissionError:\n        print(f'Sin permisos para leer: {ruta}')\n        return None\n    except UnicodeDecodeError:\n        print(f'Error de codificación en: {ruta}')\n        return None\n    except Exception as e:\n        print(f'Error inesperado: {e}')\n        return None\n\ncontenido = leer_archivo_seguro('ejemplo.txt')\nif contenido is not None:\n    print(f'Leído: {len(contenido)} caracteres')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "La E/S de archivos es esencial en Python. Ya sabes leer, escribir y gestionar archivos con seguridad usando with y pathlib. Siempre maneja excepciones para crear código robusto.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar pathlib vs os.path?",
+      "answer": "pathlib es más moderno y orientado a objetos. Úsalo para nuevos proyectos. os.path sigue siendo válido y lo encontrarás en código heredado."
+    },
+    {
+      "question": "¿Por qué debo especificar encoding='utf-8'?",
+      "answer": "En Windows, el encoding por defecto puede no ser UTF-8. Especificarlo explícitamente garantiza que tu código funcione correctamente en todas las plataformas."
+    },
+    {
+      "question": "¿Cómo trabajo con archivos CSV?",
+      "answer": "Usa el módulo csv de la biblioteca estándar o pandas para archivos más complejos. csv.reader y csv.writer manejan el formato CSV automáticamente."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "bash-systemd",
+  "title": "Systemd",
+  "introduction": "Systemd es el sistema de init moderno para Linux. En este tutorial aprenderás a crear servicios systemd para gestionar scripts como servicios del sistema.",
+  "sections": [
+    {
+      "title": "Conceptos básicos de systemd",
+      "content": "Systemd gestiona servicios, timers y otros componentes del sistema.",
+      "code": "#!/bin/bash\n\n# Verificar si systemd está activo\nsystemctl status\n\n# Listar servicios\nsystemctl list-units --type=service\n\n# Verificar estado de un servicio\nsystemctl status nginx\n\n# Iniciar/detener/reiniciar servicio\nsudo systemctl start nginx\nsudo systemctl stop nginx\nsudo systemctl restart nginx\n\n# Habilitar/deshabilitar al inicio\nsudo systemctl enable nginx\nsudo systemctl disable nginx",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear servicio personalizado",
+      "content": "Puedes crear servicios systemd para ejecutar scripts como servicios.",
+      "code": "#!/bin/bash\n\n# Crear directorio para servicios\nsudo mkdir -p /etc/systemd/system\n\n# Crear archivo de servicio\ncat << 'EOF' | sudo tee /etc/systemd/system/mi-servicio.service\n[Unit]\nDescription=Mi servicio personalizado\nAfter=network.target\n\n[Service]\nType=simple\nUser=usuario\nGroup=usuario\nWorkingDirectory=/opt/mi-servicio\nExecStart=/opt/mi-servicio/iniciar.sh\nRestart=always\nRestartSec=10\nStandardOutput=journal\nStandardError=journal\n\n[Install]\nWantedBy=multi-user.target\nEOF\n\n# Recargar configuración\nsudo systemctl daemon-reload\n\n# Habilitar e iniciar\nsudo systemctl enable mi-servicio\nsudo systemctl start mi-servicio\n\n# Ver estado\nsystemctl status mi-servicio",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Timers de systemd",
+      "content": "Los timers reemplazan a cron para ejecutar tareas programadas.",
+      "code": "#!/bin/bash\n\n# Crear servicio para la tarea\ncat << 'EOF' | sudo tee /etc/systemd/system/mi-tarea.service\n[Unit]\nDescription=Mi tarea programada\n\n[Service]\nType=oneshot\nUser=usuario\nExecStart=/opt/tareas/mi-tarea.sh\nEOF\n\n# Crear timer\ncat << 'EOF' | sudo tee /etc/systemd/system/mi-tarea.timer\n[Unit]\nDescription=Ejecutar mi tarea cada hora\n\n[Timer]\nOnCalendar=*-*-* *:00:00\nPersistent=true\n\n[Install]\nWantedBy=timers.target\nEOF\n\n# Habilitar timer\nsudo systemctl daemon-reload\nsudo systemctl enable mi-tarea.timer\nsudo systemctl start mi-tarea.timer\n\n# Verificar timers\nsystemctl list-timers\n\n# Ver logs de la tarea\njournalctl -u mi-tarea.service",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Monitoreo y logs",
+      "content": "Systemd ofrece herramientas potentes para monitorear servicios.",
+      "code": "#!/bin/bash\n\n# Ver logs de un servicio\njournalctl -u nginx\n\n# Logs en tiempo real\njournalctl -u nginx -f\n\n# Logs de las últimas 24 horas\njournalctl -u nginx --since \"24 hours ago\"\n\n# Logs con prioridad específica\njournalctl -u nginx -p err\n\n# Recursos de un servicio\nsystemctl show nginx\n\n# Dependencias de un servicio\nsystemctl list-dependencies nginx\n\n# Ejemplo práctico: script de monitoreo\ncat << 'EOF' > /usr/local/bin/monitor-servicios.sh\n#!/bin/bash\n\nSERVICIOS=(\"nginx\" \"mysql\" \"redis\")\n\nfor servicio in \"${SERVICIOS[@]}\"; do\n    if systemctl is-active --quiet \"$servicio\"; then\n        echo \"[OK] $servicio activo\"\n    else\n        echo \"[ERROR] $servicio inactivo - reiniciando...\"\n        sudo systemctl restart \"$servicio\"\n    fi\ndone\nEOF\n\nchmod +x /usr/local/bin/monitor-servicios.sh",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Systemd es el estándar moderno para gestionar servicios en Linux. Con servicios y timers, puedes crear scripts profesionales que se ejecuten como parte del sistema.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar systemd en lugar de cron?",
+      "answer": "Systemd es mejor para servicios que deben estar siempre corriendo y para tareas que necesitan dependencias. Cron es más simple para tareas programadas básicas."
+    },
+    {
+      "question": "¿Cómo veo los errores de un servicio?",
+      "answer": "Usa: journalctl -u nombre-servicio -p err para ver errores. También: systemctl status nombre-servicio para ver el estado actual."
+    },
+    {
+      "question": "¿Puedo usar systemd en contenedores Docker?",
+      "answer": "Generalmente no se recomienda. Los contenedores deben ejecutar un solo proceso. Usa docker run o docker-compose para gestionar contenedores."
+    }
+  ]
+}

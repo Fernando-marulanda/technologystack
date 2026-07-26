@@ -1,0 +1,42 @@
+{
+  "id": "uniq",
+  "title": "uniq",
+  "introduction": "uniq filtra líneas duplicadas consecutivas de un archivo. Generalmente se usa después de sort, ya que uniq solo elimina duplicados adyacentes.",
+  "sections": [
+    {
+      "title": "Eliminar líneas duplicadas",
+      "content": "Por defecto, uniq elimina líneas duplicadas consecutivas y muestra las únicas. Los archivos deben estar ordenados previamente.",
+      "code": "sort archivo.txt | uniq\n# Sin sort, solo elimina duplicados adyacentes:\nuniq archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Contar ocurrencias con -c",
+      "content": "La opción -c agrega el conteo de veces que aparece cada línea, desde la izquierda.",
+      "code": "sort archivo.txt | uniq -c\nsort -r archivo.txt | uniq -c | sort -rn | head -5\n history | awk '{print $2}' | sort | uniq -c | sort -rn",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Mostrar solo duplicados",
+      "content": "-d muestra solo las líneas que tienen duplicados. -u muestra solo las líneas únicas (sin duplicados).",
+      "code": "sort archivo.txt | uniq -d   # Solo duplicados\nsort archivo.txt | uniq -u   # Solo únicos\nsort archivo.txt | uniq -D   # Todas las ocurrencias de duplicados",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ignorar campos con -f",
+      "content": "Puedes ignorar los primeros N campos al comparar líneas, útil para procesar datos con timestamp o prefijos.",
+      "code": "sort -k2 archivo.txt | uniq -f1   # Ignorar primer campo\nsort | uniq -f2 -c   # Comparar ignorando 2 primeros campos",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ejemplos prácticos",
+      "content": "Combina uniq con otros comandos para análisis de datos real.",
+      "code": "# Usuarios únicos en auth.log:\ngrep 'Accepted' /var/log/auth.log | awk '{print $11}' | sort | uniq\n# IPs únicas:\nawk '{print $1}' access.log | sort | uniq -c | sort -rn\n# Extensiones de archivo:\nls | sed 's/.*\\.//' | sort | uniq -c | sort -rn",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "uniq es ideal para análisis de datos. Siempre únelo con sort antes de usarlo. Usa -c para contar, -d para duplicados y -u para únicos.",
+  "faq": [
+    {"question": "¿Por qué uniq no elimina todos los duplicados?", "answer": "uniq solo compara líneas adyacentes. Si el archivo no está ordenado, las líneas duplicadas no estarán juntas. Siempre usa sort | uniq."},
+    {"question": "¿uniq o sort -u?", "answer": "sort -u ordena y elimina duplicados en un solo paso. uniq requiere que el input ya esté ordenado. sort -u es más conveniente para casos simples."}
+  ]
+}

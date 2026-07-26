@@ -1,0 +1,52 @@
+{
+  "id": "python-list-comprehensions",
+  "title": "Comprensión de listas",
+  "introduction": "Las comprensiones de listas son una forma concisa y elegante de crear listas en Python. Reemplazan bucles tradicionales con una sintaxis más limpia y rápida. En este tutorial dominarás esta funcionalidad esencial.",
+  "sections": [
+    {
+      "title": "Sintaxis básica",
+      "content": "Una comprensión de lista tiene la forma [expresión for variable in iterable]. Es equivalente a un bucle for con append, pero mucho más compacto y rápido.",
+      "code": "# Método tradicional\ncuadrados = []\nfor x in range(1, 6):\n    cuadrados.append(x ** 2)\n\n# Con comprensión de lista\ncuadrados = [x ** 2 for x in range(1, 6)]\nprint(f'Cuadrados: {cuadrados}')  # [1, 4, 9, 16, 25]\n\n# Otros ejemplos simples\nletras = [chr(c) for c in range(ord('a'), ord('g') + 1)]\nprint(f'Letras: {letras}')  # ['a', 'b', 'c', 'd', 'e', 'f']\n\ndobles = [x * 2 for x in range(10)]\nprint(f'Dobles: {dobles}')  # [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Comprensiones con condición",
+      "content": "Puedes filtrar elementos añadiendo una condición if al final de la comprensión. Esto reemplaza el patrón de bucle con if que filtra elementos.",
+      "code": "# Filtrar números pares\npares = [x for x in range(20) if x % 2 == 0]\nprint(f'Pares: {pares}')\n\n# Filtrar strings que empiezan con vocal\npalabras = ['apple', 'banana', 'orange', 'avocado', 'grape']\ncon_vocal = [p for p in palabras if p[0] in 'aeiou']\nprint(f'Empiezan con vocal: {con_vocal}')  # ['apple', 'orange', 'avocado']\n\n# Condición con else (va al inicio)\nclasificados = ['par' if x % 2 == 0 else 'impar' for x in range(6)]\nprint(f'Clasificados: {clasificados}')\n\n# Combinar filtros\nnumeros = range(30)\nresultado = [x for x in numeros if x % 2 == 0 if x % 3 == 0]\nprint(f'Múltiplos de 6: {resultado}')  # [0, 6, 12, 18, 24]",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Comprensiones anidadas",
+      "content": "Puedes anidar bucles en comprensiones para trabajar con listas multidimensionales o combinar elementos de múltiples iterables.",
+      "code": "# Aplanar una matriz\nmatriz = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\naplanada = [num for fila in matriz for num in fila]\nprint(f'Aplanada: {aplanada}')  # [1, 2, 3, 4, 5, 6, 7, 8, 9]\n\n# Crear matriz de multiplicar\ntabla = [[i * j for j in range(1, 4)] for i in range(1, 4)]\nprint(f'Tabla: {tabla}')  # [[1, 2, 3], [2, 4, 6], [3, 6, 9]]\n\n# Combinar dos listas\nnombres = ['Ana', 'Carlos']\napellidos = ['García', 'López']\ncompletos = [f'{n} {a}' for n in nombres for a in apellidos]\nprint(f'Combinados: {completos}')\n\n# Transponer matriz\nmatriz2 = [[1, 2, 3], [4, 5, 6]]\ntranspuesta = [[fila[i] for fila in matriz2] for i in range(3)]\nprint(f'Transpuesta: {transpuesta}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Comprensiones de diccionarios y conjuntos",
+      "content": "Además de listas, Python permite comprensiones para crear diccionarios y conjuntos con sintaxis similar pero adaptada a cada tipo de dato.",
+      "code": "# Comprensión de diccionario\nprecios = {'manzana': 1.5, 'plátano': 0.8, 'naranja': 1.2}\nprecios_eur = {k: round(v * 0.92, 2) for k, v in precios.items()}\nprint(f'Precios en EUR: {precios_eur}')\n\n# Diccionario invertido\ninverso = {v: k for k, v in precios.items()}\nprint(f'Inverso: {inverso}')\n\n# Comprensión de conjunto\npalabras = ['python', 'java', 'python', 'javascript', 'java']\nlargos = {len(p) for p in palabras}\nprint(f'Longitudes únicas: {largos}')  # {4, 6, 10}\n\n# Diccionario con condición\nmayores = {k: v for k, v in precios.items() if v > 1.0}\nprint(f'Mayores a 1.0: {mayores}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Rendimiento y legibilidad",
+      "content": "Las comprensiones son más rápidas que los bucles tradicionales, pero no debes abusar de ellas. Mantén el código legible y no uses comprensiones demasiado complejas.",
+      "code": "import time\n\n# Comparar rendimiento\ndef crear_con_bucle(n):\n    resultado = []\n    for i in range(n):\n        if i % 2 == 0:\n            resultado.append(i ** 2)\n    return resultado\n\ndef crear_con_comprension(n):\n    return [i ** 2 for i in range(n) if i % 2 == 0]\n\nn = 1000000\n\nstart = time.time()\ncrear_con_bucle(n)\ntiempo_bucle = time.time() - start\n\nstart = time.time()\ncrear_con_comprension(n)\ntiempo_comprension = time.time() - start\n\nprint(f'Bucle: {tiempo_bucle:.4f}s')\nprint(f'Comprensión: {tiempo_comprension:.4f}s')\nprint(f'Comprensión es {tiempo_bucle/tiempo_comprension:.2f}x más rápida')\n\n# ¡NO hagas esto! (comprensión ilegible)\n# resultado = [f(x) for x in datos if x > 0 if g(x) if h(x) if i(x)]",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Las comprensiones de listas son una herramienta poderosa que hace tu código más conciso y rápido. Úsalas para transformaciones simples, pero recuerda mantener la legibilidad del código.",
+  "faq": [
+    {
+      "question": "¿Cuándo NO debo usar comprensiones?",
+      "answer": "Evita comprensiones cuando: la lógica es muy compleja, necesitas manejar excepciones, el bucle tiene efectos secundarios, o la comprensión supera una línea de longitud razonable."
+    },
+    {
+      "question": "¿Qué es un generador vs comprensión de lista?",
+      "answer": "Una comprensión crea toda la lista en memoria. Un generador (usa paréntesis en lugar de corchetes) produce elementos uno a uno, siendo más eficiente para secuencias grandes."
+    },
+    {
+      "question": "¿Puedo anidar más de 2 bucles en una comprensión?",
+      "answer": "Sí, pero limita a 2-3 bucles anidados para mantener la legibilidad. Si necesitas más, es mejor usar un bucle tradicional o dividir la lógica en funciones."
+    }
+  ]
+}

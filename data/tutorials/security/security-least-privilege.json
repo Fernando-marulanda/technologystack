@@ -1,0 +1,46 @@
+{
+  "id": "security-least-privilege",
+  "title": "Principio de mínimo privilegio",
+  "introduction": "El principio de mínimo privilegio establece que cada usuario, proceso o sistema debe tener solo los permisos necesarios para su función. Aprende a implementar este principio fundamental de seguridad.",
+  "sections": [
+    {
+      "title": "Gestión de usuarios y grupos",
+      "content": "Configura usuarios con los permisos mínimos necesarios. Usa grupos para gestionar permisos de forma organizada.",
+      "code": "# Crear usuario sin privilegios\ncsudo useradd -m -s /bin/bash -G www-data appuser\nsudo passwd appuser\n\n# Crear grupo para administradores de aplicación\nsudo groupadd app-admins\nsudo usermod -aG app-admins carlos\n\n# Verificar grupos de un usuario\ngroups carlos\n\n# Eliminar usuario innecesario\nsudo userdel -r usuario_innecesario\n\n# Verificar usuarios con shell activo\ngrep -v '/nologin\\|/false' /etc/passwd\n\n# Deshabilitar cuentas inactivas\nsudo chage -E 0 usuario_inactivo\n\n# Verificar usuarios con UID 0 (solo root debe tenerlo)\nawk -F: '$3 == 0 {print $1}' /etc/passwd",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configuración de sudoers",
+      "content": "Configura sudo para dar privilegios mínimos. Usa NOPASSWD solo cuando sea absolutamente necesario.",
+      "code": "# Editar sudoers de forma segura\nsudo visudo\n\n# Configuración por defecto: denegar todo\ncat << 'EOF' > /etc/sudoers.d/security\n# Default: denegar todo\nDefaults !visiblepw\nDefaults always_set_home\nDefaults match_group_by_gid\n\n# Prevenir alias de comandos\nDefaults !aliases\n\n# Limitar sudo a comandos específicos\n# appuser puede reiniciar nginx sin contraseña\nappuser ALL=(root) NOPASSWD: /usr/bin/systemctl restart nginx\n\n# carlos puede ejecutar comandos de auditoría\ncarlos ALL=(root) /usr/bin/lynis, /usr/bin/aide\n\n# Grupo app-admins puede gestionar la aplicación\n%app-admins ALL=(root) /usr/bin/systemctl restart app, /usr/bin/journalctl\n\n# Registrar todo uso de sudo\nDefaults logfile=\"/var/log/sudo.log\"\nDefaults log_input, log_output\nDefaults timestamp_timeout=5\nEOF\n\n# Verificar configuración\nsudo visudo -c",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "ACLs (Listas de Control de Acceso)",
+      "content": "Usa ACLs para permisos más granulares que los permisos tradicionales de Unix.",
+      "code": "# Verificar soporte de ACL\nmount | grep acl\n\n# Establecer ACL en directorio\nsudo setfacl -m u:appuser:rwx /var/www/app\nsudo setfacl -m g:app-admins:rx /var/www/app\n\n# Estable ACL por defecto para nuevos archivos\nsudo setfacl -d -m u:appuser:rwx /var/www/app\n\n# Verificar ACL\ngetfacl /var/www/app\n\n# Eliminar ACL\nsudo setfacl -b /var/www/app\n\n# Ejemplo práctico: directorio compartido\ncat << 'SCRIPT' > /usr/local/bin/configurar-acl.sh\n#!/bin/bash\n# Configurar directorio compartido con ACLs\n\nmkdir -p /compartido/{ventas,admin,publico}\n\n# Permisos base\nchown root:root /compartido\nchmod 755 /compartido\n\n# ACL para ventas\nsetfacl -m g:ventas:rwx /compartido/ventas\nsetfacl -d -g:ventas:rwx /compartido/ventas\n\n# ACL para admin\nsetfacl -m g:admin:rwx /compartido/admin\nsetfacl -d -g:admin:rwx /compartido/admin\n\n# Público solo lectura\nchmod 755 /compartido/publico\n\necho \"Directorios configurados con ACLs\"\nSCRIPT\n\nsudo chmod +x /usr/local/bin/configurar-acl.sh",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Auditoría de privilegios",
+      "content": "Monitorea y audita el uso de privilegios para detectar abusos o configuraciones inseguras.",
+      "code": "#!/bin/bash\n# Auditoría de privilegios\n\necho \"=== Auditoría de Privilegios ===\"\necho \"Fecha: $(date)\"\necho \"\"\n\n# 1. Usuarios con sudo\necho \"[1/4] Usuarios con sudo:\"\ngrep -E '^sudo|^wheel' /etc/group | cut -d: -f4\n\n# 2. Usuarios con UID 0\necho \"\\n[2/4] Usuarios con UID 0 (root):\"\nawk -F: '$3 == 0 {print $1}' /etc/passwd\n\n# 3. Archivos SUID/SGID\necho \"\\n[3/4] Archivos SUID/SGID:\"\nfind / -type f \\( -perm -4000 -o -perm -2000 \\) -exec ls -la {} \\; 2>/dev/null | head -20\n\n# 4. Uso reciente de sudo\necho \"\\n[4/4] Uso reciente de sudo:\"\nlastlog | grep -v \"Never\" | head -10\n\n# Verificar configuración de sudoers\necho \"\\nConfiguración de sudoers:\"\nsudo cat /etc/sudoers | grep -v \"^#\" | grep -v \"^$\"\n\n# Verificar cuentas sin contraseña\necho \"\\nCuentas sin contraseña:\"\nsudo awk -F: '($2 == \"\") {print $1}' /etc/shadow\n\necho \"\\nAuditoría completada\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "El mínimo privilegio es un principio fundamental. Cada usuario y sistema debe tener solo los permisos necesarios. Revisa privilegios regularmente y elimina acceso innecesario.",
+  "faq": [
+    {
+      "question": "¿Cómo aplico mínimo privilegio en la nube?",
+      "answer": "Usa IAM de tu proveedor (AWS IAM, GCP IAM). Define roles minimalistas, usa policies condicionales y revisa permisos regularmente con herramientas como CloudSploit."
+    },
+    {
+      "question": "¿El mínimo privilegio afecta la productividad?",
+      "answer": "Inicialmente puede requerir más pasos para tareas privilegiadas. Pero previene errores costosos y brechas de seguridad. El equilibrio es clave."
+    },
+    {
+      "question": "¿Cómo audito permisos en Kubernetes?",
+      "answer": "Usa RBAC de Kubernetes, revisa ClusterRoles y RoleBindings. Usa herramientas como kube-bench para verificar configuración CIS."
+    }
+  ]
+}

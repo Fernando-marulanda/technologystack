@@ -1,0 +1,43 @@
+{
+  "id": "find-files",
+  "title": "Cómo buscar archivos con find",
+  "introduction": "find es la herramienta más poderosa para buscar archivos en Linux. En este tutorial aprenderás a buscar archivos por nombre, tamaño, fecha, tipo y a ejecutar comandos sobre los resultados encontrados.",
+  "sections": [
+    {
+      "title": "Buscar por nombre",
+      "content": "La forma más común de usar find es buscar archivos por nombre. Puedes usar comodines como * y ? para coincidencias parciales y -iname para búsquedas sin importar mayúsculas o minúsculas.",
+      "code": "# Buscar archivo por nombre exacto\nfind /home/carlos -name \"archivo.txt\"\n\n# Buscar con comodines\nfind /var -name \"*.log\"\n\n# Buscar sin importar mayúsculas/minúsculas\nfind /home -iname \"Readme.md\"\n\n# Buscar archivos que contengan una palabra en el nombre\nfind / -name \"*config*\" -type f",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Buscar por tipo y tamaño",
+      "content": "Puedes filtrar búsquedas por tipo de archivo (archivo, directorio, enlace) y por tamaño usando indicadores como + (mayor que) y - (menor que) con unidades como k, M, G.",
+      "code": "# Buscar solo archivos regulares\nfind /home -type f\n\n# Buscar solo directorios\nfind /var -type d\n\n# Buscar archivos mayores a 100MB\nfind / -type f -size +100M\n\n# Buscar archivos menores a 1KB\nfind /etc -type f -size -1k\n\n# Buscar archivos entre 10MB y 50MB\nfind / -type f -size +10M -size -50M",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Buscar por fecha",
+      "content": "find permite buscar archivos por fechas de modificación, acceso o cambio. Esto es útil para encontrar archivos recientes o antiguos que necesitas limpiar o revisar.",
+      "code": "# Archivos modificados en los últimos 7 días\nfind /home -type f -mtime -7\n\n# Archivos más antiguos que 30 días\nfind /var/log -type f -mtime +30\n\n# Archivos modificados hoy\nfind / -type f -mtime -1\n\n# Archivos accedidos en la última hora\nfind /tmp -type f -amin -60\n\n# Archivos modificados en un rango de fechas\nfind /home -type f -newer archivo_referencia.txt -not -newer archivo_fin.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ejecutar comandos sobre resultados",
+      "content": "Una de las funcionalidades más poderosas de find es poder ejecutar comandos sobre cada archivo encontrado con -exec. Esto permite automatizar tareas de mantenimiento y gestión de archivos.",
+      "code": "# Cambiar permisos de todos los archivos .sh encontrados\nfind /home -name \"*.sh\" -type f -exec chmod +x {} \\;\n\n# Eliminar archivos vacíos\nfind /var/tmp -type f -empty -exec rm -f {} \\;\n\n# Copiar archivos a un backup\nfind /home/carlos -name \"*.conf\" -exec cp {} /backup/ \\;\n\n# Ejecutar comando con xargs (más eficiente)\nfind /var/log -name \"*.gz\" -print0 | xargs -0 rm -f\n\n# Contar archivos por extensión\nfind /home -type f -name \"*.txt\" | wc -l",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Combinaciones avanzadas",
+      "content": "Puedes combinar múltiples criterios con operadores lógicos AND (-a), OR (-o) y negación (!) para crear búsquedas muy precisas y complejas.",
+      "code": "# Buscar archivos .log mayores a 10MB y más antiguos de 7 días\nfind /var/log -type f -name \"*.log\" -size +10M -mtime +7\n\n# Buscar archivos que NO sean .tmp\nfind /home -type f ! -name \"*.tmp\"\n\n# Buscar archivos modificados hace más de 30 días y eliminarlos\nfind /tmp -type f -mtime +30 -exec rm -f {} \\;\n\n# Buscar archivos con permisos peligrosos\nfind / -type f -perm 0777 2>/dev/null\n\n# Buscar archivos escritos por un usuario específico\nfind /home -type f -user carlos -mtime -1",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "find es una herramienta extremadamente versátil que combina búsqueda y ejecución de comandos. Domina los filtros por nombre, tamaño y fecha para automatizar tareas de mantenimiento del sistema.",
+  "faq": [
+    {"question": "¿find es lento en discos grandes?", "answer": "Puede ser lento en discos muy grandes ya que recorre todo el árbol de directorios. Usa locate para búsquedas rápidas de nombres, o limita el directorio de búsqueda con un path más específico."},
+    {"question": "¿Cuál es la diferencia entre -mtime y -ctime?", "answer": "-mtime es la fecha de última modificación del contenido del archivo. -ctime es la fecha de último cambio de metadatos (permisos, ownership). -atime es la fecha de último acceso."},
+    {"question": "¿Cómo busco archivos con espacios en el nombre?", "answer": "Usa -print0 con find y -0 con xargs para manejar nombres con espacios correctamente. Ejemplo: find . -name '*.txt' -print0 | xargs -0 rm"}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "move-files",
+  "title": "Cómo mover archivos",
+  "introduction": "El comando mv en Linux se usa para mover y renombrar archivos y directorios. En este tutorial aprenderás a mover archivos entre directorios, renombrar elementos y manejar conflictos al mover.",
+  "sections": [
+    {
+      "title": "Mover archivos a otro directorio",
+      "content": "El comando mv mueve archivos de una ubicación a otra. A diferencia de cp, mv elimina el archivo original después de moverlo. Es la operación predeterminada para reorganizar archivos.",
+      "code": "# Mover archivo a otro directorio\nmv archivo.txt /home/carlos/documentos/\n\n# Mover múltiples archivos a un directorio\nmv archivo1.txt archivo2.txt /backup/\n\n# Mover usando comodines\nmv *.jpg /fotos/\n\n# Mover con ruta absoluta\nmv /home/carlos/archivo.txt /var/data/archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Renombrar archivos",
+      "content": "mv también se usa para renombrar archivos y directorios. Solo necesitas especificar la nueva ruta con el nuevo nombre en lugar de un directorio destino.",
+      "code": "# Renombrar un archivo\nmv archivo_viejo.txt archivo_nuevo.txt\n\n# Renombrar directorio\ndirectorio_viejo/ directorio_nuevo/\n\n# Renombrar con ruta completa\nmv /home/carlos/doc.txt /home/carlos/documento.txt\n\n# Cambiar extensión de archivo\nmv imagen.jpg imagen.png",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Mover archivos de forma segura",
+      "content": "Cuando mueves archivos a un directorio donde ya existe un archivo con el mismo nombre, mv lo sobrescribe por defecto. Puedes configurar mv para que pida confirmación o evite sobrescribir.",
+      "code": "# Preguntar antes de sobrescribir\nmv -i archivo.txt /backup/\n\n# No sobrescribir si ya existe\nmv -n archivo.txt /backup/\n\n# Mover con backup automático\nmv -b archivo.txt /backup/\n\n# Mover solo si el destino es más reciente\nmv -u archivo.txt /backup/",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Mover directorios completos",
+      "content": "Mover directorios funciona igual que mover archivos. mv mueve el directorio y todo su contenido sin necesidad de banderas especiales como con cp -r.",
+      "code": "# Mover directorio completo a otra ubicación\nmv /home/carlos/proyecto /var/www/\n\n# Mover directorio dentro de otro directorio existente\nmv /origen/directorio /destino/directorio\n\n# Mover múltiples directorios\nmv dir1/ dir2/ dir3/ /backup/\n\n# Verificar la estructura después del movimiento\nls -la /var/www/",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Buscar y mover archivos",
+      "content": "Puedes combinar mv con find o comandos de búsqueda para mover archivos que cumplan ciertas condiciones, como archivos antiguos o archivos por tipo.",
+      "code": "# Mover archivos mayores a 100MB a otro disco\nfind /home/carlos -size +100M -exec mv {} /backup/grandes/ \\;\n\n# Mover archivos más antiguos que 30 días\nfind /tmp -type f -mtime +30 -exec mv {} /tmp/viejos/ \\;\n\n# Mover archivos .log por fecha\nfind /var/log -name '*.log' -mtime +7 -exec mv {} /var/log/archivados/ \\;",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "mv es una herramienta versátil tanto para mover como para renombrar archivos. Usa las banderas de seguridad (-i o -n) para evitar sobrescribir archivos importantes accidentalmente.",
+  "faq": [
+    {"question": "¿Puedo mover archivos entre discos diferentes?", "answer": "Sí, mv puede mover archivos entre diferentes discos y particiones. Cuando mueve entre discos, en realidad copia el archivo y luego elimina el original, lo que puede tardar más con archivos grandes."},
+    {"question": "¿Cómo muevo un archivo sin sobrescribir el destino?", "answer": "Usa mv -n que no sobrescribe si el destino ya existe, o mv -i que te pide confirmación antes de sobrescribir. También puedes usar mv -b para crear backup del archivo destino."},
+    {"question": "¿Qué pasa si muevo un archivo en uso?", "answer": "Linux permite mover archivos en uso. El proceso que tiene el archivo abierto sigue accediendo a él por su inode, pero el archivo ya no estará en la ubicación original para nuevos procesos."}
+  ]
+}

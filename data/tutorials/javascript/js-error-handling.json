@@ -1,0 +1,46 @@
+{
+  "id": "js-error-handling",
+  "title": "Manejo de errores",
+  "introduction": "El manejo adecuado de errores es crucial para crear aplicaciones robustas. JavaScript ofrece try/catch/finally, tipos de error personalizados y estrategias para manejar errores asíncronos de forma efectiva.",
+  "sections": [
+    {
+      "title": "try, catch, finally",
+      "content": "try/catch es la forma básica de manejar errores. El código que puede fallar va en try, el manejo de error en catch, y finally se ejecuta siempre, haya error o no.",
+      "code": "try {\n  // Código que puede fallar\n  const datos = JSON.parse('{ \"nombre\": \"Ana\" }');\n  console.log(datos.nombre);\n} catch (error) {\n  // Se ejecuta si hay un error\n  console.error('Error al parsear JSON:', error.message);\n} finally {\n  // Se ejecuta siempre\n  console.log('Parsing completado');\n}\n\n// Ejemplo práctico\nfunction dividir(a, b) {\n  try {\n    if (typeof a !== 'number' || typeof b !== 'number') {\n      throw new TypeError('Los argumentos deben ser números');\n    }\n    if (b === 0) {\n      throw new Error('No se puede dividir por cero');\n    }\n    return a / b;\n  } catch (error) {\n    console.error('Error en división:', error.message);\n    return null;\n  }\n}\n\nconsole.log(dividir(10, 2));  // 5\nconsole.log(dividir(10, 0));  // null\nconsole.log(dividir('10', 2)); // null",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Tipos de error",
+      "content": "JavaScript tiene varios tipos de errores incorporados. Crear errores personalizados te permite manejar diferentes situaciones de error de forma específica.",
+      "code": "// Errores nativos de JavaScript\ntry {\n  // ReferenceError\n  console.log(variableInexistente);\n} catch (e) {\n  console.error(e.name, e.message);\n}\n\ntry {\n  // TypeError\n  const num = null;\n  num.toFixed(2);\n} catch (e) {\n  console.error(e.name, e.message);\n}\n\ntry {\n  // SyntaxError\n  JSON.parse('invalid json');\n} catch (e) {\n  console.error(e.name, e.message);\n}\n\n// Errores personalizados\nclass ErrorValidacion extends Error {\n  constructor(campo, mensaje) {\n    super(mensaje);\n    this.name = 'ErrorValidacion';\n    this.campo = campo;\n  }\n}\n\nclass ErrorRed extends Error {\n  constructor(url, status) {\n    super(`Error al acceder a ${url}: ${status}`);\n    this.name = 'ErrorRed';\n    this.url = url;\n    this.status = status;\n  }\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Errores asíncronos",
+      "content": "Las Promises y async/await requieren estrategias específicas para manejar errores. Los errores en Promises no se capturan con try/catch normal.",
+      "code": "// ❌ MAL: Error no capturado\nfunction buscarMalo() {\n  const promesa = fetch('/api/datos');\n  // Error aquí no se captura\n  promesa.then(r => r.json());\n}\n\n// ✅ BIEN: Con .catch()\nfunction buscarMejor() {\n  return fetch('/api/datos')\n    .then(r => r.json())\n    .catch(error => {\n      console.error('Error en petición:', error);\n      return datosPorDefecto;\n    });\n}\n\n// ✅ BIEN: Con async/await\nasync function buscarIdeal() {\n  try {\n    const respuesta = await fetch('/api/datos');\n    if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);\n    return await respuesta.json();\n  } catch (error) {\n    console.error('Error:', error);\n    return datosPorDefecto;\n  }\n}\n\n// Errores no capturados\nglobalThis.addEventListener('unhandledrejection', (event) => {\n  console.error('Promise rechazada no manejada:', event.reason);\n  event.preventDefault();\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Patrones de manejo de errores",
+      "content": "Existen patrones comunes para manejar errores de forma elegante, como el patrón Result, fallback chains y errores acumulados.",
+      "code": "// Patrón Result - retorna éxito o error sin lanzar excepciones\nfunction Resultado(exito, datos, error) {\n  return { exito, datos, error };\n}\n\nfunction parsearJSON(texto) {\n  try {\n    return Resultado(true, JSON.parse(texto));\n  } catch (error) {\n    return Resultado(false, null, error.message);\n  }\n}\n\nconst resultado = parsearJSON('{ \\\"ok\\\": true }');\nif (resultado.exito) {\n  console.log(resultado.datos);\n} else {\n  console.error(resultado.error);\n}\n\n// Fallback chain - intentar múltiples fuentes\ndefault async function obtenerDatosConFallback() {\n  const fuentes = [\n    () => fetch('/api/datos').then(r => r.json()),\n    () => fetch('/backup/api/datos').then(r => r.json()),\n    () => Promise.resolve(JSON.parse(localStorage.getItem('cache')))\n  ];\n  \n  for (const fuente of fuentes) {\n    try {\n      return await fuente();\n    } catch (error) {\n      console.warn('Fuente falló, intentando siguiente...');\n    }\n  }\n  throw new Error('Todas las fuentes fallaron');\n}",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "El manejo de errores adecuado hace que tus aplicaciones sean más robustas y confiables. Usa try/catch para código síncrono, .catch() o try/catch con async/await para asíncrono, y crea errores personalizados para diferentes situaciones.",
+  "faq": [
+    {
+      "question": "¿Debo usar try/catch en todo el código?",
+      "answer": "No, solo en operaciones que puedan fallar (JSON.parse, acceso a propiedades, operaciones de red). El exceso de try/catch puede enmascarar bugs y dificultar la depuración."
+    },
+    {
+      "question": "¿Qué hacer con errores que no puedo manejar?",
+      "answer": "Registra el error para debugging (console.error o servicio de monitoreo como Sentry), muestra un mensaje amigable al usuario, y considera usar finally para limpiar recursos."
+    },
+    {
+      "question": "¿Cómo manejar errores en middleware de Express?",
+      "answer": "En Express, los errores se pasan con next(error). Los middleware de error reciben cuatro parámetros: (err, req, res, next). Siempre incluyen un middleware de error al final de la cadena."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "aliases",
+  "title": "aliases",
+  "introduction": "Los aliases son atajos de teclado que simplifican comandos largos o frecuentes. Aprenderás a crear, persistir y gestionar alias para ganar productividad en la terminal.",
+  "sections": [
+    {
+      "title": "Crear un alias temporal",
+      "content": "Puedes crear un alias con el comando alias. Solo durará mientras dure la sesión actual.",
+      "code": "alias ll='ls -la'\nalias gs='git status'\nalias gp='git push'\nalias docker-compose='docker compose'",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ver aliases existentes",
+      "content": "Ejecuta alias sin argumentos para ver todos los aliases configurados en la sesión actual.",
+      "code": "alias\nalias | grep git\nalias | grep ls",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar un alias",
+      "content": "El comando unalias elimina un alias. Si necesitas ejecutar el comando original, usa backslash.",
+      "code": "unalias ll\nunalias -a  # Eliminar todos los aliases\n\\ls           # Ejecutar ls ignorando alias",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Persistir aliases en .bashrc",
+      "content": "Para que los aliases sobrevivan entre sesiones, agrégalos al archivo ~/.bashrc. Se cargarán automáticamente al abrir una nueva terminal.",
+      "code": "# Agregar al final de ~/.bashrc:\nano ~/.bashrc\n\n# Ejemplo de aliases útiles:\nalias ll='ls -la --color=auto'\nalias grep='grep --color=auto'\nalias update='sudo apt update && sudo apt upgrade -y'\nalias ..='cd ..'\nalias ...='cd ../..'\n\n# Recargar configuración:\nsource ~/.bashrc",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Aliases comunes y útiles",
+      "content": "Una colección de aliases prácticos que mejoran la productividad diaria en la terminal.",
+      "code": "# Navegación:\nalias ..='cd ..'\nalias ...='cd ../..'\nalias ~='cd ~'\n\n# Git:\nalias gs='git status'\nalias ga='git add'\nalias gc='git commit -m'\nalias gp='git push'\nalias gl='git log --oneline'\n\n# Sistema:\nalias update='sudo apt update && sudo apt upgrade -y'\nalias cls='clear'\nalias h='history'\nalias ports='netstat -tulanp'",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los aliases son atajos poderosos para ganar productividad. Siempre guárdalos en ~/.bashrc para que persistan entre sesiones.",
+  "faq": [
+    {"question": "¿Alias o función?", "answer": "Alias es para atajos simples de un comando. Funciones son para lógica más compleja, argumentos y condicionales."},
+    {"question": "¿Por qué mi alias no funciona?", "answer": "Asegúrate de que esté en ~/.bashrc (no .bash_profile), que no tenga espacios alrededor del =, y ejecuta source ~/.bashrc."}
+  ]
+}

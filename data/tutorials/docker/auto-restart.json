@@ -1,0 +1,42 @@
+{
+  "id": "auto-restart",
+  "title": "Reinicio automático",
+  "introduction": "La política de reinicio de Docker controla qué hacer cuando un contenedor se detiene. Configurar el reinicio automático garantiza la disponibilidad de tus servicios incluso ante fallos o reinicios del sistema.",
+  "sections": [
+    {
+      "title": "Políticas de reinicio disponibles",
+      "content": "Docker ofrece cuatro políticas de reinicio: no (por defecto), on-failure, always y unless-stopped. Cada una se comporta diferente según la causa de la detención del contenedor.",
+      "code": "docker run -d --restart=no mi-app\n# Por defecto, no se reinicia",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Restart always",
+      "content": "La política always reinicia el contenedor siempre que se detenga, incluyendo cuando el daemon Docker se reinicia. Ideal para servicios que deben estar siempre disponibles.",
+      "code": "docker run -d --restart always --name web nginx\n\n# Si el contenedor falla, se reinicia automáticamente\n# También se reinicia cuando el sistema operativo se reinicia",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Restart unless-stopped",
+      "content": "La política unless-stopped es similar a always pero no reinicia el contenedor si fue detenido manualmente con docker stop. Es la más recomendada para la mayoría de casos.",
+      "code": "docker run -d --restart unless-stopped --name db postgres:15\n\n# Se reinicia automáticamente tras fallos\n# NO se reinicia si lo detienes manualmente con docker stop",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Restart on-failure",
+      "content": "La política on-failure solo reinicia el contenedor si termina con un código de salida distinto de cero. Puedes especificar un número máximo de reintentos.",
+      "code": "docker run -d --restart on-failure:5 --name app mi-app\n\n# Se reinicia solo si el contenedor falla (exit code != 0)\n# Máximo 5 reintentos",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar en Docker Compose",
+      "content": "En Docker Compose puedes configurar la política de reinicio para cada servicio. Es una buena práctica configurar unless-stopped para servicios críticos.",
+      "code": "services:\n  web:\n    image: nginx\n    restart: unless-stopped\n    ports:\n      - \"80:80\"\n  db:\n    image: postgres:15\n    restart: always\n    volumes:\n      - db-data:/var/lib/postgresql/data",
+      "codeLanguage": "yaml"
+    }
+  ],
+  "conclusion": "Configurar la política de reinicio correcta es clave para la disponibilidad. Usa unless-stopped para servicios que deben mantenerse ejecutándose.",
+  "faq": [
+    {"question": "¿Cuál es la diferencia entre always y unless-stopped?", "answer": "always siempre reinicia, incluso después de docker stop. unless-stopped no reinicia si lo detienes manualmente."},
+    {"question": "¿Cómo detengo un contenedor con restart always?", "answer": "Usa docker stop para detenerlo. Para evitar que se reinicie al reiniciar Docker, necesitas usar unless-stopped."}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "compose-dev",
+  "title": "Docker Compose para Desarrollo",
+  "introduction": "Docker Compose simplifica la gestión de múltiples contenedores durante el desarrollo. Con herramientas como docker compose watch, volúmenes para hot-reload y configuraciones específicas de desarrollo, puedes crear un entorno de desarrollo completo que refleje tu producción.",
+  "sections": [
+    {
+      "title": "Configuración básica de desarrollo",
+      "content": "Un archivo docker-compose.dev.yml típico incluye servicios con volúmenes montados para código fuente, dependencias de desarrollo y herramientas de debugging. Usa el flag -f para especificar el archivo de configuración de desarrollo.",
+      "code": "# docker-compose.dev.yml\nversion: '3.8'\nservices:\n  app:\n    build:\n      context: .\n      dockerfile: Dockerfile.dev\n    ports:\n      - \"3000:3000\"\n    volumes:\n      - ./src:/app/src\n      - /app/node_modules\n    environment:\n      - NODE_ENV=development\n      - DEBUG=true\n    command: npm run dev\n\n  db:\n    image: postgres:14\n    environment:\n      POSTGRES_PASSWORD: dev_password\n      POSTGRES_DB: dev_db\n    ports:\n      - \"5432:5432\"\n    volumes:\n      - postgres_data:/var/lib/postgresql/data\n\n  redis:\n    image: redis:alpine\n    ports:\n      - \"6379:6379\"\n\nvolumes:\n  postgres_data:",
+      "codeLanguage": "yaml"
+    },
+    {
+      "title": "Docker Compose Watch",
+      "content": "Docker Compose Watch es una herramienta que observa cambios en los archivos y ejecuta acciones automáticamente. Puedes configurar rebuilds, syncs y comandos personalizados que se ejecutan cuando detecta cambios en el código fuente.",
+      "content": "Docker Compose Watch observa cambios en archivos y ejecuta acciones configuradas. Es ideal para desarrollo con hot-reload, reconstrucción automática de imágenes y sincronización de archivos. Configura acciones differentes para diferentes tipos de cambios.",
+      "code": "# docker-compose.watch.yml\nversion: '3.8'\nservices:\n  app:\n    build: .\n    develop:\n      watch:\n        - action: sync\n          path: ./src\n          target: /app/src\n        - action: rebuild\n          path: package.json\n\n# Ejecutar watch\ndocker compose -f docker-compose.dev.yml watch\n\n# Verificar cambios\ndocker compose watch --dry-run",
+      "codeLanguage": "yaml"
+    },
+    {
+      "title": "Hot-reload y sincronización",
+      "content": "El hot-reload permite que los cambios en el código se reflejen inmediatamente en la aplicación en ejecución. Combinando volúmenes con herramientas como nodemon, watchfiles o livereload, puedes tener un flujo de desarrollo muy eficiente.",
+      "code": "# Ejemplo con nodemon para Node.js\n# package.json:\n# {\n#   \"scripts\": {\n#     \"dev\": \"nodemon src/index.js\"\n#   }\n# }\n\n# Ejecutar con hot-reload\ndocker compose -f docker-compose.dev.yml up -d\n\n# Ver logs en tiempo real\ndocker compose -f docker-compose.dev.yml logs -f app\n\n# Ejecutar comandos en el contenedor\ndocker compose -f docker-compose.dev.yml exec app npm test\n\n# Rebuild completo\ndocker compose -f docker-compose.dev.yml up --build",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Herramientas de desarrollo",
+      "content": "Docker Compose facilita la integración de herramientas de desarrollo como bases de datos, cachés, colas de mensajes y monitoreo. Puedes definir servicios de desarrollo que no se ejecutan en producción, como pgAdmin, Redis Commander o herramientas de debugging.",
+      "code": "# docker-compose.dev.yml con herramientas\nversion: '3.8'\nservices:\n  app:\n    build: .\n    ports:\n      - \"3000:3000\"\n    volumes:\n      - ./src:/app/src\n\n  db:\n    image: postgres:14\n    ports:\n      - \"5432:5432\"\n    environment:\n      POSTGRES_PASSWORD: dev\n\n  pgadmin:\n    image: dpage/pgadmin4\n    ports:\n      - \"5050:80\"\n    environment:\n      PGADMIN_DEFAULT_EMAIL: admin@dev.com\n      PGADMIN_DEFAULT_PASSWORD: admin\n\n  redis-commander:\n    image: rediscommander/redis-commander\n    ports:\n      - \"8081:8081\"\n    environment:\n      REDIS_HOSTS: local:redis:6379\n\n  mailhog:\n    image: mailhog/mailhog\n    ports:\n      - \"1025:1025\"\n      - \"8025:8025\"",
+      "codeLanguage": "yaml"
+    }
+  ],
+  "conclusion": "Docker Compose para desarrollo proporciona un entorno completo y reproducible. Usa Docker Compose Watch para automatizar tareas, volúmenes para hot-reload, y herramientas adicionales para debugging y monitoreo. Separa las configuraciones de desarrollo y producción para mayor claridad.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre docker-compose.yml y docker-compose.dev.yml?",
+      "answer": "docker-compose.yml es la configuración base, mientras que docker-compose.dev.yml contiene configuraciones específicas de desarrollo como volúmenes montados, puertos adicionales y herramientas de debugging. Usa -f para especificar el archivo."
+    },
+    {
+      "question": "¿Cómo ejecuto solo los servicios de base de datos en desarrollo?",
+      "answer": "Usa: docker compose -f docker-compose.dev.yml up -d db redis. Esto ejecuta solo los servicios especificados sin iniciar la aplicación."
+    }
+  ]
+}

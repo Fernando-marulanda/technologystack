@@ -1,0 +1,4044 @@
+[
+  {
+    "id": 1,
+    "title": "ls",
+    "slug": "ls",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que lista archivos y directorios.",
+    "description": "ls muestra el contenido de un directorio con opciones de formato y detalle.",
+    "importance": "Es el comando mas usado para navegar el filesystem.",
+    "howItWorks": "ls -la muestra archivos ocultos con permisos y tamano.",
+    "example": "ls -la /home",
+    "advantages": "Simple y rapido",
+    "disadvantages": "No muestra contenido de archivos",
+    "bestPractices": [
+      "Usar -l para detalle",
+      "-a para ocultos",
+      "-h para tamano legible"
+    ],
+    "commonMistakes": [
+      "No usar sin flags en directorios grandes"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "ls",
+      "list",
+      "directory",
+      "files"
+    ],
+    "tags": []
+  },
+  {
+    "id": 2,
+    "title": "cd",
+    "slug": "cd",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que cambia el directorio de trabajo actual.",
+    "description": "cd permite navegar entre directorios del filesystem.",
+    "importance": "Fundamental para navegar en la terminal.",
+    "howItWorks": "cd /ruta, cd .. (subir), cd ~ (home), cd - (anterior).",
+    "example": "cd /var/log",
+    "advantages": "Navegacion rapida",
+    "disadvantages": "Puede causar confusion con rutas relativas",
+    "bestPractices": [
+      "Usar rutas absolutas para claridad",
+      "cd - para volver"
+    ],
+    "commonMistakes": [
+      "No usar sin ruta"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "cd",
+      "change-directory",
+      "navigation",
+      "pwd"
+    ],
+    "tags": []
+  },
+  {
+    "id": 3,
+    "title": "pwd",
+    "slug": "pwd",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que muestra el directorio de trabajo actual.",
+    "description": "pwd imprime la ruta completa del directorio donde estas.",
+    "importance": "Util para confirmar tu ubicacion antes de ejecutar comandos.",
+    "howItWorks": "pwd",
+    "example": "pwd // Output: /home/usuario/proyectos",
+    "advantages": "Claridad de ubicacion",
+    "disadvantages": "No tiene desventajas",
+    "bestPractices": [
+      "Usar antes de operaciones criticas"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "pwd",
+      "print-working-directory",
+      "location",
+      "path"
+    ],
+    "tags": []
+  },
+  {
+    "id": 4,
+    "title": "mkdir",
+    "slug": "mkdir",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que crea un nuevo directorio.",
+    "description": "mkdir crea uno o mas directorios. -p crea directorios padres automaticamente.",
+    "importance": "Esencial para organizar archivos.",
+    "howItWorks": "mkdir -p ruta/nueva/ruta crea toda la jerarquia.",
+    "example": "mkdir -p projects/web/src",
+    "advantages": "Creacion rapida",
+    "disadvantages": "Fall si el directorio ya existe sin -p",
+    "bestPractices": [
+      "Usar -p para jerarquias",
+      "Verificar que no existe antes"
+    ],
+    "commonMistakes": [
+      "No crear directorios sin plan"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "mkdir",
+      "make-directory",
+      "create",
+      "folders"
+    ],
+    "tags": []
+  },
+  {
+    "id": 5,
+    "title": "touch",
+    "slug": "touch",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que crea un archivo vacio o actualiza timestamp.",
+    "description": "touch crea archivos vacios si no existen, o actualiza la fecha de modificacion.",
+    "importance": "Util para crear archivos rapidamente o forzar recompilacion.",
+    "howItWorks": "touch archivo.txt",
+    "example": "touch newfile.js",
+    "advantages": "Rapido",
+    "disadvantages": "No inicializa contenido",
+    "bestPractices": [
+      "Usar para crear archivos vacios",
+      "Actualizar timestamps"
+    ],
+    "commonMistakes": [
+      "No usar para editar archivos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "touch",
+      "create",
+      "file",
+      "timestamp"
+    ],
+    "tags": []
+  },
+  {
+    "id": 6,
+    "title": "rm",
+    "slug": "rm",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que elimina archivos y directorios.",
+    "description": "rm elimina archivos. -r para directorios. -f para forzar sin confirmar.",
+    "importance": "Cuidado: rm no envia a papelera.",
+    "howItWorks": "rm -rf directorio/ elimina todo sin preguntar.",
+    "example": "rm oldfile.txt",
+    "advantages": "Eliminacion definitiva",
+    "disadvantages": "No hay papelera",
+    "bestPractices": [
+      "Usar -i para confirmar",
+      "Verificar ruta antes de rm -rf"
+    ],
+    "commonMistakes": [
+      "Usar rm -rf sin verificar"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "rm",
+      "remove",
+      "delete",
+      "dangerous"
+    ],
+    "tags": []
+  },
+  {
+    "id": 7,
+    "title": "cp",
+    "slug": "cp",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que copia archivos o directorios.",
+    "description": "cp copia archivos. -r para directorios. -a para preservar atributos.",
+    "importance": "Essencial para backup y duplicacion.",
+    "howItWorks": "cp -r src/ dest/",
+    "example": "cp archivo.txt backup.txt",
+    "advantages": "Simple",
+    "disadvantages": "Sobreescribe sin avisar",
+    "bestPractices": [
+      "Usar -i para preguntar antes de sobreescribir",
+      "-a para backup"
+    ],
+    "commonMistakes": [
+      "No usar sin -r para directorios"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "cp",
+      "copy",
+      "duplicate",
+      "backup"
+    ],
+    "tags": []
+  },
+  {
+    "id": 8,
+    "title": "mv",
+    "slug": "mv",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que mueve o renombra archivos y directorios.",
+    "description": "mv mueve archivos de ubicacion o los renombra.",
+    "importance": "Util para reorganizar y renombrar.",
+    "howItWorks": "mv viejo.txt nuevo.txt // renombra",
+    "example": "mv file.txt /backup/",
+    "advantages": "Versatil",
+    "disadvantages": "Sobreescribe sin avisar",
+    "bestPractices": [
+      "Usar -i para confirmar",
+      "Verificar destino"
+    ],
+    "commonMistakes": [
+      "No usar sin verificar"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "mv",
+      "move",
+      "rename",
+      "transfer"
+    ],
+    "tags": []
+  },
+  {
+    "id": 9,
+    "title": "cat",
+    "slug": "cat",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que muestra el contenido de un archivo.",
+    "description": "cat imprime todo el contenido de uno o mas archivos en stdout.",
+    "importance": "Rapido para archivos pequenos, pero no ideal para grandes.",
+    "howItWorks": "cat archivo.txt",
+    "example": "cat file1.txt file2.txt",
+    "advantages": "Rapido para ver archivos",
+    "disadvantages": "No para archivos grandes",
+    "bestPractices": [
+      "Usar -n para numeros de linea",
+      "Combinar con grep"
+    ],
+    "commonMistakes": [
+      "Cat archivos grandes"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "cat",
+      "concatenate",
+      "display",
+      "file-content"
+    ],
+    "tags": []
+  },
+  {
+    "id": 10,
+    "title": "head",
+    "slug": "head",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que muestra las primeras lineas de un archivo.",
+    "description": "head muestra las primeras N lineas (por defecto 10).",
+    "importance": "Ideal para inspeccionar archivos grandes rapidamente.",
+    "howItWorks": "head -n 20 archivo.txt",
+    "example": "head -20 largefile.log",
+    "advantages": "Rapido para previsualizar",
+    "disadvantages": "No muestra el final",
+    "bestPractices": [
+      "Usar -n para especificar lineas",
+      "Combinar con tail"
+    ],
+    "commonMistakes": [
+      "No usar para archivos pequenos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "head",
+      "preview",
+      "first-lines",
+      "file"
+    ],
+    "tags": []
+  },
+  {
+    "id": 11,
+    "title": "tail",
+    "slug": "tail",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que muestra las ultimas lineas de un archivo.",
+    "description": "tail muestra las ultimas N lineas. -f sigue archivos en tiempo real.",
+    "importance": "Essencial para monitorear logs en tiempo real.",
+    "howItWorks": "tail -f /var/log/syslog",
+    "example": "tail -f app.log",
+    "advantages": "Monitoreo en tiempo real",
+    "disadvantages": "Puede consumir recursos con -f",
+    "bestPractices": [
+      "Usar -f para logs en vivo",
+      "-n para cantidad"
+    ],
+    "commonMistakes": [
+      "No olvidar detener tail -f"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "tail",
+      "follow",
+      "logs",
+      "monitoring"
+    ],
+    "tags": []
+  },
+  {
+    "id": 12,
+    "title": "grep",
+    "slug": "grep",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Intermediate",
+    "shortDescription": "Comando que busca patrones de texto en archivos.",
+    "description": "grep busca lineas que coincidan con un patron regex.",
+    "importance": "Herramienta fundamental de busqueda y filtrado.",
+    "howItWorks": "grep -rn 'error' /var/log/",
+    "example": "grep -i 'pattern' file.txt",
+    "advantages": "Busqueda potente",
+    "disadvantages": "Puede ser lento en archivos enormes",
+    "bestPractices": [
+      "Usar -i para ignorar mayusculas",
+      "-r para recursivo",
+      "-n para numeros"
+    ],
+    "commonMistakes": [
+      "No usar sin patron"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "grep",
+      "search",
+      "regex",
+      "pattern",
+      "filter"
+    ],
+    "tags": []
+  },
+  {
+    "id": 13,
+    "title": "find",
+    "slug": "find",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Intermediate",
+    "shortDescription": "Comando que busca archivos y directorios por nombre, tipo o atributos.",
+    "description": "find recorre el filesystem buscando archivos segun criterios.",
+    "importance": "La forma mas potente de encontrar archivos.",
+    "howItWorks": "find / -name '*.log' -mtime -7",
+    "example": "find . -type f -name '*.js'",
+    "advantages": "Busqueda muy flexible",
+    "disadvantages": "Puede ser lento sin filtros",
+    "bestPractices": [
+      "Usar -name para nombre",
+      "-type para tipo",
+      "-mtime para fecha"
+    ],
+    "commonMistakes": [
+      "No buscar desde / sin necesidad"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "find",
+      "search",
+      "locate",
+      "files"
+    ],
+    "tags": []
+  },
+  {
+    "id": 14,
+    "title": "chmod",
+    "slug": "chmod",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Intermediate",
+    "shortDescription": "Comando que cambia los permisos de archivos y directorios.",
+    "description": "chmod modifica permisos de lectura, escritura y ejecucion.",
+    "importance": "Fundamental para seguridad y control de acceso.",
+    "howItWorks": "chmod 755 script.sh // rwxr-xr-x",
+    "example": "chmod +x deploy.sh",
+    "advantages": "Control granular",
+    "disadvantages": "Puede romper permisos",
+    "bestPractices": [
+      "Usar notacion numerica o simbolica",
+      "Verificar con ls -l"
+    ],
+    "commonMistakes": [
+      "No dar permisos 777"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "chmod",
+      "permissions",
+      "access",
+      "security"
+    ],
+    "tags": []
+  },
+  {
+    "id": 15,
+    "title": "chown",
+    "slug": "chown",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Intermediate",
+    "shortDescription": "Comando que cambia el propietario y grupo de archivos.",
+    "description": "chown cambia el owner y/o group de un archivo.",
+    "importance": "Esencial para configuracion de servidores.",
+    "howItWorks": "chown -R www-data:www-data /var/www/",
+    "example": "sudo chown user:group file.txt",
+    "advantages": "Control de ownership",
+    "disadvantages": "Requiere root",
+    "bestPractices": [
+      "Usar -R para recursivo",
+      "Verificar ownership actual"
+    ],
+    "commonMistakes": [
+      "Cambiar ownership sin razon"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "chown",
+      "owner",
+      "group",
+      "file-ownership"
+    ],
+    "tags": []
+  },
+  {
+    "id": 16,
+    "title": "ps",
+    "slug": "ps",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Intermediate",
+    "shortDescription": "Comando que muestra los procesos en ejecucion.",
+    "description": "ps lista los procesos actuales con informacion de PID, estado y recursos.",
+    "importance": "Essencial para monitoreo y depuracion de procesos.",
+    "howItWorks": "ps aux // muestra todos los procesos",
+    "example": "ps aux | grep nginx",
+    "advantages": "Informacion detallada",
+    "disadvantages": "Snapshot, no tiempo real",
+    "bestPractices": [
+      "Usar aux para todos",
+      "Combinar con grep",
+      "top para tiempo real"
+    ],
+    "commonMistakes": [
+      "No confundir con top"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "ps",
+      "process",
+      "status",
+      "monitoring"
+    ],
+    "tags": []
+  },
+  {
+    "id": 17,
+    "title": "top",
+    "slug": "top",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Intermediate",
+    "shortDescription": "Comando que muestra procesos en tiempo real ordenados por CPU/memoria.",
+    "description": "top muestra un dashboard actualizado de procesos y uso de recursos.",
+    "importance": "Herramienta basica de monitoreo de rendimiento.",
+    "howItWorks": "top",
+    "example": "top // actualiza cada 3 segundos",
+    "advantages": "Tiempo real",
+    "disadvantages": "Puede ser abrumador",
+    "bestPractices": [
+      "Usar htop como alternativa mas amigable",
+      "q para salir"
+    ],
+    "commonMistakes": [
+      "No dejar top corriendo en scripts"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "top",
+      "htop",
+      "monitoring",
+      "processes",
+      "resources"
+    ],
+    "tags": []
+  },
+  {
+    "id": 18,
+    "title": "kill",
+    "slug": "kill",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Intermediate",
+    "shortDescription": "Comando que envia senales a procesos para terminarlos.",
+    "description": "kill envia una senal (por defecto SIGTERM) a un proceso por PID.",
+    "importance": "Para terminar procesos colgados o no deseados.",
+    "howItWorks": "kill -9 PID // SIGKILL forzado",
+    "example": "kill 1234",
+    "advantages": "Terminacion de procesos",
+    "disadvantages": "Puede causar perdida de datos",
+    "bestPractices": [
+      "Intentar SIGTERM antes de SIGKILL",
+      "Verificar PID"
+    ],
+    "commonMistakes": [
+      "Usar kill -9 sin intentar SIGTERM primero"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "kill",
+      "signal",
+      "terminate",
+      "process"
+    ],
+    "tags": []
+  },
+  {
+    "id": 19,
+    "title": "curl",
+    "slug": "curl",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Intermediate",
+    "shortDescription": "Herramienta para transferir datos con URLs.",
+    "description": "curl descarga o envia datos via HTTP, FTP, y otros protocolos.",
+    "importance": "Essencial para testing de APIs y descargas.",
+    "howItWorks": "curl -X POST -H 'Content-Type: application/json' -d '{\"key\":\"val\"}' https://api.example.com",
+    "example": "curl https://example.com",
+    "advantages": "Versatil",
+    "disadvantages": "Puede ser verboso",
+    "bestPractices": [
+      "Usar -v para verbose",
+      "-o para guardar",
+      "-X para metodo"
+    ],
+    "commonMistakes": [
+      "No enviar datos sensibles sin HTTPS"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "curl",
+      "HTTP",
+      "API",
+      "download",
+      "request"
+    ],
+    "tags": []
+  },
+  {
+    "id": 20,
+    "title": "wget",
+    "slug": "wget",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Herramienta de descarga de archivos via HTTP, HTTPS y FTP.",
+    "description": "wget descarga archivos de la web de forma no interactiva.",
+    "importance": "Util para descargas batch y scripts.",
+    "howItWorks": "wget -c url // continuar descarga",
+    "example": "wget https://example.com/file.zip",
+    "advantages": "Descarga simple",
+    "disadvantages": "No tan flexible como curl",
+    "bestPractices": [
+      "Usar -c para continuar descarga",
+      "-r para recursivo"
+    ],
+    "commonMistakes": [
+      "No usar wget para APIs"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "wget",
+      "download",
+      "HTTP",
+      "mirror"
+    ],
+    "tags": []
+  },
+  {
+    "id": 21,
+    "title": "echo",
+    "slug": "echo",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que imprime texto en la salida estandar.",
+    "description": "echo muestra texto o variables en la terminal.",
+    "importance": "Util para debugging y generar contenido.",
+    "howItWorks": "echo $HOME",
+    "example": "echo 'Hello World'",
+    "advantages": "Simplicidad",
+    "disadvantages": "Puede causar issues con caracteres especiales",
+    "bestPractices": [
+      "Usar comillas para texto literal",
+      "Combinar con redireccion"
+    ],
+    "commonMistakes": [
+      "No usar para datos complejos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "echo",
+      "print",
+      "output",
+      "variables"
+    ],
+    "tags": []
+  },
+  {
+    "id": 22,
+    "title": "pipe",
+    "slug": "pipe",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Intermediate",
+    "shortDescription": "Operador que conecta la salida de un comando con la entrada de otro.",
+    "description": "El pipe permite encadenar comandos pasando datos entre ellos.",
+    "importance": "Fundamental del paradigma Unix de composicion.",
+    "howItWorks": "ps aux | grep nginx | wc -l",
+    "example": "cat file.txt | grep 'error' | sort | uniq",
+    "advantages": "Composicion poderosa",
+    "disadvantages": "Puede crear pipelines complejos",
+    "bestPractices": [
+      "Usar para encadenar comandos simples",
+      "Combinar con xargs"
+    ],
+    "commonMistakes": [
+      "No abusar de pipes largos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "pipe",
+      "pipeline",
+      "composition",
+      "unix"
+    ],
+    "tags": []
+  },
+  {
+    "id": 23,
+    "title": "redireccion",
+    "slug": "redirection",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Intermediate",
+    "shortDescription": "Operadores que redirigen la salida de comandos a archivos.",
+    "description": "> sobreescribe. >> agrega al final. 2> redirige errores.",
+    "importance": "Essencial para logging y guardado de resultados.",
+    "howItWorks": "comando > archivo.txt 2>&1",
+    "example": "echo 'hello' > file.txt; echo 'more' >> file.txt",
+    "advantages": "Guardado persistente",
+    "disadvantages": "Puede sobreescribir archivos",
+    "bestPractices": [
+      "Usar >> para agregar",
+      "2>&1 para capturar errores"
+    ],
+    "commonMistakes": [
+      "Usar > sin verificar"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "redirection",
+      "output",
+      "redirect",
+      "pipe"
+    ],
+    "tags": []
+  },
+  {
+    "id": 24,
+    "title": "xargs",
+    "slug": "xargs",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Intermediate",
+    "shortDescription": "Comando que construye y ejecuta comandos a partir de stdin.",
+    "description": "xargs convierte la entrada estandar en argumentos para otro comando.",
+    "importance": "Permite combinar find con otros comandos de forma segura.",
+    "howItWorks": "find . -name '*.tmp' | xargs rm",
+    "example": "cat urls.txt | xargs -I {} curl {}",
+    "advantages": "Composicion potente",
+    "disadvantages": "Puede fallar con espacios en nombres",
+    "bestPractices": [
+      "Usar -I {} para placeholders",
+      "-print0 con find para nombres raros"
+    ],
+    "commonMistakes": [
+      "No usar sin verificar la entrada"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "xargs",
+      "arguments",
+      "stdin",
+      "compose"
+    ],
+    "tags": []
+  },
+  {
+    "id": 25,
+    "title": "Filesystem Hierarchy",
+    "slug": "filesystem-hierarchy",
+    "category": "Linux",
+    "subcategory": "Sistema de Archivos",
+    "level": "Beginner",
+    "shortDescription": "Estructura de directorios estandar de Linux (FHS).",
+    "description": "Linux organiza archivos en una jerarquia de directorios con propositos definidos.",
+    "importance": "Entender la estructura ayuda a encontrar archivos y configuraciones.",
+    "howItWorks": "/ (root), /home, /etc, /var, /tmp, /usr, /bin, /sbin, /opt.",
+    "example": "ls /etc/ // configuraciones del sistema",
+    "advantages": "Organizacion logica",
+    "disadvantages": "Puede ser confusa al principio",
+    "bestPractices": [
+      "Aprender las rutas principales",
+      "Usar man para explorar"
+    ],
+    "commonMistakes": [
+      "No modificar /etc sin entender"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "FHS",
+      "filesystem",
+      "directory-structure",
+      "/etc",
+      "/home"
+    ],
+    "tags": []
+  },
+  {
+    "id": 26,
+    "title": "Mount/Unmount",
+    "slug": "mount-unmount",
+    "category": "Linux",
+    "subcategory": "Sistema de Archivos",
+    "level": "Intermediate",
+    "shortDescription": "Operaciones para conectar y desconectar dispositivos de almacenamiento.",
+    "description": "Mount adjunta un filesystem en un punto del arbol. Unmount lo desconecta.",
+    "importance": "Essencial para manejar discos, USB y redes.",
+    "howItWorks": "sudo mount /dev/sdb1 /mnt/usb",
+    "example": "sudo umount /mnt/usb",
+    "advantages": "Acceso a dispositivos",
+    "disadvantages": "Requiere permisos root",
+    "bestPractices": [
+      "Usar /mnt o /media como puntos de montaje",
+      "Siempre unmount antes de desconectar"
+    ],
+    "commonMistakes": [
+      "No desconectar sin unmount"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "mount",
+      "umount",
+      "filesystem",
+      "disk"
+    ],
+    "tags": []
+  },
+  {
+    "id": 27,
+    "title": "df",
+    "slug": "df",
+    "category": "Linux",
+    "subcategory": "Sistema de Archivos",
+    "level": "Beginner",
+    "shortDescription": "Comando que muestra el espacio en disco disponible.",
+    "description": "df muestra uso y espacio disponible en todos los filesystems montados.",
+    "importance": "Util para monitorear espacio en disco.",
+    "howItWorks": "df -h // formato legible para humanos",
+    "example": "df -h /",
+    "advantages": "Informacion clara",
+    "disadvantages": "Solo muestra filesystems montados",
+    "bestPractices": [
+      "Usar -h para formato legible",
+      "-T para tipo de filesystem"
+    ],
+    "commonMistakes": [
+      "No confundir con du"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "df",
+      "disk-free",
+      "space",
+      "filesystem"
+    ],
+    "tags": []
+  },
+  {
+    "id": 28,
+    "title": "du",
+    "slug": "du",
+    "category": "Linux",
+    "subcategory": "Sistema de Archivos",
+    "level": "Intermediate",
+    "shortDescription": "Comando que muestra el uso de disco de archivos y directorios.",
+    "description": "du estima el espacio usado por cada archivo o directorio.",
+    "importance": "Essencial para encontrar archivos grandes y limpiar disco.",
+    "howItWorks": "du -sh /var/log/ // tamano total del directorio",
+    "example": "du -sh * | sort -rh | head",
+    "advantages": "Detailado por directorio",
+    "disadvantages": "Puede ser lento en filesystems grandes",
+    "bestPractices": [
+      "Usar -h para legibilidad",
+      "-s para total",
+      "Combinar con sort"
+    ],
+    "commonMistakes": [
+      "No usar sin -s en directorios grandes"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "du",
+      "disk-usage",
+      "space",
+      "size"
+    ],
+    "tags": []
+  },
+  {
+    "id": 29,
+    "title": "ln",
+    "slug": "ln",
+    "category": "Linux",
+    "subcategory": "Sistema de Archivos",
+    "level": "Intermediate",
+    "shortDescription": "Comando que crea enlaces entre archivos.",
+    "description": "ln -s crea enlaces symbolicos (atajos). Sin -s, enlaces duros.",
+    "importance": "Los enlaces symbolicos son equivalentes a atajos en Windows.",
+    "howItWorks": "ln -s /ruta/original /ruta/enlace",
+    "example": "ln -s /usr/bin/python3 /usr/local/bin/python",
+    "advantages": "Referencias flexibles",
+    "disadvantages": "Enlaces rotos si se mueve el original",
+    "bestPractices": [
+      "Usar -s para symbolic links",
+      "Verificar con ls -l"
+    ],
+    "commonMistakes": [
+      "No confundir enlace con copia"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "ln",
+      "symlink",
+      "hard-link",
+      "link"
+    ],
+    "tags": []
+  },
+  {
+    "id": 30,
+    "title": "File Permissions",
+    "slug": "file-permissions",
+    "category": "Linux",
+    "subcategory": "Sistema de Archivos",
+    "level": "Intermediate",
+    "shortDescription": "Sistema de control de acceso basado en propietario, grupo y otros.",
+    "description": "Cada archivo tiene permisos de lectura (r), escritura (w) y ejecucion (x) para owner, group y others.",
+    "importance": "Base de la seguridad de archivos en Linux.",
+    "howItWorks": "rwxr-xr-- = 754. owner: rwx, group: r--, others: r--.",
+    "example": "ls -l // muestra permisos: -rwxr-xr-x 1 user group 4096 Jan 1 file.txt",
+    "advantages": "Seguridad granular",
+    "disadvantages": "Puede ser confuso al principio",
+    "bestPractices": [
+      "Aprender notacion numerica (755, 644)",
+      "Usar chmod para cambiar"
+    ],
+    "commonMistakes": [
+      "Dar permisos 777 a archivos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "permissions",
+      "chmod",
+      "rwx",
+      "umask",
+      "security"
+    ],
+    "tags": []
+  },
+  {
+    "id": 31,
+    "title": "File Types",
+    "slug": "file-types",
+    "category": "Linux",
+    "subcategory": "Sistema de Archivos",
+    "level": "Beginner",
+    "shortDescription": "Diferentes tipos de archivos que existen en Linux.",
+    "description": "Linux tiene archivos normales, directorios, enlaces, dispositivos, pipes y sockets.",
+    "importance": "Entender los tipos ayuda a manejar archivos correctamente.",
+    "howItWorks": "- regular, d directorio, l symbolic link, c/b device.",
+    "example": "ls -l // primera columna muestra el tipo",
+    "advantages": "Diversidad de tipos",
+    "disadvantages": "Puede ser confuso para principiantes",
+    "bestPractices": [
+      "Usar file para detectar tipo real",
+      "ls -l para tipo rapido"
+    ],
+    "commonMistakes": [
+      "Asumir tipo por extension"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "file-types",
+      "regular",
+      "directory",
+      "symlink",
+      "device"
+    ],
+    "tags": []
+  },
+  {
+    "id": 32,
+    "title": "/etc/fstab",
+    "slug": "fstab",
+    "category": "Linux",
+    "subcategory": "Sistema de Archivos",
+    "level": "Advanced",
+    "shortDescription": "Archivo de configuracion que define filesystems montados al iniciar.",
+    "description": "fstab controla que discos y particiones se montan automaticamente al boot.",
+    "importance": "Essencial para configurar discos permanentes.",
+    "howItWorks": "UUID=xxx /mnt/data ext4 defaults 0 2",
+    "example": "cat /etc/fstab",
+    "advantages": "Montaje automatico",
+    "disadvantages": "Un error puede impedir el boot",
+    "bestPractices": [
+      "Usar UUID en lugar de /dev/sdX",
+      "Probar con mount -a antes de reboot"
+    ],
+    "commonMistakes": [
+      "Editar fstab sin conocimiento"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "fstab",
+      "mount",
+      "boot",
+      "UUID",
+      "disk"
+    ],
+    "tags": []
+  },
+  {
+    "id": 33,
+    "title": "useradd",
+    "slug": "useradd",
+    "category": "Linux",
+    "subcategory": "Usuarios y Permisos",
+    "level": "Intermediate",
+    "shortDescription": "Comando para crear nuevos usuarios en el sistema.",
+    "description": "useradd crea un usuario con configuracion por defecto o personalizada.",
+    "importance": "Essencial para administracion de servidores.",
+    "howItWorks": "sudo useradd -m -s /bin/bash nuevo_usuario",
+    "example": "sudo useradd -m -G sudo juan",
+    "advantages": "Creacion de usuarios",
+    "disadvantages": "Requiere permisos root",
+    "bestPractices": [
+      "Usar -m para crear home directory",
+      "-s para shell"
+    ],
+    "commonMistakes": [
+      "No olvidar crear home directory"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "useradd",
+      "user",
+      "account",
+      "adduser"
+    ],
+    "tags": []
+  },
+  {
+    "id": 34,
+    "title": "passwd",
+    "slug": "passwd",
+    "category": "Linux",
+    "subcategory": "Usuarios y Permisos",
+    "level": "Beginner",
+    "shortDescription": "Comando para cambiar contrasenas de usuarios.",
+    "description": "passwd permite al usuario cambiar su propia contrasena o la de otros (root).",
+    "importance": "Seguridad basica del sistema.",
+    "howItWorks": "passwd // cambia tu contrasena",
+    "example": "sudo passwd otro_usuario",
+    "advantages": "Seguridad",
+    "disadvantages": "Puede ser bloqueado por políticas de complejidad",
+    "bestPractices": [
+      "Usar contrasenas fuertes",
+      "Root puede cambiar cualquier contrasena"
+    ],
+    "commonMistakes": [
+      "No compartir contrasenas"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "passwd",
+      "password",
+      "authentication",
+      "security"
+    ],
+    "tags": []
+  },
+  {
+    "id": 35,
+    "title": "sudo",
+    "slug": "sudo",
+    "category": "Linux",
+    "subcategory": "Usuarios y Permisos",
+    "level": "Beginner",
+    "shortDescription": "Comando que ejecuta un comando con privilegios de superuser.",
+    "description": "sudo permite a usuarios autorizados ejecutar comandos como root.",
+    "importance": "Alternativa mas segura que login como root.",
+    "howItWorks": "sudo apt update",
+    "example": "sudo systemctl restart nginx",
+    "advantages": "Seguridad y auditoria",
+    "disadvantages": "Puede ser abusado",
+    "bestPractices": [
+      "Usar en lugar de su para tareas puntuales",
+      "Configurar sudoers"
+    ],
+    "commonMistakes": [
+      "No dar sudo a todos los usuarios"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "sudo",
+      "root",
+      "superuser",
+      "privileges",
+      "sudoers"
+    ],
+    "tags": []
+  },
+  {
+    "id": 36,
+    "title": "su",
+    "slug": "su",
+    "category": "Linux",
+    "subcategory": "Usuarios y Permisos",
+    "level": "Intermediate",
+    "shortDescription": "Comando para cambiar el usuario activo o ejecutar comandos como otro usuario.",
+    "description": "su cambia la sesion a otro usuario. sin argumento, asume root.",
+    "importance": "Util para impersonar usuarios.",
+    "howItWorks": "su - // login como root",
+    "example": "su - usuario",
+    "advantages": "Cambio rapido de usuario",
+    "disadvantages": "Requiere contrasena del usuario destino",
+    "bestPractices": [
+      "Usar - para simular login completo",
+      "sudo su para root"
+    ],
+    "commonMistakes": [
+      "No usar sin entender implicaciones de seguridad"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "su",
+      "switch-user",
+      "impersonate",
+      "root"
+    ],
+    "tags": []
+  },
+  {
+    "id": 37,
+    "title": "groups",
+    "slug": "groups",
+    "category": "Linux",
+    "subcategory": "Usuarios y Permisos",
+    "level": "Beginner",
+    "shortDescription": "Comando que muestra los grupos a los que pertenece un usuario.",
+    "description": "groups lista todos los grupos del usuario actual u otro especificado.",
+    "importance": "Util para verificar permisos basados en grupos.",
+    "howItWorks": "groups // tus grupos",
+    "example": "groups juan // grupos de juan",
+    "advantages": "Informacion rapida",
+    "disadvantages": "No permite modificar",
+    "bestPractices": [
+      "Usar para verificar permisos",
+      "Combinar con id"
+    ],
+    "commonMistakes": [
+      "No confundir con groupadd"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "groups",
+      "group",
+      "membership",
+      "id"
+    ],
+    "tags": []
+  },
+  {
+    "id": 38,
+    "title": "usermod",
+    "slug": "usermod",
+    "category": "Linux",
+    "subcategory": "Usuarios y Permisos",
+    "level": "Intermediate",
+    "shortDescription": "Comando para modificar propiedades de un usuario existente.",
+    "description": "usermod cambia grupo, home, shell y otras propiedades del usuario.",
+    "importance": "Essencial para administracion de cuentas.",
+    "howItWorks": "sudo usermod -aG sudo juan // agregar juan al grupo sudo",
+    "example": "sudo usermod -s /bin/zsh juan",
+    "advantages": "Modificacion flexiblemente",
+    "disadvantages": "Puede causar problemas si se usa mal",
+    "bestPractices": [
+      "Usar -aG para agregar a grupo sin remover otros",
+      "-aG sudo para nuevos admins"
+    ],
+    "commonMistakes": [
+      "Usar -G sin -a (reemplaza todos los grupos)"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "usermod",
+      "modify",
+      "group",
+      "shell",
+      "home"
+    ],
+    "tags": []
+  },
+  {
+    "id": 39,
+    "title": "userdel",
+    "slug": "userdel",
+    "category": "Linux",
+    "subcategory": "Usuarios y Permisos",
+    "level": "Intermediate",
+    "shortDescription": "Comando para eliminar un usuario del sistema.",
+    "description": "userdel elimina la cuenta del usuario. -r elimina home y mail.",
+    "importance": "Para desactivar cuentas no deseadas.",
+    "howItWorks": "sudo userdel -r usuario_temporal",
+    "example": "sudo userdel juan",
+    "advantages": "Limpieza de cuentas",
+    "disadvantages": "Puede causar archivos huerfanos",
+    "bestPractices": [
+      "Usar -r para limpiar home directory",
+      "Verificar archivos del usuario"
+    ],
+    "commonMistakes": [
+      "No eliminar usuarios del sistema activos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "userdel",
+      "remove-user",
+      "delete",
+      "account"
+    ],
+    "tags": []
+  },
+  {
+    "id": 40,
+    "title": "chmod Numerico",
+    "slug": "chmod-numeric",
+    "category": "Linux",
+    "subcategory": "Usuarios y Permisos",
+    "level": "Beginner",
+    "shortDescription": "Sistema numerico para representar permisos: 7=rwx, 6=rw-, 5=r-x, etc.",
+    "description": "Los numeros representan permisos combinados para owner, group y others.",
+    "importance": "Forma rapida de asignar permisos.",
+    "howItWorks": "chmod 755 script.sh // rwxr-xr-x",
+    "example": "chmod 644 archivo.txt // rw-r--r--",
+    "advantages": "Rapido y preciso",
+    "disadvantages": "Menos intuitivo que simbolico",
+    "bestPractices": [
+      "Aprender los numeros comunes (755, 644, 700)",
+      "Owner first"
+    ],
+    "commonMistakes": [
+      "Confundir el orden owner/group/others"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "chmod",
+      "numeric",
+      "octal",
+      "755",
+      "644"
+    ],
+    "tags": []
+  },
+  {
+    "id": 41,
+    "title": "chmod Simbolico",
+    "slug": "chmod-symbolic",
+    "category": "Linux",
+    "subcategory": "Usuarios y Permisos",
+    "level": "Beginner",
+    "shortDescription": "Sistema simbolico para modificar permisos con u, g, o, a y +/-.",
+    "description": "u=owner, g=group, o=others, a=all. +=agregar, -=quitar, =asignar.",
+    "importance": "Mas intuitivo que el numerico para cambios parciales.",
+    "howItWorks": "chmod u+x script.sh // dar ejecucion al owner",
+    "example": "chmod go-w file.txt // quitar escritura a group y others",
+    "advantages": "Intuitivo",
+    "disadvantages": "Mas verboso que numerico",
+    "bestPractices": [
+      "Usar u+x para dar ejecucion",
+      "a+r para dar lectura a todos"
+    ],
+    "commonMistakes": [
+      "Olvidar que a incluye owner"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "chmod",
+      "symbolic",
+      "u+x",
+      "permissions"
+    ],
+    "tags": []
+  },
+  {
+    "id": 42,
+    "title": "chgrp",
+    "slug": "chgrp",
+    "category": "Linux",
+    "subcategory": "Usuarios y Permisos",
+    "level": "Intermediate",
+    "shortDescription": "Comando que cambia el grupo propietario de un archivo.",
+    "description": "chgrp modifica el group owner de un archivo o directorio.",
+    "importance": "Util para compartir archivos entre miembros de un grupo.",
+    "howItWorks": "sudo chgrp -R devs /proyecto/",
+    "example": "sudo chgrp webteam index.html",
+    "advantages": "Control de grupo",
+    "disadvantages": "Requiere ser miembro del grupo destino",
+    "bestPractices": [
+      "Usar -R para recursivo",
+      "Verificar con ls -l"
+    ],
+    "commonMistakes": [
+      "No confundir con chown"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "chgrp",
+      "group",
+      "ownership",
+      "file"
+    ],
+    "tags": []
+  },
+  {
+    "id": 43,
+    "title": "umask",
+    "slug": "umask",
+    "category": "Linux",
+    "subcategory": "Usuarios y Permisos",
+    "level": "Advanced",
+    "shortDescription": "Valor que define los permisos por defecto para archivos nuevos.",
+    "description": "umask resta permisos de los default (666 archivos, 777 directorios).",
+    "importance": "Controla que permisos tienen los archivos al crearlos.",
+    "howItWorks": "umask 022 // archivos: 644, directorios: 755",
+    "example": "umask // muestra la umask actual",
+    "advantages": "Control de defaults",
+    "disadvantages": "Puede ser confuso",
+    "bestPractices": [
+      "Configurar en /etc/profile",
+      "Comun: 022 o 027"
+    ],
+    "commonMistakes": [
+      "No设置 umask muy permisivo"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "umask",
+      "default-permissions",
+      "security",
+      "file-creation"
+    ],
+    "tags": []
+  },
+  {
+    "id": 44,
+    "title": "id",
+    "slug": "id",
+    "category": "Linux",
+    "subcategory": "Usuarios y Permisos",
+    "level": "Beginner",
+    "shortDescription": "Comando que muestra informacion del usuario actual.",
+    "description": "id muestra UID, GID y grupos del usuario.",
+    "importance": "Util para diagnosticar problemas de permisos.",
+    "howItWorks": "id",
+    "example": "uid=1000(juan) gid=1000(juan) groups=1000(juan),27(sudo)",
+    "advantages": "Informacion completa",
+    "disadvantages": "No permite modificar",
+    "bestPractices": [
+      "Usar para verificar permisos",
+      "Combinar con groups"
+    ],
+    "commonMistakes": [
+      "No confundir con whoami"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "id",
+      "uid",
+      "gid",
+      "groups",
+      "user-info"
+    ],
+    "tags": []
+  },
+  {
+    "id": 45,
+    "title": "whoami",
+    "slug": "whoami",
+    "category": "Linux",
+    "subcategory": "Usuarios y Permisos",
+    "level": "Beginner",
+    "shortDescription": "Comando que muestra el nombre del usuario actual.",
+    "description": "whoami imprime el nombre del usuario que ejecuto el comando.",
+    "importance": "Rapido para verificar con que usuario estas logueado.",
+    "howItWorks": "whoami",
+    "example": "juan",
+    "advantages": "Simplicidad",
+    "disadvantages": "No muestra UID ni grupos",
+    "bestPractices": [
+      "Usar id para informacion completa"
+    ],
+    "commonMistakes": [
+      "No confundir con id"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "whoami",
+      "user",
+      "identity",
+      "current-user"
+    ],
+    "tags": []
+  },
+  {
+    "id": 46,
+    "title": "Process States",
+    "slug": "process-states",
+    "category": "Linux",
+    "subcategory": "Gestion de Procesos",
+    "level": "Intermediate",
+    "shortDescription": "Diferentes estados por los que pasa un proceso en Linux.",
+    "description": "Running (R), Sleeping (S), Stopped (T), Zombie (Z), Disk Sleep (D).",
+    "importance": "Entender estados ayuda a diagnosticar problemas de procesos.",
+    "howItWorks": "R=ejecutando, S=durmiendo, Z=zombie (terminado pero no recolectado).",
+    "example": "ps aux // columna STAT muestra el estado",
+    "advantages": "Diagnostico preciso",
+    "disadvantages": "Puede ser confuso",
+    "bestPractices": [
+      "Usar ps o top para ver estados",
+      "kill procesos zombie"
+    ],
+    "commonMistakes": [
+      "Ignorar procesos zombie"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "process-states",
+      "zombie",
+      "sleeping",
+      "running",
+      "stopped"
+    ],
+    "tags": []
+  },
+  {
+    "id": 47,
+    "title": "Signal",
+    "slug": "signal",
+    "category": "Linux",
+    "subcategory": "Gestion de Procesos",
+    "level": "Intermediate",
+    "shortDescription": "Mecanismo de comunicacion entre procesos en Linux.",
+    "description": "Las señales son mensajes interproceso para notificar eventos.",
+    "importance": "Base del control de procesos (kill, trap).",
+    "howItWorks": "SIGTERM (15) termina suavemente, SIGKILL (9) fuerza, SIGSTOP (19) pausa.",
+    "example": "kill -SIGTERM 1234",
+    "advantages": "Control flexible de procesos",
+    "disadvantages": "Puede causar perdida de datos",
+    "bestPractices": [
+      "Intentar SIGTERM antes de SIGKILL",
+      "Usar trap en scripts"
+    ],
+    "commonMistakes": [
+      "Usar SIGKILL sin intentar SIGTERM"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "signal",
+      "SIGTERM",
+      "SIGKILL",
+      "kill",
+      "trap"
+    ],
+    "tags": []
+  },
+  {
+    "id": 48,
+    "title": "Zombie Process",
+    "slug": "zombie-process",
+    "category": "Linux",
+    "subcategory": "Gestion de Procesos",
+    "level": "Intermediate",
+    "shortDescription": "Proceso que ha terminado pero cuyo padre no ha leido su estado de salida.",
+    "description": "Un zombie ocupa una entrada en la tabla de procesos pero no recursos.",
+    "importance": "Puede indicar un bug en el programa padre.",
+    "howItWorks": "Estado Z en ps aux. Se limpia con kill al padre o wait.",
+    "example": "ps aux | grep Z",
+    "advantages": "No consume recursos",
+    "disadvantages": "Ocupa entrada en tabla de procesos",
+    "bestPractices": [
+      "Matar al padre para limpiar zombies",
+      "Usar wait() en programas"
+    ],
+    "commonMistakes": [
+      "Ignorar muchos zombies"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "zombie",
+      "defunct",
+      "process",
+      "orphan"
+    ],
+    "tags": []
+  },
+  {
+    "id": 49,
+    "title": "Background/Foreground",
+    "slug": "bg-fg",
+    "category": "Linux",
+    "subcategory": "Gestion de Procesos",
+    "level": "Intermediate",
+    "shortDescription": "Mecanismo para ejecutar procesos en segundo o primer plano.",
+    "description": "bg envia un proceso al background. fg lo trae al foreground. Ctrl+Z pausa.",
+    "importance": "Permite multitarea en la terminal.",
+    "howItWorks": "command & // background. Ctrl+Z, bg // reanudar en background.",
+    "example": "sleep 100 & // ejecuta en background",
+    "advantages": "Multitarea en terminal",
+    "disadvantages": "Puede generar ruido en terminal",
+    "bestPractices": [
+      "Usar & para background rapido",
+      "jobs para listar"
+    ],
+    "commonMistakes": [
+      "No dejar procesos background olvidados"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "background",
+      "foreground",
+      "bg",
+      "fg",
+      "jobs",
+      "nohup"
+    ],
+    "tags": []
+  },
+  {
+    "id": 50,
+    "title": "nohup",
+    "slug": "nohup",
+    "category": "Linux",
+    "subcategory": "Gestion de Procesos",
+    "level": "Intermediate",
+    "shortDescription": "Comando que ejecuta un proceso ignorando la senal HUP (cierre de terminal).",
+    "description": "nohup permite que un proceso sobreviva al cierre de la sesion.",
+    "importance": "Essencial para procesos a largo plazo en servidores.",
+    "howItWorks": "nohup ./script.sh &",
+    "example": "nohup node server.js > server.log 2>&1 &",
+    "advantages": "Sobrevive al logout",
+    "disadvantages": "Output va a nohup.out por defecto",
+    "bestPractices": [
+      "Redirigir output a archivo log",
+      "Combinar con &"
+    ],
+    "commonMistakes": [
+      "No usar nohup si se necesita interactuar"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "nohup",
+      "background",
+      "daemon",
+      "persist",
+      "terminal"
+    ],
+    "tags": []
+  },
+  {
+    "id": 51,
+    "title": "cron",
+    "slug": "cron",
+    "category": "Linux",
+    "subcategory": "Gestion de Procesos",
+    "level": "Intermediate",
+    "shortDescription": "Daemon de Linux para ejecutar tareas programadas.",
+    "description": "cron ejecuta comandos automaticamente segun una agenda (cron expressions).",
+    "importance": "Essencial para automatizacion en servidores.",
+    "howItWorks": "crontab -e // editar tareas. */5 * * * * /path/to/script.sh",
+    "example": "crontab -l // listar tareas",
+    "advantages": "Automatizacion",
+    "disadvantages": "Puede ser dificil de debugear",
+    "bestPractices": [
+      "Usar crontab.guru para expresiones",
+      "Loguear salidas"
+    ],
+    "commonMistakes": [
+      "No editar /etc/crontab sin entender"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "cron",
+      "crontab",
+      "scheduler",
+      "automation",
+      "timer"
+    ],
+    "tags": []
+  },
+  {
+    "id": 52,
+    "title": "systemd",
+    "slug": "systemd",
+    "category": "Linux",
+    "subcategory": "Gestion de Procesos",
+    "level": "Intermediate",
+    "shortDescription": "Sistema de init y gestor de servicios moderno en Linux.",
+    "description": "systemd gestiona servicios, sockets, timers y otros recursos del sistema.",
+    "importance": "Es el gestor de servicios dominante en distribuciones actuales.",
+    "howItWorks": "systemctl start nginx. systemctl enable nginx.",
+    "example": "sudo systemctl status nginx",
+    "advantages": "Gestion moderna",
+    "disadvantages": "Mas complejo que SysVinit",
+    "bestPractices": [
+      "Usar systemctl para gestionar servicios",
+      "journalctl para logs"
+    ],
+    "commonMistakes": [
+      "No usar service command (legacy)"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "systemd",
+      "systemctl",
+      "services",
+      "daemon",
+      "unit-files"
+    ],
+    "tags": []
+  },
+  {
+    "id": 53,
+    "title": "systemctl",
+    "slug": "systemctl",
+    "category": "Linux",
+    "subcategory": "Gestion de Procesos",
+    "level": "Intermediate",
+    "shortDescription": "Comando principal para interactuar con systemd.",
+    "description": "systemctl start, stop, restart, enable, disable servicios.",
+    "importance": "Herramienta principal de administracion de servicios.",
+    "howItWorks": "sudo systemctl restart docker",
+    "example": "sudo systemctl status ssh",
+    "advantages": "Control de servicios",
+    "disadvantages": "Requiere understanding de systemd",
+    "bestPractices": [
+      "Usar status para diagnosticar",
+      "enable para auto-start"
+    ],
+    "commonMistakes": [
+      "No reiniciar sin verificar dependencias"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "systemctl",
+      "start",
+      "stop",
+      "restart",
+      "enable",
+      "status"
+    ],
+    "tags": []
+  },
+  {
+    "id": 54,
+    "title": "journalctl",
+    "slug": "journalctl",
+    "category": "Linux",
+    "subcategory": "Gestion de Procesos",
+    "level": "Intermediate",
+    "shortDescription": "Herramienta para consultar logs del sistema con systemd journal.",
+    "description": "journalctl permite buscar y filtrar logs del sistema y servicios.",
+    "importance": "Reemplaza a syslog para muchos usos.",
+    "howItWorks": "journalctl -u nginx -f // logs de nginx en tiempo real",
+    "example": "journalctl --since '1 hour ago'",
+    "advantages": "Logs centralizados y estructurados",
+    "disadvantages": "Puede ser lento sin filtros",
+    "bestPractices": [
+      "Usar -u para filtrar por servicio",
+      "-f para follow",
+      "--since para tiempo"
+    ],
+    "commonMistakes": [
+      "No usar sin filtros en sistemas grandes"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "journalctl",
+      "logs",
+      "systemd",
+      "logging"
+    ],
+    "tags": []
+  },
+  {
+    "id": 55,
+    "title": "nice",
+    "slug": "nice",
+    "category": "Linux",
+    "subcategory": "Gestion de Procesos",
+    "level": "Advanced",
+    "shortDescription": "Comando que ejecuta un proceso con una prioridad modificada.",
+    "description": "nice ajusta la prioridad de CPU de un proceso (de -20 a 19, menor = mayor prioridad).",
+    "importance": "Util para no saturar el sistema con procesos pesados.",
+    "howItWorks": "nice -n 10 ./heavy_task.sh // prioridad baja",
+    "example": "nice -n -5 ./important_task.sh // prioridad alta (requiere root)",
+    "advantages": "Control de prioridad",
+    "disadvantages": "Requiere understanding de scheduling",
+    "bestPractices": [
+      "Usar para procesos batch",
+      "renice para cambiar prioridad"
+    ],
+    "commonMistakes": [
+      "Usar prioridad alta sin necesidad"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "nice",
+      "priority",
+      "scheduling",
+      "CPU",
+      "renice"
+    ],
+    "tags": []
+  },
+  {
+    "id": 56,
+    "title": "renice",
+    "slug": "renice",
+    "category": "Linux",
+    "subcategory": "Gestion de Procesos",
+    "level": "Advanced",
+    "shortDescription": "Comando que cambia la prioridad de un proceso en ejecucion.",
+    "description": "renice modifica la prioridad de CPU de un proceso ya existente.",
+    "importance": "Util para ajustar prioridades sin reiniciar.",
+    "howItWorks": "renice -n 10 -p 1234 // bajar prioridad del PID 1234",
+    "example": "sudo renice -5 1234 // aumentar prioridad",
+    "advantages": "Ajuste dinamico",
+    "disadvantages": "Requiere permisos para prioridades altas",
+    "bestPractices": [
+      "Usar -p para especificar PID",
+      "Verificar con top"
+    ],
+    "commonMistakes": [
+      "No poner prioridad -20 sin razon"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "renice",
+      "priority",
+      "scheduling",
+      "nice"
+    ],
+    "tags": []
+  },
+  {
+    "id": 57,
+    "title": "disown",
+    "slug": "disown",
+    "category": "Linux",
+    "subcategory": "Gestion de Procesos",
+    "level": "Advanced",
+    "shortDescription": "Comando que remueve un proceso de la tabla de jobs de la shell.",
+    "description": "disown evita que un proceso reciba SIGHUP al cerrar la terminal.",
+    "importance": "Alternativa a nohup para procesos ya ejecutados.",
+    "howItWorks": "disown %1 // desvincula el job 1",
+    "example": "disown -a // desvincula todos",
+    "advantages": "Evita SIGHUP",
+    "disadvantages": "Solo funciona en la shell actual",
+    "bestPractices": [
+      "Usar para procesos background que deben sobrevivir",
+      "Combinar con &"
+    ],
+    "commonMistakes": [
+      "No usar si se necesita control posterior"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "disown",
+      "nohup",
+      "background",
+      "SIGHUP"
+    ],
+    "tags": []
+  },
+  {
+    "id": 58,
+    "title": "ulimit",
+    "slug": "ulimit",
+    "category": "Linux",
+    "subcategory": "Gestion de Procesos",
+    "level": "Advanced",
+    "shortDescription": "Comando que gestiona los limites de recursos de procesos.",
+    "description": "ulimit controla archivos abiertos, memoria, CPU y otros recursos.",
+    "importance": "Previene que un proceso monopolice recursos.",
+    "howItWorks": "ulimit -n // archivos abiertos maximos",
+    "example": "ulimit -a // todos los limites",
+    "advantages": "Proteccion del sistema",
+    "disadvantages": "Configuracion por sesion",
+    "bestPractices": [
+      "Configurar en /etc/security/limits.conf",
+      "Usar -n para archivos"
+    ],
+    "commonMistakes": [
+      "No设置 limites demasiado bajos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "ulimit",
+      "limits",
+      "resources",
+      "rlimit"
+    ],
+    "tags": []
+  },
+  {
+    "id": 59,
+    "title": "ip",
+    "slug": "ip",
+    "category": "Linux",
+    "subcategory": "Redes",
+    "level": "Intermediate",
+    "shortDescription": "Comando moderno para configurar interfaces de red.",
+    "description": "ip reemplaza ifconfig con mas funcionalidades.",
+    "importance": "Herramienta principal de configuracion de red en Linux moderno.",
+    "howItWorks": "ip addr show // ver IPs. ip link show // interfaces.",
+    "example": "ip addr add 192.168.1.10/24 dev eth0",
+    "advantages": "Moderno y potente",
+    "disadvantages": "Sintaxis menos intuitiva que ifconfig",
+    "bestPractices": [
+      "Usar ip en lugar de ifconfig",
+      "ip a para ver interfaces"
+    ],
+    "commonMistakes": [
+      "Usar ifconfig (deprecado)"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "ip",
+      "ifconfig",
+      "networking",
+      "interface",
+      "IP"
+    ],
+    "tags": []
+  },
+  {
+    "id": 60,
+    "title": "ss",
+    "slug": "ss",
+    "category": "Linux",
+    "subcategory": "Redes",
+    "level": "Intermediate",
+    "shortDescription": "Comando para inspeccionar sockets y conexiones de red.",
+    "description": "ss muestra sockets activos, conexiones y estadisticas de red.",
+    "importance": "Reemplaza a netstat con mejor rendimiento.",
+    "howItWorks": "ss -tlnp // puertos TCP escuchando",
+    "example": "ss -s // estadisticas resumidas",
+    "advantages": "Rapido y detallado",
+    "disadvantages": "Puede ser verboso",
+    "bestPractices": [
+      "Usar -t para TCP, -u para UDP, -l para listening",
+      "-p para ver procesos"
+    ],
+    "commonMistakes": [
+      "Usar netstat (legacy)"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "ss",
+      "sockets",
+      "netstat",
+      "ports",
+      "connections"
+    ],
+    "tags": []
+  },
+  {
+    "id": 61,
+    "title": "netstat",
+    "slug": "netstat",
+    "category": "Linux",
+    "subcategory": "Redes",
+    "level": "Intermediate",
+    "shortDescription": "Comando clasico para ver conexiones de red, tablas de enrutamiento y estadisticas.",
+    "description": "netstat muestra conexiones de red, puertos y interfaces.",
+    "importance": "Legacy pero aun comun en documentacion.",
+    "howItWorks": "netstat -tlnp // puertos escuchando con procesos",
+    "example": "netstat -an | grep ESTABLISHED",
+    "advantages": "Informacion completa",
+    "disadvantages": "Deprecado, usar ss",
+    "bestPractices": [
+      "Usar ss como alternativa moderna",
+      "-tlnp para ver puertos"
+    ],
+    "commonMistakes": [
+      "Usar en nuevos scripts"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "netstat",
+      "ss",
+      "ports",
+      "connections",
+      "network"
+    ],
+    "tags": []
+  },
+  {
+    "id": 62,
+    "title": "iptables",
+    "slug": "iptables",
+    "category": "Linux",
+    "subcategory": "Redes",
+    "level": "Advanced",
+    "shortDescription": "Herramienta para configurar el firewall de Linux.",
+    "description": "iptables configura reglas de filtrado de paquetes en el kernel.",
+    "importance": "Esencial para seguridad de servidores.",
+    "howItWorks": "sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT",
+    "example": "sudo iptables -L // listar reglas",
+    "advantages": "Firewall potente",
+    "disadvantages": "Sintaxis compleja",
+    "bestPractices": [
+      "Usar ufw como frontend mas simple",
+      "Aprender cadenas INPUT/OUTPUT/FORWARD"
+    ],
+    "commonMistakes": [
+      "No bloquear SSH accidentalmente"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "iptables",
+      "firewall",
+      "security",
+      "packet-filter"
+    ],
+    "tags": []
+  },
+  {
+    "id": 63,
+    "title": "ufw",
+    "slug": "ufw",
+    "category": "Linux",
+    "subcategory": "Redes",
+    "level": "Intermediate",
+    "shortDescription": "Herramienta simplificada para gestionar el firewall de Linux.",
+    "description": "ufw (Uncomplicated Firewall) simplifica iptables con comandos legibles.",
+    "importance": "Frontend moderno para iptables.",
+    "howItWorks": "sudo ufw allow 22/tcp. sudo ufw enable.",
+    "example": "sudo ufw status verbose",
+    "advantages": "Simple de usar",
+    "disadvantages": "Menos flexible que iptables directo",
+    "bestPractices": [
+      "Habilitar despues de configurar reglas",
+      "Permitir SSH primero"
+    ],
+    "commonMistakes": [
+      "Habilitar ufw sin permitir SSH"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "ufw",
+      "firewall",
+      "iptables",
+      "security",
+      "simple"
+    ],
+    "tags": []
+  },
+  {
+    "id": 64,
+    "title": "DNS Lookup",
+    "slug": "dns-lookup",
+    "category": "Linux",
+    "subcategory": "Redes",
+    "level": "Beginner",
+    "shortDescription": "Herramientas para resolver nombres de dominio a IPs y viceversa.",
+    "description": "nslookup, dig y host resuelven DNS para diagnosticar problemas de red.",
+    "importance": "Essencial para diagnosticar problemas de conectividad.",
+    "howItWorks": "nslookup google.com. dig google.com. host google.com.",
+    "example": "dig google.com A // registro A",
+    "advantages": "Diagnostico DNS",
+    "disadvantages": "Puede requerir herramientas adicionales",
+    "bestPractices": [
+      "Usar dig para detallado",
+      "nslookup para rapido",
+      "host para simple"
+    ],
+    "commonMistakes": [
+      "Asumir que DNS siempre funciona"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "dns",
+      "nslookup",
+      "dig",
+      "host",
+      "resolver"
+    ],
+    "tags": []
+  },
+  {
+    "id": 65,
+    "title": "traceroute",
+    "slug": "traceroute",
+    "category": "Linux",
+    "subcategory": "Redes",
+    "level": "Intermediate",
+    "shortDescription": "Comando que traza la ruta de paquetes hacia un destino.",
+    "description": "traceroute muestra cada salto (hop) entre tu y el destino.",
+    "importance": "Util para diagnosticar problemas de red y latencia.",
+    "howItWorks": "traceroute google.com",
+    "example": "traceroute -n 8.8.8.8 // sin resolver nombres",
+    "advantages": "Visualizacion de ruta",
+    "disadvantages": "Puede ser bloqueado por firewalls",
+    "bestPractices": [
+      "Usar -n para evitar resolucion DNS lenta",
+      "mtr como alternativa"
+    ],
+    "commonMistakes": [
+      "Interpretar * como bloqueo"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "traceroute",
+      "tracepath",
+      "hops",
+      "routing",
+      "mtr"
+    ],
+    "tags": []
+  },
+  {
+    "id": 66,
+    "title": "ping",
+    "slug": "ping",
+    "category": "Linux",
+    "subcategory": "Redes",
+    "level": "Beginner",
+    "shortDescription": "Comando que verifica la conectividad con otro host.",
+    "description": "ping envia paquetes ICMP y mide la respuesta.",
+    "importance": "La forma mas basica de verificar conectividad.",
+    "howItWorks": "ping -c 4 google.com // 4 paquetes",
+    "example": "ping google.com",
+    "advantages": "Simple y rapido",
+    "disadvantages": "Puede ser bloqueado por firewalls",
+    "bestPractices": [
+      "Usar -c para limitar paquetes",
+      "-i para intervalo"
+    ],
+    "commonMistakes": [
+      "Dejar ping corriendo sin limite"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "ping",
+      "ICMP",
+      "connectivity",
+      "latency"
+    ],
+    "tags": []
+  },
+  {
+    "id": 67,
+    "title": "scp",
+    "slug": "scp",
+    "category": "Linux",
+    "subcategory": "Redes",
+    "level": "Intermediate",
+    "shortDescription": "Herramienta para copiar archivos seguramente entre hosts via SSH.",
+    "description": "scp copia archivos sobre una conexion SSH encriptada.",
+    "importance": "Alternativa segura a FTP para transferencias.",
+    "howItWorks": "scp archivo.txt user@host:/ruta/destino/",
+    "example": "scp -r user@host:/remoto/ /local/",
+    "advantages": "Transferencia segura",
+    "disadvantages": "Mas lento que rsync",
+    "bestPractices": [
+      "Usar -r para directorios",
+      "-P para puerto"
+    ],
+    "commonMistakes": [
+      "No usar para sincronizaciones frecuentes"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "scp",
+      "ssh",
+      "transfer",
+      "secure-copy",
+      "rsync"
+    ],
+    "tags": []
+  },
+  {
+    "id": 68,
+    "title": "rsync",
+    "slug": "rsync",
+    "category": "Linux",
+    "subcategory": "Redes",
+    "level": "Intermediate",
+    "shortDescription": "Herramienta para sincronizar archivos de forma eficiente.",
+    "description": "rsync transfiere solo las diferencias (delta sync), ahorrando ancho de banda.",
+    "importance": "La mejor herramienta para backups y sincronizaciones.",
+    "howItWorks": "rsync -avz /local/ user@host:/remoto/",
+    "example": "rsync -av --delete src/ dest/",
+    "advantages": "Eficiente en bandwidth",
+    "disadvantages": "Sintaxis puede ser confusa",
+    "bestPractices": [
+      "Usar -avz para sync comprimido",
+      "--delete para espejo"
+    ],
+    "commonMistakes": [
+      "No usar --delete sin querer"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "rsync",
+      "sync",
+      "backup",
+      "delta",
+      "transfer"
+    ],
+    "tags": []
+  },
+  {
+    "id": 69,
+    "title": "SSH",
+    "slug": "ssh",
+    "category": "Linux",
+    "subcategory": "Redes",
+    "level": "Intermediate",
+    "shortDescription": "Protocolo y comando para acceso remoto seguro a traves de terminal.",
+    "description": "SSH permite ejecutar comandos y transferir archivos de forma segura.",
+    "importance": "Herramienta fundamental para administracion remota.",
+    "howItWorks": "ssh user@host // login remoto",
+    "example": "ssh -p 2222 user@host // puerto personalizado",
+    "advantages": "Acceso remoto seguro",
+    "disadvantages": "Requiere sshd ejecutandose",
+    "bestPractices": [
+      "Usar key-based auth en lugar de passwords",
+      "Configurar ~/.ssh/config"
+    ],
+    "commonMistakes": [
+      "Exponer SSH al publico sin hardening"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "ssh",
+      "remote",
+      "terminal",
+      "key-based",
+      "sshd"
+    ],
+    "tags": []
+  },
+  {
+    "id": 70,
+    "title": "SSH Keys",
+    "slug": "ssh-keys",
+    "category": "Linux",
+    "subcategory": "Redes",
+    "level": "Intermediate",
+    "shortDescription": "Pares de claves publicas/privadas para autenticacion sin contrasena.",
+    "description": "Las SSH keys reemplazan contrasenas con criptografia asimetrica.",
+    "importance": "Mas seguras y comodas que contrasenas.",
+    "howItWorks": "ssh-keygen -t ed25519 // generar clave",
+    "example": "ssh-copy-id user@host // copiar clave publica al servidor",
+    "advantages": "Seguridad y comodidad",
+    "disadvantages": "Requiere gestion de claves",
+    "bestPractices": [
+      "Usar ed25519 sobre RSA",
+      "Proteger la clave privada"
+    ],
+    "commonMistakes": [
+      "Compartir claves privadas"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "ssh-keys",
+      "keygen",
+      "ed25519",
+      "RSA",
+      "authentication"
+    ],
+    "tags": []
+  },
+  {
+    "id": 71,
+    "title": "NAT",
+    "slug": "nat",
+    "category": "Linux",
+    "subcategory": "Redes",
+    "level": "Advanced",
+    "shortDescription": "Network Address Translation: traduce IPs privadas a publicas.",
+    "description": "NAT permite que multiples dispositivos privados compartan una IP publica.",
+    "importance": "Essencial para hogares y empresas con IPs limitadas.",
+    "howItWorks": "iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE",
+    "example": "La mayoria de routers hogarenos usan NAT",
+    "advantages": "Ahorra IPs publicas",
+    "disadvantages": "Puede complicar conexiones entrantes",
+    "bestPractices": [
+      "Usar en router/gateway",
+      "Configurar forwarding"
+    ],
+    "commonMistakes": [
+      "Olvidar habilitar IP forwarding"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "NAT",
+      "masquerade",
+      "router",
+      "private-IP",
+      "public-IP"
+    ],
+    "tags": []
+  },
+  {
+    "id": 72,
+    "title": "Firewall Zones",
+    "slug": "firewall-zones",
+    "category": "Linux",
+    "subcategory": "Redes",
+    "level": "Advanced",
+    "shortDescription": "Zonas de firewall que agrupan reglas segun el nivel de confianza.",
+    "description": "firewalld usa zonas (public, internal, trusted) para organizar reglas.",
+    "importance": "Gestion mas organizada que iptables directo.",
+    "howItWorks": "sudo firewall-cmd --zone=public --add-service=http --permanent",
+    "example": "sudo firewall-cmd --get-active-zones",
+    "advantages": "Organizacion de reglas",
+    "disadvantages": "Concepto adicional",
+    "bestPractices": [
+      "Usar zonas para organizar reglas",
+      "reload para aplicar"
+    ],
+    "commonMistakes": [
+      "Mezclar reglas entre zonas sin entender"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "firewalld",
+      "zones",
+      "public",
+      "internal",
+      "trusted"
+    ],
+    "tags": []
+  },
+  {
+    "id": 73,
+    "title": "apt",
+    "slug": "apt",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Beginner",
+    "shortDescription": "Sistema de gestion de paquetes para Debian/Ubuntu.",
+    "description": "apt gestiona instalacion, actualizacion y eliminacion de paquetes.",
+    "importance": "La forma principal de mantener software en Debian/Ubuntu.",
+    "howItWorks": "sudo apt update && sudo apt upgrade",
+    "example": "sudo apt install nginx",
+    "advantages": "Simple y poderoso",
+    "disadvantages": "Solo para Debian/Ubuntu",
+    "bestPractices": [
+      "Ejecutar update antes de install",
+      "apt upgrade regular"
+    ],
+    "commonMistakes": [
+      "No hacer upgrade sin leer changelogs"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "apt",
+      "apt-get",
+      "dpkg",
+      "debian",
+      "ubuntu",
+      "packages"
+    ],
+    "tags": []
+  },
+  {
+    "id": 74,
+    "title": "yum/dnf",
+    "slug": "yum-dnf",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Intermediate",
+    "shortDescription": "Sistemas de gestion de paquetes para RHEL/CentOS/Fedora.",
+    "description": "yum (legacy) y dnf (modern) gestionan paquetes en distribuciones RPM.",
+    "importance": "Alternativa a apt para familias Red Hat.",
+    "howItWorks": "sudo dnf install nginx",
+    "example": "sudo dnf update",
+    "advantages": "Gestion RPM moderna",
+    "disadvantages": "Diferente sintaxis que apt",
+    "bestPractices": [
+      "Usar dnf en Fedora/RHEL 8+",
+      " yum en CentOS 7"
+    ],
+    "commonMistakes": [
+      "Confundir gestores de paquetes entre distros"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "yum",
+      "dnf",
+      "rpm",
+      "fedora",
+      "centos",
+      "rhel"
+    ],
+    "tags": []
+  },
+  {
+    "id": 75,
+    "title": "systeminfo",
+    "slug": "systeminfo",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Beginner",
+    "shortDescription": "Comandos para obtener informacion del sistema Linux.",
+    "description": "uname, lscpu, free, uptime y otros muestran info del sistema.",
+    "importance": "Essencial para diagnosticar y documentar el sistema.",
+    "howItWorks": "uname -a // info kernel. free -h // memoria. lscpu // CPU.",
+    "example": "cat /etc/os-release // distribucion",
+    "advantages": "Informacion completa",
+    "disadvantages": "Informacion dispersa",
+    "bestPractices": [
+      "Usar uname -a para info completa",
+      "free -h para memoria"
+    ],
+    "commonMistakes": [
+      "No saber que comando usar para que info"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "uname",
+      "lscpu",
+      "free",
+      "uptime",
+      "os-release"
+    ],
+    "tags": []
+  },
+  {
+    "id": 76,
+    "title": "dmesg",
+    "slug": "dmesg",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Intermediate",
+    "shortDescription": "Comando que muestra mensajes del kernel del sistema.",
+    "description": "dmesg muestra el buffer de mensajes del kernel (boot, hardware, errores).",
+    "importance": "Util para diagnosticar problemas de hardware y drivers.",
+    "howItWorks": "dmesg | tail // ultimos mensajes del kernel",
+    "example": "dmesg | grep -i error",
+    "advantages": "Diagnostico profundo",
+    "disadvantages": "Puede ser verboso",
+    "bestPractices": [
+      "Combinar con grep para filtrar",
+      "tail para ultimos"
+    ],
+    "commonMistakes": [
+      "No ignorar errores de hardware"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "dmesg",
+      "kernel",
+      "boot",
+      "hardware",
+      "drivers"
+    ],
+    "tags": []
+  },
+  {
+    "id": 77,
+    "title": "lsof",
+    "slug": "lsof",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Intermediate",
+    "shortDescription": "Comando que lista archivos abiertos por procesos.",
+    "description": "lsof muestra que archivos, puertos y conexiones tiene abiertos cada proceso.",
+    "importance": "Util para diagnosticar problemas de archivos bloqueados y puertos.",
+    "howItWorks": "lsof -i :80 // procesos usando puerto 80",
+    "example": "lsof +D /var/log/ // procesos abriendo archivos en /var/log",
+    "advantages": "Informacion detallada de archivos",
+    "disadvantages": "Puede ser lento",
+    "bestPractices": [
+      "Usar -i para puertos",
+      "+D para directorio"
+    ],
+    "commonMistakes": [
+      "No usar sin filtros en sistemas grandes"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "lsof",
+      "open-files",
+      "ports",
+      "processes",
+      "fd"
+    ],
+    "tags": []
+  },
+  {
+    "id": 78,
+    "title": "strace",
+    "slug": "strace",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Advanced",
+    "shortDescription": "Herramienta que traza las llamadas al sistema de un proceso.",
+    "description": "strace muestra cada syscall que hace un programa.",
+    "importance": "Essencial para debuggear programas que fallan sin errores claros.",
+    "howItWorks": "strace -p 1234 // trazar proceso en ejecucion",
+    "example": "strace -e open ls // solo trazar open",
+    "advantages": "Debugging profundo",
+    "disadvantages": "Genera mucha salida",
+    "bestPractices": [
+      "Usar -e para filtrar por tipo de syscall",
+      "-p para attach"
+    ],
+    "commonMistakes": [
+      "Usar en produccion sin plan"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "strace",
+      "syscall",
+      "tracing",
+      "debugging",
+      "ltrace"
+    ],
+    "tags": []
+  },
+  {
+    "id": 79,
+    "title": "crontab",
+    "slug": "crontab",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Intermediate",
+    "shortDescription": "Archivo y comando para gestionar tareas programadas.",
+    "description": "crontab -e edita las tareas programadas del usuario.",
+    "importance": "Base de la automatizacion periodica en Linux.",
+    "howItWorks": "# min hour day month dow command",
+    "example": "0 2 * * * /home/user/backup.sh // todos los dias a las 2am",
+    "advantages": "Automatizacion periodica",
+    "disadvantages": "Cron expressions son confusas",
+    "bestPractices": [
+      "Usar crontab.guru para validar",
+      "Loguear salidas"
+    ],
+    "commonMistakes": [
+      "No usar */ en campos que no se entienden"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "crontab",
+      "cron",
+      "scheduler",
+      "automation"
+    ],
+    "tags": []
+  },
+  {
+    "id": 80,
+    "title": "Log Files",
+    "slug": "log-files",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Beginner",
+    "shortDescription": "Archivos de registro del sistema y servicios Linux.",
+    "description": "Los logs registran eventos del sistema para auditoria y debugging.",
+    "importance": "Fundamental para monitoreo y resolucion de problemas.",
+    "howItWorks": "/var/log/syslog, /var/log/auth.log, /var/log/kern.log",
+    "example": "tail -f /var/log/syslog",
+    "advantages": "Historial de eventos",
+    "disadvantages": "Pueden crecer mucho",
+    "bestPractices": [
+      "Configurar logrotate",
+      "Revisar logs regularmente"
+    ],
+    "commonMistakes": [
+      "Ignorar logs de error"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "logs",
+      "syslog",
+      "journal",
+      "logrotate",
+      "/var/log"
+    ],
+    "tags": []
+  },
+  {
+    "id": 81,
+    "title": "logrotate",
+    "slug": "logrotate",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Intermediate",
+    "shortDescription": "Herramienta que rota, comprime y gestiona archivos de log automaticamente.",
+    "description": "logrotate previene que los logs crezcan indefinidamente.",
+    "importance": "Essencial para mantener servidores limpios.",
+    "howItWorks": "/etc/logrotate.conf // configuracion global",
+    "example": "/etc/logrotate.d/nginx // config especifica de nginx",
+    "advantages": "Mantiene logs manejables",
+    "disadvantages": "Configuracion por servicio",
+    "bestPractices": [
+      "Configurar para cada servicio importante",
+      "Usar daily/weekly"
+    ],
+    "commonMistakes": [
+      "No configurar logrotate y quedarse sin disco"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "logrotate",
+      "rotation",
+      "logs",
+      "cleanup",
+      "compression"
+    ],
+    "tags": []
+  },
+  {
+    "id": 82,
+    "title": "tar",
+    "slug": "tar",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Beginner",
+    "shortDescription": "Herramienta para archivar y comprimir archivos.",
+    "description": "tar combina archivos en un solo archivo. Comprime con gzip o bzip2.",
+    "importance": "Estandar para distribucion y backup de archivos.",
+    "howItWorks": "tar -czvf backup.tar.gz /directorio/ // crear",
+    "example": "tar -xzvf backup.tar.gz // extraer",
+    "advantages": "Estandar universal",
+    "disadvantages": "Muchas opciones",
+    "bestPractices": [
+      "-czvf para crear comprimido",
+      "-xzvf para extraer"
+    ],
+    "commonMistakes": [
+      "Olvidar la 'f' en las opciones"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "tar",
+      "archive",
+      "gzip",
+      "backup",
+      "compress"
+    ],
+    "tags": []
+  },
+  {
+    "id": 83,
+    "title": "Systemd Timers",
+    "slug": "systemd-timers",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Advanced",
+    "shortDescription": "Mecanismo moderno de tareas programadas que reemplaza a cron.",
+    "description": "Los timers de systemd ofrecen dependencias, logging y calendario.",
+    "importance": "Alternativa moderna a cron con mas features.",
+    "howItWorks": "OnCalendar=Mon *-*-* 09:00:00",
+    "example": "systemctl list-timers // listar timers activos",
+    "advantages": "Mas potente que cron",
+    "disadvantages": "Mas complejo de configurar",
+    "bestPractices": [
+      "Usar para tareas que necesitan dependencias",
+      "journalctl para logs"
+    ],
+    "commonMistakes": [
+      "Usar cron para todo sin evaluar timers"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "systemd-timer",
+      "timer",
+      "cron",
+      "scheduled",
+      "automation"
+    ],
+    "tags": []
+  },
+  {
+    "id": 84,
+    "title": "Shebang",
+    "slug": "shebang",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Beginner",
+    "shortDescription": "Primera linea de un script que especifica el interprete.",
+    "description": "El shebang (#!) indica que interprete debe ejecutar el script.",
+    "importance": "Necesario para ejecutar scripts directamente.",
+    "howItWorks": "#!/bin/bash o #!/usr/bin/env bash",
+    "example": "#!/bin/bash",
+    "advantages": "Especificacion clara",
+    "disadvantages": "Debe ser la primera linea",
+    "bestPractices": [
+      "Usar #!/usr/bin/env bash para portabilidad",
+      "chmod +x para ejecutar"
+    ],
+    "commonMistakes": [
+      "Olvidar el shebang"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "shebang",
+      "interpreter",
+      "bash",
+      "script"
+    ],
+    "tags": []
+  },
+  {
+    "id": 85,
+    "title": "Variables",
+    "slug": "variables-bash",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Beginner",
+    "shortDescription": "Almacenamiento de datos en scripts Bash.",
+    "description": "Las variables en Bash no requieren declaracion de tipo.",
+    "importance": "Base de todo script.",
+    "howItWorks": "NAME='Juan'; echo $NAME",
+    "example": "NAME='value'; echo ${NAME}_suffix",
+    "advantages": "Simplicidad",
+    "disadvantages": "Sin tipos puede causar bugs",
+    "bestPractices": [
+      "Usar ALWAYS comillas para strings",
+      "${var} para claridad"
+    ],
+    "commonMistakes": [
+      "Mezclar espacios sin comillas"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "variables",
+      "assignment",
+      "bash",
+      "string",
+      "environment"
+    ],
+    "tags": []
+  },
+  {
+    "id": 86,
+    "title": "If/Else",
+    "slug": "if-else",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Beginner",
+    "shortDescription": "Estructura de control condicional en Bash.",
+    "description": "if/else ejecuta codigo basado en condiciones. [[ ]] es mas potente que [ ].",
+    "importance": "Toma de decisiones en scripts.",
+    "howItWorks": "if [[ $x -gt 10 ]]; then echo 'mayor'; else echo 'menor'; fi",
+    "example": "if [[ -f file.txt ]]; then echo 'existe'; fi",
+    "advantages": "Decisiones logicas",
+    "disadvantages": "Sintaxis rigida",
+    "bestPractices": [
+      "Usar [[ ]] sobre [ ]",
+      "Cuidado con espacios"
+    ],
+    "commonMistakes": [
+      "Olvidar ; antes de then"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "if",
+      "else",
+      "condition",
+      "test",
+      "bash"
+    ],
+    "tags": []
+  },
+  {
+    "id": 87,
+    "title": "For Loop",
+    "slug": "for-loop",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Beginner",
+    "shortDescription": "Bucle que itera sobre una lista de elementos.",
+    "description": "for recorre una lista de valores ejecutando codigo para cada uno.",
+    "importance": "Procesamiento de listas y archivos.",
+    "howItWorks": "for f in *.txt; do echo $f; done",
+    "example": "for i in {1..10}; do echo $i; done",
+    "advantages": "Iteracion simple",
+    "disadvantages": "Puede ser lento para muchos archivos",
+    "bestPractices": [
+      "Usar glob patterns",
+      "seq para numeros"
+    ],
+    "commonMistakes": [
+      "Olvidar do/done"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "for",
+      "loop",
+      "iterate",
+      "range",
+      "glob"
+    ],
+    "tags": []
+  },
+  {
+    "id": 88,
+    "title": "While Loop",
+    "slug": "while-loop",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Beginner",
+    "shortDescription": "Bucle que ejecuta mientras una condicion sea verdadera.",
+    "description": "while ejecuta repetidamente hasta que la condicion falla.",
+    "importance": "Lectura de archivos linea por linea, esperas.",
+    "howItWorks": "while read line; do echo $line; done < file.txt",
+    "example": "while true; do sleep 1; done // loop infinito",
+    "advantages": "Flexible",
+    "disadvantages": "Puede causar loops infinitos",
+    "bestPractices": [
+      "Usar read para archivos",
+      "Evitar loops infinitos"
+    ],
+    "commonMistakes": [
+      "Olvidar la condicion de salida"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "while",
+      "loop",
+      "read",
+      "condition",
+      "infinite"
+    ],
+    "tags": []
+  },
+  {
+    "id": 89,
+    "title": "Functions",
+    "slug": "functions-bash",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Intermediate",
+    "shortDescription": "Bloques de codigo reutilizables en Bash.",
+    "description": "Las funciones en Bash agrupan codigo para reutilizacion.",
+    "importance": "Organizan y reutilizan logica en scripts.",
+    "howItWorks": "function greet() { echo \"Hola $1\"; }",
+    "example": "greet 'Mundo'",
+    "advantages": "Reutilizacion",
+    "disadvantages": "Sin scope de variables (global por defecto)",
+    "bestPractices": [
+      "Usar local para variables",
+      "Nombrar descriptivamente"
+    ],
+    "commonMistakes": [
+      "No usar local y causar bugs de scope"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "function",
+      "scope",
+      "local",
+      "return",
+      "bash"
+    ],
+    "tags": []
+  },
+  {
+    "id": 90,
+    "title": "Case Statement",
+    "slug": "case-statement",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Intermediate",
+    "shortDescription": "Estructura de seleccion multiple basada en patrones.",
+    "description": "case compara un valor con multiples patrones usando | y *. ",
+    "importance": "Alternativa mas legible a multiples if/else.",
+    "howItWorks": "case $1 in start) echo 'starting';; stop) echo 'stopping';; esac",
+    "example": "case \"$option\" in a|b) echo 'ab';; *) echo 'other';; esac",
+    "advantages": "Legible para multiples opciones",
+    "disadvantages": "Puede ser verboso",
+    "bestPractices": [
+      "Usar | para multiplos patrones",
+      "* como default"
+    ],
+    "commonMistakes": [
+      "Olvidar ;; entre cases"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "case",
+      "switch",
+      "pattern",
+      "match",
+      "bash"
+    ],
+    "tags": []
+  },
+  {
+    "id": 91,
+    "title": "Arrays",
+    "slug": "arrays-bash",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Intermediate",
+    "shortDescription": "Colecciones de valores indexados en Bash.",
+    "description": "Los arrays en Bash son indexados desde 0.",
+    "importance": "Almacenar colecciones de datos en scripts.",
+    "howItWorks": "arr=(a b c); echo ${arr[0]}; echo ${arr[@]}",
+    "example": "arr+=(d) // agregar elemento",
+    "advantages": "Colecciones",
+    "disadvantages": "Sintaxis diferente a otros lenguajes",
+    "bestPractices": [
+      "Usar ${arr[@]} para todos los elementos",
+      "+= para agregar"
+    ],
+    "commonMistakes": [
+      "Olvidar ${ } alrededor de la variable"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "arrays",
+      "indexed",
+      "bash",
+      "collection"
+    ],
+    "tags": []
+  },
+  {
+    "id": 92,
+    "title": "Exit Codes",
+    "slug": "exit-codes",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Intermediate",
+    "shortDescription": "Valores numericos que indican el resultado de un comando.",
+    "description": "0 = exito, 1-255 = error. $? contiene el ultimo exit code.",
+    "importance": "Fundamental para control de errores y pipelines.",
+    "howItWorks": "if [[ $? -eq 0 ]]; then echo 'exito'; fi",
+    "example": "command || echo 'fallo'; command && echo 'exito'",
+    "advantages": "Control de errores",
+    "disadvantages": "Hay miles de codigos de error",
+    "bestPractices": [
+      "Siempre verificar $? despues de comandos criticos",
+      "exit 0 para exito"
+    ],
+    "commonMistakes": [
+      "Asumir que $? siempre es 0"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "exit-code",
+      "return",
+      "status",
+      "$?",
+      "error-handling"
+    ],
+    "tags": []
+  },
+  {
+    "id": 93,
+    "title": "String Manipulation",
+    "slug": "string-manipulation",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Intermediate",
+    "shortDescription": "Operaciones para manipular strings en Bash.",
+    "description": "Bash soporta substring, reemplazo, longitud y mas.",
+    "importance": "Manipulacion basica de texto en scripts.",
+    "howItWorks": "${var:0:5} // substring. ${var//old/new} // reemplazo. ${#var} // longitud.",
+    "example": "name='hello'; echo ${name^} // Hello (capitalizar)",
+    "advantages": "Sin herramientas externas",
+    "disadvantages": "Sintaxis no intuitiva",
+    "bestPractices": [
+      "Aprender operaciones comunes",
+      "Usar parameter expansion"
+    ],
+    "commonMistakes": [
+      "No saber las expansiones disponibles"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "string",
+      "substring",
+      "replace",
+      "length",
+      "bash"
+    ],
+    "tags": []
+  },
+  {
+    "id": 94,
+    "title": "Here Document",
+    "slug": "here-document",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Intermediate",
+    "shortDescription": "Sintaxis para pasar bloques de texto multilínea a comandos.",
+    "description": "Here docs (<<) permiten incrustar texto en scripts.",
+    "importance": "Util para configuraciones y texto multilínea.",
+    "howItWorks": "cat <<EOF\nlinea1\nlinea2\nEOF",
+    "example": "cat <<'EOF' // sin expansion de variables",
+    "advantages": "Texto multilínea limpio",
+    "disadvantages": "Indentacion puede ser tricky",
+    "bestPractices": [
+      "Usar 'EOF' para sin variable expansion",
+      "EOF sin comillas para expandir"
+    ],
+    "commonMistakes": [
+      "No indentar el delimiter"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "here-document",
+      "heredoc",
+      "EOF",
+      "multiline",
+      "bash"
+    ],
+    "tags": []
+  },
+  {
+    "id": 95,
+    "title": "Command Substitution",
+    "slug": "command-substitution",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Intermediate",
+    "shortDescription": "Mecanismo para capturar la salida de un comando en una variable.",
+    "description": " $(command) ejecuta un comando y captura su salida.",
+    "importance": "Permite usar resultados de comandos en scripts.",
+    "howItWorks": "files=$(ls); today=$(date +%Y-%m-%d)",
+    "example": "echo \"Fecha: $(date)\"",
+    "advantages": "Composicion poderosa",
+    "disadvantages": "Puede causar splitting de palabras",
+    "bestPractices": [
+      "Usar $() sobre backticks",
+      "Comillas dobles alrededor"
+    ],
+    "commonMistakes": [
+      "Olvidar comillas"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "command-substitution",
+      "$()",
+      "backticks",
+      "capture",
+      "bash"
+    ],
+    "tags": []
+  },
+  {
+    "id": 96,
+    "title": "Debugging Bash",
+    "slug": "debugging-bash",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Intermediate",
+    "shortDescription": "Tecnicas para encontrar y corregir errores en scripts Bash.",
+    "description": "set -x (trace), set -e (exit on error), set -u (unset vars).",
+    "importance": "Essencial para desarrollo de scripts confiables.",
+    "howItWorks": "set -euo pipefail // opciones de seguridad",
+    "example": "bash -x script.sh // modo trace",
+    "advantages": "Debugging efectivo",
+    "disadvantages": "Bash no tiene debugger visual",
+    "bestPractices": [
+      "Usar set -euo pipefail al inicio",
+      "echo para debugging simple"
+    ],
+    "commonMistakes": [
+      "No usar set -e y ignorar errores"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "debugging",
+      "set -x",
+      "set -e",
+      "set -u",
+      "trace",
+      "bash"
+    ],
+    "tags": []
+  },
+  {
+    "id": 97,
+    "title": "Glob Patterns",
+    "slug": "glob-patterns",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Beginner",
+    "shortDescription": "Patrones de coincidencia de archivos en Bash.",
+    "description": "* cualquier cosa, ? un caracter, [] rango, {} alternativas.",
+    "importance": "Base para iterar y filtrar archivos.",
+    "howItWorks": "*.txt // archivos .txt. file?.log // file1.log, file2.log...",
+    "example": "ls *.{jpg,png} // imagenes",
+    "advantages": "Busqueda rapida de archivos",
+    "disadvantages": "Puede ser lento en directorios grandes",
+    "bestPractices": [
+      "Usar para iterar archivos",
+      "Combinar con for"
+    ],
+    "commonMistakes": [
+      "No confundir con regex"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "glob",
+      "wildcard",
+      "pattern",
+      "expansion",
+      "bash"
+    ],
+    "tags": []
+  },
+  {
+    "id": 98,
+    "title": "Process Substitution",
+    "slug": "process-substitution",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Advanced",
+    "shortDescription": "Mecanismo que trata la salida de un comando como un archivo.",
+    "description": " <(command) crea un archivo temporal con la salida del comando.",
+    "importance": "Util para comparar salidas de dos comandos.",
+    "howItWorks": "diff <(ls dir1) <(ls dir2)",
+    "example": "comm <(sort file1) <(sort file2)",
+    "advantages": "Comparaciones flexibles",
+    "disadvantages": "Puede ser confuso",
+    "bestPractices": [
+      "Usar con diff y comm",
+      "Para input de comandos que esperan archivos"
+    ],
+    "commonMistakes": [
+      "No confundir con redirection"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "process-substitution",
+      "<()",
+      "diff",
+      "comm",
+      "bash"
+    ],
+    "tags": []
+  },
+  {
+    "id": 99,
+    "title": "sed",
+    "slug": "sed",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Intermediate",
+    "shortDescription": "Editor de flujo para filtrar y transformar texto.",
+    "description": "sed procesa texto linea por linea con expresiones regulares.",
+    "importance": "Herramienta potente para edicion automatizada de texto.",
+    "howItWorks": "sed 's/old/new/g' archivo.txt // reemplazar todas las ocurrencias",
+    "example": "sed -i 's/foo/bar/g' file.txt // edicion in-place",
+    "advantages": "Potente para edicion batch",
+    "disadvantages": "Sintaxis regex compleja",
+    "bestPractices": [
+      "Usar -i para edicion in-place",
+      "Combinar con grep"
+    ],
+    "commonMistakes": [
+      "No usar sed para archivos enormes"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "sed",
+      "stream-editor",
+      "regex",
+      "text-processing"
+    ],
+    "tags": []
+  },
+  {
+    "id": 100,
+    "title": "awk",
+    "slug": "awk",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Advanced",
+    "shortDescription": "Lenguaje de procesamiento de texto basado en patrones.",
+    "description": "awk procesa columnas de texto con programacion integrada.",
+    "importance": "Ideal para analisis de logs y datos tabulares.",
+    "howItWorks": "awk '{print $1, $3}' file.txt // columna 1 y 3",
+    "example": "awk -F: '{print $1}' /etc/passwd // campo separado :",
+    "advantages": "Procesamiento de columnas",
+    "disadvantages": "Curva de aprendizaje",
+    "bestPractices": [
+      "Usar -F para campo separador",
+      "BEGIN/END para pre/post procesamiento"
+    ],
+    "commonMistakes": [
+      "No usar para procesamiento de XML"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "awk",
+      "text-processing",
+      "columns",
+      "pattern"
+    ],
+    "tags": []
+  },
+  {
+    "id": 101,
+    "title": "cut",
+    "slug": "cut",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que extrae columnas o campos de texto.",
+    "description": "cut extrae por posicion, delimiter o campo.",
+    "importance": "Rapido para extraccion simple de columnas.",
+    "howItWorks": "cut -d: -f1 /etc/passwd // primer campo delimitado por :",
+    "example": "cut -c1-5 archivo.txt // caracteres 1-5",
+    "advantages": "Rapido y simple",
+    "disadvantages": "No soporta regex",
+    "bestPractices": [
+      "Usar -d para delimiter",
+      "-f para campos"
+    ],
+    "commonMistakes": [
+      "No usar para procesamiento complejo"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "cut",
+      "columns",
+      "fields",
+      "delimiter"
+    ],
+    "tags": []
+  },
+  {
+    "id": 102,
+    "title": "sort",
+    "slug": "sort",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que ordena lineas de texto.",
+    "description": "sort ordena lineas alfabeticamente, numericamente o por campos.",
+    "importance": "Base para procesamiento de datos en pipeline.",
+    "howItWorks": "sort archivo.txt // alfabeticamente",
+    "example": "sort -n -k2 file.txt // numerico por columna 2",
+    "advantages": "Ordenamiento rapido",
+    "disadvantages": "No para archivos enormes en memoria",
+    "bestPractices": [
+      "Usar -n para numerico",
+      "-r para reversa",
+      "-k para columna"
+    ],
+    "commonMistakes": [
+      "Olvidar -n para orden numerico"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "sort",
+      "order",
+      "text",
+      "numeric",
+      "unique"
+    ],
+    "tags": []
+  },
+  {
+    "id": 103,
+    "title": "uniq",
+    "slug": "uniq",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que elimina o cuenta lineas duplicadas consecutivas.",
+    "description": "uniq opera sobre lineas adyacentes duplicadas. Usar con sort.",
+    "importance": "Conteo de frecuencias y eliminacion de duplicados.",
+    "howItWorks": "sort file.txt | uniq // unicos",
+    "example": "sort file.txt | uniq -c | sort -rn // frecuencias",
+    "advantages": "Conteo de duplicados",
+    "disadvantages": "Requiere sort previo",
+    "bestPractices": [
+      "Combinar con sort",
+      "-c para contar"
+    ],
+    "commonMistakes": [
+      "Usar sin sort para duplicados no consecutivos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "uniq",
+      "duplicate",
+      "count",
+      "unique"
+    ],
+    "tags": []
+  },
+  {
+    "id": 104,
+    "title": "wc",
+    "slug": "wc",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que cuenta lineas, palabras y caracteres.",
+    "description": "wc (word count) muestra estadisticas de un archivo.",
+    "importance": "Util para mediciones rapidas de archivos.",
+    "howItWorks": "wc -l archivo.txt // lineas",
+    "example": "wc -w file.txt // palabras. wc -c // bytes",
+    "advantages": "Rapido para estadisticas",
+    "disadvantages": "No ofrece analisis profundo",
+    "bestPractices": [
+      "Usar -l para lineas",
+      "-w para palabras",
+      "-c para bytes"
+    ],
+    "commonMistakes": [
+      "No confundir wc con conteo manual"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "wc",
+      "word-count",
+      "lines",
+      "characters",
+      "statistics"
+    ],
+    "tags": []
+  },
+  {
+    "id": 105,
+    "title": "tee",
+    "slug": "tee",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Intermediate",
+    "shortDescription": "Comando que duplica la salida estandar a un archivo y a pantalla.",
+    "description": "tee escribe en un archivo Y en stdout simultaneamente.",
+    "importance": "Util para loguear mientras se muestra output.",
+    "howItWorks": "comando | tee output.log",
+    "example": "ls | tee files.txt // muestra y guarda",
+    "advantages": "Dual output",
+    "disadvantages": "Sobreescribe por defecto",
+    "bestPractices": [
+      "Usar -a para agregar",
+      "Combinar con pipes"
+    ],
+    "commonMistakes": [
+      "Olvidar que sobreescribe por defecto"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "tee",
+      "output",
+      "log",
+      "duplicate",
+      "pipe"
+    ],
+    "tags": []
+  },
+  {
+    "id": 106,
+    "title": "tr",
+    "slug": "tr",
+    "category": "Linux",
+    "subcategory": "Comandos Basicos",
+    "level": "Beginner",
+    "shortDescription": "Comando que traduce o elimina caracteres.",
+    "description": "tr sustituye caracteres de un conjunto a otro o los elimina.",
+    "importance": "Util para transformaciones simples de texto.",
+    "howItWorks": "echo 'hola' | tr 'a-z' 'A-Z' // mayusculas",
+    "example": "tr -d '\\n' // eliminar saltos de linea",
+    "advantages": "Transformaciones simples",
+    "disadvantages": "Solo caracter por caracter",
+    "bestPractices": [
+      "Usar para mayusculas/minusculas",
+      "Eliminar caracteres"
+    ],
+    "commonMistakes": [
+      "No usar para reemplazos complejos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "tr",
+      "translate",
+      "delete",
+      "characters",
+      "case"
+    ],
+    "tags": []
+  },
+  {
+    "id": 107,
+    "title": "Filesystem Monitoring",
+    "slug": "filesystem-monitoring",
+    "category": "Linux",
+    "subcategory": "Sistema de Archivos",
+    "level": "Intermediate",
+    "shortDescription": "Herramientas para monitorear cambios en el filesystem en tiempo real.",
+    "description": "inotifywait y fswatch detectan creaciones, modificaciones y eliminaciones.",
+    "importance": "Util para automatizar acciones ante cambios.",
+    "howItWorks": "inotifywait -m -r /directorio/ // monitorear recursivo",
+    "example": "fswatch -o /path/ | xargs -n1 make",
+    "advantages": "Deteccion en tiempo real",
+    "disadvantages": "Puede generar mucha carga",
+    "bestPractices": [
+      "Usar para despliegues automaticos",
+      "Filtrar eventos"
+    ],
+    "commonMistakes": [
+      "Monitorear directorios muy grandes"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "inotify",
+      "fswatch",
+      "inotifywait",
+      "watch",
+      "filesystem"
+    ],
+    "tags": []
+  },
+  {
+    "id": 108,
+    "title": "Kernel Modules",
+    "slug": "kernel-modules",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Advanced",
+    "shortDescription": "Componentes del kernel que se cargan y descargan dinamicamente.",
+    "description": "Los modulos extienden la funcionalidad del kernel sin reiniciar.",
+    "importance": "Permiten soporte de hardware y features on-demand.",
+    "howItWorks": "lsmod // modulos cargados. sudo modprobe name // cargar.",
+    "example": "sudo modprobe -r name // descargar",
+    "advantages": "Modularidad",
+    "disadvantages": "Puede causar inestabilidad",
+    "bestPractices": [
+      "Usar modprobe en lugar de insmod",
+      "Verificar dependencias"
+    ],
+    "commonMistakes": [
+      "Cargar modulos no verificados"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "kernel",
+      "modules",
+      "lsmod",
+      "modprobe",
+      "insmod"
+    ],
+    "tags": []
+  },
+  {
+    "id": 109,
+    "title": "Swap",
+    "slug": "swap",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Intermediate",
+    "shortDescription": "Memoria virtual en disco que extiende la RAM disponible.",
+    "description": "Swap se usa cuando la RAM se llena, usando disco como respaldo.",
+    "importance": "Previene que el sistema se quede sin memoria.",
+    "howItWorks": "sudo swapon --show // ver swap. sudo fallocate -l 4G /swapfile",
+    "example": "free -h // ver uso de swap",
+    "advantages": "Previene OOM kills",
+    "disadvantages": "Mas lento que RAM",
+    "bestPractices": [
+      "Configurar swap apropiado",
+      "swappiness para controlar uso"
+    ],
+    "commonMistakes": [
+      "No depender de swap como solucion a poca RAM"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "swap",
+      "virtual-memory",
+      "RAM",
+      "swappiness",
+      "OOM"
+    ],
+    "tags": []
+  },
+  {
+    "id": 110,
+    "title": "SELinux",
+    "slug": "selinux",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Advanced",
+    "shortDescription": "Sistema de politicas de seguridad obligatoria para Linux.",
+    "description": "SELinux controla que procesos pueden acceder a que archivos.",
+    "importance": "Capa adicional de seguridad mas alla de permisos tradicionales.",
+    "howItWorks": "getenforce // estado. sudo setenforce 1 // habilitar.",
+    "example": "ls -Z // contexto SELinux de archivos",
+    "advantages": "Seguridad robusta",
+    "disadvantages": "Configuracion compleja",
+    "bestPractices": [
+      "No deshabilitar SELinux sin razon",
+      "Usar booleanos para configurar"
+    ],
+    "commonMistakes": [
+      "Deshabilitar SELinux por defecto"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "selinux",
+      "security",
+      "policy",
+      "mandatory",
+      "access-control"
+    ],
+    "tags": []
+  },
+  {
+    "id": 111,
+    "title": "AppArmor",
+    "slug": "apparmor",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Advanced",
+    "shortDescription": "Sistema de seguridad basado en perfiles de aplicaciones.",
+    "description": "AppArmor restringe las capacidades de programas individuales.",
+    "importance": "Alternativa a SELinux mas simple.",
+    "howItWorks": "sudo aa-status // perfiles activos",
+    "example": "sudo aa-enforce /usr/sbin/nginx // modo estricto",
+    "advantages": "Mas simple que SELinux",
+    "disadvantages": "Perfile por programa",
+    "bestPractices": [
+      "Usar profiles por defecto",
+      "aa-logprof para ver violaciones"
+    ],
+    "commonMistakes": [
+      "No deshabilitar sin alternativa"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "apparmor",
+      "security",
+      "profiles",
+      "mandatory-access"
+    ],
+    "tags": []
+  },
+  {
+    "id": 112,
+    "title": "Tmux",
+    "slug": "tmux",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Intermediate",
+    "shortDescription": "Multiplexor de terminal que permite sesiones persistentes.",
+    "description": "tmux crea sesiones de terminal que sobreviven al cierre de la ventana.",
+    "importance": "Essencial para trabajo remoto y productividad.",
+    "howItWorks": "tmux new -s session // nueva sesion. tmux attach -t session",
+    "example": "Ctrl+b d // detach. Ctrl+b % // split vertical",
+    "advantages": "Sesiones persistentes",
+    "disadvantages": "Curva de aprendizaje",
+    "bestPractices": [
+      "Usar para SSH",
+      "Configurar ~/.tmux.conf"
+    ],
+    "commonMistakes": [
+      "No usar para una sola tarea"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "tmux",
+      "terminal",
+      "multiplexer",
+      "session",
+      "screen"
+    ],
+    "tags": []
+  },
+  {
+    "id": 113,
+    "title": "Screen",
+    "slug": "screen",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Intermediate",
+    "shortDescription": "Multiplexor de terminal legacy pero ampliamente disponible.",
+    "description": "screen crea sesiones virtuales de terminal.",
+    "importance": "Alternativa a tmux en sistemas sin tmux.",
+    "howItWorks": "screen -S session // crear. screen -r // reanudar",
+    "example": "Ctrl+a d // detach",
+    "advantages": "Disponibilidad universal",
+    "disadvantages": "Menos features que tmux",
+    "bestPractices": [
+      "Usar cuando tmux no esta disponible",
+      "screen -list para sesiones"
+    ],
+    "commonMistakes": [
+      "No confundir con tmux"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "screen",
+      "terminal",
+      "session",
+      "multiplexer",
+      "tmux"
+    ],
+    "tags": []
+  },
+  {
+    "id": 114,
+    "title": "expect",
+    "slug": "expect",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Advanced",
+    "shortDescription": "Herramienta para automatizar interacciones con programas interactivos.",
+    "description": "expect responde automaticamente a prompts de entrada.",
+    "importance": "Util para automatizar SSH, passwd y otros procesos interactivos.",
+    "howItWorks": "expect -c 'spawn ssh user@host; expect password; send pass\\r'",
+    "example": "expect script.exp // ejecutar script de expect",
+    "advantages": "Automatiza lo no automatizable",
+    "disadvantages": "Fragil ante cambios",
+    "bestPractices": [
+      "Usar para testing de CLIs",
+      "Combinar con timeout"
+    ],
+    "commonMistakes": [
+      "No usar cuando hay alternativas no interactivas"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "expect",
+      "automation",
+      "interactive",
+      "scripting"
+    ],
+    "tags": []
+  },
+  {
+    "id": 115,
+    "title": "Docker en Linux",
+    "slug": "docker-linux",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Intermediate",
+    "shortDescription": "Plataforma de contenedores que ejecuta aplicaciones aisladas.",
+    "description": "Docker empaqueta apps con sus dependencias en contenedores ligeros.",
+    "importance": "Estandard moderno para despliegue de aplicaciones.",
+    "howItWorks": "docker run -d nginx // ejecutar nginx en background",
+    "example": "docker ps // contenedores activos. docker logs id",
+    "advantages": "Aislamiento y portabilidad",
+    "disadvantages": "Overhead de learning curve",
+    "bestPractices": [
+      "Usar Dockerfile para reproducibilidad",
+      "docker-compose para multi-container"
+    ],
+    "commonMistakes": [
+      "No correr como root en produccion"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "docker",
+      "containers",
+      "images",
+      "dockerfile",
+      "compose"
+    ],
+    "tags": []
+  },
+  {
+    "id": 116,
+    "title": "Process Substitution avanzada",
+    "slug": "process-substitution-adv",
+    "category": "Linux",
+    "subcategory": "Scripting Bash",
+    "level": "Advanced",
+    "shortDescription": "Uso avanzado de <() y >() para pipelines complejos.",
+    "description": "Permite tratar entradas/salidas de comandos como archivos en cualquier contexto.",
+    "importance": "Hace scripts mas elegantes y legibles.",
+    "howItWorks": "diff <(sort a.txt) <(sort b.txt)",
+    "example": "while read line; do echo $line; done < <(command)",
+    "advantages": "Composicion elegante",
+    "disadvantages": "Puede ser confuso",
+    "bestPractices": [
+      "Usar con diff, comm, while read",
+      "Para archivos virtuales"
+    ],
+    "commonMistakes": [
+      "No confundir con redireccion"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "process-substitution",
+      "diff",
+      "comm",
+      "advanced",
+      "bash"
+    ],
+    "tags": []
+  },
+  {
+    "id": 117,
+    "title": "Named Pipes (FIFO)",
+    "slug": "named-pipes",
+    "category": "Linux",
+    "subcategory": "Sistema de Archivos",
+    "level": "Advanced",
+    "shortDescription": "Archivos especiales que actuan como canales de comunicacion entre procesos.",
+    "description": "Los named pipes (FIFOs) permiten comunicacion interproceso via el filesystem.",
+    "importance": "Util para pipelines entre procesos no relacionados.",
+    "howItWorks": "mkfifo /tmp/mypipe // crear. cat /tmp/mypipe // leer",
+    "example": "echo 'data' > /tmp/mypipe // escribir",
+    "advantages": "Comunicacion interproceso",
+    "disadvantages": "Bloqueante (reader espera writer)",
+    "bestPractices": [
+      "Usar para IPC simple",
+      "Combinar con procesos background"
+    ],
+    "commonMistakes": [
+      "No olvidar que es bloqueante"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "named-pipe",
+      "FIFO",
+      "IPC",
+      "mkfifo",
+      "inter-process"
+    ],
+    "tags": []
+  },
+  {
+    "id": 118,
+    "title": "SELinux Contexts",
+    "slug": "selinux-contexts",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Advanced",
+    "shortDescription": "Labels que SELinux asigna a archivos y procesos.",
+    "description": "Cada archivo y proceso tiene un contexto de seguridad SELinux.",
+    "importance": "Fundamental para diagnosticar problemas de acceso en SELinux.",
+    "howItWorks": "ls -Z file.txt // ver contexto. chcon para cambiar.",
+    "example": "restorecon -Rv /var/www/ // restaurar contextos",
+    "advantages": "Control granular de acceso",
+    "disadvantages": "Dificil de diagnosticar",
+    "bestPractices": [
+      "Usar restorecon en lugar de chcon",
+      "semanage para configurar"
+    ],
+    "commonMistakes": [
+      "No ignorar contextos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "selinux",
+      "contexts",
+      "labels",
+      "chcon",
+      "restorecon"
+    ],
+    "tags": []
+  },
+  {
+    "id": 119,
+    "title": "Linux Boot Process",
+    "slug": "linux-boot",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Advanced",
+    "shortDescription": "Secuencia de arranque del sistema Linux.",
+    "description": "BIOS/UEFI > GRUB > Kernel > Initrd > systemd (init).",
+    "importance": "Entender el boot ayuda a diagnosticar fallos de arranque.",
+    "howItWorks": "dmesg muestra mensajes del kernel durante el boot.",
+    "example": "systemctl default // target de boot por defecto",
+    "advantages": "Diagnostico de boot",
+    "disadvantages": "Complejo",
+    "bestPractices": [
+      "Aprender la secuencia",
+      "dmesg para ver errores de boot"
+    ],
+    "commonMistakes": [
+      "No modificar GRUB sin entender"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "boot",
+      "grub",
+      "BIOS",
+      "UEFI",
+      "systemd",
+      "initrd"
+    ],
+    "tags": []
+  },
+  {
+    "id": 120,
+    "title": "CPU Info",
+    "slug": "cpu-info",
+    "category": "Linux",
+    "subcategory": "Administracion del Sistema",
+    "level": "Beginner",
+    "shortDescription": "Comandos para obtener informacion del procesador.",
+    "description": "lscpu, /proc/cpuinfo y top muestran detalles del CPU.",
+    "importance": "Util para verificar capacidades del hardware.",
+    "howItWorks": "lscpu // info resumida. cat /proc/cpuinfo // detallada.",
+    "example": "nproc // numero de nucleos",
+    "advantages": "Informacion de hardware",
+    "disadvantages": "Puede ser verbosa",
+    "bestPractices": [
+      "Usar lscpu para resumen",
+      "nproc para rapido"
+    ],
+    "commonMistakes": [
+      "Confundir cores con threads"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "lscpu",
+      "cpuinfo",
+      "nproc",
+      "processor",
+      "hardware"
+    ],
+    "tags": []
+  }
+]

@@ -1,0 +1,5604 @@
+[
+  {
+    "id": 1,
+    "title": "Variable",
+    "slug": "variable",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Nombre que referencia un espacio de memoria donde se almacena un dato.",
+    "description": "Una variable es un contenedor con nombre que almacena un valor que puede cambiar durante la ejecucion del programa.",
+    "importance": "Las variables son la unidad basica de la programacion.",
+    "howItWorks": "Se declara con un nombre y se le asigna un valor.",
+    "example": "let edad = 25;",
+    "advantages": "Almacena datos",
+    "disadvantages": "Puede causar bugs si el tipo no es correcto",
+    "bestPractices": [
+      "Usar nombres descriptivos",
+      "Inicializar siempre"
+    ],
+    "commonMistakes": [
+      "Usar nombres genericos",
+      "No inicializar variables"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "variable",
+      "declaration",
+      "scope"
+    ],
+    "tags": []
+  },
+  {
+    "id": 2,
+    "title": "Constante",
+    "slug": "constante",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Valor que no puede ser reasignado despues de su inicializacion.",
+    "description": "Una constante es una variable cuyo valor no puede cambiarse una vez asignado.",
+    "importance": "Las constantes mejoran la legibilidad y previenen bugs.",
+    "howItWorks": "Se declara con const/final. El valor es inmutable.",
+    "example": "const PI = 3.14159;",
+    "advantages": "Inmutabilidad",
+    "disadvantages": "Valor unico por ejecucion",
+    "bestPractices": [
+      "Usar para valores fijos",
+      "Nombrar en MAYUSCULAS"
+    ],
+    "commonMistakes": [
+      "Declarar como variable lo que es constante"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "const",
+      "final",
+      "immutability"
+    ],
+    "tags": []
+  },
+  {
+    "id": 3,
+    "title": "Operador",
+    "slug": "operator",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Simbolo que realiza una operacion sobre uno o mas operandos.",
+    "description": "Los operadores son simbolos que realizan operaciones matematicas, logicas o de comparacion.",
+    "importance": "Son esenciales para expresar logica en cualquier lenguaje.",
+    "howItWorks": "Aritmeticos (+,-,*,/), Comparacion (==,===), Logicos (&&,||,!).",
+    "example": "let suma = a + b; let esMayor = x > y;",
+    "advantages": "Operaciones expresivas",
+    "disadvantages": "Confusion con precedencia",
+    "bestPractices": [
+      "Conocer precedencia",
+      "Usar parentesis para claridad"
+    ],
+    "commonMistakes": [
+      "No usar = en lugar de =="
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "operator",
+      "arithmetic",
+      "comparison",
+      "logical"
+    ],
+    "tags": []
+  },
+  {
+    "id": 4,
+    "title": "Expresion",
+    "slug": "expression",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Combinacion de valores, variables y operadores que produce un resultado.",
+    "description": "Una expresion es cualquier combinacion que se evalua para producir un valor.",
+    "importance": "Las expresiones son componentes de las instrucciones.",
+    "howItWorks": "El lenguaje evalua la expresion y retorna un valor.",
+    "example": "2 + 3 * x; (a > b) && (c != d);",
+    "advantages": "Flexible",
+    "disadvantages": "Puede ser dificil de leer si es compleja",
+    "bestPractices": [
+      "Mantener expresiones simples",
+      "Usar parentesis"
+    ],
+    "commonMistakes": [
+      "Expresiones demasiado complejas"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "expression",
+      "evaluation",
+      "operands"
+    ],
+    "tags": []
+  },
+  {
+    "id": 5,
+    "title": "Statement",
+    "slug": "statement",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Instruccion que realiza una accion en el programa.",
+    "description": "Un statement es una instruccion completa que realiza una accion.",
+    "importance": "Los statements son las unidades de ejecucion del programa.",
+    "howItWorks": "El interprete ejecuta los statements en orden secuencial.",
+    "example": "let x = 5; if (x > 0) { console.log('positive'); }",
+    "advantages": "Unidad de ejecucion",
+    "disadvantages": "Confusion con expresiones",
+    "bestPractices": [
+      "Una accion por statement",
+      "Mantener simples"
+    ],
+    "commonMistakes": [
+      "Statements excesivamente largos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "statement",
+      "instruction",
+      "execution"
+    ],
+    "tags": []
+  },
+  {
+    "id": 6,
+    "title": "Tipo de Dato",
+    "slug": "data-type",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Clasificacion que define que valores puede tener una variable.",
+    "description": "Los tipos de dato definen la naturaleza de los datos: enteros, strings, booleanos, etc.",
+    "importance": "Entender los tipos de dato es fundamental para evitar bugs.",
+    "howItWorks": "Primitivos: int, float, string, bool. Compuestos: array, object.",
+    "example": "int x = 10; String s = 'hola';",
+    "advantages": "Seguridad de tipos",
+    "disadvantages": "Verboso en tipado estatico",
+    "bestPractices": [
+      "Elegir el tipo correcto",
+      "Usar inferencia cuando sea claro"
+    ],
+    "commonMistakes": [
+      "Mezclar tipos incompatibles"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "data-type",
+      "primitive",
+      "int",
+      "string",
+      "bool"
+    ],
+    "tags": []
+  },
+  {
+    "id": 7,
+    "title": "Scope",
+    "slug": "scope",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Contexto que determina la visibilidad y accesibilidad de variables.",
+    "description": "El scope define donde una variable es accesible en el codigo.",
+    "importance": "Entender el scope previene bugs por variables no definidas.",
+    "howItWorks": "Global: accesible en todo. Funcion: solo dentro. Bloque: solo dentro de {}.",
+    "example": "if (true) { let x = 5; } // x no accesible aqui",
+    "advantages": "Prevencion de conflictos",
+    "disadvantages": "Confusion entre var y let/const",
+    "bestPractices": [
+      "Usar let/const sobre var",
+      "Minimizar variables globales"
+    ],
+    "commonMistakes": [
+      "Variables globales innecesarias"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "scope",
+      "global",
+      "local",
+      "block-scope",
+      "closure"
+    ],
+    "tags": []
+  },
+  {
+    "id": 8,
+    "title": "Hoisting",
+    "slug": "hoisting",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Intermediate",
+    "shortDescription": "Comportamiento donde las declaraciones se mueven al inicio de su scope.",
+    "description": "En JavaScript, las declaraciones de var y function se mueven al inicio de su scope.",
+    "importance": "Explica por que algunas variables se usan antes de su declaracion.",
+    "howItWorks": "var se inicializa como undefined. let/const quedan en temporal dead zone.",
+    "example": "console.log(x); var x = 5; // undefined",
+    "advantages": "Comportamiento predecible",
+    "disadvantages": "Puede causar confusion",
+    "bestPractices": [
+      "Usar let/const para evitar hoisting confuso",
+      "Declarar variables al inicio"
+    ],
+    "commonMistakes": [
+      "Usar var sin entender hoisting"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "hoisting",
+      "temporal-dead-zone",
+      "var",
+      "let"
+    ],
+    "tags": []
+  },
+  {
+    "id": 9,
+    "title": "Type Coercion",
+    "slug": "type-coercion",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Intermediate",
+    "shortDescription": "Conversion automatica de un tipo de dato a otro por el lenguaje.",
+    "description": "Type coercion es cuando JavaScript convierte implicitamente un tipo a otro durante operaciones.",
+    "importance": "Es una fuente comun de bugs. Entenderlo ayuda a escribir codigo mas predecible.",
+    "howItWorks": "string + number = concatenation. string - number = number. == coerce, === no coerce.",
+    "example": "'5' + 3 = '53'; '5' - 3 = 2;",
+    "advantages": "Flexibilidad",
+    "disadvantages": "Puede causar bugs inesperados",
+    "bestPractices": [
+      "Usar === siempre",
+      "No depender de coercion",
+      "Hacer conversion explicita"
+    ],
+    "commonMistakes": [
+      "Usar == en lugar de ==="
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "type-coercion",
+      "implicit-conversion",
+      "==",
+      "==="
+    ],
+    "tags": []
+  },
+  {
+    "id": 10,
+    "title": "Truthy y Falsy",
+    "slug": "truthy-falsy",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Valores que se evaluan como true o false en contexto booleano.",
+    "description": "Todo valor tiene un equivalente booleano. Falsy: false, 0, '', null, undefined, NaN.",
+    "importance": "Es fundamental para condicionales y evaluaciones rapidas.",
+    "howItWorks": "if (valor) { } evalua truthy/falsy.",
+    "example": "if (nombre) { } // true si nombre no es vacio/null/undefined",
+    "advantages": "Evaluacion concisa",
+    "disadvantages": "0 y '' son falsy, puede ser confuso",
+    "bestPractices": [
+      "Conocer valores falsy",
+      "Usar en condicionales simples"
+    ],
+    "commonMistakes": [
+      "Confundir 0 con null"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "truthy",
+      "falsy",
+      "boolean",
+      "conditionals"
+    ],
+    "tags": []
+  },
+  {
+    "id": 11,
+    "title": "Literal",
+    "slug": "literal",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Representacion directa de un valor en el codigo fuente.",
+    "description": "Un literal es la forma de escribir un valor directamente en el codigo.",
+    "importance": "Los literals son la forma mas basica de expresar datos.",
+    "howItWorks": "Numerico: 42. String: 'texto'. Boolean: true. Array: []. Object: {}.",
+    "example": "let edad = 25; let nombre = 'Ana'; let activo = true;",
+    "advantages": "Sintaxis directa",
+    "disadvantages": "Hardcodear valores magicos",
+    "bestPractices": [
+      "Usar literals para valores conocidos"
+    ],
+    "commonMistakes": [
+      "Hardcodear valores magicos en multiples lugares"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "literal",
+      "value",
+      "constant"
+    ],
+    "tags": []
+  },
+  {
+    "id": 12,
+    "title": "Control de Flujo",
+    "slug": "control-flow",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Mecanismo que determina el orden en que se ejecutan las instrucciones.",
+    "description": "El control de flujo permite decisiones (if/else), repeticion (loops) y saltos (break/continue).",
+    "importance": "Sin control de flujo, los programas solo ejecutarian en orden secuencial.",
+    "howItWorks": "If/else para decisiones. For/while para repeticion.",
+    "example": "if (edad >= 18) { permitir(); } else { denegar(); }",
+    "advantages": "Decisiones logicas",
+    "disadvantages": "Puede ser confuso con muchas branches",
+    "bestPractices": [
+      "Mantener if/else simple",
+      "Usar early return"
+    ],
+    "commonMistakes": [
+      "Anidar if/else excesivamente"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "control-flow",
+      "if-else",
+      "switch",
+      "loops"
+    ],
+    "tags": []
+  },
+  {
+    "id": 13,
+    "title": "Funcion",
+    "slug": "function",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Bloque de codigo reutilizable que realiza una tarea especifica.",
+    "description": "Una funcion es un bloque de codigo con nombre que puede ser invocado multiples veces.",
+    "importance": "Las funciones son la base de la modularidad y reutilizacion.",
+    "howItWorks": "Se define con nombre, parametros y cuerpo. Se invoca con argumentos.",
+    "example": "function sumar(a, b) { return a + b; }",
+    "advantages": "Reutilizacion",
+    "disadvantages": "Abstraccion de complejidad",
+    "bestPractices": [
+      "Mantener funciones pequenas",
+      "Una responsabilidad por funcion"
+    ],
+    "commonMistakes": [
+      "Funciones demasiado largas",
+      "Side effects ocultos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "function",
+      "method",
+      "return",
+      "parameters"
+    ],
+    "tags": []
+  },
+  {
+    "id": 14,
+    "title": "Recursion",
+    "slug": "recursion",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Intermediate",
+    "shortDescription": "Tecnica donde una funcion se llama a si misma.",
+    "description": "La recursion resuelve problemas dividiendolos en subproblemas mas pequenos hasta un caso base.",
+    "importance": "Es elegante para arboles, busqueda divide y venceras.",
+    "howItWorks": "Requiere un caso base para terminar.",
+    "example": "function factorial(n) { if (n <= 1) return 1; return n * factorial(n-1); }",
+    "advantages": "Elegante para problemas recursivos",
+    "disadvantages": "Puede causar stack overflow",
+    "bestPractices": [
+      "Definir caso base claramente",
+      "Considerar iteracion para profundidad"
+    ],
+    "commonMistakes": [
+      "Olvidar caso base",
+      "Recursion infinita"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "recursion",
+      "recursive",
+      "base-case",
+      "stack"
+    ],
+    "tags": []
+  },
+  {
+    "id": 15,
+    "title": "Iteracion",
+    "slug": "iteration",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Repeticion de un bloque de codigo hasta que se cumpla una condicion.",
+    "description": "La iteracion ejecuta repetidamente un bloque usando bucles: for, while, do-while.",
+    "importance": "Es fundamental para procesar colecciones y repetir tareas.",
+    "howItWorks": "For: cuando se conoce el numero. While: cuando la condicion lo determina.",
+    "example": "for (let i = 0; i < 10; i++) { console.log(i); }",
+    "advantages": "Repeticion eficiente",
+    "disadvantages": "Puede causar loops infinitos",
+    "bestPractices": [
+      "Evitar loops infinitos",
+      "Usar break/continue con cuidado"
+    ],
+    "commonMistakes": [
+      "Olvidar incrementar contador"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "iteration",
+      "loop",
+      "for",
+      "while"
+    ],
+    "tags": []
+  },
+  {
+    "id": 16,
+    "title": "Arreglo",
+    "slug": "array",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Coleccion ordenada de elementos indexados por posicion numerica.",
+    "description": "Un array almacena multiples valores en una secuencia, accedidos por indice (comienza en 0).",
+    "importance": "Los arrays son una de las estructuras de datos mas usadas.",
+    "howItWorks": "Se accede con corchetes: arr[0], arr[1].",
+    "example": "let numeros = [10, 20, 30]; let primero = numeros[0]; // 10",
+    "advantages": "Coleccion ordenada",
+    "disadvantages": "Overhead para listas grandes",
+    "bestPractices": [
+      "Usar metodos nativos (map, filter)",
+      "Conocer metodos esenciales"
+    ],
+    "commonMistakes": [
+      "Acceder fuera de rango"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "array",
+      "list",
+      "index",
+      "collection"
+    ],
+    "tags": []
+  },
+  {
+    "id": 17,
+    "title": "Objeto",
+    "slug": "object",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Coleccion de pares clave-valor que modela entidades.",
+    "description": "Un objeto agrupa propiedades (datos) y metodos (comportamiento) en una sola estructura.",
+    "importance": "Los objetos son la base de la POO y modelado de datos.",
+    "howItWorks": "Se accede con notacion de punto o corchetes.",
+    "example": "const persona = { nombre: 'Ana', edad: 30 };",
+    "advantages": "Modela entidades reales",
+    "disadvantages": "Puede volverse complejo",
+    "bestPractices": [
+      "Mantener objetos simples",
+      "Usar interfaces/tipado"
+    ],
+    "commonMistakes": [
+      "Objetos demasiado profundos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "object",
+      "properties",
+      "methods",
+      "key-value"
+    ],
+    "tags": []
+  },
+  {
+    "id": 18,
+    "title": "String",
+    "slug": "string",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Secuencia de caracteres que representa texto.",
+    "description": "Un string es un tipo de dato que almacena texto.",
+    "importance": "Los strings son esenciales para entrada/salida, UI y APIs.",
+    "howItWorks": "Se definen con comillas. Soportan concatenacion e interpolacion.",
+    "example": "let nombre = 'Juan'; let saludo = 'Hola ' + nombre;",
+    "advantages": "Manipulacion de texto",
+    "disadvantages": "Inmutable puede causar overhead",
+    "bestPractices": [
+      "Usar template literals",
+      "No concatenar con + en proyectos grandes"
+    ],
+    "commonMistakes": [
+      "No manejar caracteres especiales"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "string",
+      "text",
+      "concatenation",
+      "immutable"
+    ],
+    "tags": []
+  },
+  {
+    "id": 19,
+    "title": "Numero",
+    "slug": "number",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Tipo de dato para valores numericos enteros o decimales.",
+    "description": "Los numeros representan valores matematicos. Pueden ser enteros, decimales o especiales (NaN, Infinity).",
+    "importance": "Son fundamentales para calculos, indices y logica numerica.",
+    "howItWorks": "Soportan operaciones aritmeticas. Cuidado con precision de punto flotante.",
+    "example": "let entero = 42; let decimal = 3.14;",
+    "advantages": "Operaciones matematicas",
+    "disadvantages": "Precision limitada en decimales",
+    "bestPractices": [
+      "Usar bibliotecas para precision decimal",
+      "No comparar decimales directamente"
+    ],
+    "commonMistakes": [
+      "Comparar 0.1 + 0.2 === 0.3"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "number",
+      "integer",
+      "float",
+      "precision"
+    ],
+    "tags": []
+  },
+  {
+    "id": 20,
+    "title": "Booleano",
+    "slug": "boolean",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Tipo de dato con solo dos valores: true o false.",
+    "description": "Los booleanos representan valores logicos, fundamentales para decisiones y condicionales.",
+    "importance": "Son esenciales para toda logica condicional.",
+    "howItWorks": "Se obtienen de comparaciones o condiciones logicas.",
+    "example": "let esMayor = edad >= 18; let activo = true;",
+    "advantages": "Logica simple",
+    "disadvantages": "Type coercion puede causar confusion",
+    "bestPractices": [
+      "Usar en condicionales",
+      "No comparar con == (usar ===)"
+    ],
+    "commonMistakes": [
+      "Usar 1/0 en lugar de true/false"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "boolean",
+      "true",
+      "false",
+      "logical"
+    ],
+    "tags": []
+  },
+  {
+    "id": 21,
+    "title": "Nulo e Indefinido",
+    "slug": "null-undefined",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Beginner",
+    "shortDescription": "Valores que representan la ausencia de datos.",
+    "description": "null representa ausencia intencional. undefined representa falta de inicializacion.",
+    "importance": "Entender la diferencia ayuda en debugging.",
+    "howItWorks": "null es asignado intencionalmente. undefined es el valor por defecto.",
+    "example": "let a = null; let b; // undefined",
+    "advantages": "Representan ausencia",
+    "disadvantages": "Confusion comun",
+    "bestPractices": [
+      "Usar null intencionalmente",
+      "Verificar con ==="
+    ],
+    "commonMistakes": [
+      "Confundir null con undefined"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "null",
+      "undefined",
+      "absence"
+    ],
+    "tags": []
+  },
+  {
+    "id": 22,
+    "title": "Simbolo",
+    "slug": "symbol",
+    "category": "Programacion",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Intermediate",
+    "shortDescription": "Tipo de dato primitivo que representa un identificador unico garantizado.",
+    "description": "Symbol crea un identificador unico que nunca colisiona con otro.",
+    "importance": "Permite propiedades ocultas y evita conflictos de nombres.",
+    "howItWorks": "const id = Symbol('id'); const obj = { [id]: 123 };",
+    "example": "const sym = Symbol('desc');",
+    "advantages": "Identificador unico",
+    "disadvantages": "No se serializa",
+    "bestPractices": [
+      "Usar para claves unicas"
+    ],
+    "commonMistakes": [
+      "Confundir con strings"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "symbol",
+      "unique",
+      "identifier",
+      "primitive"
+    ],
+    "tags": []
+  },
+  {
+    "id": 23,
+    "title": "Clase",
+    "slug": "class",
+    "category": "Programacion",
+    "subcategory": "POO",
+    "level": "Beginner",
+    "shortDescription": "Plantilla que define propiedades y metodos que compartiran sus instancias.",
+    "description": "Una clase es un modelo que define las caracteristicas y comportamiento de un tipo de objeto.",
+    "importance": "Las clases son la base de la POO.",
+    "howItWorks": "Se define con class. El constructor inicializa.",
+    "example": "class Animal { constructor(nombre) { this.nombre = nombre; } }",
+    "advantages": "Modelado de entidades",
+    "disadvantages": "Puede causar jerarquias profundas",
+    "bestPractices": [
+      "Una clase por responsabilidad",
+      "Composicion sobre herencia"
+    ],
+    "commonMistakes": [
+      "Herencia profunda"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "class",
+      "constructor",
+      "instance",
+      "method"
+    ],
+    "tags": []
+  },
+  {
+    "id": 24,
+    "title": "Interface",
+    "slug": "interface",
+    "category": "Programacion",
+    "subcategory": "POO",
+    "level": "Intermediate",
+    "shortDescription": "Contrato que define que metodos y propiedades debe tener un tipo.",
+    "description": "Una interface especifica que miembros debe contener un tipo, sin implementarlos.",
+    "importance": "Las interfaces mejoran el diseno y previenen errores de tipo.",
+    "howItWorks": "El compilador verifica que las clases implementen la interface.",
+    "example": "interface Forma { area(): number; }",
+    "advantages": "Contrato claro",
+    "disadvantages": "No existe en todos los lenguajes",
+    "bestPractices": [
+      "Usar para contratos de tipo",
+      "Definir antes de implementar"
+    ],
+    "commonMistakes": [
+      "No abusar de interfaces"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "interface",
+      "contract",
+      "type-system",
+      "abstraction"
+    ],
+    "tags": []
+  },
+  {
+    "id": 25,
+    "title": "Herencia",
+    "slug": "herencia",
+    "category": "Programacion",
+    "subcategory": "POO",
+    "level": "Intermediate",
+    "shortDescription": "Mecanismo donde una clase adquiere propiedades y metodos de otra.",
+    "description": "La herencia permite crear clases hijas que reutilizan codigo de la clase padre.",
+    "importance": "Promueve la reutilizacion pero debe usarse con cuidado.",
+    "howItWorks": "La clase hija extiende la clase padre y puede sobreescribir metodos.",
+    "example": "class Perro extends Animal { ladrar() { return 'Guau!'; } }",
+    "advantages": "Reutilizacion de codigo",
+    "disadvantages": "Acoplamiento fuerte",
+    "bestPractices": [
+      "Usar composicion sobre herencia",
+      "Mantener jerarquias planas"
+    ],
+    "commonMistakes": [
+      "Herencia profunda",
+      "Herencia por herencia"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "herencia",
+      "extends",
+      "inheritance",
+      "super"
+    ],
+    "tags": []
+  },
+  {
+    "id": 26,
+    "title": "Polimorfismo",
+    "slug": "polimorfismo",
+    "category": "Programacion",
+    "subcategory": "POO",
+    "level": "Intermediate",
+    "shortDescription": "Capacidad de objetos de diferentes clases de responder al mismo metodo de forma diferente.",
+    "description": "El polimorfismo permite tratar objetos de diferentes tipos de manera uniforme.",
+    "importance": "Mejora la flexibilidad y extensibilidad del codigo.",
+    "howItWorks": "Se logra via herencia, interfaces o duck typing.",
+    "example": "function dibujar(figura: Forma) { console.log(figura.area()); }",
+    "advantages": "Flexibilidad",
+    "disadvantages": "Puede dificultar debugging",
+    "bestPractices": [
+      "Usar interfaces para polimorfismo",
+      "Nombrar metodos consistentemente"
+    ],
+    "commonMistakes": [
+      "No abusar sin necesidad"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "polimorphism",
+      "interface",
+      "override",
+      "duck-typing"
+    ],
+    "tags": []
+  },
+  {
+    "id": 27,
+    "title": "Encapsulacion",
+    "slug": "encapsulacion",
+    "category": "Programacion",
+    "subcategory": "POO",
+    "level": "Intermediate",
+    "shortDescription": "Ocultar los detalles internos de un objeto y exponer solo lo necesario.",
+    "description": "La encapsulacion protege el estado interno del objeto y controla el acceso.",
+    "importance": "Previene acceso no autorizado y acoplamiento excesivo.",
+    "howItWorks": "Se logra con modificadores de acceso (public, private, protected).",
+    "example": "class Cuenta { #saldo; getSaldo() { return this.#saldo; } }",
+    "advantages": "Proteccion de datos",
+    "disadvantages": "Verbosidad adicional",
+    "bestPractices": [
+      "Usar private/protected",
+      "Exponer metodos publicos"
+    ],
+    "commonMistakes": [
+      "No encapsular todo",
+      "Acceso directo a propiedades"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "encapsulation",
+      "private",
+      "public",
+      "access-control"
+    ],
+    "tags": []
+  },
+  {
+    "id": 28,
+    "title": "Abstraccion",
+    "slug": "abstraccion",
+    "category": "Programacion",
+    "subcategory": "POO",
+    "level": "Intermediate",
+    "shortDescription": "Proceso de ocultar complejidad y mostrar solo las caracteristicas esenciales.",
+    "description": "La abstraccion permite interactuar con objetos sin conocer su implementacion interna.",
+    "importance": "Reduce la complejidad y mejora la mantenibilidad.",
+    "howItWorks": "Se logra con clases abstractas e interfaces.",
+    "example": "abstract class Forma { abstract area(): number; }",
+    "advantages": "Reduce complejidad",
+    "disadvantages": "Puede ocultar detalles importantes",
+    "bestPractices": [
+      "Usar para interfaces de usuario",
+      "Definir contratos claros"
+    ],
+    "commonMistakes": [
+      "No abusar de abstracciones"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "abstraction",
+      "abstract",
+      "interface",
+      "pattern"
+    ],
+    "tags": []
+  },
+  {
+    "id": 29,
+    "title": "Composicion",
+    "slug": "composicion",
+    "category": "Programacion",
+    "subcategory": "POO",
+    "level": "Intermediate",
+    "shortDescription": "Patron donde un objeto contiene otros objetos para reutilizar codigo.",
+    "description": "La composicion construye objetos complejos combinando objetos mas simples.",
+    "importance": "Mas flexible que la herencia y promueve bajo acoplamiento.",
+    "howItWorks": "Un objeto tiene otros objetos como propiedades.",
+    "example": "class Motor { encender() {} } class Coche { motor = new Motor(); }",
+    "advantages": "Flexibilidad",
+    "disadvantages": "Objetos mas complejos",
+    "bestPractices": [
+      "Preferir composicion sobre herencia",
+      "Mantener objetos pequenos"
+    ],
+    "commonMistakes": [
+      "Herencia profunda"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "composition",
+      "has-a",
+      "favor-composition",
+      "design-pattern"
+    ],
+    "tags": []
+  },
+  {
+    "id": 30,
+    "title": "Mixin",
+    "slug": "mixin",
+    "category": "Programacion",
+    "subcategory": "POO",
+    "level": "Intermediate",
+    "shortDescription": "Clase que contiene metodos reutilizables para ser mezclados con otras clases.",
+    "description": "Un mixin anade funcionalidad a una clase sin herencia jerarquica.",
+    "importance": "Permite reutilizar codigo entre clases no relacionadas.",
+    "howItWorks": "Se implementa via herencia multiple o extensiones.",
+    "example": "const Serializable = { serialize() { return JSON.stringify(this); } };",
+    "advantages": "Reutilizacion sin jerarquias",
+    "disadvantages": "Conflictos de nombres",
+    "bestPractices": [
+      "Usar para funcionalidad transversal",
+      "Nombres descriptivos"
+    ],
+    "commonMistakes": [
+      "Abusar de mixins"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "mixin",
+      "composition",
+      "reusable",
+      "trait"
+    ],
+    "tags": []
+  },
+  {
+    "id": 31,
+    "title": "Constructor",
+    "slug": "constructor",
+    "category": "Programacion",
+    "subcategory": "POO",
+    "level": "Beginner",
+    "shortDescription": "Metodo especial que se ejecuta al crear una instancia de una clase.",
+    "description": "El constructor inicializa los atributos del objeto cuando se crea una instancia.",
+    "importance": "Permite establecer el estado inicial de un objeto de forma controlada.",
+    "howItWorks": "Se define con constructor() o el nombre de la clase.",
+    "example": "class User { constructor(name) { this.name = name; } }",
+    "advantages": "Inicializacion controlada",
+    "disadvantages": "Solo un constructor por clase en JS",
+    "bestPractices": [
+      "Usar para inicializar estado",
+      "Definir valores por defecto"
+    ],
+    "commonMistakes": [
+      "No poner logica pesada en constructores"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "constructor",
+      "initialization",
+      "instance",
+      "class"
+    ],
+    "tags": []
+  },
+  {
+    "id": 32,
+    "title": "Getter y Setter",
+    "slug": "getter-setter",
+    "category": "Programacion",
+    "subcategory": "POO",
+    "level": "Intermediate",
+    "shortDescription": "Metodos que permiten acceder y modificar propiedades de forma controlada.",
+    "description": "Getters y setters controlan el acceso a las propiedades validando o transformando valores.",
+    "importance": "Permiten encapsulacion y validacion de datos.",
+    "howItWorks": "Se usan con get y set.",
+    "example": "class User { get name() { return this._name; } set name(v) { this._name = v; } }",
+    "advantages": "Validacion de datos",
+    "disadvantages": "Verbosidad adicional",
+    "bestPractices": [
+      "Usar para propiedades calculadas",
+      "Validar en setters"
+    ],
+    "commonMistakes": [
+      "No usar para propiedades simples"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "getter",
+      "setter",
+      "accessor",
+      "encapsulation"
+    ],
+    "tags": []
+  },
+  {
+    "id": 33,
+    "title": "Metodo Estatico",
+    "slug": "static-method",
+    "category": "Programacion",
+    "subcategory": "POO",
+    "level": "Intermediate",
+    "shortDescription": "Metodo que pertenece a la clase y no a sus instancias.",
+    "description": "Los metodos estaticos se llaman en la clase misma, no en objetos creados.",
+    "importance": "Utiles para funciones utilitarias relacionadas con la clase.",
+    "howItWorks": "Se define con static.",
+    "example": "class MathUtils { static sum(a,b) { return a+b; } }",
+    "advantages": "No necesita instancia",
+    "disadvantages": "No puede acceder a this de instancia",
+    "bestPractices": [
+      "Usar para utilidades de la clase",
+      "Nombrar descriptivamente"
+    ],
+    "commonMistakes": [
+      "Usar static innecesariamente"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "static",
+      "class-method",
+      "utility"
+    ],
+    "tags": []
+  },
+  {
+    "id": 34,
+    "title": "Clase Abstracta",
+    "slug": "abstract-class",
+    "category": "Programacion",
+    "subcategory": "POO",
+    "level": "Intermediate",
+    "shortDescription": "Clase que no puede instanciarse directamente y sirve como base.",
+    "description": "Una clase abstracta define metodos que las subclases deben implementar.",
+    "importance": "Establece un contrato comun para subclases.",
+    "howItWorks": "Se marca con abstract.",
+    "example": "abstract class Shape { abstract area(); }",
+    "advantages": "Contrato comun",
+    "disadvantages": "No existe en todos los lenguajes",
+    "bestPractices": [
+      "Usar para base comun",
+      "Definir metodos abstractos"
+    ],
+    "commonMistakes": [
+      "Instanciar clases abstractas"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "abstract",
+      "base-class",
+      "interface",
+      "template"
+    ],
+    "tags": []
+  },
+  {
+    "id": 35,
+    "title": "Singleton",
+    "slug": "singleton",
+    "category": "Programacion",
+    "subcategory": "POO",
+    "level": "Advanced",
+    "shortDescription": "Patron que garantiza una unica instancia de una clase en todo el programa.",
+    "description": "El Singleton restringe la instanciacion a un solo objeto y provee acceso global.",
+    "importance": "Util para recursos compartidos como conexiones o configuraciones.",
+    "howItWorks": "Se logra con una variable estatica y constructor privado.",
+    "example": "class DB { static #instance; static get() { if (!this.#instance) this.#instance = new DB(); return this.#instance; } }",
+    "advantages": "Unica instancia",
+    "disadvantages": "Puede dificultar testing",
+    "bestPractices": [
+      "Usar para recursos compartidos",
+      "Lazy initialization"
+    ],
+    "commonMistakes": [
+      "Abusar del Singleton"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "singleton",
+      "instance",
+      "global-state",
+      "anti-pattern"
+    ],
+    "tags": []
+  },
+  {
+    "id": 36,
+    "title": "Factory",
+    "slug": "factory",
+    "category": "Programacion",
+    "subcategory": "POO",
+    "level": "Advanced",
+    "shortDescription": "Patron que delega la creacion de objetos a un metodo o clase especializada.",
+    "description": "El Factory encapsula la logica de creacion, permitiendo diferentes tipos segun la entrada.",
+    "importance": "Desacopla la creacion del uso y facilita agregar nuevos tipos.",
+    "howItWorks": "Un metodo retorna un objeto segun un parametro.",
+    "example": "function createAnimal(type) { if (type==='dog') return new Dog(); return new Cat(); }",
+    "advantages": "Desacoplamiento",
+    "disadvantages": "Clases adicionales",
+    "bestPractices": [
+      "Usar cuando la creacion es compleja",
+      "Factory Method o Abstract Factory"
+    ],
+    "commonMistakes": [
+      "Factory simple innecesaria"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "factory",
+      "creation-pattern",
+      "deserialization"
+    ],
+    "tags": []
+  },
+  {
+    "id": 37,
+    "title": "Iterator",
+    "slug": "iterator",
+    "category": "Programacion",
+    "subcategory": "POO",
+    "level": "Advanced",
+    "shortDescription": "Patron que proporciona un modo de acceder secuencialmente a los elementos de una coleccion.",
+    "description": "El iterator define una interfaz para recorrer una coleccion sin exponer su estructura interna.",
+    "importance": "Permite recorrer colecciones de forma uniforme.",
+    "howItWorks": "Implementa next(), hasNext().",
+    "example": "class Range { [Symbol.iterator]() { let i=0; return { next:()=>i<this.end?{value:i++,done:false}:{done:true} }; } }",
+    "advantages": "Recorrido uniforme",
+    "disadvantages": "Complejidad adicional",
+    "bestPractices": [
+      "Implementar para colecciones personalizadas",
+      "Usar generators como alternativa"
+    ],
+    "commonMistakes": [
+      "No implementar para colecciones nativas"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "iterator",
+      "iteration",
+      "pattern",
+      "generator"
+    ],
+    "tags": []
+  },
+  {
+    "id": 38,
+    "title": "Callback",
+    "slug": "callback",
+    "category": "Programacion",
+    "subcategory": "Programacion Asincrona",
+    "level": "Beginner",
+    "shortDescription": "Funcion que se pasa como argumento y se ejecuta cuando una tarea termina.",
+    "description": "Un callback es una funcion que se invoca al completar una operacion asincrona.",
+    "importance": "Es el mecanismo basico de asincronia en JavaScript.",
+    "howItWorks": "Se pasa como argumento a una funcion asincrona.",
+    "example": "fs.readFile('file.txt', (err, data) => { console.log(data); });",
+    "advantages": "Simple para operaciones basicas",
+    "disadvantages": "Callback hell",
+    "bestPractices": [
+      "Nombrar callbacks descriptivamente",
+      "Usar promesas para complejidad"
+    ],
+    "commonMistakes": [
+      "Callback hell (anidacion profunda)"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "callback",
+      "async",
+      "error-first",
+      "callback-hell"
+    ],
+    "tags": []
+  },
+  {
+    "id": 39,
+    "title": "Promise",
+    "slug": "promise",
+    "category": "Programacion",
+    "subcategory": "Programacion Asincrona",
+    "level": "Intermediate",
+    "shortDescription": "Objeto que representa el resultado eventual de una operacion asincrona.",
+    "description": "Una Promise puede estar en estado pending, fulfilled o rejected.",
+    "importance": "Resuelve el callback hell y permite encadenamiento.",
+    "howItWorks": "Se crea con new Promise((resolve, reject) => {}).",
+    "example": "const p = new Promise((res,rej) => setTimeout(() => res('done'), 1000));",
+    "advantages": "Encadenamiento limpio",
+    "disadvantages": "Verbosidad inicial",
+    "bestPractices": [
+      "Usar Promise.all/race cuando aplique",
+      "Manejar siempre rejects"
+    ],
+    "commonMistakes": [
+      "No manejar rechazos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "promise",
+      "then",
+      "catch",
+      "resolve",
+      "reject"
+    ],
+    "tags": []
+  },
+  {
+    "id": 40,
+    "title": "Async/Await",
+    "slug": "async-await",
+    "category": "Programacion",
+    "subcategory": "Programacion Asincrona",
+    "level": "Intermediate",
+    "shortDescription": "Sintaxis que simplifica el trabajo con Promises.",
+    "description": "async/await permite escribir codigo asincrono que parece sincrono.",
+    "importance": "Mejora la legibilidad drasticamente.",
+    "howItWorks": "async devuelve Promise. await pausa hasta que la promise se resuelve.",
+    "example": "async function getData() { const res = await fetch('/api'); return res.json(); }",
+    "advantages": "Legibilidad superior",
+    "disadvantages": "Solo funciona con Promises",
+    "bestPractices": [
+      "Usar para secuencias asincronas",
+      "Envolver en try/catch"
+    ],
+    "commonMistakes": [
+      "Usar await en loops sin Promise.all"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "async",
+      "await",
+      "promise",
+      "sugar-syntax"
+    ],
+    "tags": []
+  },
+  {
+    "id": 41,
+    "title": "Event Loop",
+    "slug": "event-loop",
+    "category": "Programacion",
+    "subcategory": "Programacion Asincrona",
+    "level": "Advanced",
+    "shortDescription": "Mecanismo que gestiona la ejecucion de codigo asincrono en JavaScript.",
+    "description": "El event loop monitorea la call stack y las colas de mensajes, ejecutando callbacks cuando la stack esta vacia.",
+    "importance": "Es fundamental para entender el comportamiento asincrono de JS.",
+    "howItWorks": "Call stack -> Microtasks -> Macrotasks.",
+    "example": "console.log('1'); setTimeout(()=>console.log('2'),0); console.log('3'); // 1, 3, 2",
+    "advantages": "Non-blocking I/O",
+    "disadvantages": "Puede causar confusion",
+    "bestPractices": [
+      "Entender la prioridad de tareas",
+      "Usar microtasks para prioridad"
+    ],
+    "commonMistakes": [
+      "Bloquear el event loop"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "event-loop",
+      "call-stack",
+      "microtask",
+      "macrotask"
+    ],
+    "tags": []
+  },
+  {
+    "id": 42,
+    "title": "Microtask",
+    "slug": "microtask",
+    "category": "Programacion",
+    "subcategory": "Programacion Asincrona",
+    "level": "Advanced",
+    "shortDescription": "Tarea de alta prioridad que se ejecuta antes de las tareas normales del event loop.",
+    "description": "Las microtasks (Promise callbacks) se ejecutan antes de la siguiente tarea del event loop.",
+    "importance": "Garantizan ejecucion inmediata despues de la tarea actual.",
+    "howItWorks": "Promise.then, queueMicrotask.",
+    "example": "queueMicrotask(() => console.log('micro'));",
+    "advantages": "Prioridad alta",
+    "disadvantages": "Puede bloquear el event loop",
+    "bestPractices": [
+      "Usar para urgencia",
+      "No abusar"
+    ],
+    "commonMistakes": [
+      "Microtask starvation"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "microtask",
+      "priority",
+      "event-loop"
+    ],
+    "tags": []
+  },
+  {
+    "id": 43,
+    "title": "Generador",
+    "slug": "generator",
+    "category": "Programacion",
+    "subcategory": "Programacion Asincrona",
+    "level": "Advanced",
+    "shortDescription": "Funcion que puede pausar y reanudar su ejecucion.",
+    "description": "Un generator usa yield para pausar y retorna un iterator.",
+    "importance": "Permite lazy evaluation y secuencias infinitas.",
+    "howItWorks": "Se define con function*.",
+    "example": "function* range(start, end) { for(let i=start; i<end; i++) yield i; }",
+    "advantages": "Lazy evaluation",
+    "disadvantages": "Curva de aprendizaje",
+    "bestPractices": [
+      "Usar para secuencias",
+      "Combinar con promises para async"
+    ],
+    "commonMistakes": [
+      "No sobreusar"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "generator",
+      "yield",
+      "iterator",
+      "lazy"
+    ],
+    "tags": []
+  },
+  {
+    "id": 44,
+    "title": "Worker",
+    "slug": "worker",
+    "category": "Programacion",
+    "subcategory": "Programacion Asincrona",
+    "level": "Advanced",
+    "shortDescription": "Hilo de ejecucion independiente que corre en paralelo.",
+    "description": "Web Workers permiten ejecutar codigo pesado sin bloquear el UI.",
+    "importance": "Mejoran la experiencia del usuario en tareas pesadas.",
+    "howItWorks": "Se crea con new Worker(url).",
+    "example": "const w = new Worker('worker.js'); w.postMessage(data);",
+    "advantages": "Paralelismo real",
+    "disadvantages": "No comparten estado",
+    "bestPractices": [
+      "Usar para CPU intensivo",
+      "Comunicar via postMessage"
+    ],
+    "commonMistakes": [
+      "Compartir estado entre workers"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "worker",
+      "thread",
+      "parallelism",
+      "concurrency"
+    ],
+    "tags": []
+  },
+  {
+    "id": 45,
+    "title": "Concurrencia",
+    "slug": "concurrencia",
+    "category": "Programacion",
+    "subcategory": "Programacion Asincrona",
+    "level": "Advanced",
+    "shortDescription": "Capacidad de manejar multiples tareas activas en un periodo de tiempo.",
+    "description": "La concurrencia permite progresar en varias tareas simultaneamente.",
+    "importance": "Es esencial para servidores y UIs responsivas.",
+    "howItWorks": "Se logra con event loop, workers o threads.",
+    "example": "Un servidor Node.js maneja miles de requests concurrentes.",
+    "advantages": "Escalabilidad",
+    "disadvantages": "Race conditions",
+    "bestPractices": [
+      "Usar para I/O intensivo",
+      "Sincronizar acceso a recursos compartidos"
+    ],
+    "commonMistakes": [
+      "No usar sin sincronizacion"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "concurrency",
+      "parallelism",
+      "thread",
+      "async"
+    ],
+    "tags": []
+  },
+  {
+    "id": 46,
+    "title": "Paralelismo",
+    "slug": "paralelismo",
+    "category": "Programacion",
+    "subcategory": "Programacion Asincrona",
+    "level": "Advanced",
+    "shortDescription": "Ejecucion simultanea real de multiples tareas en diferentes nucleos.",
+    "description": "El paralelismo ejecuta tareas al mismo tiempo en hardware real.",
+    "importance": "Acelera tareas computacionalmente intensivas.",
+    "howItWorks": "Se usa con Worker Threads o multiprocessing.",
+    "example": "Python multiprocessing: pool.map(func, data)",
+    "advantages": "Uso de multiples nucleos",
+    "disadvantages": "Overhead de comunicacion",
+    "bestPractices": [
+      "Usar para CPU-bound",
+      "Elegir el numero correcto de workers"
+    ],
+    "commonMistakes": [
+      "Usar para I/O-bound"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "parallelism",
+      "multiprocessing",
+      "worker-threads"
+    ],
+    "tags": []
+  },
+  {
+    "id": 47,
+    "title": "Event Emitter",
+    "slug": "event-emitter",
+    "category": "Programacion",
+    "subcategory": "Programacion Asincrona",
+    "level": "Intermediate",
+    "shortDescription": "Patron de diseno para comunicar eventos entre componentes.",
+    "description": "Un event emitter permite suscribirse y emitir eventos personalizados.",
+    "importance": "Desacopla componentes via comunicacion por eventos.",
+    "howItWorks": "Se implementa con on() y emit().",
+    "example": "emitter.on('data', handle); emitter.emit('data', payload);",
+    "advantages": "Desacoplamiento",
+    "disadvantages": "Memory leaks si no se remueven listeners",
+    "bestPractices": [
+      "Remover listeners",
+      "Usar EventEmitter de Node.js"
+    ],
+    "commonMistakes": [
+      "No remover suscripciones"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "event-emitter",
+      "pub-sub",
+      "observer",
+      "node"
+    ],
+    "tags": []
+  },
+  {
+    "id": 48,
+    "title": "Timeout e Interval",
+    "slug": "timeout-interval",
+    "category": "Programacion",
+    "subcategory": "Programacion Asincrona",
+    "level": "Beginner",
+    "shortDescription": "Funciones que ejecutan codigo despues de un tiempo o repetidamente.",
+    "description": "setTimeout ejecuta una vez. setInterval repite.",
+    "importance": "Son la base de la programacion basada en tiempo.",
+    "howItWorks": "setTimeout(fn, ms); setInterval(fn, ms);",
+    "example": "setTimeout(() => console.log('hola'), 1000);",
+    "advantages": "Programacion temporal",
+    "disadvantages": "Puede causar memory leaks",
+    "bestPractices": [
+      "Clearar timeouts/intervals",
+      "Usar clearTimeout"
+    ],
+    "commonMistakes": [
+      "No clearar intervals"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "setTimeout",
+      "setInterval",
+      "timer",
+      "delay"
+    ],
+    "tags": []
+  },
+  {
+    "id": 49,
+    "title": "Debounce",
+    "slug": "debounce",
+    "category": "Programacion",
+    "subcategory": "Programacion Asincrona",
+    "level": "Intermediate",
+    "shortDescription": "Tecnica que retrasa la ejecucion hasta que dejan de ocurrir eventos.",
+    "description": "Debounce espera un periodo de inactividad antes de ejecutar.",
+    "importance": "Evita ejecuciones excesivas en eventos como resize o input.",
+    "howItWorks": "Se implementa con un timer que se resetea.",
+    "example": "function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(()=>fn(...a),ms); }; }",
+    "advantages": "Rendimiento",
+    "disadvantages": "Puede perder eventos",
+    "bestPractices": [
+      "Usar para search/input",
+      "Ajustar el delay"
+    ],
+    "commonMistakes": [
+      "No usar para clicks"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "debounce",
+      "throttle",
+      "performance",
+      "optimization"
+    ],
+    "tags": []
+  },
+  {
+    "id": 50,
+    "title": "Throttle",
+    "slug": "throttle",
+    "category": "Programacion",
+    "subcategory": "Programacion Asincrona",
+    "level": "Intermediate",
+    "shortDescription": "Tecnica que limita la frecuencia de ejecucion de una funcion.",
+    "description": "Throttle asegura que una funcion se ejecute no mas de una vez en un periodo.",
+    "importance": "Es ideal para scroll, resize y eventos de alta frecuencia.",
+    "howItWorks": "Se implementa con un flag y setTimeout.",
+    "example": "function throttle(fn, ms) { let last=0; return (...a) => { const now=Date.now(); if(now-last>=ms){fn(...a);last=now;} }; }",
+    "advantages": "Rendimiento",
+    "disadvantages": "Puede perder eventos intermedios",
+    "bestPractices": [
+      "Usar para scroll/resize",
+      "Ajustar el intervalo"
+    ],
+    "commonMistakes": [
+      "No usar debounce donde throttle es mejor"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "throttle",
+      "debounce",
+      "rate-limit",
+      "performance"
+    ],
+    "tags": []
+  },
+  {
+    "id": 51,
+    "title": "Promise.allSettled",
+    "slug": "promise-allsettled",
+    "category": "Programacion",
+    "subcategory": "Programacion Asincrona",
+    "level": "Intermediate",
+    "shortDescription": "Metodo que espera todas las promesas sin fallar si una rechaza.",
+    "description": "Promise.allSettled retorna el resultado de cada promise (fulfilled o rejected).",
+    "importance": "Ideal cuando se necesita el resultado de todas las operaciones sin importar fallos.",
+    "howItWorks": "Promise.allSettled([p1, p2]).then(results => ...)",
+    "example": "Promise.allSettled([fetch(u1), fetch(u2)]).then(r => r.forEach(...))",
+    "advantages": "Tolerancia a fallos",
+    "disadvantages": "No falla rapido",
+    "bestPractices": [
+      "Usar cuando todos los resultados importan",
+      "Procesar cada resultado"
+    ],
+    "commonMistakes": [
+      "Usar Promise.all cuando necesites fail-fast"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "promise",
+      "allSettled",
+      "error-handling"
+    ],
+    "tags": []
+  },
+  {
+    "id": 52,
+    "title": "Lista Enlazada",
+    "slug": "linked-list",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Intermediate",
+    "shortDescription": "Estructura de datos donde cada nodo apunta al siguiente.",
+    "description": "Una lista enlazada almacena nodos conectados por punteros.",
+    "importance": "Insercion y eliminacion eficiente en cualquier posicion.",
+    "howItWorks": "Cada nodo tiene valor y puntero al siguiente.",
+    "example": "class Node { constructor(val) { this.val = val; this.next = null; } }",
+    "advantages": "Insercion O(1)",
+    "disadvantages": "Acceso O(n)",
+    "bestPractices": [
+      "Usar cuando hay inserciones frecuentes",
+      "Implementar doubly linked para retroceso"
+    ],
+    "commonMistakes": [
+      "No usar para acceso por indice"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "linked-list",
+      "node",
+      "pointer",
+      "data-structure"
+    ],
+    "tags": []
+  },
+  {
+    "id": 53,
+    "title": "Pila (Stack)",
+    "slug": "stack",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Beginner",
+    "shortDescription": "Estructura LIFO donde el ultimo en entrar es el primero en salir.",
+    "description": "Una pila solo permite agregar y quitar del tope.",
+    "importance": "Es fundamental para recursion, undo y parsing.",
+    "howItWorks": "push agrega, pop remueven del tope.",
+    "example": "const stack = []; stack.push(1); stack.push(2); stack.pop(); // 2",
+    "advantages": "Acceso al ultimo rapido",
+    "disadvantages": "Solo acceso LIFO",
+    "bestPractices": [
+      "Usar para undo/history",
+      "Implementar con array o linked list"
+    ],
+    "commonMistakes": [
+      "No usar para acceso aleatorio"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "stack",
+      "LIFO",
+      "push",
+      "pop"
+    ],
+    "tags": []
+  },
+  {
+    "id": 54,
+    "title": "Cola (Queue)",
+    "slug": "queue",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Beginner",
+    "shortDescription": "Estructura FIFO donde el primero en entrar es el primero en salir.",
+    "description": "Una cola permite agregar al final y quitar del frente.",
+    "importance": "Es fundamental para colas de procesamiento y BFS.",
+    "howItWorks": "enqueue agrega, dequeue remueven del frente.",
+    "example": "const q = []; q.push(1); q.shift(); // 1",
+    "advantages": "FIFO justo",
+    "disadvantages": "Shift es O(n) en arrays",
+    "bestPractices": [
+      "Usar para BFS y colas de procesamiento",
+      "Usar deque para eficiencia"
+    ],
+    "commonMistakes": [
+      "Usar shift en arrays grandes"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "queue",
+      "FIFO",
+      "enqueue",
+      "dequeue"
+    ],
+    "tags": []
+  },
+  {
+    "id": 55,
+    "title": "Arbol Binario",
+    "slug": "binary-tree",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Intermediate",
+    "shortDescription": "Estructura jerarquica donde cada nodo tiene maximo dos hijos.",
+    "description": "Un arbol binario organiza datos en jerarquia con nodos izquierdo y derecho.",
+    "importance": "Es la base para BST, heaps y arboles balanceados.",
+    "howItWorks": "Cada nodo tiene valor, hijo izquierdo y derecho.",
+    "example": "class TreeNode { constructor(val) { this.val=val; this.left=null; this.right=null; } }",
+    "advantages": "Busqueda eficiente O(log n)",
+    "disadvantages": "Puede desbalancearse",
+    "bestPractices": [
+      "Usar BST para busqueda",
+      "Balancear arboles"
+    ],
+    "commonMistakes": [
+      "No balancear arboles"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "binary-tree",
+      "BST",
+      "node",
+      "hierarchy"
+    ],
+    "tags": []
+  },
+  {
+    "id": 56,
+    "title": "Arbol de Busqueda Binario",
+    "slug": "bst",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Intermediate",
+    "shortDescription": "Arbol donde el izquierdo es menor y el derecho es mayor.",
+    "description": "Un BST ordena datos permitiendo busqueda, insercion y eliminacion O(log n) promedio.",
+    "importance": "Es ideal para datos que necesitan orden y busqueda rapida.",
+    "howItWorks": "Izquierdo < nodo < derecho.",
+    "example": "bst.insert(5); bst.insert(3); bst.insert(7);",
+    "advantages": "Busqueda O(log n)",
+    "disadvantages": "Degenera a O(n) si no se balancea",
+    "bestPractices": [
+      "Usar con auto-balance (AVL/Red-Black)",
+      "Verificar balance"
+    ],
+    "commonMistakes": [
+      "No usar sin balancear"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "BST",
+      "binary-search-tree",
+      "balanced",
+      "search"
+    ],
+    "tags": []
+  },
+  {
+    "id": 57,
+    "title": "Heap",
+    "slug": "heap",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Intermediate",
+    "shortDescription": "Arbol completo donde el padre es mayor (max) o menor (min) que sus hijos.",
+    "description": "Un heap garantiza acceso rapido al elemento maximo o minimo.",
+    "importance": "Es la base de colas de prioridad y heap sort.",
+    "howItWorks": "El nodo raiz siempre es el extremo.",
+    "example": "const h = new MinHeap(); h.insert(5); h.insert(1); h.extractMin(); // 1",
+    "advantages": "Acceso al extremo O(1)",
+    "disadvantages": "No soporta busqueda eficiente",
+    "bestPractices": [
+      "Usar para colas de prioridad",
+      "Implementar con array"
+    ],
+    "commonMistakes": [
+      "No usar para busqueda"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "heap",
+      "min-heap",
+      "max-heap",
+      "priority-queue"
+    ],
+    "tags": []
+  },
+  {
+    "id": 58,
+    "title": "Tabla Hash",
+    "slug": "hash-table",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Intermediate",
+    "shortDescription": "Estructura que mapea claves a valores usando una funcion hash.",
+    "description": "Una hash table convierte claves en indices de array para acceso O(1) promedio.",
+    "importance": "Es la implementacion detras de objetos y Map en JS.",
+    "howItWorks": "Hash function convierte clave a indice. Colisiones se resuelven con chaining o probing.",
+    "example": "const map = new Map(); map.set('key', 42); map.get('key'); // 42",
+    "advantages": "Acceso O(1) promedio",
+    "disadvantages": "Colisiones degradan rendimiento",
+    "bestPractices": [
+      "Usar para busqueda rapida",
+      "Elegir buena hash function"
+    ],
+    "commonMistakes": [
+      "No usar para rangos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "hash-map",
+      "dictionary",
+      "key-value",
+      "o(1)"
+    ],
+    "tags": []
+  },
+  {
+    "id": 59,
+    "title": "Grafo",
+    "slug": "graph",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Advanced",
+    "shortDescription": "Conjunto de vertices conectados por aristas.",
+    "description": "Un grafo modela relaciones entre entidades. Puede ser dirigido o no dirigido.",
+    "importance": "Es fundamental para redes, rutas y relaciones.",
+    "howItWorks": "Vertices y aristas. Puede ser ponderado.",
+    "example": "const graph = { A: ['B','C'], B: ['A'], C: ['A'] };",
+    "advantages": "Modela relaciones complejas",
+    "disadvantages": "Complejo de manipular",
+    "bestPractices": [
+      "Usar BFS/DFS para recorridos",
+      "Elegir representacion (adj list/matrix)"
+    ],
+    "commonMistakes": [
+      "No usar sin necesidad"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "graph",
+      "vertex",
+      "edge",
+      "BFS",
+      "DFS"
+    ],
+    "tags": []
+  },
+  {
+    "id": 60,
+    "title": "Conjunto (Set)",
+    "slug": "set",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Beginner",
+    "shortDescription": "Coleccion de elementos unicos sin orden definido.",
+    "description": "Un Set almacena valores unicos y permite operaciones de pertenencia eficientes.",
+    "importance": "Es ideal para eliminar duplicados y verificar existencia.",
+    "howItWorks": "Se usa con new Set(). add(), has(), delete().",
+    "example": "const s = new Set([1,2,2,3]); // Set {1,2,3}",
+    "advantages": "Unicidad garantizada",
+    "disadvantages": "Sin acceso por indice",
+    "bestPractices": [
+      "Usar para unique values",
+      "Convertir de/to array"
+    ],
+    "commonMistakes": [
+      "No usar para orden"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "set",
+      "unique",
+      "collection",
+      "no-duplicates"
+    ],
+    "tags": []
+  },
+  {
+    "id": 61,
+    "title": "Mapa (Map)",
+    "slug": "map",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Beginner",
+    "shortDescription": "Coleccion de pares clave-valor donde las claves pueden ser de cualquier tipo.",
+    "description": "Un Map permite claves de cualquier tipo (no solo strings).",
+    "importance": "Es mas flexible que los objetos para mapeos.",
+    "howItWorks": "Se usa con new Map(). set(), get(), has().",
+    "example": "const m = new Map(); m.set(1, 'uno'); m.get(1); // 'uno'",
+    "advantages": "Claves arbitrarias",
+    "disadvantages": "Sin serializacion directa",
+    "bestPractices": [
+      "Usar para claves no-string",
+      "Usar sobre objetos para mapeos complejos"
+    ],
+    "commonMistakes": [
+      "Usar objetos cuando las claves son strings simples"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "map",
+      "key-value",
+      "dictionary",
+      "collection"
+    ],
+    "tags": []
+  },
+  {
+    "id": 62,
+    "title": "Cola de Prioridad",
+    "slug": "priority-queue",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Intermediate",
+    "shortDescription": "Cola donde cada elemento tiene una prioridad y se extrae el de mayor prioridad.",
+    "description": "Una priority queue extrae el elemento de mayor (o menor) prioridad primero.",
+    "importance": "Es esencial en algoritmos de shortest path y scheduling.",
+    "howItWorks": "Se implementa tipicamente con un heap.",
+    "example": "const pq = new PriorityQueue(); pq.enqueue('baja', 3); pq.enqueue('alta', 1);",
+    "advantages": "Extraccion por prioridad",
+    "disadvantages": "Complejidad de insercion O(log n)",
+    "bestPractices": [
+      "Usar con heap",
+      "Definir criterio de prioridad"
+    ],
+    "commonMistakes": [
+      "No usar cola normal cuando se necesita prioridad"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "priority-queue",
+      "heap",
+      "scheduling",
+      "dijkstra"
+    ],
+    "tags": []
+  },
+  {
+    "id": 63,
+    "title": "Trie",
+    "slug": "trie",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Advanced",
+    "shortDescription": "Arbol de prefijos para almacenar strings de forma eficiente.",
+    "description": "Un Trie almacena caracteres en nodos, compartiendo prefijos.",
+    "importance": "Optimo para autocomplete y diccionarios.",
+    "howItWorks": "Cada nodo representa un caracter.",
+    "example": "class TrieNode { constructor() { this.children = {}; this.isEnd = false; } }",
+    "advantages": "Busqueda de prefijos O(m)",
+    "disadvantages": "Uso de memoria para strings cortos",
+    "bestPractices": [
+      "Usar para autocomplete",
+      "Implementar con hashmap por nodo"
+    ],
+    "commonMistakes": [
+      "No usar para pocos strings"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "trie",
+      "prefix-tree",
+      "autocomplete",
+      "string-search"
+    ],
+    "tags": []
+  },
+  {
+    "id": 64,
+    "title": "Deque",
+    "slug": "deque",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Intermediate",
+    "shortDescription": "Cola doblemente final que permite insercion y eliminacion en ambos extremos.",
+    "description": "Un deque permite operaciones en frente y final en O(1).",
+    "importance": "Mas flexible que queue o stack.",
+    "howItWorks": "addFirst/addLast, removeFirst/removeLast.",
+    "example": "const dq = []; dq.push(1); dq.unshift(0); dq.pop();",
+    "advantages": "Flexibilidad total",
+    "disadvantages": "No soporta acceso aleatorio eficiente",
+    "bestPractices": [
+      "Usar para sliding window",
+      "Implementar con linked list"
+    ],
+    "commonMistakes": [
+      "No usar array si hay muchos unshifts"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "deque",
+      "double-ended-queue",
+      "sliding-window"
+    ],
+    "tags": []
+  },
+  {
+    "id": 65,
+    "title": "Grafo Dirigido",
+    "slug": "directed-graph",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Advanced",
+    "shortDescription": "Grafo donde las aristas tienen direccion.",
+    "description": "Un directed graph (digraph) tiene aristas unidireccionales.",
+    "importance": "Modela dependencias, flujo y relaciones asimetricas.",
+    "howItWorks": "A -> B no implica B -> A.",
+    "example": "const g = { A: ['B'], B: ['C'], C: [] };",
+    "advantages": "Modela flujo unidireccional",
+    "disadvantages": "No permite caminos en ambas direcciones",
+    "bestPractices": [
+      "Usar para dependencias",
+      "DFS para deteccion de ciclos"
+    ],
+    "commonMistakes": [
+      "Olvidar la direccion de aristas"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "directed-graph",
+      "digraph",
+      "dependency",
+      "topological-sort"
+    ],
+    "tags": []
+  },
+  {
+    "id": 66,
+    "title": "Grafo No Dirigido",
+    "slug": "undirected-graph",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Advanced",
+    "shortDescription": "Grafo donde las aristas son bidireccionales.",
+    "description": "Un undirected graph permite moverse en ambas direcciones entre vertices.",
+    "importance": "Modela relaciones mutuas como amistades o conexiones.",
+    "howItWorks": "A-B implica que se puede ir de A a B y de B a A.",
+    "example": "const g = { A: ['B'], B: ['A','C'], C: ['B'] };",
+    "advantages": "Relaciones mutuas",
+    "disadvantages": "Mas aristas que dirigido",
+    "bestPractices": [
+      "Usar para redes sociales",
+      "BFS para caminos mas cortos"
+    ],
+    "commonMistakes": [
+      "No usar dirigido para relaciones mutuas"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "undirected-graph",
+      "bidirectional",
+      "network"
+    ],
+    "tags": []
+  },
+  {
+    "id": 67,
+    "title": "Matriz Dispersa",
+    "slug": "sparse-matrix",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Advanced",
+    "shortDescription": "Matriz donde la mayoria de elementos son cero.",
+    "description": "Una sparse matrix almacena solo los elementos no-cero para ahorrar memoria.",
+    "importance": "Essencial en computacion cientifica y grafos ponderados.",
+    "howItWorks": "Se almacena como lista de triplets o con structures especiales.",
+    "example": "const sparse = [[0,0,3],[0,5,0]]; // Almacenar solo (0,2,3) y (1,1,5)",
+    "advantages": "Ahorro de memoria",
+    "disadvantages": "Acceso mas lento",
+    "bestPractices": [
+      "Usar para matrices grandes y dispersas",
+      "Librerias como scipy.sparse"
+    ],
+    "commonMistakes": [
+      "No usar matriz densa para pocos valores"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "sparse-matrix",
+      "memory-optimization",
+      "linear-algebra"
+    ],
+    "tags": []
+  },
+  {
+    "id": 68,
+    "title": "Bloom Filter",
+    "slug": "bloom-filter",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Advanced",
+    "shortDescription": "Estructura probabilistica que verifica pertenencia a un conjunto.",
+    "description": "Un bloom filter puede decir si un elemento esta o no esta, con falsos positivos.",
+    "importance": "Se usa para cache, bases de datos y redes.",
+    "howItWorks": "Multiples hash functions y un bit array.",
+    "example": "bf.add('elemento'); bf.has('elemento'); // true o false positivo",
+    "advantages": "Muy eficiente en memoria",
+    "disadvantages": "Falsos positivos",
+    "bestPractices": [
+      "Usar para pre-filtrado",
+      "Elegir tamaño y hashes adecuados"
+    ],
+    "commonMistakes": [
+      "No usar cuando necesitas precision exacta"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "bloom-filter",
+      "probabilistic",
+      "membership",
+      "cache"
+    ],
+    "tags": []
+  },
+  {
+    "id": 69,
+    "title": "Arbol AVL",
+    "slug": "avl-tree",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Advanced",
+    "shortDescription": "BST auto-balanceado donde la diferencia de altura entre subarboles es maximo 1.",
+    "description": "Un AVL tree se re-balancea automaticamente despues de cada insercion o eliminacion.",
+    "importance": "Garantiza O(log n) para todas las operaciones.",
+    "howItWorks": "Rotaciones (simple, doble) para balancear.",
+    "example": "avl.insert(5); avl.insert(3); avl.insert(7); // se balancea automaticamente",
+    "advantages": "O(log n) garantizado",
+    "disadvantages": "Overhead de balanceo",
+    "bestPractices": [
+      "Usar cuando el balance es critico",
+      "Comprender rotaciones"
+    ],
+    "commonMistakes": [
+      "No usar para datos que ya vienen ordenados"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "avl-tree",
+      "balanced",
+      "rotation",
+      "self-balancing"
+    ],
+    "tags": []
+  },
+  {
+    "id": 70,
+    "title": "Circular Buffer",
+    "slug": "circular-buffer",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Intermediate",
+    "shortDescription": "Array fijo que se sobreescribe cuando llega al final.",
+    "description": "Un circular buffer reutiliza espacio cuando los indices llegan al final.",
+    "importance": "Optimo para streams, logs y buffers de tamaño fijo.",
+    "howItWorks": "Indices de head y tail que rotan.",
+    "example": "const buf = new Array(3); let head=0, tail=0; // push: buf[tail%3]=val; tail++",
+    "advantages": "Memoria fija",
+    "disadvantages": "Tamano fijo",
+    "bestPractices": [
+      "Usar para streams y logs",
+      "Implementar con array y modulo"
+    ],
+    "commonMistakes": [
+      "No usar si el tamano crece"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "circular-buffer",
+      "ring-buffer",
+      "fixed-size",
+      "stream"
+    ],
+    "tags": []
+  },
+  {
+    "id": 71,
+    "title": "Funcion Pura",
+    "slug": "pure-function",
+    "category": "Programacion",
+    "subcategory": "Programacion Funcional",
+    "level": "Intermediate",
+    "shortDescription": "Funcion que siempre retorna el mismo resultado con los mismos argumentos y sin side effects.",
+    "description": "Una funcion pura no modifica estado externo ni depende de el.",
+    "importance": "Facilita testing, caching y razonamiento sobre el codigo.",
+    "howItWorks": "Dada la misma entrada, siempre retorna la misma salida.",
+    "example": "const add = (a, b) => a + b;",
+    "advantages": "Predecible, testeable",
+    "disadvantages": "No puede tener side effects",
+    "bestPractices": [
+      "Escribir funciones puras cuando sea posible",
+      "Separar side effects"
+    ],
+    "commonMistakes": [
+      "No usar para I/O directo"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "pure-function",
+      "deterministic",
+      "no-side-effects"
+    ],
+    "tags": []
+  },
+  {
+    "id": 72,
+    "title": "Funcion de Orden Superior",
+    "slug": "higher-order-function",
+    "category": "Programacion",
+    "subcategory": "Programacion Funcional",
+    "level": "Intermediate",
+    "shortDescription": "Funcion que toma otra funcion como argumento o retorna una funcion.",
+    "description": "Las HOF permiten abstraer comportamiento y crear composiciones.",
+    "importance": "Son la base del paradigma funcional.",
+    "howItWorks": "map, filter, reduce son HOFs.",
+    "example": "const doble = x => x * 2; [1,2,3].map(doble);",
+    "advantages": "Abstraccion y reutilizacion",
+    "disadvantages": "Puede ser confusa para principiantes",
+    "bestPractices": [
+      "Usar para abstraer logica",
+      "Combinar con functions puras"
+    ],
+    "commonMistakes": [
+      "No abusar si dificulta legibilidad"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "higher-order-function",
+      "map",
+      "filter",
+      "reduce",
+      "callback"
+    ],
+    "tags": []
+  },
+  {
+    "id": 73,
+    "title": "Closure",
+    "slug": "closure",
+    "category": "Programacion",
+    "subcategory": "Programacion Funcional",
+    "level": "Intermediate",
+    "shortDescription": "Capacidad de una funcion de recordar variables de su scope lexical.",
+    "description": "Un closure captura variables del scope donde fue definido.",
+    "importance": "Permite encapsulacion y fabrica de funciones.",
+    "howItWorks": "La funcion interna accede a variables de la externa.",
+    "example": "function crearContador() { let c=0; return ()=>++c; } const cnt = crearContador(); cnt(); // 1",
+    "advantages": "Encapsulacion",
+    "disadvantages": "Puede causar memory leaks",
+    "bestPractices": [
+      "Usar para encapsular estado",
+      "Cuidar con variables mutables"
+    ],
+    "commonMistakes": [
+      "Capturar variables en loops sin bloque"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "closure",
+      "lexical-scope",
+      "encapsulation",
+      "factory"
+    ],
+    "tags": []
+  },
+  {
+    "id": 74,
+    "title": "Inmutabilidad",
+    "slug": "immutability",
+    "category": "Programacion",
+    "subcategory": "Programacion Funcional",
+    "level": "Intermediate",
+    "shortDescription": "Concepto de que los datos no deben ser modificados despues de creados.",
+    "description": "Los datos inmutables se crean nuevos en lugar de modificarse.",
+    "importance": "Previene bugs por estado compartido y facilita concurrencia.",
+    "howItWorks": "En lugar de mutar, se crean nuevas copias.",
+    "example": "const arr = [1,2,3]; const newArr = [...arr, 4]; // arr no cambia",
+    "advantages": "Sin side effects",
+    "disadvantages": "Overhead de copia",
+    "bestPractices": [
+      "Usar Object.freeze o libraries",
+      "Spread operator para copias"
+    ],
+    "commonMistakes": [
+      "Mutar objetos accidentalmente"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "immutability",
+      "immutable",
+      "pure",
+      "state"
+    ],
+    "tags": []
+  },
+  {
+    "id": 75,
+    "title": "Composicion de Funciones",
+    "slug": "function-composition",
+    "category": "Programacion",
+    "subcategory": "Programacion Funcional",
+    "level": "Advanced",
+    "shortDescription": "Tecnica de combinar dos o mas funciones para crear una nueva.",
+    "description": "La composicion aplica funciones secuencialmente: (f o g)(x) = f(g(x)).",
+    "importance": "Permite construir logica compleja a partir de piezas simples.",
+    "howItWorks": "pipe o compose combinan funciones.",
+    "example": "const compose = (f,g) => x => f(g(x)); const dobleYSumar = compose(x=>x+1, x=>x*2);",
+    "advantages": "Codigo modular",
+    "disadvantages": "Puede ser dificil de debugear",
+    "bestPractices": [
+      "Usar para pipelines de datos",
+      "Nombrar funciones intermedias"
+    ],
+    "commonMistakes": [
+      "Componer demasiadas funciones"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "composition",
+      "pipe",
+      "compose",
+      "functional"
+    ],
+    "tags": []
+  },
+  {
+    "id": 76,
+    "title": "Currying",
+    "slug": "currying",
+    "category": "Programacion",
+    "subcategory": "Programacion Funcional",
+    "level": "Advanced",
+    "shortDescription": "Tecnica de convertir una funcion de multiples argumentos en una cadena de funciones unarias.",
+    "description": "Currying transforma f(a,b,c) en f(a)(b)(c).",
+    "importance": "Permite aplicacion parcial y specializacion.",
+    "howItWorks": "Cada funcion retorna otra que espera el siguiente argumento.",
+    "example": "const suma = a => b => a + b; suma(2)(3); // 5",
+    "advantages": "Aplicacion parcial",
+    "disadvantages": "Verbosidad",
+    "bestPractices": [
+      "Usar para configuraciones",
+      "Combinar con HOF"
+    ],
+    "commonMistakes": [
+      "Usar cuando no hay beneficio"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "currying",
+      "partial-application",
+      "functional",
+      "arithmetic"
+    ],
+    "tags": []
+  },
+  {
+    "id": 77,
+    "title": "Partial Application",
+    "slug": "partial-application",
+    "category": "Programacion",
+    "subcategory": "Programacion Funcional",
+    "level": "Intermediate",
+    "shortDescription": "Tecnica de fijar algunos argumentos de una funcion y retornar una nueva.",
+    "description": "Partial application crea una nueva funcion con argumentos pre-llenados.",
+    "importance": "Permite especializar funciones generales.",
+    "howItWorks": "Se usa bind o una funcion helper.",
+    "example": "const sumar = (a,b,c) => a+b+c; const sumar2 = sumar.bind(null, 2); sumar2(3,4); // 9",
+    "advantages": "Especializacion",
+    "disadvantages": "Puede ser confusa con currying",
+    "bestPractices": [
+      "Usar para configurar funciones",
+      "bind() es nativo"
+    ],
+    "commonMistakes": [
+      "Confundir con currying"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "partial-application",
+      "bind",
+      "currying",
+      "specialization"
+    ],
+    "tags": []
+  },
+  {
+    "id": 78,
+    "title": "Map/Filter/Reduce",
+    "slug": "map-filter-reduce",
+    "category": "Programacion",
+    "subcategory": "Programacion Funcional",
+    "level": "Beginner",
+    "shortDescription": "Tres operaciones fundamentales para transformar y procesar colecciones.",
+    "description": "map transforma, filter selecciona, reduce acumula.",
+    "importance": "Son la alternativa funcional a los loops.",
+    "howItWorks": "Cada uno toma una funcion callback.",
+    "example": "const result = [1,2,3].map(x=>x*2).filter(x=>x>3).reduce((a,b)=>a+b);",
+    "advantages": "Declarativo y legible",
+    "disadvantages": "Puede ser menos eficiente que for",
+    "bestPractices": [
+      "Usar encadenado para pipelines",
+      "Combinar con funciones puras"
+    ],
+    "commonMistakes": [
+      "Usar reduce para todo"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "map",
+      "filter",
+      "reduce",
+      "array",
+      "functional"
+    ],
+    "tags": []
+  },
+  {
+    "id": 79,
+    "title": "Lazy Evaluation",
+    "slug": "lazy-evaluation",
+    "category": "Programacion",
+    "subcategory": "Programacion Funcional",
+    "level": "Advanced",
+    "shortDescription": "Estrategia de no evaluar expresiones hasta que su valor sea realmente necesario.",
+    "description": "Lazy evaluation difiere el calculo hasta el momento del uso.",
+    "importance": "Mejora rendimiento con evaluaciones costosas.",
+    "howItWorks": "Se logra con generators o libraries.",
+    "example": "function* lazyRange() { let i=0; while(true) yield i++; }",
+    "advantages": "Eficiencia",
+    "disadvantages": "Side effects dificiles de predecir",
+    "bestPractices": [
+      "Usar para secuencias infinitas",
+      "Generators como lazy sequences"
+    ],
+    "commonMistakes": [
+      "Usar cuando el order de evaluacion importa"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "lazy-evaluation",
+      "generator",
+      "infinite-sequence",
+      "thunk"
+    ],
+    "tags": []
+  },
+  {
+    "id": 80,
+    "title": "Fold (Reduce)",
+    "slug": "fold",
+    "category": "Programacion",
+    "subcategory": "Programacion Funcional",
+    "level": "Intermediate",
+    "shortDescription": "Operacion que combina todos los elementos de una coleccion en un solo valor.",
+    "description": "Fold aplica una funcion acumuladora sobre la coleccion.",
+    "importance": "Es la operacion mas general de procesamiento de colecciones.",
+    "howItWorks": "reduce es un fold izquierdo.",
+    "example": "[1,2,3].reduce((acc, val) => acc + val, 0); // 6",
+    "advantages": "Generalizable",
+    "disadvantages": "Puede ser menos legible que map/filter",
+    "bestPractices": [
+      "Usar para acumulacion",
+      "Definir acumulador inicial"
+    ],
+    "commonMistakes": [
+      "Olvidar el acumulador inicial"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "fold",
+      "reduce",
+      "accumulation",
+      "functional"
+    ],
+    "tags": []
+  },
+  {
+    "id": 81,
+    "title": "Functor",
+    "slug": "functor",
+    "category": "Programacion",
+    "subcategory": "Programacion Funcional",
+    "level": "Advanced",
+    "shortDescription": "Tipo de dato que implementa map y encapsula un valor contextual.",
+    "description": "Un functor es un contenedor con un valor y un metodo map.",
+    "importance": "Permite transformar valores dentro de un contexto.",
+    "howItWorks": "Array es un functor: [1,2].map(x=>x+1).",
+    "example": "Maybe functor: Maybe(5).map(x=>x*2).map(x=>x+1)",
+    "advantages": "Composabilidad",
+    "disadvantages": "Curva de aprendizaje",
+    "bestPractices": [
+      "Usar para manejo de contextos",
+      "Maybe/Either para errores"
+    ],
+    "commonMistakes": [
+      "No usar sin razon clara"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "functor",
+      "map",
+      "maybe",
+      "context"
+    ],
+    "tags": []
+  },
+  {
+    "id": 82,
+    "title": "Monad",
+    "slug": "monad",
+    "category": "Programacion",
+    "subcategory": "Programacion Funcional",
+    "level": "Advanced",
+    "shortDescription": "Tipo de dato que permite encadenar operaciones en un contexto.",
+    "description": "Una monad es un functor con flatMap que evita anidacion de contextos.",
+    "importance": "Permite manejar efectos secuenciales de forma funcional.",
+    "howItWorks": "flatMap (o chain) aplana la monad.",
+    "example": "Maybe.of(5).flatMap(x => x > 0 ? Just(x*2) : Nothing())",
+    "advantages": "Encadenamiento limpio",
+    "disadvantages": "Conceptualmente complejo",
+    "bestPractices": [
+      "Usar para secuencias con contexto",
+      "Promise es una monad"
+    ],
+    "commonMistakes": [
+      "No intentar entender todo de una vez"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "monad",
+      "flatMap",
+      "chain",
+      "maybe",
+      "either"
+    ],
+    "tags": []
+  },
+  {
+    "id": 83,
+    "title": "Pattern Matching",
+    "slug": "pattern-matching",
+    "category": "Programacion",
+    "subcategory": "Programacion Funcional",
+    "level": "Advanced",
+    "shortDescription": "Mecanismo de desestructurar y comparar valores con patrones.",
+    "description": "Pattern matching permite ramificacion basada en la estructura de datos.",
+    "importance": "Es mas expresivo que switch/if-else.",
+    "howItWorks": "En JS se simula con destructuring y condicionales.",
+    "example": "function factorial(n) { return n <= 1 ? 1 : n * factorial(n-1); }",
+    "advantages": "Expresivo",
+    "disadvantages": "No nativo en JS",
+    "bestPractices": [
+      "Usar en lenguajes que lo soportan",
+      "Simular con destructuring"
+    ],
+    "commonMistakes": [
+      "No abusar si es simple"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "pattern-matching",
+      "destructuring",
+      "switch",
+      "functional"
+    ],
+    "tags": []
+  },
+  {
+    "id": 84,
+    "title": "Funcion Lambda",
+    "slug": "lambda",
+    "category": "Programacion",
+    "subcategory": "Programacion Funcional",
+    "level": "Beginner",
+    "shortDescription": "Funcion anonima definida inline.",
+    "description": "Una lambda es una funcion sin nombre que se puede pasar como valor.",
+    "importance": "Es la base de la programacion funcional moderna.",
+    "howItWorks": "Se define con arrow function en JS.",
+    "example": "const doble = x => x * 2; [1,2,3].map(x => x * 2);",
+    "advantages": "Conciso",
+    "disadvantages": "No reutilizable por nombre",
+    "bestPractices": [
+      "Usar para callbacks cortos",
+      "Asignar a variable si se reutiliza"
+    ],
+    "commonMistakes": [
+      "Lambda excesivamente larga"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "lambda",
+      "arrow-function",
+      "anonymous",
+      "functional"
+    ],
+    "tags": []
+  },
+  {
+    "id": 85,
+    "title": "Patron Observer",
+    "slug": "observer",
+    "category": "Programacion",
+    "subcategory": "Patrones de Diseno",
+    "level": "Intermediate",
+    "shortDescription": "Patron que define una relacion de suscripcion entre objetos.",
+    "description": "El observer notifica automaticamente a todos los suscriptores cuando cambia el estado.",
+    "importance": "Es la base de los sistemas de eventos y data binding.",
+    "howItWorks": "Subject mantiene lista de observers. Notify cuando cambia.",
+    "example": "class EventEmitter { on(e,fn){} emit(e,data){} }",
+    "advantages": "Desacoplamiento",
+    "disadvantages": "Memory leaks sin unsubscribe",
+    "bestPractices": [
+      "Remover listeners",
+      "Usar para UI reactiva"
+    ],
+    "commonMistakes": [
+      "No remover suscripciones"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "observer",
+      "pub-sub",
+      "event",
+      "reactive"
+    ],
+    "tags": []
+  },
+  {
+    "id": 86,
+    "title": "Patron Strategy",
+    "slug": "strategy",
+    "category": "Programacion",
+    "subcategory": "Patrones de Diseno",
+    "level": "Intermediate",
+    "shortDescription": "Patron que define una familia de algoritmos y los intercambia dinamicamente.",
+    "description": "Strategy permite cambiar el algoritmo en tiempo de ejecucion.",
+    "importance": "Elimina condicionales large y mejora la extensibilidad.",
+    "howItWorks": "Se pasan estrategias como objetos o funciones.",
+    "example": "const strategies = { sumar: (a,b)=>a+b, restar: (a,b)=>a-b };",
+    "advantages": "Flexibilidad",
+    "disadvantages": "Clases adicionales",
+    "bestPractices": [
+      "Usar cuando hay multiples algoritmos",
+      "Combinar con factory"
+    ],
+    "commonMistakes": [
+      "Hardcodear algoritmos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "strategy",
+      "algorithm",
+      "dependency-injection"
+    ],
+    "tags": []
+  },
+  {
+    "id": 87,
+    "title": "Patron Decorator",
+    "slug": "decorator",
+    "category": "Programacion",
+    "subcategory": "Patrones de Diseno",
+    "level": "Intermediate",
+    "shortDescription": "Patron que anade funcionalidad a un objeto sin modificar su clase.",
+    "description": "El wrapper agrega comportamiento antes o despues de la operacion original.",
+    "importance": "Permite extension abierta/cerrada.",
+    "howItWorks": "Se encadenan wrappers.",
+    "example": "function withLog(fn) { return (...a) => { console.log(...a); return fn(...a); }; }",
+    "advantages": "Extension sin modificacion",
+    "disadvantages": "Objetos wrappers multiples",
+    "bestPractices": [
+      "Usar para cross-cutting concerns",
+      "Decorators en Python/TS"
+    ],
+    "commonMistakes": [
+      "No abusar de capas"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "decorator",
+      "wrapper",
+      "open-closed",
+      "middleware"
+    ],
+    "tags": []
+  },
+  {
+    "id": 88,
+    "title": "Patron Adapter",
+    "slug": "adapter",
+    "category": "Programacion",
+    "subcategory": "Patrones de Diseno",
+    "level": "Intermediate",
+    "shortDescription": "Patron que convierte la interfaz de una clase en otra interfaz esperada.",
+    "description": "Adapter permite que clases incompatibles trabajen juntas.",
+    "importance": "Es util para integrar librerias o APIs legacy.",
+    "howItWorks": "Wrapper que traduce llamadas.",
+    "example": "class OldAPI { getData() {} } class NewAdapter { getData() { return oldAPI.getData(); } }",
+    "advantages": "Compatibilidad",
+    "disadvantages": "Complejidad adicional",
+    "bestPractices": [
+      "Usar para integrar sistemas",
+      "Mantener adapter simple"
+    ],
+    "commonMistakes": [
+      "Crear adapters innecesarios"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "adapter",
+      "compatibility",
+      "wrapper",
+      "legacy"
+    ],
+    "tags": []
+  },
+  {
+    "id": 89,
+    "title": "Patron Command",
+    "slug": "command",
+    "category": "Programacion",
+    "subcategory": "Patrones de Diseno",
+    "level": "Intermediate",
+    "shortDescription": "Patron que encapsula una accion como un objeto.",
+    "description": "Command encapsula la operacion, permitiendo undo, redo y colas.",
+    "importance": "Permite desacoplar el emisor del receptor.",
+    "howItWorks": "Objeto con execute() y undo().",
+    "example": "class AddCommand { execute() { this.target += this.value; } undo() { this.target -= this.value; } }",
+    "advantages": "Undo/Redo",
+    "disadvantages": "Clases adicionales",
+    "bestPractices": [
+      "Usar para undo/redo",
+      "Combinar con memento"
+    ],
+    "commonMistakes": [
+      "No usar para acciones simples"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "command",
+      "undo",
+      "redo",
+      "action"
+    ],
+    "tags": []
+  },
+  {
+    "id": 90,
+    "title": "Patron Builder",
+    "slug": "builder",
+    "category": "Programacion",
+    "subcategory": "Patrones de Diseno",
+    "level": "Intermediate",
+    "shortDescription": "Patron que construye objetos complejos paso a paso.",
+    "description": "Builder separa la construccion de la representacion.",
+    "importance": "Ideal para objetos con muchos parametros opcionales.",
+    "howItWorks": "Flujo encadenado con metodos fluentes.",
+    "example": "new PizzaBuilder().setSize('large').addCheese().addPepperoni().build();",
+    "advantages": "Construccion flexible",
+    "disadvantages": "Verbosidad",
+    "bestPractices": [
+      "Usar para objetos complejos",
+      "Fluent interface"
+    ],
+    "commonMistakes": [
+      "Usar para objetos simples"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "builder",
+      "fluent-interface",
+      "constructor",
+      "object-creation"
+    ],
+    "tags": []
+  },
+  {
+    "id": 91,
+    "title": "Patron Proxy",
+    "slug": "proxy",
+    "category": "Programacion",
+    "subcategory": "Patrones de Diseno",
+    "level": "Advanced",
+    "shortDescription": "Patron que controla el acceso a un objeto a traves de un intermediario.",
+    "description": "Proxy intercepta operaciones (lectura, escritura, llamadas) en un objeto.",
+    "importance": "Util para caching, validacion y control de acceso.",
+    "howItWorks": "Se crea con new Proxy(target, handler).",
+    "example": "const p = new Proxy(obj, { get: (t,k) => t[k] ?? 'N/A' });",
+    "advantages": "Control total",
+    "disadvantages": "Overhead de proxy",
+    "bestPractices": [
+      "Usar para validacion",
+      "Proxy en JS es nativo"
+    ],
+    "commonMistakes": [
+      "No usar sin necesidad"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "proxy",
+      "interceptor",
+      "validation",
+      "access-control"
+    ],
+    "tags": []
+  },
+  {
+    "id": 92,
+    "title": "Patron Mediator",
+    "slug": "mediator",
+    "category": "Programacion",
+    "subcategory": "Patrones de Diseno",
+    "level": "Intermediate",
+    "shortDescription": "Patron que centraliza la comunicacion entre objetos.",
+    "description": "Mediator reemplaza relaciones many-to-many con una central.",
+    "importance": "Reduce el acoplamiento entre componentes.",
+    "howItWorks": "Objeto central coordina interacciones.",
+    "example": "class ChatRoom { sendMessage(msg, user) { this.users.forEach(u=>u.receive(msg)); } }",
+    "advantages": "Desacoplamiento centralizado",
+    "disadvantages": "Mediator puede volverse complejo",
+    "bestPractices": [
+      "Usar para componentes multiples",
+      "Mantener mediator simple"
+    ],
+    "commonMistakes": [
+      "No usar para 2-3 componentes"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "mediator",
+      "chatroom",
+      "centralized",
+      "decoupling"
+    ],
+    "tags": []
+  },
+  {
+    "id": 93,
+    "title": "Patron Template Method",
+    "slug": "template-method",
+    "category": "Programacion",
+    "subcategory": "Patrones de Diseno",
+    "level": "Intermediate",
+    "shortDescription": "Patron que define el esqueleto de un algoritmo delegando pasos a subclases.",
+    "description": "Template method fija la estructura pero permite variar pasos.",
+    "importance": "Promueve reutilizacion de estructura.",
+    "howItWorks": "Clase base con metodo final que llama metodos abstractos.",
+    "example": "abstract class DataMiner { mine() { openFile(); extractData(); parseData(); closeFile(); } }",
+    "advantages": "Reutilizacion de estructura",
+    "disadvantages": "Herencia necesaria",
+    "bestPractices": [
+      "Usar para flujos similares",
+      "Hacer hooks para flexibilidad"
+    ],
+    "commonMistakes": [
+      "No usar para flujos muy diferentes"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "template-method",
+      "skeleton",
+      "abstract",
+      "hooks"
+    ],
+    "tags": []
+  },
+  {
+    "id": 94,
+    "title": "Patron State",
+    "slug": "state",
+    "category": "Programacion",
+    "subcategory": "Patrones de Diseno",
+    "level": "Advanced",
+    "shortDescription": "Patron que permite a un objeto cambiar su comportamiento cuando cambia su estado interno.",
+    "description": "State permite que un objeto parezca que cambia su clase.",
+    "importance": "Elimina grandes condicionales de estado.",
+    "howItWorks": "Objetos de estado encapsulan comportamiento.",
+    "example": "class OffState { press(btn) { btn.setState(new OnState()); } }",
+    "advantages": "Estados claros",
+    "disadvantages": "Multiples clases de estado",
+    "bestPractices": [
+      "Usar para FSMs",
+      "Mantener transiciones simples"
+    ],
+    "commonMistakes": [
+      "No usar para pocos estados"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "state",
+      "state-machine",
+      "FSM",
+      "behavior"
+    ],
+    "tags": []
+  },
+  {
+    "id": 95,
+    "title": "Patron Facade",
+    "slug": "facade",
+    "category": "Programacion",
+    "subcategory": "Patrones de Diseno",
+    "level": "Beginner",
+    "shortDescription": "Patron que proporciona una interfaz simplificada a un subsistema complejo.",
+    "description": "Facade oculta la complejidad detras de una interfaz simple.",
+    "importance": "Mejora la usabilidad y reduce el acoplamiento.",
+    "howItWorks": "Clase que delega a subsistemas internos.",
+    "example": "class VideoConverter { convert(file, format) { /* complex steps */ } }",
+    "advantages": "Simplicidad",
+    "disadvantages": "Puede ocultar funcionalidad necesaria",
+    "bestPractices": [
+      "Usar para subsistemas complejos",
+      "Mantener facade delgado"
+    ],
+    "commonMistakes": [
+      "No delegar logica en facade"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "facade",
+      "simplification",
+      "interface",
+      "subsystem"
+    ],
+    "tags": []
+  },
+  {
+    "id": 96,
+    "title": "Patron Repository",
+    "slug": "repository",
+    "category": "Programacion",
+    "subcategory": "Patrones de Diseno",
+    "level": "Intermediate",
+    "shortDescription": "Patron que encapsula el acceso a datos tras una interfaz de dominio.",
+    "description": "Repository abstrae la fuente de datos (DB, API, archivo).",
+    "importance": "Permite cambiar fuente de datos sin afectar logica de negocio.",
+    "howItWorks": "Interfaz con find(), save(), delete().",
+    "example": "interface UserRepository { findById(id): User; save(user: User): void; }",
+    "advantages": "Abstraccion de persistencia",
+    "disadvantages": "Capa adicional",
+    "bestPractices": [
+      "Usar en arquitectura limpia",
+      "Separar de logica de negocio"
+    ],
+    "commonMistakes": [
+      "No usar para CRUD simple"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "repository",
+      "data-access",
+      "DDD",
+      "persistence"
+    ],
+    "tags": []
+  },
+  {
+    "id": 97,
+    "title": "Patron MVC",
+    "slug": "mvc",
+    "category": "Programacion",
+    "subcategory": "Patrones de Diseno",
+    "level": "Intermediate",
+    "shortDescription": "Patron que separa la aplicacion en Modelo, Vista y Controlador.",
+    "description": "MVC separa datos, presentacion y logica de navegacion.",
+    "importance": "Es el patron mas comun para aplicaciones web.",
+    "howItWorks": "Model (datos), View (UI), Controller (logica).",
+    "example": "class UserCtrl { list() { const users = UserModel.getAll(); return UserView.render(users); } }",
+    "advantages": "Separacion de responsabilidades",
+    "disadvantages": "Puede crear acoplamiento entre capas",
+    "bestPractices": [
+      "Separar bien las capas",
+      "Model no deve conocer View"
+    ],
+    "commonMistakes": [
+      "Poner logica de negocio en controllers"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "MVC",
+      "model-view-controller",
+      "separation",
+      "architecture"
+    ],
+    "tags": []
+  },
+  {
+    "id": 98,
+    "title": "Patron Repository Pattern",
+    "slug": "repository-pattern",
+    "category": "Programacion",
+    "subcategory": "Patrones de Diseno",
+    "level": "Intermediate",
+    "shortDescription": "Patron que media entre dominio y capa de datos usando una interfaz.",
+    "description": "Repository oculta los detalles de acceso a datos.",
+    "importance": "Permite unit of work y testear sin base de datos.",
+    "howItWorks": "Interfaz por entidad.",
+    "example": "class ProductRepo { getAll() { return db.query('SELECT * FROM products'); } }",
+    "advantages": "Testing facil",
+    "disadvantages": "Overhead para CRUD simple",
+    "bestPractices": [
+      "Usar con DDD",
+      "Combinar con Unit of Work"
+    ],
+    "commonMistakes": [
+      "No usar si el ORM ya lo provee"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "repository-pattern",
+      "DDD",
+      "unit-of-work",
+      "data-access"
+    ],
+    "tags": []
+  },
+  {
+    "id": 99,
+    "title": "Unit Testing",
+    "slug": "unit-testing",
+    "category": "Programacion",
+    "subcategory": "Testing y Calidad",
+    "level": "Beginner",
+    "shortDescription": "Prueba individual de componentes aislados del sistema.",
+    "description": "Un unit test verifica que una funcion o modulo produce el resultado esperado.",
+    "importance": "Es la base de la piramide de testing y permite deteccion temprana de bugs.",
+    "howItWorks": "Se ejecutan rapido, sin dependencias externas.",
+    "example": "test('suma', () => expect(sumar(2,3)).toBe(5));",
+    "advantages": "Deteccion temprana",
+    "disadvantages": "No cubre interacciones",
+    "bestPractices": [
+      "Escribir tests por cada funcion",
+      "Nombrar descriptivamente"
+    ],
+    "commonMistakes": [
+      "No testear implementacion"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "unit-test",
+      "jest",
+      "mocha",
+      "assertion"
+    ],
+    "tags": []
+  },
+  {
+    "id": 100,
+    "title": "Integration Testing",
+    "slug": "integration-testing",
+    "category": "Programacion",
+    "subcategory": "Testing y Calidad",
+    "level": "Intermediate",
+    "shortDescription": "Prueba que multiples componentes trabajan juntos correctamente.",
+    "description": "Los integration tests verifican la interaccion entre modulos.",
+    "importance": "Detectan problemas de integracion que unit tests no ven.",
+    "howItWorks": "Pueden requerir base de datos o APIs mock.",
+    "example": "test('API returns user', async () => { const res = await request(app).get('/user/1'); expect(res.status).toBe(200); });",
+    "advantages": "Cobertura de interacciones",
+    "disadvantages": "Mas lentos que unit tests",
+    "bestPractices": [
+      "Testear flujos completos",
+      "Usar containers para DB"
+    ],
+    "commonMistakes": [
+      "No depender de estado de tests anteriores"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "integration-test",
+      "API-test",
+      "e2e",
+      "end-to-end"
+    ],
+    "tags": []
+  },
+  {
+    "id": 101,
+    "title": "Test Driven Development",
+    "slug": "tdd",
+    "category": "Programacion",
+    "subcategory": "Testing y Calidad",
+    "level": "Intermediate",
+    "shortDescription": "Metodologia de escribir tests antes del codigo de produccion.",
+    "description": "TDD sigue el ciclo: Red (test falla) -> Green (escribir codigo minimo) -> Refactor.",
+    "importance": "Produce codigo de mayor calidad y mejor diseno.",
+    "howItWorks": "Primero el test, luego el codigo, luego la refactorizacion.",
+    "example": "1. Escribir test que falla. 2. Escribir codigo para pasar. 3. Refactorizar.",
+    "advantages": "Codigo confiable",
+    "disadvantages": "Mas tiempo inicial",
+    "bestPractices": [
+      "Seguir el ciclo estrictamente",
+      "No saltar refactor"
+    ],
+    "commonMistakes": [
+      "Escribir mucho codigo sin test"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "TDD",
+      "red-green-refactor",
+      "test-first"
+    ],
+    "tags": []
+  },
+  {
+    "id": 102,
+    "title": "Mock",
+    "slug": "mock",
+    "category": "Programacion",
+    "subcategory": "Testing y Calidad",
+    "level": "Intermediate",
+    "shortDescription": "Objeto falso que simula el comportamiento de un componente real.",
+    "description": "Mocks permiten aislar componentes en testing simulando dependencias.",
+    "importance": "Son esenciales para tests unitarios aislados.",
+    "howItWorks": "Se crean con Jest, sinon, etc.",
+    "example": "jest.mock('./api'); api.getData.mockResolvedValue({data: 'test'});",
+    "advantages": "Aislamiento",
+    "disadvantages": "Puede no representar el comportamiento real",
+    "bestPractices": [
+      "Mock solo lo necesario",
+      "Verificar que se llama con args correctos"
+    ],
+    "commonMistakes": [
+      "Mock demasiadas dependencias"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "mock",
+      "stub",
+      "fake",
+      "test-double"
+    ],
+    "tags": []
+  },
+  {
+    "id": 103,
+    "title": "Code Coverage",
+    "slug": "code-coverage",
+    "category": "Programacion",
+    "subcategory": "Testing y Calidad",
+    "level": "Beginner",
+    "shortDescription": "Metrica que indica que porcentaje del codigo esta cubierto por tests.",
+    "description": "Code coverage muestra que lineas, branches y funciones se ejecutaron en tests.",
+    "importance": "Ayuda a identificar areas sin testing.",
+    "howItWorks": "Se mide con Istanbul, c8, etc.",
+    "example": "jest --coverage // Muestra % de cobertura por archivo",
+    "advantages": "Visibilidad de cobertura",
+    "disadvantages": "100% no garantiza calidad",
+    "bestPractices": [
+      "Buscar 80%+ de cobertura",
+      "Cubrir branches"
+    ],
+    "commonMistakes": [
+      "No perseguir 100% ciegamente"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "coverage",
+      "istanbul",
+      "c8",
+      "test-metrics"
+    ],
+    "tags": []
+  },
+  {
+    "id": 104,
+    "title": "Assertion",
+    "slug": "assertion",
+    "category": "Programacion",
+    "subcategory": "Testing y Calidad",
+    "level": "Beginner",
+    "shortDescription": "Declaracion que verifica que una condicion es verdadera en el test.",
+    "description": "Una assertion compara el resultado esperado con el real.",
+    "importance": "Falla el test si la assertion es falsa.",
+    "howItWorks": "expect(result).toBe(expected);",
+    "example": "expect(sumar(2,3)).toBe(5); expect(lista).toHaveLength(3);",
+    "advantages": "Verificacion clara",
+    "disadvantages": "Puede ser verbosa",
+    "bestPractices": [
+      "Usar el assertion mas especifico",
+      "Una assertion logica por test"
+    ],
+    "commonMistakes": [
+      "Assertions multiples no relacionadas"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "assertion",
+      "expect",
+      "toBe",
+      "toEqual"
+    ],
+    "tags": []
+  },
+  {
+    "id": 105,
+    "title": "Test E2E",
+    "slug": "e2e-testing",
+    "category": "Programacion",
+    "subcategory": "Testing y Calidad",
+    "level": "Advanced",
+    "shortDescription": "Prueba que simula un usuario real usando la aplicacion completa.",
+    "description": "E2E tests recorren la aplicacion como lo haria un usuario.",
+    "importance": "Validan el comportamiento completo del sistema.",
+    "howItWorks": "Se usan herramientas como Cypress, Playwright.",
+    "example": "cy.visit('/login'); cy.get('#user').type('admin'); cy.get('button').click();",
+    "advantages": "Validacion completa",
+    "disadvantages": "Lentos y fragiles",
+    "bestPractices": [
+      "Escribir tests criticos E2E",
+      "Usar data-testid"
+    ],
+    "commonMistakes": [
+      "Escribir demasiados E2E"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "e2e",
+      "cypress",
+      "playwright",
+      "acceptance"
+    ],
+    "tags": []
+  },
+  {
+    "id": 106,
+    "title": "Linting",
+    "slug": "linting",
+    "category": "Programacion",
+    "subcategory": "Testing y Calidad",
+    "level": "Beginner",
+    "shortDescription": "Analisis estatico del codigo para detectar errores y malas practicas.",
+    "description": "Linters verifican estilo, errores comunes y patronnes del codigo.",
+    "importance": "Previene bugs y mantiene consistencia.",
+    "howItWorks": "Se configuran con .eslintrc, .flake8, etc.",
+    "example": "eslint src/ --fix // Auto-fix linting issues",
+    "advantages": "Consistencia",
+    "disadvantages": "Puede ser restrictivo",
+    "bestPractices": [
+      "Configurar en CI/CD",
+      "Usar reglas del equipo"
+    ],
+    "commonMistakes": [
+      "Ignorar warnings del linter"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "linting",
+      "eslint",
+      "flake8",
+      "code-quality"
+    ],
+    "tags": []
+  },
+  {
+    "id": 107,
+    "title": "Type Checking Estatico",
+    "slug": "static-type-checking",
+    "category": "Programacion",
+    "subcategory": "Testing y Calidad",
+    "level": "Intermediate",
+    "shortDescription": "Verificacion de tipos de datos antes de la ejecucion del programa.",
+    "description": "El type checker analiza el codigo fuente para encontrar errores de tipo.",
+    "importance": "Detecta bugs sin ejecutar el codigo.",
+    "howItWorks": "TypeScript, Flow, mypy, etc.",
+    "example": "let edad: number = '25'; // Error de tipo.",
+    "advantages": "Deteccion temprana de bugs",
+    "disadvantages": "Verbosidad",
+    "bestPractices": [
+      "Usar TypeScript en proyectos grandes",
+      "Habilitar strict mode"
+    ],
+    "commonMistakes": [
+      "No usar type assertions innecesarias"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "type-checking",
+      "typescript",
+      "flow",
+      "mypy"
+    ],
+    "tags": []
+  },
+  {
+    "id": 108,
+    "title": "Refactoring",
+    "slug": "refactoring",
+    "category": "Programacion",
+    "subcategory": "Testing y Calidad",
+    "level": "Intermediate",
+    "shortDescription": "Proceso de mejorar la estructura del codigo sin cambiar su comportamiento.",
+    "description": "Refactoring hace el codigo mas legible, mantenible y extensible.",
+    "importance": "Reduce la deuda tecnica.",
+    "howItWorks": "Se hace con tests de soporte.",
+    "example": "Extraer metodo, renombrar variable, eliminar duplicacion.",
+    "advantages": "Codigo mas limpio",
+    "disadvantages": "Puede introducir bugs sin tests",
+    "bestPractices": [
+      "Refactorizar con tests pasando",
+      "Hacer cambios pequenos"
+    ],
+    "commonMistakes": [
+      "Refactorizar sin tests"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "refactoring",
+      "clean-code",
+      "technical-debt",
+      "smell"
+    ],
+    "tags": []
+  },
+  {
+    "id": 109,
+    "title": "BDD",
+    "slug": "bdd",
+    "category": "Programacion",
+    "subcategory": "Testing y Calidad",
+    "level": "Intermediate",
+    "shortDescription": "Metodologia de desarrollo orientada al comportamiento con lenguaje natural.",
+    "description": "BDD usa Given/When/Then para definir specs comprensibles por todos.",
+    "importance": "Mejora la comunicacion entre stakeholders y developers.",
+    "howItWorks": "Se usa con Cucumber, Jasmine, etc.",
+    "example": "Given I am logged in, When I click logout, Then I should see login page.",
+    "advantages": "Comunicacion clara",
+    "disadvantages": "Puede ser verboso",
+    "bestPractices": [
+      "Escribir specs antes de codigo",
+      "Usar lenguaje del negocio"
+    ],
+    "commonMistakes": [
+      "Escribir specs tecnicas"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "BDD",
+      "given-when-then",
+      "cucumber",
+      "specification"
+    ],
+    "tags": []
+  },
+  {
+    "id": 110,
+    "title": "Property-Based Testing",
+    "slug": "property-based-testing",
+    "category": "Programacion",
+    "subcategory": "Testing y Calidad",
+    "level": "Advanced",
+    "shortDescription": "Testing que genera datos aleatorios para verificar propiedades del codigo.",
+    "description": "En lugar de casos especificos, se define una propiedad que debe cumplirse.",
+    "importance": "Encuentra edge cases que testing manual no cubre.",
+    "howItWorks": "Se usa con fast-check, QuickCheck.",
+    "example": "fc.assert(fc.property(fc.integer(), n => sumar(n,0) === n));",
+    "advantages": "Encuentra edge cases",
+    "disadvantages": "Mas complejo de escribir",
+    "bestPractices": [
+      "Usar para funciones puras",
+      "Definir propiedades claras"
+    ],
+    "commonMistakes": [
+      "No usar para toda la base de tests"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "property-based",
+      "fast-check",
+      "quickcheck",
+      "generative"
+    ],
+    "tags": []
+  },
+  {
+    "id": 111,
+    "title": "Code Review",
+    "slug": "code-review",
+    "category": "Programacion",
+    "subcategory": "Testing y Calidad",
+    "level": "Beginner",
+    "shortDescription": "Proceso de revisar codigo de otros antes de merge.",
+    "description": "Code review verifica calidad, correctitud y sigue convenciones.",
+    "importance": "Previene bugs y mejora la calidad del equipo.",
+    "howItWorks": "Se hace via PRs o tools de review.",
+    "example": "GitHub PR review: approve, request changes, comment.",
+    "advantages": "Calidad compartida",
+    "disadvantages": "Puede ser lento",
+    "bestPractices": [
+      "Revisar PRs regularmente",
+      "Dar feedback constructivo"
+    ],
+    "commonMistakes": [
+      "No revisar por revisar"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "code-review",
+      "PR",
+      "pull-request",
+      "peer-review"
+    ],
+    "tags": []
+  },
+  {
+    "id": 112,
+    "title": "Smoke Testing",
+    "slug": "smoke-testing",
+    "category": "Programacion",
+    "subcategory": "Testing y Calidad",
+    "level": "Beginner",
+    "shortDescription": "Pruebas basicas que verifican que el sistema funciona a nivel critico.",
+    "description": "Smoke tests verifican que las funcionalidades principales operan.",
+    "importance": "Se ejecutan rapido tras un deploy para validar estabilidad.",
+    "howItWorks": "Tests de rutas criticas.",
+    "example": "test('homepage loads', async () => { const res = await fetch('/'); expect(res.ok).toBe(true); });",
+    "advantages": "Validacion rapida",
+    "disadvantages": "No cubre detalles",
+    "bestPractices": [
+      "Ejecutar en CI/CD",
+      "Cubrir flujos criticos"
+    ],
+    "commonMistakes": [
+      "No reemplazar tests completos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "smoke-test",
+      "sanity-check",
+      "build-verification"
+    ],
+    "tags": []
+  },
+  {
+    "id": 113,
+    "title": "Test Pyramid",
+    "slug": "test-pyramid",
+    "category": "Programacion",
+    "subcategory": "Testing y Calidad",
+    "level": "Beginner",
+    "shortDescription": "Estrategia de testing con muchos unit tests, menos integration y pocos E2E.",
+    "description": "La piramide de testing prioriza tests rapidos y aislados.",
+    "importance": "Optimiza velocidad y cobertura.",
+    "howItWorks": "Base: unit tests. Medio: integration. Cima: E2E.",
+    "example": "60% unit, 30% integration, 10% E2E.",
+    "advantages": "Balance optimo",
+    "disadvantages": "Requiere disciplina",
+    "bestPractices": [
+      "Seguir la piramide",
+      "Mas unit tests que E2E"
+    ],
+    "commonMistakes": [
+      "Invertir la piramide"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "test-pyramid",
+      "strategy",
+      "unit",
+      "integration",
+      "e2e"
+    ],
+    "tags": []
+  },
+  {
+    "id": 114,
+    "title": "Tipado Estatico",
+    "slug": "static-typing",
+    "category": "Programacion",
+    "subcategory": "Tipado y Manejo de Datos",
+    "level": "Intermediate",
+    "shortDescription": "Sistema donde los tipos se verifican en tiempo de compilacion.",
+    "description": "El tipado estatico asigna tipos a variables en compilacion, previniendo errores.",
+    "importance": "Detecta errores antes de ejecutar. TypeScript, Java, C.",
+    "howItWorks": "Las variables tienen tipo fijo.",
+    "example": "let x: number = 5; x = 'hola'; // Error de compilacion",
+    "advantages": "Prevencion de errores",
+    "disadvantages": "Verbosidad",
+    "bestPractices": [
+      "Usar en proyectos grandes",
+      "Habilitar strict mode"
+    ],
+    "commonMistakes": [
+      "No usar en scripts rapidos"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "static-typing",
+      "typescript",
+      "type-safety"
+    ],
+    "tags": []
+  },
+  {
+    "id": 115,
+    "title": "Tipado Dinamico",
+    "slug": "dynamic-typing",
+    "category": "Programacion",
+    "subcategory": "Tipado y Manejo de Datos",
+    "level": "Beginner",
+    "shortDescription": "Sistema donde los tipos se determinan en tiempo de ejecucion.",
+    "description": "El tipado dinamico asigna tipos durante la ejecucion.",
+    "importance": "Flexible pero mas propenso a bugs en runtime.",
+    "howItWorks": "Python, JavaScript, Ruby.",
+    "example": "x = 5; x = 'hola'; // Sin error en JS/Python",
+    "advantages": "Flexibilidad rapida",
+    "disadvantages": "Bugs en runtime",
+    "bestPractices": [
+      "Usar para scripts rapidos",
+      "Agregar type checking gradual"
+    ],
+    "commonMistakes": [
+      "No usar en sistemas criticos sin type checking"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "dynamic-typing",
+      "duck-typing",
+      "runtime-types"
+    ],
+    "tags": []
+  },
+  {
+    "id": 116,
+    "title": "Type Inference",
+    "slug": "type-inference",
+    "category": "Programacion",
+    "subcategory": "Tipado y Manejo de Datos",
+    "level": "Intermediate",
+    "shortDescription": "Capacidad del compilador de deducir tipos automaticamente.",
+    "description": "El type inference determina el tipo sin anotacion explicita.",
+    "importance": "Reduce verbosidad manteniendo seguridad.",
+    "howItWorks": "TypeScript, Kotlin, Swift, etc.",
+    "example": "let x = 5; // TypeScript infiere number",
+    "advantages": "Menos verbosidad",
+    "disadvantages": "Puede inferir tipos incorrectos",
+    "bestPractices": [
+      "Confiar en inference cuando es claro",
+      "Anotar en ambiguedad"
+    ],
+    "commonMistakes": [
+      "No anotar nunca"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "type-inference",
+      "inferred",
+      "deduction",
+      "typescript"
+    ],
+    "tags": []
+  },
+  {
+    "id": 117,
+    "title": "Type Casting",
+    "slug": "type-casting",
+    "category": "Programacion",
+    "subcategory": "Tipado y Manejo de Datos",
+    "level": "Intermediate",
+    "shortDescription": "Conversion explicita de un tipo a otro por el programador.",
+    "description": "Type casting fuerza al compilador a tratar un valor como otro tipo.",
+    "importance": "Necesario cuando el type inference no es suficiente.",
+    "howItWorks": "Se hace con 'as' en TS, (type) en C.",
+    "example": "const input = document.getElementById('name') as HTMLInputElement;",
+    "advantages": "Control explicito",
+    "disadvantages": "Puede causar errores si el tipo es incorrecto",
+    "bestPractices": [
+      "Usar cuando es necesario",
+      "Validar antes de castear"
+    ],
+    "commonMistakes": [
+      "Castear sin verificar"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "type-casting",
+      "as",
+      "conversion",
+      "typescript"
+    ],
+    "tags": []
+  },
+  {
+    "id": 118,
+    "title": "Generics",
+    "slug": "generics",
+    "category": "Programacion",
+    "subcategory": "Tipado y Manejo de Datos",
+    "level": "Advanced",
+    "shortDescription": "Parametros de tipo que permiten crear componentes reutilizables tipados.",
+    "description": "Los generics permiten que una funcion/clase trabaje con multiples tipos.",
+    "importance": "Maximizan reutilizabilidad manteniendo seguridad de tipo.",
+    "howItWorks": "Se definen con <T>.",
+    "example": "function identity<T>(arg: T): T { return arg; }",
+    "advantages": "Reutilizabilidad tipada",
+    "disadvantages": "Complejidad adicional",
+    "bestPractices": [
+      "Usar para componentes genericos",
+      "Constrain con extends"
+    ],
+    "commonMistakes": [
+      "Abusar de any en lugar de generics"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "generics",
+      "type-parameter",
+      "reusable",
+      "typescript"
+    ],
+    "tags": []
+  },
+  {
+    "id": 119,
+    "title": "Enum",
+    "slug": "enum",
+    "category": "Programacion",
+    "subcategory": "Tipado y Manejo de Datos",
+    "level": "Intermediate",
+    "shortDescription": "Conjunto de valores nombrados constantes.",
+    "description": "Un enum define un grupo de constantes related.",
+    "importance": "Mejora legibilidad y previene valores invalidos.",
+    "howItWorks": "enum Direction { Up, Down, Left, Right }",
+    "example": "enum Color { Red, Green, Blue } const c = Color.Red;",
+    "advantages": "Valores constantes",
+    "disadvantages": "Puede ser verboso",
+    "bestPractices": [
+      "Usar para conjuntos fijos",
+      "String enums para legibilidad"
+    ],
+    "commonMistakes": [
+      "No usar si los valores cambian"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "enum",
+      "enumeration",
+      "constant",
+      "type-safety"
+    ],
+    "tags": []
+  },
+  {
+    "id": 120,
+    "title": "Tuple",
+    "slug": "tuple",
+    "category": "Programacion",
+    "subcategory": "Tipado y Manejo de Datos",
+    "level": "Intermediate",
+    "shortDescription": "Array de longitud fija con tipos definidos por posicion.",
+    "description": "Un tuple tiene longitudes y tipos fijos por indice.",
+    "importance": "Util para retornos multiples tipados.",
+    "howItWorks": "const t: [string, number] = ['Ana', 25];",
+    "example": "Retorno multiples valores tipados",
+    "advantages": "Menos flexible que un objeto",
+    "disadvantages": [
+      "Usar para retornos fijos",
+      "Destructurar"
+    ],
+    "bestPractices": [
+      "Usar cuando un objeto es mas claro"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [
+      "tuple",
+      "fixed-array",
+      "destructure",
+      "typescript"
+    ],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 121,
+    "title": "Discriminated Union",
+    "slug": "discriminated-union",
+    "category": "Programacion",
+    "subcategory": "Tipado y Manejo de Datos",
+    "level": "Advanced",
+    "shortDescription": "Union de tipos donde un campo comun permite distinguir entre variantes.",
+    "description": "Las discriminated unions usan un tag literal para diferenciar tipos.",
+    "importance": "Exhaustive checking en switches.",
+    "howItWorks": "type Shape = { kind: 'circle'; radius: number } | { kind: 'square'; side: number }",
+    "example": "function area(s: Shape) { switch(s.kind) { case 'circle': ... } }",
+    "advantages": "Type safety completo",
+    "disadvantages": "Verbosidad",
+    "bestPractices": [
+      "Usar para estados variantes",
+      "Siempre cubrir todos los cases"
+    ],
+    "commonMistakes": [
+      "Olvidar un case"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "discriminated-union",
+      "tagged-union",
+      "ADT",
+      "typescript"
+    ],
+    "tags": []
+  },
+  {
+    "id": 122,
+    "title": "Interface vs Type",
+    "slug": "interface-vs-type",
+    "category": "Programacion",
+    "subcategory": "Tipado y Manejo de Datos",
+    "level": "Intermediate",
+    "shortDescription": "Diferencias y usos entre interfaces y type aliases.",
+    "description": "Ambos definen la estructura de tipos. Interface extiende, type union e interseccion.",
+    "importance": "Elegir segun necesidad: extensibilidad vs flexibilidad.",
+    "howItWorks": "Interface se extiende con extends. Type con &.",
+    "example": "interface A { x: number } interface B extends A { y: number }",
+    "advantages": "Flexibilidad de eleccion",
+    "disadvantages": "Puede ser confuso",
+    "bestPractices": [
+      "Usar interface para objetos",
+      "Usar type para unions"
+    ],
+    "commonMistakes": [
+      "Mezclar sin razon"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "interface",
+      "type",
+      "typescript",
+      "comparison"
+    ],
+    "tags": []
+  },
+  {
+    "id": 123,
+    "title": "Void",
+    "slug": "void",
+    "category": "Programacion",
+    "subcategory": "Tipado y Manejo de Datos",
+    "level": "Beginner",
+    "shortDescription": "Tipo que representa la ausencia de valor de retorno.",
+    "description": "Void indica que una funcion no retorna nada.",
+    "importance": "Claro en funciones con solo side effects.",
+    "howItWorks": "function log(msg: string): void { console.log(msg); }",
+    "example": "function log(msg) { console.log(msg); } // void implicito",
+    "advantages": "Claridad de intencion",
+    "disadvantages": "No se puede usar void como valor",
+    "bestPractices": [
+      "Usar en funciones sin retorno",
+      "No confundir con undefined"
+    ],
+    "commonMistakes": [
+      "Retornar valor en funcion void"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "void",
+      "return-type",
+      "no-return",
+      "typescript"
+    ],
+    "tags": []
+  },
+  {
+    "id": 124,
+    "title": "Never",
+    "slug": "never",
+    "category": "Programacion",
+    "subcategory": "Tipado y Manejo de Datos",
+    "level": "Advanced",
+    "shortDescription": "Tipo que representa valores que nunca ocurren.",
+    "description": "Never se usa en funciones que nunca retornan o lanzan errores.",
+    "importance": "Util para exhaustiveness checking.",
+    "howItWorks": "function throwError(msg: string): never { throw new Error(msg); }",
+    "example": "function infinite(): never { while(true) {} }",
+    "advantages": "Exhaustiveness",
+    "disadvantages": "Puede ser confuso",
+    "bestPractices": [
+      "Usar en funciones que lanzan",
+      "Exhaustive switch"
+    ],
+    "commonMistakes": [
+      "No abusar"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "never",
+      "bottom-type",
+      "exhaustive",
+      "throw"
+    ],
+    "tags": []
+  },
+  {
+    "id": 125,
+    "title": "Any vs Unknown",
+    "slug": "any-vs-unknown",
+    "category": "Programacion",
+    "subcategory": "Tipado y Manejo de Datos",
+    "level": "Intermediate",
+    "shortDescription": "Diferencias entre los tipos any y unknown en TypeScript.",
+    "description": "Any desactiva el type checking. Unknown requiere verificacion antes de usar.",
+    "importance": "Unknown es mas seguro que any.",
+    "howItWorks": "any permite todo. Unknown requiere narrowing.",
+    "example": "const x: unknown = getData(); if (typeof x === 'string') { x.toUpperCase(); }",
+    "advantages": "Unknown es type-safe",
+    "disadvantages": "Any es tentador",
+    "bestPractices": [
+      "Usar unknown sobre any",
+      "Siempre narrow unknown"
+    ],
+    "commonMistakes": [
+      "Usar any sin necesidad"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "any",
+      "unknown",
+      "type-safety",
+      "typescript"
+    ],
+    "tags": []
+  },
+  {
+    "id": 126,
+    "title": "Programacion Orientada a Objetos",
+    "slug": "poo",
+    "category": "Programacion",
+    "subcategory": "Paradigmas y Lenguajes",
+    "level": "Beginner",
+    "shortDescription": "Paradigma basado en objetos que encapsulan datos y comportamiento.",
+    "description": "La POO organiza el codigo en clases y objetos con herencia y polimorfismo.",
+    "importance": "Es el paradigma mas usado en desarrollo de software.",
+    "howItWorks": "Clases, objetos, herencia, polimorfismo, encapsulacion.",
+    "example": "class Animal { speak() {} } class Dog extends Animal { speak() { return 'Woof'; } }",
+    "advantages": "Modelado intuitivo",
+    "disadvantages": "Puede ser verboso",
+    "bestPractices": [
+      "Usar composicion sobre herencia",
+      "SOLID principles"
+    ],
+    "commonMistakes": [
+      "Herencia profunda"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "OOP",
+      "object-oriented",
+      "class",
+      "inheritance"
+    ],
+    "tags": []
+  },
+  {
+    "id": 127,
+    "title": "Programacion Funcional",
+    "slug": "programacion-funcional",
+    "category": "Programacion",
+    "subcategory": "Paradigmas y Lenguajes",
+    "level": "Intermediate",
+    "shortDescription": "Paradigma basado en funciones puras, inmutabilidad y composicion.",
+    "description": "La FP trata el computo como evaluacion de funciones matematicas.",
+    "importance": "Produce codigo mas predecible y testeable.",
+    "howItWorks": "Funciones puras, HOFs, inmutabilidad.",
+    "example": "const doble = x => x * 2; const result = [1,2,3].map(doble);",
+    "advantages": "Codigo predecible",
+    "disadvantages": "Curva de aprendizaje",
+    "bestPractices": [
+      "Empezar con funciones puras",
+      "Usar map/filter/reduce"
+    ],
+    "commonMistakes": [
+      "Mezclar mutaciones con functional"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "functional",
+      "pure-functions",
+      "immutability",
+      "HOF"
+    ],
+    "tags": []
+  },
+  {
+    "id": 128,
+    "title": "Programacion Imperativa",
+    "slug": "imperativa",
+    "category": "Programacion",
+    "subcategory": "Paradigmas y Lenguajes",
+    "level": "Beginner",
+    "shortDescription": "Paradigma que describe como hacer algo paso a paso.",
+    "description": "El codigo imperativo ejecuta instrucciones secuenciales que cambian estado.",
+    "importance": "Es el paradigma mas natural para principiantes.",
+    "howItWorks": "Loops, condicionales, asignaciones.",
+    "example": "for (let i=0; i<arr.length; i++) { if (arr[i]>0) sum += arr[i]; }",
+    "advantages": "Facil de entender para simples",
+    "disadvantages": "Puede generar codigo verboso",
+    "bestPractices": [
+      "Usar para logica secuencial",
+      "No abusar de mutable state"
+    ],
+    "commonMistakes": [
+      "Mezclar paradigmas sin necesidad"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "imperative",
+      "procedural",
+      "step-by-step"
+    ],
+    "tags": []
+  },
+  {
+    "id": 129,
+    "title": "Programacion Declarativa",
+    "slug": "declarativa",
+    "category": "Programacion",
+    "subcategory": "Paradigmas y Lenguajes",
+    "level": "Intermediate",
+    "shortDescription": "Paradigma que describe que se quiere lograr, no como.",
+    "description": "La declarativa enfatiza el resultado sin especificar pasos.",
+    "importance": "Mas legible para operaciones de datos.",
+    "howItWorks": "SQL, HTML, CSS son declarativos.",
+    "example": "SELECT * FROM users WHERE age > 18; // Que quiero, no como obtenerlo",
+    "advantages": "Legibilidad",
+    "disadvantages": "Menos control fino",
+    "bestPractices": [
+      "Usar para queries y UIs",
+      "SQL es declarativo"
+    ],
+    "commonMistakes": [
+      "Usar cuando necesitas control fino"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "declarative",
+      "what-not-how",
+      "SQL",
+      "HTML"
+    ],
+    "tags": []
+  },
+  {
+    "id": 130,
+    "title": "Programacion Orientada a Eventos",
+    "slug": "event-driven",
+    "category": "Programacion",
+    "subcategory": "Paradigmas y Lenguajes",
+    "level": "Intermediate",
+    "shortDescription": "Paradigma donde el flujo esta determinado por eventos.",
+    "description": "El event-driven responde a acciones del usuario, sistema o otros componentes.",
+    "importance": "Es la base de UIs y servidores.",
+    "howItWorks": "Event listeners, emitters, handlers.",
+    "example": "button.addEventListener('click', () => alert('clicked'));",
+    "advantages": "UI reactiva",
+    "disadvantages": "Puede ser dificil de seguir el flujo",
+    "bestPractices": [
+      "Usar para UIs",
+      "Desacoplar con observers"
+    ],
+    "commonMistakes": [
+      "No usar para logica de negocio"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "event-driven",
+      "events",
+      "handlers",
+      "reactive"
+    ],
+    "tags": []
+  },
+  {
+    "id": 131,
+    "title": "Paradigma Logico",
+    "slug": "logico",
+    "category": "Programacion",
+    "subcategory": "Paradigmas y Lenguajes",
+    "level": "Advanced",
+    "shortDescription": "Paradigma basado en reglas logicas y deduccion.",
+    "description": "La programacion logica define hechos y reglas. El motor resuelve queries.",
+    "importance": "Util para AI, bases de conocimiento.",
+    "howItWorks": "Prolog es el ejemplo clasico.",
+    "example": "father(john, mary). mother(susan, mary). parent(X, Y) :- father(X, Y).",
+    "advantages": "Expresivo para reglas",
+    "disadvantages": "Curva de aprendizaje alta",
+    "bestPractices": [
+      "Usar para sistemas expertos",
+      "Prolog"
+    ],
+    "commonMistakes": [
+      "No usar para tareas imperativas"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "logic",
+      "prolog",
+      "facts",
+      "rules"
+    ],
+    "tags": []
+  },
+  {
+    "id": 132,
+    "title": "Lenguaje Compilado vs Interpretado",
+    "slug": "compiled-vs-interpreted",
+    "category": "Programacion",
+    "subcategory": "Paradigmas y Lenguajes",
+    "level": "Intermediate",
+    "shortDescription": "Diferencia entre lenguajes que se traducen a bytecode vs se ejecutan linea por linea.",
+    "description": "Compilados: traducen todo antes (C, Rust). Interpretados: ejecutan linea por linea (Python, JS).",
+    "importance": "Compilados son mas rapidos. Interpretados mas flexibles.",
+    "howItWorks": "Compilador vs interprete.",
+    "example": "C: gcc main.c -o main; Python: python main.py",
+    "advantages": "Rendimiento vs flexibilidad",
+    "disadvantages": "Hibridos (Java, .NET)",
+    "bestPractices": [
+      "Elegir segun necesidad",
+      "JIT combina ambos"
+    ],
+    "commonMistakes": [
+      "No asumir que interpretado es lento"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "compiled",
+      "interpreted",
+      "JIT",
+      "bytecode"
+    ],
+    "tags": []
+  },
+  {
+    "id": 133,
+    "title": "Asincronismo vs Sincronismo",
+    "slug": "sync-vs-async",
+    "category": "Programacion",
+    "subcategory": "Paradigmas y Lenguajes",
+    "level": "Intermediate",
+    "shortDescription": "Diferencia entre ejecucion bloqueante y no bloqueante.",
+    "description": "Sincrono: espera a completar. Asincrono: continua mientras tanto.",
+    "importance": "Asincrono es esencial para I/O y UI.",
+    "howItWorks": "Async/await, promises, callbacks.",
+    "example": "await fetch(url); // pausa pero no bloquea el event loop",
+    "advantages": "Non-blocking vs blocking",
+    "disadvantages": "Complejidad asincrona",
+    "bestPractices": [
+      "Usar async para I/O",
+      "Combinar con sync para CPU"
+    ],
+    "commonMistakes": [
+      "Usar async innecesariamente"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "async",
+      "sync",
+      "non-blocking",
+      "blocking"
+    ],
+    "tags": []
+  },
+  {
+    "id": 134,
+    "title": "Manejo de Errores",
+    "slug": "error-handling",
+    "category": "Programacion",
+    "subcategory": "Paradigmas y Lenguajes",
+    "level": "Beginner",
+    "shortDescription": "Estrategias para detectar, manejar y recuperarse de errores.",
+    "description": "El manejo de errores permite que el programa se recupere de situaciones inesperadas.",
+    "importance": "Previene crashes y mejora la experiencia del usuario.",
+    "howItWorks": "try/catch, Result type, error boundaries.",
+    "example": "try { riskyOp(); } catch(e) { recover(); } finally { cleanup(); }",
+    "advantages": "Robustez",
+    "disadvantages": "Puede enmascarar bugs",
+    "bestPractices": [
+      "Capturar errores especificos",
+      "Logging"
+    ],
+    "commonMistakes": [
+      "Usar catch vacio"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "error-handling",
+      "try-catch",
+      "exception",
+      "result-type"
+    ],
+    "tags": []
+  },
+  {
+    "id": 135,
+    "title": "Programacion Generica",
+    "slug": "generic-programming",
+    "category": "Programacion",
+    "subcategory": "Paradigmas y Lenguajes",
+    "level": "Advanced",
+    "shortDescription": "Estilo de programacion donde los algoritmos trabajan con cualquier tipo.",
+    "description": "Los genericos permiten escribir codigo una vez para multiples tipos.",
+    "importance": "Maximizan reutilizabilidad.",
+    "howItWorks": "Templates en C++, Generics en Java/TS.",
+    "example": "function map<T,R>(arr: T[], fn: (t:T)=>R): R[] { return arr.map(fn); }",
+    "advantages": "Reutilizacion maxima",
+    "disadvantages": "Complejidad de tipos",
+    "bestPractices": [
+      "Usar para bibliotecas",
+      "Constrain tipos"
+    ],
+    "commonMistakes": [
+      "Abusar de any"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "generic",
+      "template",
+      "polymorphism",
+      "type-parameter"
+    ],
+    "tags": []
+  },
+  {
+    "id": 136,
+    "title": "Metaprogramacion",
+    "slug": "metaprogramacion",
+    "category": "Programacion",
+    "subcategory": "Paradigmas y Lenguajes",
+    "level": "Advanced",
+    "shortDescription": "Programa que escribe o manipula otros programas o a si mismo.",
+    "description": "La metaprogramacion permite reflect, macros y codigo generado.",
+    "importance": "Poderosa pero dificil de mantener.",
+    "howItWorks": "Reflect, Proxy, decorators, macros.",
+    "example": "const handler = { get: (t,k) => typeof t[k]==='function' ? t[k].bind(t) : t[k] };",
+    "advantages": "Poder y flexibilidad",
+    "disadvantages": "Dificil de debugear",
+    "bestPractices": [
+      "Usar con moderacion",
+      "Documentar bien"
+    ],
+    "commonMistakes": [
+      "Abusar sin necesidad"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "metaprogramming",
+      "reflection",
+      "macros",
+      "code-generation"
+    ],
+    "tags": []
+  },
+  {
+    "id": 137,
+    "title": "Concurrencia vs Paralelismo",
+    "slug": "concurrency-vs-parallelism",
+    "category": "Programacion",
+    "subcategory": "Paradigmas y Lenguajes",
+    "level": "Advanced",
+    "shortDescription": "Diferencia conceptual entre manejar multiples tareas y ejecutarlas simultaneamente.",
+    "description": "Concurrencia: progresar en varias tareas. Paralelismo: ejecutar al mismo tiempo.",
+    "importance": "Concurrencia es un modelo de diseno. Paralelismo es una ejecucion.",
+    "howItWorks": "Concurrencia: event loop. Paralelismo: multi-core.",
+    "example": "Node.js: concurrencia via event loop. Go: goroutines y paralelismo.",
+    "advantages": "Conceptos distintos",
+    "disadvantages": "Frecuentemente confundidos",
+    "bestPractices": [
+      "Entender la diferencia",
+      "Usar concurrencia para I/O"
+    ],
+    "commonMistakes": [
+      "Usar paralelismo para I/O"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "concurrency",
+      "parallelism",
+      "goroutines",
+      "event-loop"
+    ],
+    "tags": []
+  },
+  {
+    "id": 138,
+    "title": "Compilador",
+    "slug": "compiler",
+    "category": "Programacion",
+    "subcategory": "Compilacion y Ejecucion",
+    "level": "Intermediate",
+    "shortDescription": "Programa que traduce codigo fuente a codigo maquina o bytecode.",
+    "description": "Un compilador convierte todo el programa antes de ejecutarlo.",
+    "importance": "Produce ejecutables rapidos.",
+    "howItWorks": "Analisis lexico, parsing, optimizacion, generacion de codigo.",
+    "example": "gcc main.c -o main // Compila C a ejecutable",
+    "advantages": "Ejecucion rapida",
+    "disadvantages": "No portable sin recompilar",
+    "bestPractices": [
+      "Usar para rendimiento",
+      "Cross-compilation"
+    ],
+    "commonMistakes": [
+      "No asumir que compila todo"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "compiler",
+      "gcc",
+      "llvm",
+      "bytecode"
+    ],
+    "tags": []
+  },
+  {
+    "id": 139,
+    "title": "Interprete",
+    "slug": "interpreter",
+    "category": "Programacion",
+    "subcategory": "Compilacion y Ejecucion",
+    "level": "Intermediate",
+    "shortDescription": "Programa que ejecuta codigo linea por linea sin compilarlo completo.",
+    "description": "El interprete ejecuta directamente el codigo fuente.",
+    "importance": "Permite desarrollo rapido y portabilidad.",
+    "howItWorks": "Lee y ejecuta cada instruccion.",
+    "example": "python script.py // Interpreta y ejecuta linea por linea",
+    "advantages": "Portabilidad rapida",
+    "disadvantages": "Mas lento que compilado",
+    "bestPractices": [
+      "Usar para prototipos",
+      "REPL para exploracion"
+    ],
+    "commonMistakes": [
+      "No usar para rendimiento critico"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "interpreter",
+      "python",
+      "ruby",
+      "REPL"
+    ],
+    "tags": []
+  },
+  {
+    "id": 140,
+    "title": "Bytecode",
+    "slug": "bytecode",
+    "category": "Programacion",
+    "subcategory": "Compilacion y Ejecucion",
+    "level": "Intermediate",
+    "shortDescription": "Codigo intermedio entre el fuente y el maquina.",
+    "description": "El bytecode es una representacion intermedia que una VM interpreta.",
+    "importance": "Permite portabilidad y JIT compilation.",
+    "howItWorks": "Java: .class files. Python: .pyc.",
+    "example": "javac Main.java // produce Main.class (bytecode)",
+    "advantages": "Portable",
+    "disadvantages": "Requiere VM",
+    "bestPractices": [
+      "Usar para portabilidad",
+      "JVM, CPython VM"
+    ],
+    "commonMistakes": [
+      "No confundir con codigo maquina"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "bytecode",
+      "VM",
+      "JVM",
+      "intermediate"
+    ],
+    "tags": []
+  },
+  {
+    "id": 141,
+    "title": "Virtual Machine",
+    "slug": "virtual-machine",
+    "category": "Programacion",
+    "subcategory": "Compilacion y Ejecucion",
+    "level": "Intermediate",
+    "shortDescription": "Software que ejecuta codigo en un entorno simulado.",
+    "description": "Una VM proporciona una capa de abstraccion sobre el hardware.",
+    "importance": "Permite portabilidad y sandboxing.",
+    "howItWorks": "JVM, CPython, V8.",
+    "example": "Java se ejecuta en JVM: java Main // Ejecuta bytecode en la VM",
+    "advantages": "Portabilidad",
+    "disadvantages": "Overhead de VM",
+    "bestPractices": [
+      "Usar para cross-platform",
+      "HotSpot JIT para rendimiento"
+    ],
+    "commonMistakes": [
+      "No usar para sistemas embebidos sin VM"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "virtual-machine",
+      "JVM",
+      "V8",
+      "CPython"
+    ],
+    "tags": []
+  },
+  {
+    "id": 142,
+    "title": "Just-In-Time Compilation",
+    "slug": "jit",
+    "category": "Programacion",
+    "subcategory": "Compilacion y Ejecucion",
+    "level": "Advanced",
+    "shortDescription": "Tecnica de compilar bytecode a maquina en tiempo de ejecucion.",
+    "description": "JIT compila las partes mas ejecutadas del codigo a maquina para mayor rendimiento.",
+    "importance": "Combina portabilidad de interpretado con velocidad de compilado.",
+    "howItWorks": "V8 (Node.js), HotSpot (Java).",
+    "example": "Node.js V8 compila JS hot code a maquina durante ejecucion.",
+    "advantages": "Rendimiento cercano a compilado",
+    "disadvantages": "Warm-up time",
+    "bestPractices": [
+      "Dejar que la VM haga JIT",
+      "HotSpot para JVM"
+    ],
+    "commonMistakes": [
+      "No interferir con el JIT"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "JIT",
+      "just-in-time",
+      "V8",
+      "HotSpot"
+    ],
+    "tags": []
+  },
+  {
+    "id": 143,
+    "title": "AST (Abstract Syntax Tree)",
+    "slug": "ast",
+    "category": "Programacion",
+    "subcategory": "Compilacion y Ejecucion",
+    "level": "Intermediate",
+    "shortDescription": "Representacion jerarquica de la estructura del codigo fuente.",
+    "description": "Un AST es un arbol que representa la estructura sintactica del programa.",
+    "importance": "Es la base de linters, transpilers y herramientas de analisis.",
+    "howItWorks": "Babel y ESLint usan ASTs.",
+    "example": "Babel: code -> AST -> transform -> AST -> code",
+    "advantages": "Representacion estructurada",
+    "disadvantages": "Complejo de construir",
+    "bestPractices": [
+      "Usar con Babel/ESLint",
+      "Herramientas como AST Explorer"
+    ],
+    "commonMistakes": [
+      "Parsear sin AST para validaciones complejas"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "AST",
+      "syntax-tree",
+      "babel",
+      "parser"
+    ],
+    "tags": []
+  },
+  {
+    "id": 144,
+    "title": "Transpilador",
+    "slug": "transpiler",
+    "category": "Programacion",
+    "subcategory": "Compilacion y Ejecucion",
+    "level": "Intermediate",
+    "shortDescription": "Compilador que traduce de un lenguaje de alto nivel a otro de nivel similar.",
+    "description": "Un transpiler convierte JSX a JS, TypeScript a JavaScript, etc.",
+    "importance": "Permite usar features nuevas en navegadores antiguos.",
+    "howItWorks": "Babel, TypeScript compiler.",
+    "example": "TypeScript: .ts -> .js. Babel: JSX -> JS.",
+    "advantages": "Compatibilidad",
+    "disadvantages": "Overhead de transformacion",
+    "bestPractices": [
+      "Usar Babel para JS moderno",
+      "TypeScript para type checking"
+    ],
+    "commonMistakes": [
+      "No usar si el target soporta nativamente"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "transpiler",
+      "babel",
+      "typescript",
+      "compiler"
+    ],
+    "tags": []
+  },
+  {
+    "id": 145,
+    "title": "Tree Shaking",
+    "slug": "tree-shaking",
+    "category": "Programacion",
+    "subcategory": "Compilacion y Ejecucion",
+    "level": "Intermediate",
+    "shortDescription": "Tecnica de eliminar codigo muerto en bundles de JavaScript.",
+    "description": "El tree shaking analiza imports y elimina el codigo no utilizado.",
+    "importance": "Reduce el tamano del bundle final.",
+    "howItWorks": "Webpack, Rollup, esbuild lo soportan.",
+    "example": "import { sum } from 'utils'; // Solo incluye sum, no el resto de utils",
+    "advantages": "Bundle mas pequeno",
+    "disadvantages": "Solo funciona con ES modules",
+    "bestPractices": [
+      "Usar ES modules",
+      "Side effects free"
+    ],
+    "commonMistakes": [
+      "No usar CommonJS"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "tree-shaking",
+      "dead-code-elimination",
+      "bundle",
+      "webpack"
+    ],
+    "tags": []
+  },
+  {
+    "id": 146,
+    "title": "Notacion Big O",
+    "slug": "big-o",
+    "category": "Programacion",
+    "subcategory": "Algoritmos y Complejidad",
+    "level": "Intermediate",
+    "shortDescription": "Notacion matematica que describe el rendimiento de un algoritmo.",
+    "description": "Big O describe como escala un algoritmo con la entrada.",
+    "importance": "Es fundamental para elegir algoritmos y estructuras.",
+    "howItWorks": "O(1), O(log n), O(n), O(n log n), O(n^2), O(2^n).",
+    "example": "Binary search: O(log n). Bubble sort: O(n^2).",
+    "advantages": "Comparacion de eficiencia",
+    "disadvantages": "Puede ser confusa",
+    "bestPractices": [
+      "Aprender las complejidades comunes",
+      "Medir con datos reales"
+    ],
+    "commonMistakes": [
+      "Solo mirar worst case"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "big-O",
+      "complexity",
+      "performance",
+      "algorithm"
+    ],
+    "tags": []
+  },
+  {
+    "id": 147,
+    "title": "Complejidad Temporal",
+    "slug": "temporal-complexity",
+    "category": "Programacion",
+    "subcategory": "Algoritmos y Complejidad",
+    "level": "Intermediate",
+    "shortDescription": "Medida del tiempo de ejecucion de un algoritmo en funcion del tamano de entrada.",
+    "description": "La complejidad temporal mide operaciones, no tiempo real.",
+    "importance": "Permite comparar algoritmos independientemente del hardware.",
+    "howItWorks": "Se mide en terminos de n (tamano de entrada).",
+    "example": "for(let i=0;i<n;i++) { for(let j=0;j<n;j++) {} } // O(n^2)",
+    "advantages": "Comparacion objetiva",
+    "disadvantages": "Ignora constantes",
+    "bestPractices": [
+      "Medir con n grande",
+      "Evitar O(n^2) en datos grandes"
+    ],
+    "commonMistakes": [
+      "Ignorar complejidad"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "temporal",
+      "time-complexity",
+      "operations",
+      "benchmark"
+    ],
+    "tags": []
+  },
+  {
+    "id": 148,
+    "title": "Complejidad Espacial",
+    "slug": "spatial-complexity",
+    "category": "Programacion",
+    "subcategory": "Algoritmos y Complejidad",
+    "level": "Intermediate",
+    "shortDescription": "Medida de la memoria que usa un algoritmo en funcion del tamano de entrada.",
+    "description": "La complejidad espacial mide el uso de memoria adicional.",
+    "importance": "Importante cuando la memoria es limitada.",
+    "howItWorks": "O(1) auxiliar, O(n), O(n^2).",
+    "example": "const arr = new Array(n); // O(n) espacial",
+    "advantages": "Optimizacion de memoria",
+    "disadvantages": "Dificil de medir exactamente",
+    "bestPractices": [
+      "Minimizar allocations",
+      "Usar streaming para datos grandes"
+    ],
+    "commonMistakes": [
+      "No medir solo temporal"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "space-complexity",
+      "memory",
+      "auxiliary"
+    ],
+    "tags": []
+  },
+  {
+    "id": 149,
+    "title": "Algoritmo de Ordenamiento",
+    "slug": "sorting-algorithm",
+    "category": "Programacion",
+    "subcategory": "Algoritmos y Complejidad",
+    "level": "Intermediate",
+    "shortDescription": "Algoritmo que organiza elementos en un orden definido.",
+    "description": "Los ordenamientos son fundamentales para busqueda y procesamiento.",
+    "importance": "Existen con diferentes trade-offs de tiempo y memoria.",
+    "howItWorks": "QuickSort, MergeSort, HeapSort, BubbleSort.",
+    "example": "[3,1,2].sort((a,b)=>a-b); // [1,2,3]",
+    "advantages": "Organizacion de datos",
+    "disadvantages": "Overhead para listas pequenas",
+    "bestPractices": [
+      "Usar sort nativo para listas pequenas",
+      "MergeSort para estabilidad"
+    ],
+    "commonMistakes": [
+      "Implementar bubble sort en produccion"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "sorting",
+      "quicksort",
+      "mergesort",
+      "comparison"
+    ],
+    "tags": []
+  },
+  {
+    "id": 150,
+    "title": "Algoritmo de Busqueda",
+    "slug": "search-algorithm",
+    "category": "Programacion",
+    "subcategory": "Algoritmos y Complejidad",
+    "level": "Intermediate",
+    "shortDescription": "Algoritmo que localiza un elemento en una coleccion.",
+    "description": "Los algoritmos de busqueda encuentran elementos en estructuras de datos.",
+    "importance": "Binary search es O(log n), linear search es O(n).",
+    "howItWorks": "Binary search requiere datos ordenados.",
+    "example": "function binarySearch(arr, target) { let l=0,r=arr.length-1; while(l<=r) { let m=(l+r)>>1; if(arr[m]===target) return m; arr[m]<target?l=m+1:r=m-1; } return -1; }",
+    "advantages": "Efficient retrieval",
+    "disadvantages": "Binary search requiere orden",
+    "bestPractices": [
+      "Usar binary search en arrays ordenados",
+      "HashSet para busqueda O(1)"
+    ],
+    "commonMistakes": [
+      "Usar linear search en datos ordenados"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "binary-search",
+      "linear-search",
+      "lookup",
+      "find"
+    ],
+    "tags": []
+  },
+  {
+    "id": 151,
+    "title": "Memoizacion",
+    "slug": "memoization",
+    "category": "Programacion",
+    "subcategory": "Algoritmos y Complejidad",
+    "level": "Intermediate",
+    "shortDescription": "Tecnica de cachear resultados de llamadas a funcion.",
+    "description": "La memoizacion almacena resultados para evitar recalcular.",
+    "importance": "Convierte algoritmos exponenciales en polinomicos.",
+    "howItWorks": "Se implementa con un mapa de cache.",
+    "example": "function memo(fn) { const cache={}; return (...a) => cache[a] ?? (cache[a]=fn(...a)); }",
+    "advantages": "Speedup dramatico",
+    "disadvantages": "Uso de memoria adicional",
+    "bestPractices": [
+      "Usar para funciones puras",
+      "Cache con LRU para limitar"
+    ],
+    "commonMistakes": [
+      "Memoizar funciones con side effects"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "memoization",
+      "cache",
+      "dynamic-programming",
+      "optimization"
+    ],
+    "tags": []
+  },
+  {
+    "id": 152,
+    "title": "Programacion Dinamica",
+    "slug": "dynamic-programming",
+    "category": "Programacion",
+    "subcategory": "Algoritmos y Complejidad",
+    "level": "Advanced",
+    "shortDescription": "Tecnica de resolver problemas descomponiendolos en subproblemas solapados.",
+    "description": "DP almacena soluciones de subproblemas para evitar recalcular.",
+    "importance": "Optimo para problemas de optimizacion.",
+    "howItWorks": "Bottom-up (tabulation) o top-down (memoization).",
+    "example": "function fib(n) { const dp=[0,1]; for(let i=2;i<=n;i++) dp[i]=dp[i-1]+dp[i-2]; return dp[n]; }",
+    "advantages": "Optimizacion potente",
+    "disadvantages": "Requiere identificar subproblemas",
+    "bestPractices": [
+      "Identificar overlapping subproblems",
+      "Usar tabulation para mejor rendimiento"
+    ],
+    "commonMistakes": [
+      "No identificar la estructura correcta"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "dynamic-programming",
+      "memoization",
+      "tabulation",
+      "optimization"
+    ],
+    "tags": []
+  },
+  {
+    "id": 153,
+    "title": "Divide y Venceras",
+    "slug": "divide-and-conquer",
+    "category": "Programacion",
+    "subcategory": "Algoritmos y Complejidad",
+    "level": "Intermediate",
+    "shortDescription": "Estrategia de dividir un problema en subproblemas mas pequenos.",
+    "description": "Divide y venceras divide, resuelve y combina.",
+    "importance": "Es la base de QuickSort, MergeSort, binary search.",
+    "howItWorks": "Divide recursivamente hasta casos base.",
+    "example": "MergeSort: dividir array a la mitad, ordenar mitades, fusionar.",
+    "advantages": "Paralelizable",
+    "disadvantages": "Overhead de division",
+    "bestPractices": [
+      "Usar para problemas recursivos",
+      "Dividir equitativamente"
+    ],
+    "commonMistakes": [
+      "No identificar caso base"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "divide-and-conquer",
+      "recursion",
+      "merge-sort",
+      "quicksort"
+    ],
+    "tags": []
+  },
+  {
+    "id": 154,
+    "title": "Golosa (Greedy)",
+    "slug": "greedy",
+    "category": "Programacion",
+    "subcategory": "Algoritmos y Complejidad",
+    "level": "Intermediate",
+    "shortDescription": "Estrategia de tomar la mejor decision local en cada paso.",
+    "description": "Los algoritmos greedy eligen la opcion localmente optima esperando la global.",
+    "importance": "Rapidos pero no siempre optimos.",
+    "howItWorks": "Se usa en Huffman, Dijkstra, Kruskal.",
+    "example": "Dijkstra: siempre expande el nodo mas cercano.",
+    "advantages": "Simple y rapido",
+    "disadvantages": "No siempre optima globalmente",
+    "bestPractices": [
+      "Usar cuando la greedy property se cumple",
+      "Probar con contrasejemplos"
+    ],
+    "commonMistakes": [
+      "Asumir que siempre es optimo"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "greedy",
+      "heuristic",
+      "optimal-substructure"
+    ],
+    "tags": []
+  },
+  {
+    "id": 155,
+    "title": "Backtracking",
+    "slug": "backtracking",
+    "category": "Programacion",
+    "subcategory": "Algoritmos y Complejidad",
+    "level": "Advanced",
+    "shortDescription": "Tecnica de construir soluciones probando y retrocediendo ante fallos.",
+    "description": "Backtracking prueba opciones y deshace las que no funcionan.",
+    "importance": "Es la base de puzzles, N-Queens y SAT.",
+    "howItWorks": "Recursion con exploracion y poda.",
+    "example": "function solve(board) { if (valid(board)) return board; for (choice of choices) { board.make(choice); if (solve(board)) return board; board.undo(choice); } }",
+    "advantages": "Encuentra todas las soluciones",
+    "disadvantages": "Exponencial en peor caso",
+    "bestPractices": [
+      "Usar para problemas combinatorios",
+      "Poda para eficiencia"
+    ],
+    "commonMistakes": [
+      "No podar ramas"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "backtracking",
+      "recursion",
+      "puzzle",
+      "constraint"
+    ],
+    "tags": []
+  },
+  {
+    "id": 156,
+    "title": "Algoritmo Voraz",
+    "slug": "voraz",
+    "category": "Programacion",
+    "subcategory": "Algoritmos y Complejidad",
+    "level": "Intermediate",
+    "shortDescription": "Estrategia greedy aplicada a problemas de optimizacion.",
+    "description": "Un algoritmo voraz toma la mejor decision en cada paso local.",
+    "importance": "Es eficiente cuando la propiedad greedy se cumple.",
+    "howItWorks": "Knapsack greedy, Huffman coding.",
+    "example": "Huffman: codificar caracteres frecuentes con menos bits.",
+    "advantages": "Eficiente para problemas especificos",
+    "disadvantages": "No universal",
+    "bestPractices": [
+      "Usar cuando la greedy property se cumple",
+      "Verificar optimalidad"
+    ],
+    "commonMistakes": [
+      "No verificar si es greedy-applicable"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "voraz",
+      "greedy",
+      "huffman",
+      "knapsack"
+    ],
+    "tags": []
+  },
+  {
+    "id": 157,
+    "title": "Try/Catch",
+    "slug": "try-catch",
+    "category": "Programacion",
+    "subcategory": "Manejo de Errores",
+    "level": "Beginner",
+    "shortDescription": "Bloque que captura y maneja errores en tiempo de ejecucion.",
+    "description": "Try encierra codigo que puede fallar. Catch maneja el error.",
+    "importance": "Previene que el programa crashee.",
+    "howItWorks": "try { riskyCode(); } catch(e) { handleError(e); }",
+    "example": "try { JSON.parse(invalid); } catch(e) { console.log('Error:', e.message); }",
+    "advantages": "Prevencion de crashes",
+    "disadvantages": "Puede enmascarar bugs",
+    "bestPractices": [
+      "Capturar errores especificos",
+      "Usar finally para cleanup"
+    ],
+    "commonMistakes": [
+      "Usar catch generico",
+      "catch vacio"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "try-catch",
+      "exception",
+      "error",
+      "recovery"
+    ],
+    "tags": []
+  },
+  {
+    "id": 158,
+    "title": "Throw",
+    "slug": "throw",
+    "category": "Programacion",
+    "subcategory": "Manejo de Errores",
+    "level": "Beginner",
+    "shortDescription": "Instruccion que lanza un error personalizado.",
+    "description": "Throw crea y lanza un error que puede ser capturado por try/catch.",
+    "importance": "Permite manejo de errores granular.",
+    "howItWorks": "throw new Error('mensaje');",
+    "example": "if (!user) throw new Error('User not found');",
+    "advantages": "Errores explicitos",
+    "disadvantages": "Puede ser abusado",
+    "bestPractices": [
+      "Lanzar errores descriptivos",
+      "Usar tipos de error personalizados"
+    ],
+    "commonMistakes": [
+      "Lanzar strings en lugar de errores"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "throw",
+      "raise",
+      "error",
+      "exception"
+    ],
+    "tags": []
+  },
+  {
+    "id": 159,
+    "title": "Error Personalizado",
+    "slug": "custom-error",
+    "category": "Programacion",
+    "subcategory": "Manejo de Errores",
+    "level": "Intermediate",
+    "shortDescription": "Clase de error extendida con informacion especifica del dominio.",
+    "description": "Los errores personalizados dan contexto especifico sobre que fallo.",
+    "importance": "Facilitan el debugging y manejo especifico.",
+    "howItWorks": "class ValidationError extends Error { constructor(field, msg) { super(msg); this.field = field; } }",
+    "example": "throw new ValidationError('email', 'Invalid format');",
+    "advantages": "Contexto rico",
+    "disadvantages": "Mas codigo",
+    "bestPractices": [
+      "Crear para cada dominio",
+      "Incluir campo y mensaje"
+    ],
+    "commonMistakes": [
+      "Usar Error generico para todo"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "custom-error",
+      "extends",
+      "Error",
+      "domain"
+    ],
+    "tags": []
+  },
+  {
+    "id": 160,
+    "title": "Result Type",
+    "slug": "result-type",
+    "category": "Programacion",
+    "subcategory": "Manejo de Errores",
+    "level": "Advanced",
+    "shortDescription": "Tipo que encapsula exito o error sin exceptions.",
+    "description": "Result<T, E> es Ok(value) o Err(error). Obliga a manejar ambos casos.",
+    "importance": "Elimina exceptions y hace el flujo de error explicito.",
+    "howItWorks": "Similar a Rust Result o Either en Haskell.",
+    "example": "function divide(a,b): Result<number, string> { return b===0 ? Err('Division by zero') : Ok(a/b); }",
+    "advantages": "Error handling explicito",
+    "disadvantages": "Verboso",
+    "bestPractices": [
+      "Usar para errores controlados",
+      "Rust, Elm lo usan"
+    ],
+    "commonMistakes": [
+      "Usar para errores inesperados"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "result",
+      "either",
+      "ok",
+      "err",
+      "error-handling"
+    ],
+    "tags": []
+  },
+  {
+    "id": 161,
+    "title": "Panic",
+    "slug": "panic",
+    "category": "Programacion",
+    "subcategory": "Manejo de Errores",
+    "level": "Advanced",
+    "shortDescription": "Terminacion inmediata del programa ante un error irrecuperable.",
+    "description": "Panic detiene todo y muestra un stack trace.",
+    "importance": "Se usa para errores que no se pueden recuperar.",
+    "howItWorks": "panic!() en Rust. process.exit() en Node.",
+    "example": "Rust: panic!('index out of bounds');",
+    "advantages": "Falla rapida",
+    "disadvantages": "No es recoverable",
+    "bestPractices": [
+      "Usar solo para errores fatales",
+      "Log antes de panic"
+    ],
+    "commonMistakes": [
+      "Usar panic para errores controlables"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "panic",
+      "fatal",
+      "crash",
+      "rust"
+    ],
+    "tags": []
+  },
+  {
+    "id": 162,
+    "title": "Error Boundary",
+    "slug": "error-boundary",
+    "category": "Programacion",
+    "subcategory": "Manejo de Errores",
+    "level": "Intermediate",
+    "shortDescription": "Componente que captura errores de sus hijos y muestra un fallback.",
+    "description": "En React, Error Boundaries atrapan errores en el arbol de componentes.",
+    "importance": "Previene que un error destruya toda la UI.",
+    "howItWorks": "class ErrorBoundary extends React.Component { componentDidCatch(err) { this.setState({error: err}); } }",
+    "example": "UI resiliente",
+    "advantages": "Solo para errores de rendering",
+    "disadvantages": [
+      "Envolver componentes criticos",
+      "Mostrar fallback amigable"
+    ],
+    "bestPractices": [
+      "No usar para errores de efectos"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [
+      "error-boundary",
+      "react",
+      "fallback",
+      "resilience"
+    ],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 163,
+    "title": "Promise.all",
+    "slug": "promise-all",
+    "category": "Programacion",
+    "subcategory": "Programacion Asincrona",
+    "level": "Intermediate",
+    "shortDescription": "Metodo que espera que todas las promesas se resuelvan o una rechace.",
+    "description": "Promise.all retorna un array con los resultados cuando todas resuelven.",
+    "importance": "Ideal para operaciones paralelas donde se necesitan todos los resultados.",
+    "howItWorks": "Promise.all([p1, p2, p3]).then(([r1, r2, r3]) => {}).catch(err => {});",
+    "example": "Promise.all([fetch(u1), fetch(u2)]).then(([r1, r2]) => ...) ",
+    "advantages": "Paralelismo simple",
+    "disadvantages": "Falla rapido",
+    "bestPractices": [
+      "Usar cuando necesitas todos los resultados",
+      "Combinar con try/catch"
+    ],
+    "commonMistakes": [
+      "Olvidar manejar el catch"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "promise",
+      "all",
+      "parallel",
+      "async"
+    ],
+    "tags": []
+  },
+  {
+    "id": 164,
+    "title": "Promise.race",
+    "slug": "promise-race",
+    "category": "Programacion",
+    "subcategory": "Programacion Asincrona",
+    "level": "Intermediate",
+    "shortDescription": "Metodo que resuelve con el primer resultado o error de un conjunto de promesas.",
+    "description": "Promise.race retorna el valor de la primera promise que se resuelva.",
+    "importance": "Util para timeouts o competir entre multiples fuentes.",
+    "howItWorks": "Promise.race([fetch(url), timeout(5000)]).then(result => ...)",
+    "example": "Promise.race([fastAPI(), slowAPI()]).then(r => r)",
+    "advantages": "Primer resultado rapido",
+    "disadvantages": "Descarta otros resultados",
+    "bestPractices": [
+      "Usar para timeouts",
+      "Combinar con AbortController"
+    ],
+    "commonMistakes": [
+      "Usar cuando necesitas todos los resultados"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "promise",
+      "race",
+      "timeout",
+      "first-settled"
+    ],
+    "tags": []
+  },
+  {
+    "id": 165,
+    "title": "Grafo Ponderado",
+    "slug": "weighted-graph",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Advanced",
+    "shortDescription": "Grafo donde cada arista tiene un peso o costo asociado.",
+    "description": "Un weighted graph asigna valores numericos a las aristas representando costo, distancia o capacidad.",
+    "importance": "Es esencial para algoritmos de ruta mas corta y optimizacion.",
+    "howItWorks": "Las aristas tienen peso: A --5--> B.",
+    "example": "const g = { A: {B: 5, C: 2}, B: {C: 1}, C: {} };",
+    "advantages": "Modela costos reales",
+    "disadvantages": "Mas complejo que grafo simple",
+    "bestPractices": [
+      "Usar Dijkstra para caminos mas cortos",
+      "Bellman-Ford para pesos negativos"
+    ],
+    "commonMistakes": [
+      "No usar para grafo no ponderado"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "weighted-graph",
+      "dijkstra",
+      "shortest-path",
+      "cost"
+    ],
+    "tags": []
+  },
+  {
+    "id": 166,
+    "title": "Arbol Rojo-Negro",
+    "slug": "red-black-tree",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Advanced",
+    "shortDescription": "BST auto-balanceado con nodos coloreados rojo o negro.",
+    "description": "Un Red-Black tree mantiene balance con reglas de color, garantizando O(log n).",
+    "importance": "Se usa en mapas y conjuntos de muchas librerias estandar.",
+    "howItWorks": "Reglas: raiz negra, hojas null negras, rojo sin hijos rojos, caminos con misma cantidad de negros.",
+    "example": "Java TreeMap, C++ std::map usan Red-Black trees internamente.",
+    "advantages": "O(log n) garantizado",
+    "disadvantages": "Mas complejo que AVL",
+    "bestPractices": [
+      "Usar para mapas/conjuntos ordenados",
+      "Entender rotaciones"
+    ],
+    "commonMistakes": [
+      "Implementar desde cero sin necesidad"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "red-black-tree",
+      "balanced",
+      "BST",
+      "self-balancing"
+    ],
+    "tags": []
+  },
+  {
+    "id": 167,
+    "title": "Arbol B-Tree",
+    "slug": "b-tree",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Advanced",
+    "shortDescription": "Arbol auto-balanceado optimizado para sistemas de almacenamiento.",
+    "description": "Los B-trees minimizan accesos a disco al tener multiples hijos por nodo.",
+    "importance": "Son la base de indices en bases de datos y sistemas de archivos.",
+    "howItWorks": "Cada nodo contiene multiples claves e hijos.",
+    "example": "SQLite, MySQL InnoDB, NTFS usan B-trees para indices.",
+    "advantages": "Optimo para almacenamiento",
+    "disadvantages": "Complejo de implementar",
+    "bestPractices": [
+      "Usar para indices de DB",
+      "B+ tree para rangos"
+    ],
+    "commonMistakes": [
+      "No usar para datos en memoria"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "b-tree",
+      "bplus-tree",
+      "database-index",
+      "disk"
+    ],
+    "tags": []
+  },
+  {
+    "id": 168,
+    "title": "Tabla Hash Abierta",
+    "slug": "open-addressing",
+    "category": "Programacion",
+    "subcategory": "Estructuras de Datos",
+    "level": "Advanced",
+    "shortDescription": "Estrategia de resolucion de colisiones donde los elementos se almacenan en la tabla.",
+    "description": "En open addressing, las colisiones se resuelven buscando la siguiente posicion vacia.",
+    "importance": "Mas eficiente en memoria que chaining para pocas colisiones.",
+    "howItWorks": "Linear probing, quadratic probing, double hashing.",
+    "example": "Si hash('a') colisiona con hash('b'), se busca la siguiente posicion libre.",
+    "advantages": "Eficiente en cache",
+    "disadvantages": "Clustering, peor rendimiento con alta carga",
+    "bestPractices": [
+      "Usar con load factor bajo",
+      "Double hashing para mejor distribucion"
+    ],
+    "commonMistakes": [
+      "No usar con alta carga"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "open-addressing",
+      "linear-probing",
+      "collision",
+      "hashing"
+    ],
+    "tags": []
+  },
+  {
+    "id": 169,
+    "title": "Closure en Loops",
+    "slug": "closure-in-loops",
+    "category": "Programacion",
+    "subcategory": "Programacion Funcional",
+    "level": "Intermediate",
+    "shortDescription": "Problema comun donde los closures capturan variables por referencia en loops.",
+    "description": "En JS, var en for loop comparte el mismo scope, causando closures con valor final.",
+    "importance": "Se resuelve con let/const o IIFE.",
+    "howItWorks": "for (var i=0; i<5; i++) { setTimeout(() => console.log(i), 100); } // 5 5 5 5 5",
+    "example": "for (let i=0; i<5; i++) { setTimeout(() => console.log(i), 100); } // 0 1 2 3 4",
+    "advantages": "Bug comun",
+    "disadvantages": "Facil de evitar con let",
+    "bestPractices": [
+      "Usar let/const en loops",
+      "Entender scope lexical"
+    ],
+    "commonMistakes": [
+      "Usar var en for loops"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "closure",
+      "scope",
+      "var",
+      "let",
+      "loop"
+    ],
+    "tags": []
+  },
+  {
+    "id": 170,
+    "title": "Tail Call Optimization",
+    "slug": "tail-call-optimization",
+    "category": "Programacion",
+    "subcategory": "Programacion Funcional",
+    "level": "Advanced",
+    "shortDescription": "Optimizacion del compilador donde la ultima llamada reutiliza el frame actual.",
+    "description": "TCO permite que funciones recursivas no crezcan el stack.",
+    "importance": "Permite recursion infinita sin stack overflow.",
+    "howItWorks": "La funcion recursiva debe ser la ultima operacion (tail position).",
+    "example": "function factorial(n, acc=1) { return n <= 1 ? acc : factorial(n-1, n*acc); } // tail recursive",
+    "advantages": "Sin stack overflow",
+    "disadvantages": "No soportado en todos los lenguajes",
+    "bestPractices": [
+      "Escribir en tail position",
+      "Usar accumulator"
+    ],
+    "commonMistakes": [
+      "No todos los motores soportan TCO"
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [],
+    "relatedComparisons": [],
+    "faq": [
+      "tail-call",
+      "TCO",
+      "optimization",
+      "recursion"
+    ],
+    "tags": []
+  }
+]

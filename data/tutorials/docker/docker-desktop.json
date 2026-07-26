@@ -1,0 +1,42 @@
+{
+  "id": "docker-desktop",
+  "title": "Docker Desktop: Entorno de Desarrollo",
+  "introduction": "Docker Desktop es la aplicación oficial de Docker para macOS y Windows que proporciona una interfaz gráfica para gestionar contenedores, imágenes y volúmenes. Con soporte para WSL2 en Windows, extensiones y configuraciones personalizables, es la herramienta ideal para desarrolladores que trabajan con Docker en sus máquinas locales.",
+  "sections": [
+    {
+      "title": "Instalación y WSL2",
+      "content": "Docker Desktop para Windows requiere WSL2 (Windows Subsystem for Linux) para un rendimiento óptimo. WSL2 proporciona un kernel Linux real que mejora significativamente el rendimiento de los contenedores. La instalación es sencilla y automática.",
+      "code": "# Verificar WSL2 instalado\nwsl --list --verbose\n\n# Si no tienes WSL2, instalarlo\nwsl --install\n\n# Verificar versión de WSL\nwsl --version\n\n# Docker Desktop usa WSL2 automáticamente\n# Verificar que Docker funciona\ndocker run hello-world\n\n# Verificar integración WSL2\ndocker context ls",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configuraciones importantes",
+      "content": "Docker Desktop ofrece múltiples configuraciones que puedes ajustar según tus necesidades. Puedes controlar los recursos asignados, el almacenamiento, las redes y las opciones de desarrollo. Estas configuraciones son cruciales para un rendimiento óptimo.",
+      "code": "# Acceder a configuraciones via CLI\n# Las configuraciones se encuentran en:\n# Windows: %USERPROFILE%\\.docker\\desktop\\settings-store.json\n# macOS: ~/.docker/desktop/settings-store.json\n\n# Configurar límites de recursos en Docker Desktop\n# Settings > Resources > Advanced:\n# - CPUs: Número de cores asignados\n# - Memory: RAM asignada\n# - Swap: Memoria swap\n# - Virtual disk limit: Límite del disco virtual\n\n# Habilitar Developer Mode\n# Settings > General > Use Docker Desktop Cloud\n\n# Configurar proxy\n# Settings > Resources > Proxies",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Extensiones de Docker Desktop",
+      "content": "Docker Desktop soporta extensiones que agregan funcionalidades adicionales. Puedes instalar extensiones desde el marketplace oficial. Algunas extensiones populares incluyen herramientas de monitoreo, seguridad y gestión de bases de datos.",
+      "code": "# Instalar extensión desde CLI\ndocker extension install docker/logs-explorer\n\n# Listar extensiones instaladas\ndocker extension ls\n\n# Actualizar extensiones\ndocker extension update --all\n\n# Eliminar extensión\ndocker extension uninstall docker/logs-explorer\n\n# Extensiones populares:\n# - Logs Explorer: Explorador de logs avanzado\n# - Vulnerability Scanner: Escaneo de vulnerabilidades\n# - Resource Usage: Monitoreo de recursos",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Integración con IDEs",
+      "content": "Docker Desktop se integra perfectamente con los principales IDEs como VS Code y IntelliJ. La extensión Docker para VS Code permite gestionar contenedores, imágenes y volúmenes directamente desde el editor, mejorando significativamente la productividad del desarrollo.",
+      "code": "# Instalar extensión Docker en VS Code\n# Ctrl+Shift+X > Buscar 'Docker' > Instalar\n\n# Configurar Docker en VS Code\n# 1. Abrir paleta de comandos (Ctrl+Shift+P)\n# 2. Docker: Add Docker files to workspace\n# 3. Seleccionar framework y lenguaje\n\n# Usar Docker en terminal de VS Code\n# La terminal integrada usa el daemon de Docker Desktop\n\n# Debugging con Docker en VS Code\n# 1. Crear launch.json con configuración Docker\n# 2. Configurar port forwarding\n# 3. Iniciar debug",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Docker Desktop proporciona una experiencia de desarrollo completa con una interfaz gráfica intuitiva, integración con WSL2 en Windows y soporte para extensiones. Aprovecha sus configuraciones para optimizar el rendimiento y usa las extensiones para agregar funcionalidades adicionales según tus necesidades.",
+  "faq": [
+    {
+      "question": "¿Docker Desktop es gratuito?",
+      "answer": "Docker Desktop es gratuito para uso personal, educación y pequeñas empresas (hasta 250 empleados y $10M de ingresos anuales). Para organizaciones más grandes, se requiere una licencia de Docker Business."
+    },
+    {
+      "question": "¿Cómo cambio los recursos asignados a Docker Desktop?",
+      "answer": "Ve a Settings > Resources en Docker Desktop. Allí puedes ajustar CPUs, memoria RAM, swap y límite de disco virtual. Reinicia Docker Desktop después de hacer cambios significativos."
+    }
+  ]
+}

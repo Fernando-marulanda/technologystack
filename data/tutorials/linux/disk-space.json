@@ -1,0 +1,42 @@
+{
+  "id": "disk-space",
+  "title": "Cómo ver espacio disponible",
+  "introduction": "Conocer el espacio en disco disponible es esencial para mantener tu sistema saludado. Aprenderás a usar df, du y ncdu para analizar el uso de espacio en Linux.",
+  "sections": [
+    {
+      "title": "Resumen con df -h",
+      "content": "El comando df muestra el espacio en disco de todos los sistemas de archivos montados. La opción -h muestra valores legibles (GB, MB).",
+      "code": "df -h",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Uso de espacio por directorio con du",
+      "content": "El comando du estima el uso de espacio de archivos y directorios. Usa -sh para un resumen legible de un directorio específico.",
+      "code": "du -sh /home\n du -sh /*\ndu -h --max-depth=1 /var",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Explorador interactivo ncdu",
+      "content": "ncdu es una herramienta interactiva que permite navegar el uso de disco de forma visual. Instálala si no está disponible.",
+      "code": "sudo apt install ncdu\nncdu /\ncdu -x /home",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Encontrar archivos grandes",
+      "content": "Combina find con du para localizar los archivos más pesados en el sistema.",
+      "code": "find / -type f -size +100M -exec ls -lh {} \\;\ndu -ah /var/log | sort -rh | head -20",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Monitoreo en tiempo real",
+      "content": "Herramientas como iostat ywatch permiten monitorear el uso de disco en tiempo real.",
+      "code": "iostat -x 1 5\nwatch -n 5 df -h",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Usa df para ver el espacio general del sistema y du para identificar qué directorios ocupan más. ncdu facilita la exploración interactiva del disco.",
+  "faq": [
+    {"question": "¿Por qué df muestra más espacio Used que el total de archivos?", "answer": "Porque reserve de blocks: el sistema reserva bloques para root, lo que evita que el disco se llene completamente y deje de funcionar."},
+    {"question": "¿Cómo liberar espacio rápido?", "answer": "sudo apt clean, sudo journalctl --vacuum-time=3d, y sudo rm /tmp/* son formas seguras de liberar espacio."}
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "docker-vs-podman",
+  "title": "Docker vs Podman",
+  "category": "DevOps",
+  "summary": "Docker usa daemon (dockerd). Podman es daemonless y rootless por defecto, con mayor seguridad.",
+  "a": {
+    "name": "Docker",
+    "description": "Plataforma de contenedores con daemon centralizado (dockerd) y arquitectura cliente-servidor.",
+    "advantages": [
+      "Ecosistema maduro con Docker Compose, Docker Hub, BuildKit",
+      "Amplia documentacion y comunidad",
+      "Docker Desktop para Mac/Windows con GUI",
+      "Estandar de facto en contenedores",
+      "Integracion con Kubernetes via docker-compose"
+    ],
+    "disadvantages": [
+      "Requiere daemon corriendo (dockerd) como punto unico de fallo",
+      "Daemon necesita privilegios root por defecto",
+      "Docker Desktop es de pago para empresas (>250 empleados)",
+      "Mayor superficie de ataque por el daemon"
+    ]
+  },
+  "b": {
+    "name": "Podman",
+    "description": "Daemon de contenedores sin daemon (daemonless), compatible con Docker CLI, developado por Red Hat.",
+    "advantages": [
+      "Daemonless - cada contenedor es un proceso independiente",
+      "Rootless por defecto (mayor seguridad)",
+      "Compatible con Docker CLI (alias docker=podman)",
+      "Soporte nativo para pods (como Kubernetes)",
+      "Open source sin restricciones comerciales"
+    ],
+    "disadvantages": [
+      "Ecosistema menor que Docker",
+      "Docker Desktop no tiene alternativa equivalente (Podman Desktop es mas nuevo)",
+      "Algunas diferencias sutiles en comportamiento",
+      "Menos integraciones con herramientas third-party"
+    ]
+  },
+  "items": [
+    {"aspect": "Arquitectura", "a": "Daemon (dockerd)", "b": "Daemonless (fork/exec)"},
+    {"aspect": "Seguridad", "a": "Root por defecto", "b": "Rootless por defecto"},
+    {"aspect": "Compatibilidad", "a": "Estándar de facto", "b": "Compatible con Docker CLI"},
+    {"aspect": "Pricing", "a": "Gratuito (pago para empresas)", "b": "100% open source"},
+    {"aspect": "Pools/Kubernetes", "a": "No nativo", "b": "Soporte nativo para pods"},
+    {"aspect": "Compose", "a": "Docker Compose integrado", "b": "Usa podman-compose o Docker Compose"},
+    {"aspect": "Desktop", "a": "Docker Desktop (maduro)", "b": "Podman Desktop (en desarrollo)"}
+  ],
+  "whenToUseA": "Equipos que ya usan Docker, proyectos que necesitan Docker Compose, entornos donde la compatibilidad con documentacion existente es critica, empresas con licencias de Docker Desktop.",
+  "whenToUseB": "Entornos de alta seguridad (rootless), servidores Linux en produccion, organizaciones que quieren evitar vendor lock-in, CI/CD pipelines donde la seguridad del daemon es critica.",
+  "examples": [
+    {"title": "Docker run", "code": "docker run -d --name mi-app \\\n  -p 8080:80 \\\n  -v ./data:/app/data \\\n  nginx:alpine"},
+    {"title": "Podman run (mismo comando)", "code": "podman run -d --name mi-app \\\n  -p 8080:80 \\\n  -v ./data:/app/data \\\n  nginx:alpine\n\n# Alias para compatibilidad\nalias docker=podman"}
+  ],
+  "faq": [
+    {"question": "Puedo migrar de Docker a Podman facilmente?", "answer": "En la mayoria de casos si. Podman es compatible con Dockerfiles y docker-compose.yml. Puedes crear un alias `alias docker=podman` y la mayoria de comandos funcionan igual."},
+    {"question": "Podman es mas rapido que Docker?", "answer": "El rendimiento es muy similar. Podman puede ser ligeramente mas rapido en startup porque no necesita un daemon. En ejecucion continua la diferencia es negligible."},
+    {"question": "Necesito Docker para usar Kubernetes?", "answer": "No. Kubernetes acepta imagenes de cualquier registro compatible con OCI (Open Container Initiative). Podman genera imagenes OCI estandar que Kubernetes puede ejecutar directamente."}
+  ],
+  "tags": ["containers", "devops", "security", "docker", "podman"],
+  "relatedGlossary": ["docker", "kubernetes"],
+  "relatedTools": [],
+  "relatedTutorials": ["beginner", "docker-compose"],
+  "relatedCheatsheets": ["docker"],
+  "relatedPlaygrounds": []
+}

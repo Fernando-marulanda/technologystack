@@ -1,0 +1,4489 @@
+[
+  {
+    "id": 1,
+    "title": "Triada CIA",
+    "slug": "triada-cia",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Basico",
+    "shortDescription": "Modelo fundamental basado en Confidencialidad, Integridad y Disponibilidad.",
+    "description": "La triada CIA es el modelo base de la seguridad de la informacion. Confidencialidad garantiza que solo los autorizados accedan a la informacion. Integridad asegura que los datos no sean alterados. Disponibilidad garantiza que la informacion este accesible cuando se necesita.",
+    "importance": "Es la base sobre la que se construyen todas las politicas y controles de seguridad. Sin un equilibrio adecuado entre los tres pilares, cualquier sistema queda vulnerable.",
+    "howItWorks": "Cada principio se implementa mediante controles tecnicos, administrativos y fisicos. Se evalua el impacto sobre los tres pilares simultaneamente.",
+    "example": "Una contrasena protege la confidencialidad, una suma de verificacion protege la integridad, y un servidor en cluster protege la disponibilidad.",
+    "advantages": [
+      "Proporciona un marco claro para evaluar riesgos",
+      "Sirve como base para politicas de seguridad"
+    ],
+    "disadvantages": [
+      "Ignorar uno de los tres pilares",
+      "Priorizar solo la confidencialidad sin disponibilidad"
+    ],
+    "bestPractices": [
+      "firewall",
+      "encryption",
+      "backup"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "CIA Triad",
+      "confidentiality",
+      "integrity",
+      "availability"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 2,
+    "title": "Autenticacion",
+    "slug": "autenticacion",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Basico",
+    "shortDescription": "Proceso de verificar la identidad de un usuario, dispositivo o sistema.",
+    "description": "La autenticacion confirma que una entidad es quien dice ser. Utiliza credenciales como contrasenas, tokens biometricos o certificados digitales. Es el primer paso en cualquier modelo de control de acceso.",
+    "importance": "Sin autenticacion robusta, los sistemas son vulnerables a accesos no autorizados.",
+    "howItWorks": "El usuario proporciona credenciales (algo que sabe, tiene o es). El sistema las verifica contra un directorio.",
+    "example": "Un usuario ingresa su correo y contrasena para acceder a su cuenta de correo electronico.",
+    "advantages": [
+      "Previene accesos no autorizados",
+      "Base para auditoria y trazabilidad"
+    ],
+    "disadvantages": [
+      "Almacenar contrasenas en texto plano",
+      "No implementar bloqueo tras intentos fallidos"
+    ],
+    "bestPractices": [
+      "Auth0",
+      "Keycloak",
+      "Okta"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Authentication",
+      "Identity",
+      "Password",
+      "MFA"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 3,
+    "title": "Autorizacion",
+    "slug": "autorizacion",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Basico",
+    "shortDescription": "Proceso de determinar que recursos puede acceder un usuario autenticado.",
+    "description": "La autorizacion define los permisos y privilegios de cada usuario. Verifica que acciones puede realizar y a que datos puede acceder. Se basa en politicas, roles o atributos.",
+    "importance": "La autenticacion sola no es suficiente. Autorizacion asegura acceso solo a lo estrictamente necesario.",
+    "howItWorks": "El sistema consulta una matriz de control de acceso. Evalua roles y atributos contra permisos requeridos.",
+    "example": "Un empleado de RRHH ve datos salariales pero TI solo ve informacion tecnica.",
+    "advantages": [
+      "Implementa el principio de minimo privilegio",
+      "Reduce el riesgo de movilidad lateral"
+    ],
+    "disadvantages": [
+      "Conceder permisos excesivos por defecto",
+      "No revisar permisos periodicamente"
+    ],
+    "bestPractices": [
+      "Apache Shiro",
+      "Spring Security",
+      "Casbin"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Authorization",
+      "RBAC",
+      "ABAC",
+      "Permissions"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 4,
+    "title": "Auditoria de Seguridad",
+    "slug": "auditoria-seguridad",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Intermedio",
+    "shortDescription": "Evaluacion sistematica de la postura de seguridad de un sistema.",
+    "description": "La auditoria examina politicas, controles y practicas de seguridad. Identifica brechas, evalua cumplimiento y recomienda mejoras. Puede ser interna o por terceros.",
+    "importance": "Permite identificar vulnerabilidades antes de que sean explotadas. Es requisito legal en muchos sectores.",
+    "howItWorks": "Se define alcance, recopilan evidencias y comparan contra estandares ISO 27001 o NIST.",
+    "example": "Una auditoria revela servidores sin parches, permitiendo corregir antes de un ataque.",
+    "advantages": [
+      "Identifica vulnerabilidades ocultas",
+      "Demuestra cumplimiento normativo"
+    ],
+    "disadvantages": [
+      "No actuar sobre los hallazgos",
+      "Realizar solo cuando es obligatorio"
+    ],
+    "bestPractices": [
+      "Nessus",
+      "Qualys",
+      "OpenVAS"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Security Audit",
+      "Compliance",
+      "Assessment"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 5,
+    "title": "Confidencialidad",
+    "slug": "confidencialidad",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Basico",
+    "shortDescription": "Principio que asegura que la informacion solo sea accesible para entidades autorizadas.",
+    "description": "Garantiza que la informacion sensible no sea expuesta a entidades no autorizadas. Se implementa con controles de acceso, cifrado y politicas de clasificacion de datos.",
+    "importance": "Violacion causa perdidas financieras, dano reputacional y sanciones legales.",
+    "howItWorks": "Se clasifican datos, implementan controles de acceso, cifran datos y monitorean accesos.",
+    "example": "El cifrado de disco duro garantiza que datos no sean leidos si el portatil es robado.",
+    "advantages": [
+      "Protege informacion sensible",
+      "Cumple con regulaciones como GDPR"
+    ],
+    "disadvantages": [
+      "No clasificar los datos adecuadamente",
+      "Compartir credenciales entre usuarios"
+    ],
+    "bestPractices": [
+      "VeraCrypt",
+      "BitLocker",
+      "GPG"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Confidentiality",
+      "Data Protection",
+      "Encryption"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 6,
+    "title": "Integridad",
+    "slug": "integridad",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Basico",
+    "shortDescription": "Principio que garantiza que los datos no sean modificados de forma no autorizada.",
+    "description": "Asegura que la informacion permanezca consistente. Se logra con controles criptograficos, versionado y verificaciones.",
+    "importance": "Sin integridad los datos pierden valor. Decisiones basadas en datos comprometidos pueden ser catastroficas.",
+    "howItWorks": "Se utilizan funciones hash, controles de cambio, monitoreo y firmas digitales.",
+    "example": "Una suma SHA-256 verifica que un archivo no fue modificado durante la transferencia.",
+    "advantages": [
+      "Detecta alteraciones no autorizadas",
+      "Garantiza confiabilidad"
+    ],
+    "disadvantages": [
+      "No verificar integridad de archivos criticos",
+      "No implementar versionado"
+    ],
+    "bestPractices": [
+      "Tripwire",
+      "OSSEC",
+      "Git"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Integrity",
+      "Hash",
+      "Checksum",
+      "Digital Signature"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 7,
+    "title": "Disponibilidad",
+    "slug": "disponibilidad",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Basico",
+    "shortDescription": "Principio que garantiza acceso a informacion y sistemas cuando se necesiten.",
+    "description": "Asegura acceso a informacion y recursos en todo momento. Incluye tolerancia a fallos y recuperacion ante desastres.",
+    "importance": "Indisponibilidad de sistemas criticos causa perdidas economicas masivas.",
+    "howItWorks": "Se implementan redundancias, planes de recuperacion, balanceadores y backups.",
+    "example": "Un sitio web utiliza cluster con balanceo de carga para mantener servicio continuo.",
+    "advantages": [
+      "Minimiza tiempo de inactividad",
+      "Garantiza continuidad del negocio"
+    ],
+    "disadvantages": [
+      "No tener planes de recuperacion",
+      "No probar backups regularmente"
+    ],
+    "bestPractices": [
+      "AWS CloudWatch",
+      "Datadog",
+      "Nagios"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Availability",
+      "Uptime",
+      "Disaster Recovery"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 8,
+    "title": "No Repudiacion",
+    "slug": "no-repudiacion",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Intermedio",
+    "shortDescription": "Mecanismo que impide negar la autoría de acciones o mensajes.",
+    "description": "Garantiza que ninguna parte pueda negar autoria o ejecucion de transacciones. Se logra con firmas digitales, sellos de tiempo y logs inmutables.",
+    "importance": "Fundamental para la validez legal de transacciones electronicas.",
+    "howItWorks": "Se emplean firmas digitales, sellos de tiempo certificados y logs inmutables.",
+    "example": "Un contrato electronico firmado digitalmente no puede ser negado por las partes.",
+    "advantages": [
+      "Proporciona evidencia legal",
+      "Elimina disputas sobre autoria"
+    ],
+    "disadvantages": [
+      "No implementar sellos de tiempo",
+      "No proteger logs de auditoria"
+    ],
+    "bestPractices": [
+      "OpenTimestamps",
+      "DocuSign"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Non-repudiation",
+      "Digital Signature",
+      "Audit Trail"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 9,
+    "title": "Defensa en Profundidad",
+    "slug": "defensa-en-profundidad",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Intermedio",
+    "shortDescription": "Estrategia que utiliza multiples capas de controles defensivos.",
+    "description": "Ningun control individual es suficiente. Se implementan multiples capas fisica, tecnica y administrativa.",
+    "importance": "Reduce riesgo de compromiso total. Un punto de fallo no compromete toda la infraestructura.",
+    "howItWorks": "Se combinan firewalls, IDS, cifrado, controles de acceso y monitoreo.",
+    "example": "Una empresa combina firewall, IDS, segmentacion, MFA y cifrado de datos.",
+    "advantages": [
+      "Reduce impacto de puntos de fallo",
+      "Dificulta ataques complejos"
+    ],
+    "disadvantages": [
+      "Depender de un solo mecanismo",
+      "No considerar capas fisica y administrativa"
+    ],
+    "bestPractices": [
+      "pfSense",
+      "Snort",
+      "CrowdStrike"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Defense in Depth",
+      "Layered Security"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 10,
+    "title": "Principio de Minimo Privilegio",
+    "slug": "minimo-privilegio",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Intermedio",
+    "shortDescription": "Cada usuario o proceso debe tener solo los privilegios minimos necesarios.",
+    "description": "Restringe acceso solo a recursos estrictamente necesarios. Limita dano y reduce superficie de ataque.",
+    "importance": "Efectivo para prevenir escalada de privilegios y movimiento lateral.",
+    "howItWorks": "Se implementan controles basados en roles, revisiones periodicas y cuentas restringidas.",
+    "example": "Un desarrollador accede solo a repositorios de su proyecto, no a produccion.",
+    "advantages": [
+      "Reduce superficie de ataque",
+      "Limita dano en compromiso"
+    ],
+    "disadvantages": [
+      "Conceder permisos admin por defecto",
+      "No revisar privilegios"
+    ],
+    "bestPractices": [
+      "CyberArk",
+      "HashiCorp Vault"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Least Privilege",
+      "PAM",
+      "Zero Trust"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 11,
+    "title": "Separacion de Deberes",
+    "slug": "separacion-deberes",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Intermedio",
+    "shortDescription": "Principio que requiere multiples personas para tareas criticas.",
+    "description": "Divide responsabilidades para prevenir fraudes y errores. Fundamental en contabilidad y desarrollo.",
+    "importance": "Previene fraude sin ser detectado. Cumple requisitos como Sarbanes-Oxley.",
+    "howItWorks": "Se asignan roles complementarios y controles de aprobacion multiple.",
+    "example": "Un desarrollador escribe codigo, otro lo revisa y otro equipo despliega.",
+    "advantages": [
+      "Previene fraudes internos",
+      "Detecta errores humanos"
+    ],
+    "disadvantages": [
+      "Control total por una persona",
+      "No implementar aprobaciones"
+    ],
+    "bestPractices": [
+      "Jenkins",
+      "GitLab CI/CD",
+      "SailPoint"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Separation of Duties",
+      "SoD"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 12,
+    "title": "Gestion de Riesgos",
+    "slug": "gestion-riesgos",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Intermedio",
+    "shortDescription": "Proceso sistematico de identificar, evaluar y mitigar riesgos.",
+    "description": "Proceso continuo de identificar amenazas, evaluar probabilidad e impacto, e implementar controles. Usa marcos NIST y ISO.",
+    "importance": "Permite priorizar inversiones en seguridad con datos objetivos.",
+    "howItWorks": "Se identifican activos, evaluan vulnerabilidades, calculan impacto y seleccionan controles.",
+    "example": "Una empresa evalua riesgo de ransomware e implementa backups offline.",
+    "advantages": [
+      "Prioriza recursos eficientemente",
+      "Base para decisiones estrategicas"
+    ],
+    "disadvantages": [
+      "Ignorar riesgos emergentes",
+      "No actualizar evaluaciones"
+    ],
+    "bestPractices": [
+      "OWASP Risk Rating",
+      "FAIR",
+      "NIST RMF"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Risk Management",
+      "Risk Assessment"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 13,
+    "title": "Modelado de Amenazas",
+    "slug": "modelado-amenazas",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Avanzado",
+    "shortDescription": "Identificar y evaluar amenazas durante el diseno de sistemas.",
+    "description": "Practica proactiva en fase de diseno. Usa STRIDE, DREAD y PASTA para clasificar amenazas.",
+    "importance": "Detecta vulnerabilidades antes de produccion, cuando el costo de correccion es menor.",
+    "howItWorks": "Se describe arquitectura, identifican puntos de entrada, aplican STRIDE y definen controles.",
+    "example": "Se identifica IDOR en API y se implementa validacion de autorizacion.",
+    "advantages": [
+      "Detecta vulnerabilidades tempranas",
+      "Reduce costos de correccion"
+    ],
+    "disadvantages": [
+      "Modelar solo una vez",
+      "No involucrar al equipo completo"
+    ],
+    "bestPractices": [
+      "Microsoft Threat Modeling Tool",
+      "OWASP Threat Dragon"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Threat Modeling",
+      "STRIDE",
+      "PASTA"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 14,
+    "title": "Superficie de Ataque",
+    "slug": "superficie-ataque",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Intermedio",
+    "shortDescription": "Todos los puntos donde un atacante puede intentar entrar o extraer datos.",
+    "description": "Representa todos los puntos de entrada potenciales. Incluye puertos, endpoints, formularios y dispositivos.",
+    "importance": "Reducir superficie es una de las estrategias mas efectivas.",
+    "howItWorks": "Se inventarian puntos de entrada, desactivan servicios, minimizan puertos expuestos.",
+    "example": "Desactivar puertos innecesarios reduce vectores de ataque.",
+    "advantages": [
+      "Reduce vectores de ataque",
+      "Facilita gestion de vulnerabilidades"
+    ],
+    "disadvantages": [
+      "No inventariar puntos de entrada",
+      "No desactivar servicios"
+    ],
+    "bestPractices": [
+      "Nmap",
+      "Shodan"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Attack Surface",
+      "Attack Surface Reduction"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 15,
+    "title": "Seguridad por Diseno",
+    "slug": "seguridad-por-diseno",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Intermedio",
+    "shortDescription": "Integrar seguridad desde el inicio del ciclo de vida del desarrollo.",
+    "description": "Incorpora seguridad en cada fase. No es un add-on sino componente integral del diseno.",
+    "importance": "Reducir vulnerabilidades desde arquitectura es mas eficiente que parchar despues.",
+    "howItWorks": "Se realizan modelados de amenazas, principios de diseno seguro y revisiones en cada fase.",
+    "example": "Una app de banca disena MFA y cifrado end-to-end desde el primer dia.",
+    "advantages": [
+      "Reduce vulnerabilidades desde origen",
+      "Disminuye costos a largo plazo"
+    ],
+    "disadvantages": [
+      "Anadir seguridad despues del desarrollo",
+      "Ignorar principios de diseno"
+    ],
+    "bestPractices": [
+      "OWASP ASVS",
+      "NIST SSDF"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Security by Design",
+      "Shift Left Security"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 16,
+    "title": "Politica de Seguridad",
+    "slug": "politica-seguridad",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Basico",
+    "shortDescription": "Documento formal que establece reglas y directrices de seguridad.",
+    "description": "Documentos oficiales que definen expectativas, reglas y procedimientos. Deben revisarse periodicamente.",
+    "importance": "Proporcionan marco claro y son requisitos legales en sectores regulados.",
+    "howItWorks": "Se definen objetivos, redactan politicas, comunican, implementan y revisan.",
+    "example": "Una politica de contrasenas establece requisitos minimos de longitud y complejidad.",
+    "advantages": [
+      "Proporciona marco claro",
+      "Cumple requisitos regulatorios"
+    ],
+    "disadvantages": [
+      "Crear politicas que nadie cumple",
+      "No actualizar con nuevas amenazas"
+    ],
+    "bestPractices": [
+      "NIST SP 800-53",
+      "ISO 27001"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Security Policy",
+      "Governance",
+      "Compliance"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 17,
+    "title": "Cifrado Simetrico",
+    "slug": "cifrado-simetrico",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Intermedio",
+    "shortDescription": "Metodo de cifrado que utiliza la misma clave para cifrar y descifrar.",
+    "description": "Utiliza una unica clave compartida entre emisor y receptor. Rapido y eficiente para grandes volumenes pero requiere canal seguro para distribuir la clave. Algoritmos: AES, ChaCha20.",
+    "importance": "Es el metodo mas eficiente para cifrar grandes volumenes de datos.",
+    "howItWorks": "Se genera una clave secreta, se aplica el algoritmo, el receptor usa la misma clave para descifrar.",
+    "example": "AES-256 cifra los datos del disco duro de un portatil.",
+    "advantages": [
+      "Rapido y eficiente para grandes volumenes",
+      "Amplia disponibilidad de implementaciones"
+    ],
+    "disadvantages": [
+      "Requiere distribucion segura de claves",
+      "Si la clave se compromete, todos los datos estan en riesgo"
+    ],
+    "bestPractices": [
+      "OpenSSL",
+      "GPG",
+      "Libsodium"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Symmetric Encryption",
+      "AES",
+      "ChaCha20"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 18,
+    "title": "Cifrado Asimetrico",
+    "slug": "cifrado-asimetrico",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Intermedio",
+    "shortDescription": "Metodo que utiliza un par de claves: publica y privada.",
+    "description": "Usa un par de claves matematicamente relacionadas. Lo cifrado con la publica solo puede ser descifrado con la privada. RSA y ECC son los mas utilizados.",
+    "importance": "Resuelve el problema de distribucion de claves del cifrado simetrico.",
+    "howItWorks": "Se genera un par de claves. La publica se comparte libremente. El emisor cifra con la publica del receptor.",
+    "example": "Al visitar HTTPS, tu navegador usa la clave publica del servidor para cifrar una clave simetrica.",
+    "advantages": [
+      "Resuelve el problema de distribucion de claves",
+      "Permite autenticacion y no repudiacion"
+    ],
+    "disadvantages": [
+      "Mas lento que el cifrado simetrico",
+      "Requiere gestion de certificados"
+    ],
+    "bestPractices": [
+      "OpenSSL",
+      "GnuPG",
+      "Keybase"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Asymmetric Encryption",
+      "RSA",
+      "ECC",
+      "PGP"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 19,
+    "title": "Funciones Hash",
+    "slug": "funciones-hash",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Basico",
+    "shortDescription": "Algoritmos que transforman datos en un valor fijo e irreversible.",
+    "description": "Convierten cualquier cantidad de datos en un hash de longitud fija. Son unidireccionales. Se usan para verificar integridad, almacenar contrasenas y crear firmas digitales.",
+    "importance": "Fundamentales para verificar integridad, almacenar contrasenas y crear huellas digitales.",
+    "howItWorks": "Se aplica la funcion hash a los datos. Se genera un hash. Cualquier cambio produce un hash completamente diferente.",
+    "example": "Al descargar software, se verifica que el hash SHA-256 coincida con el publicado.",
+    "advantages": [
+      "Verificacion de integridad rapida",
+      "Almacenamiento seguro de contrasenas"
+    ],
+    "disadvantages": [
+      "Usar MD5 o SHA-1 para seguridad",
+      "No usar salt al hashear contrasenas"
+    ],
+    "bestPractices": [
+      "OpenSSL",
+      "Hashcat",
+      "Python hashlib"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Hashing",
+      "SHA-256",
+      "SHA-3",
+      "BLAKE2"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 20,
+    "title": "HMAC",
+    "slug": "hmac",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Intermedio",
+    "shortDescription": "Codigo de autenticacion de mensajes basado en hash con clave secreta.",
+    "description": "Combinan una funcion hash con una clave secreta para producir un codigo de autenticacion. Garantizan integridad y autenticidad. Resistente a ataques de extension.",
+    "importance": "Proporciona autenticacion e integridad sin necesidad de cifrado. Esencial para APIs y webhooks.",
+    "howItWorks": "Se combinan datos del mensaje con clave secreta usando hash. El receptor recalcula y compara.",
+    "example": "Una API utiliza HMAC-SHA256 para firmar cada peticion.",
+    "advantages": [
+      "Autentica e integra mensajes eficientemente",
+      "Resistente a ataques de extension"
+    ],
+    "disadvantages": [
+      "No rotar claves HMAC regularmente",
+      "Usar la misma clave para multiples propositos"
+    ],
+    "bestPractices": [
+      "AWS SigV4",
+      "GitHub Webhooks"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "HMAC",
+      "Message Authentication",
+      "API Security"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 21,
+    "title": "RSA",
+    "slug": "rsa",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Intermedio",
+    "shortDescription": "Algoritmo de cifrado asimetrico basado en factorizacion de numeros primos.",
+    "description": "Uno de los primeros y mas utilizados algoritmos asimetricos. Su seguridad se basa en la dificultad de factorizar primos grandes. Usa claves de 2048 bits o mas.",
+    "importance": "Pilar de la criptografia moderna. Aunque reemplazado por ECC en muchas apps, sigue siendo ampliamente soportado.",
+    "howItWorks": "Se generan dos primos grandes p y q. Se calcula n = p*q. Se derivan claves publica y privada.",
+    "example": "Los certificados SSL/TLS tradicionales utilizan RSA-2048.",
+    "advantages": [
+      "Ampliamente soportado",
+      "Fiable con claves de 2048+ bits"
+    ],
+    "disadvantages": [
+      "Mas lento que ECC para la misma seguridad",
+      "Requiere claves mas largas que ECC"
+    ],
+    "bestPractices": [
+      "OpenSSL",
+      "GnuPG",
+      "ssh-keygen"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "RSA",
+      "Asymmetric Encryption",
+      "Digital Signature"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 22,
+    "title": "AES",
+    "slug": "aes",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Intermedio",
+    "shortDescription": "Estandar de cifrado simetrico adoptado por el gobierno de EE.UU.",
+    "description": "El estandar de cifrado simetrico mas utilizado. Soporta claves de 128, 192 y 256 bits. Seleccionado por NIST en 2001. Rapido, seguro y ampliamente implementado.",
+    "importance": "Estandar de facto para cifrado. Utilizado en HTTPS, VPNs y cifrado de disco.",
+    "howItWorks": "Se selecciona tamano de clave, se aplica algoritmo con IV. Se procesan bloques de 128 bits. Modos: CBC, GCM, CTR.",
+    "example": "AES-256-GCM cifra el trafico HTTPS entre tu navegador y servidores bancarios.",
+    "advantages": [
+      "Estandar mundial ampliamente auditado",
+      "Eficiente en hardware y software"
+    ],
+    "disadvantages": [
+      "Requiere gestion segura de claves",
+      "Modos inseguros como ECB revelan patrones"
+    ],
+    "bestPractices": [
+      "OpenSSL",
+      "BoringSSL",
+      "wolfSSL"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "AES",
+      "Symmetric Encryption",
+      "GCM"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 23,
+    "title": "TLS/SSL",
+    "slug": "tls-ssl",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Intermedio",
+    "shortDescription": "Protocolo que proporciona comunicacion segura sobre una red.",
+    "description": "TLS (Transport Layer Security) cifra la comunicacion entre dos partes. TLS 1.3 es la version actual. Utiliza cifrado simetrico y asimetrico.",
+    "importance": "Es el protocolo que protege el 99% del trafico web (HTTPS).",
+    "howItWorks": "El cliente y servidor realizan handshake. Se intercambian certificados, se acuerdan algoritmos y se intercambia una clave.",
+    "example": "Cuando visitas https://github.com, TLS 1.3 cifra toda la comunicacion.",
+    "advantages": [
+      "Cifra toda la comunicacion web",
+      "Autentica servidores"
+    ],
+    "disadvantages": [
+      "Versiones anteriores como SSL 3.0 son inseguras",
+      "Depende de correcta implementacion"
+    ],
+    "bestPractices": [
+      "Let's Encrypt",
+      "Cloudflare",
+      "Nginx"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "TLS",
+      "SSL",
+      "HTTPS",
+      "Certificate"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 24,
+    "title": "Certificados Digitales",
+    "slug": "certificados-digitales",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Intermedio",
+    "shortDescription": "Documentos electronicos que vinculan una clave publica con una identidad.",
+    "description": "Emitido por una CA, contiene clave publica, identidad y firma de la CA. Certificados X.509 son el estandar mas utilizado.",
+    "importance": "Son la base de la confianza en HTTPS. Sin ellos no hay forma de verificar el servidor legitimo.",
+    "howItWorks": "Se genera par de claves, se solicita certificado a CA con CSR, la CA verifica y emite.",
+    "example": "El certificado de Let's Encrypt para github.com verifica que el servidor pertenece a GitHub.",
+    "advantages": [
+      "Proporciona autenticacion y cifrado",
+      "Ecosistema ampliamente soportado"
+    ],
+    "disadvantages": [
+      "Certificados vencidos causan errores",
+      "Compromiso de clave privada invalida certificado"
+    ],
+    "bestPractices": [
+      "Let's Encrypt",
+      "Certbot",
+      "OpenSSL"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Certificate",
+      "X.509",
+      "CA",
+      "SSL Certificate"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 25,
+    "title": "Infraestructura de Clave Publica (PKI)",
+    "slug": "pki",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Avanzado",
+    "shortDescription": "Sistema para gestionar certificados digitales y claves asociadas.",
+    "description": "Conjunto de componentes que gestionan certificados y claves. Incluye CA, RA, repositorios y revocacion. Base de confianza digital.",
+    "importance": "Sin PKI no hay forma de establecer confianza en comunicaciones digitales.",
+    "howItWorks": "Se establece CA raiz, se emiten certificados, se mantienen CRL y OCSP.",
+    "example": "Una empresa implementa PKI interna para cifrar correos y firmar documentos.",
+    "advantages": [
+      "Framework de confianza completo",
+      "Soporta autenticacion, cifrado y firmas"
+    ],
+    "disadvantages": [
+      "Costoso de implementar",
+      "Compromiso de CA raiz afecta todo"
+    ],
+    "bestPractices": [
+      "step-ca",
+      "EasyRSA",
+      "Microsoft AD CS"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "PKI",
+      "Certificate Authority",
+      "Trust Chain",
+      "OCSP"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 26,
+    "title": "Gestion de Claves",
+    "slug": "gestion-claves",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Avanzado",
+    "shortDescription": "Practicas para crear, almacenar, distribuir y eliminar claves.",
+    "description": "Abarca ciclo de vida completo: generacion, almacenamiento, distribucion, uso, rotacion y destruccion.",
+    "importance": "El cifrado es tan seguro como la proteccion de las claves.",
+    "howItWorks": "Se generan con CSPRNG, almacenan en HSMs/vaults, distribuyen por canales seguros, rotan periodicamente.",
+    "example": "Una empresa usa HashiCorp Vault para rotar claves de API cada 90 dias.",
+    "advantages": [
+      "Seguridad real de sistemas cifrados",
+      "Cumplimiento de normativas"
+    ],
+    "disadvantages": [
+      "Almacenar claves en codigo fuente",
+      "No rotar claves nunca"
+    ],
+    "bestPractices": [
+      "HashiCorp Vault",
+      "AWS KMS",
+      "Azure Key Vault"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Key Management",
+      "KMS",
+      "HSM",
+      "Key Rotation"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 27,
+    "title": "Firmas Digitales",
+    "slug": "firmas-digitales",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Intermedio",
+    "shortDescription": "Mecanismo que verifica autenticidad e integridad de documentos.",
+    "description": "Utilizan criptografia asimetrica para vincular identidad del firmante con documento. Autenticidad, integridad y no repudiacion.",
+    "importance": "Esenciales para validez legal de documentos electronicos y seguridad de software.",
+    "howItWorks": "Se calcula hash del documento, se cifra con clave privada. Verificador descifra con publica y compara.",
+    "example": "Un desarrollador firma commits en Git con su clave GPG.",
+    "advantages": [
+      "Autenticidad, integridad y no repudiacion",
+      "Vinculacion legal"
+    ],
+    "disadvantages": [
+      "No proteger clave privada",
+      "No verificar cadena de confianza"
+    ],
+    "bestPractices": [
+      "GPG",
+      "OpenSSL",
+      "SignPath"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Digital Signature",
+      "Code Signing",
+      "GPG"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 28,
+    "title": "Salting",
+    "slug": "salting",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Intermedio",
+    "shortDescription": "Tecnica que anade datos aleatorios a contrasena antes de hashear.",
+    "description": "Agrega salt unico y aleatorio a cada contrasena antes de hashear. Garantiza hashes diferentes incluso para contrasenas identicas.",
+    "importance": "Esencial para almacenamiento seguro de contrasenas. Sin salting, rainbow tables rompen miles de contrasenas.",
+    "howItWorks": "Se genera salt unico, se concatena con contrasena, se aplica hash, se almacena hash con salt.",
+    "example": "Al crear cuenta, se genera salt de 16 bytes que se combina con la contrasena.",
+    "advantages": [
+      "Protege contra rainbow tables",
+      "Hace cada hash unico"
+    ],
+    "disadvantages": [
+      "Usar salt fijo o predecible",
+      "No almacenar salt junto al hash"
+    ],
+    "bestPractices": [
+      "bcrypt",
+      "Argon2",
+      "PBKDF2"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Salting",
+      "Password Hashing",
+      "Rainbow Table Prevention"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 29,
+    "title": "PBKDF2",
+    "slug": "pbkdf2",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Intermedio",
+    "shortDescription": "Algoritmo de derivacion de clave que aplica hash repetidamente.",
+    "description": "Deriva claves desde contrasenas aplicando HMAC miles de veces. Work factor ajustable segun potencia computacional.",
+    "importance": "Estandar ampliamente soportado. Proteccion contra fuerza bruta al ser costoso computacionalmente.",
+    "howItWorks": "Se toma contrasena y salt, se aplica HMAC repetidamente. Iteraciones se ajustan periodicamente.",
+    "example": "WPA2 utiliza PBKDF2 con 4096 iteraciones para derivar clave de Wi-Fi.",
+    "advantages": [
+      "Ampliamente soportado",
+      "Ajustable en complejidad"
+    ],
+    "disadvantages": [
+      "Debil comparado con Argon2",
+      "No resistente a GPU/ASIC"
+    ],
+    "bestPractices": [
+      "OpenSSL",
+      "Python hashlib",
+      "Node.js crypto"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "PBKDF2",
+      "Key Derivation",
+      "Password Hashing"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 30,
+    "title": "bcrypt",
+    "slug": "bcrypt",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Intermedio",
+    "shortDescription": "Funcion de hash de contrasenas disenada para resistir hardware.",
+    "description": "Basada en Blowfish con work factor ajustable. Diseno lento y uso de memoria resistente a GPUs y ASICs. Salt integrado.",
+    "importance": "Mas resistente que MD5 y SHA a hardware especializado. Work factor ajustable.",
+    "howItWorks": "Se genera salt, se aplica blowfish 2^work_factor veces. Hash incluye salt y work factor.",
+    "example": "Una app web usa bcrypt con work factor 12, tomando ~250ms por login.",
+    "advantages": [
+      "Resistente a GPUs y ASICs",
+      "Work factor ajustable",
+      "Salt integrado"
+    ],
+    "disadvantages": [
+      "Mas lento que SHA",
+      "Work factor debe ajustarse"
+    ],
+    "bestPractices": [
+      "bcrypt CLI",
+      "Python bcrypt",
+      "Node.js bcrypt"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "bcrypt",
+      "Password Hashing",
+      "Blowfish"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 31,
+    "title": "Argon2",
+    "slug": "argon2",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Avanzado",
+    "shortDescription": "Ganador del Password Hashing Competition, optimizado para hardware.",
+    "description": "La funcion mas moderna y segura. Tres variantes: 2d (GPU), 2i (canal lateral), 2id (hibrido). Usa memoria, tiempo y paralelismo.",
+    "importance": "El algoritmo mas seguro disponible. Uso de memoria lo hace resistente a hardware especializado.",
+    "howItWorks": "Se configuran tiempo, memoria y paralelismo. Se genera salt. Se aplica con contrasena y salt.",
+    "example": "App bancaria usa Argon2id con 64MB, 3 iteraciones y 4 hilos.",
+    "advantages": [
+      "Mas seguro que bcrypt y PBKDF2",
+      "Resistente a GPU/ASIC por memoria"
+    ],
+    "disadvantages": [
+      "Menos soportado que bcrypt",
+      "Requiere mas memoria"
+    ],
+    "bestPractices": [
+      "Argon2 reference impl",
+      "Python argon2-cffi"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Argon2",
+      "Password Hashing",
+      "Memory-hard"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 32,
+    "title": "Cross-Site Scripting (XSS)",
+    "slug": "xss",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Intermedio",
+    "shortDescription": "Vulnerabilidad que permite inyectar scripts maliciosos en paginas web.",
+    "description": "Ocurre cuando una app incluye datos no confiables sin validacion ni codificacion. Permite ejecutar scripts en el navegador de victimas. Tipos: reflejada, almacenada, DOM-based.",
+    "importance": "Una de las vulnerabilidades web mas comunes. Puede robar sesiones, credenciales y datos personales.",
+    "howItWorks": "El atacante inyecta JavaScript en un campo sin codificar. Cuando otro usuario visita la pagina, el navegador ejecuta el script.",
+    "example": "Un comentario con script malicioso en foro vulnerable roba cookies de usuarios.",
+    "advantages": [
+      "Previene robo de sesiones y credenciales",
+      "Protege contra ataques automatizados"
+    ],
+    "disadvantages": [
+      "No codificar la salida",
+      "No validar la entrada",
+      "Usar innerHTML sin sanitizar"
+    ],
+    "bestPractices": [
+      "OWASP ZAP",
+      "Burp Suite",
+      "DOMPurify"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "XSS",
+      "Input Validation",
+      "Output Encoding",
+      "OWASP Top 10"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 33,
+    "title": "Cross-Site Request Forgery (CSRF)",
+    "slug": "csrf",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Intermedio",
+    "shortDescription": "Ataque que fuerza al usuario a ejecutar acciones no deseadas.",
+    "description": "Engana al navegador para enviar peticiones no deseadas a un sitio autenticado. Aprovecha la confianza del sitio en credenciales del navegador.",
+    "importance": "Afecta a apps que dependan de cookies de sesiones. Puede causar acciones destructivas.",
+    "howItWorks": "El atacante crea formulario/script con peticion automatica. El navegador adjunta cookies automaticamente.",
+    "example": "Sitio malicioso contiene formulario oculto que transfiere dinero desde cuenta bancaria.",
+    "advantages": [
+      "Protege acciones criticas",
+      "Previene manipulacion de estado"
+    ],
+    "disadvantages": [
+      "No implementar tokens CSRF",
+      "No usar SameSite cookies"
+    ],
+    "bestPractices": [
+      "OWASP CSRFGuard",
+      "Spring Security CSRF"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "CSRF",
+      "Token",
+      "SameSite",
+      "OWASP"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 34,
+    "title": "SQL Injection",
+    "slug": "sql-injection",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Intermedio",
+    "shortDescription": "Ataque que inyecta codigo SQL malicioso en consultas.",
+    "description": "Ocurre cuando la app incorpora datos del usuario en consultas SQL sin parametrizar. Permite acceder, modificar o eliminar datos.",
+    "importance": "Puede resultar en exposicion masiva de datos y compromiso del servidor.",
+    "howItWorks": "El atacante inserta SQL en campos de entrada. La consulta modificada bypass la autenticacion.",
+    "example": "Ingresar ' OR 1=1; DROP TABLE users; -- en campo de usuario.",
+    "advantages": [
+      "Previene perdida masiva de datos",
+      "Tecnica bien understood y prevenible"
+    ],
+    "disadvantages": [
+      "Concatenar consultas SQL con datos del usuario",
+      "No usar consultas parametrizadas"
+    ],
+    "bestPractices": [
+      "SQLMap",
+      "OWASP ZAP",
+      "Burp Suite"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "SQL Injection",
+      "Parameterized Queries",
+      "OWASP Top 10"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 35,
+    "title": "XML External Entity (XXE)",
+    "slug": "xxe",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Intermedio",
+    "shortDescription": "Vulnerabilidad que explota parsers XML para acceder a archivos internos.",
+    "description": "Ocurre cuando parsea XML con entidades externas maliciosas. Permite leer archivos, SSRF y denegacion de servicio.",
+    "importance": "Afecta a apps que procesan XML sin deshabilitar entidades externas.",
+    "howItWorks": "Atacante define entidad externa que apunta a archivo sensible. Parser resuelve y retorna contenido.",
+    "example": "Payload con <!ENTITY xxe SYSTEM 'file:///etc/passwd'> obtiene el archivo.",
+    "advantages": [
+      "Previene acceso a archivos internos",
+      "Protege contra SSRF basado en XML"
+    ],
+    "disadvantages": [
+      "No deshabilitar entidades externas",
+      "Usar parsers con config predeterminada"
+    ],
+    "bestPractices": [
+      "OWASP ZAP",
+      "Burp Suite",
+      "libxml2"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "XXE",
+      "XML Security",
+      "OWASP Top 10"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 36,
+    "title": "Server-Side Request Forgery (SSRF)",
+    "slug": "ssrf",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Intermedio",
+    "shortDescription": "Vulnerabilidad que engana al servidor para que haga peticiones a recursos internos.",
+    "description": "Permite inducir al servidor a hacer peticiones HTTP a destinos no previstos. Accede a metadatos cloud y servicios internos.",
+    "importance": "Especialmente peligroso en cloud. Ha causado filtraciones como Capital One.",
+    "howItWorks": "Atacante manipula URL que el servidor solicita. Peticion se realiza desde red interna.",
+    "example": "Funcion de importacion permite apuntar a http://169.254.169.254/ para obtener credenciales IAM AWS.",
+    "advantages": [
+      "Protege servicios internos",
+      "Previene filtracion de credenciales cloud"
+    ],
+    "disadvantages": [
+      "No filtrar URLs de destino",
+      "Permitir acceso a rangos IP internos"
+    ],
+    "bestPractices": [
+      "OWASP ZAP",
+      "Burp Suite"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "SSRF",
+      "Cloud Security",
+      "OWASP Top 10"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 37,
+    "title": "Clickjacking",
+    "slug": "clickjacking",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Intermedio",
+    "shortDescription": "Tecnica que engana al usuario para que haga clic en contenido oculto.",
+    "description": "Superpone elementos transparentes sobre botones legitimos. El usuario cree interactuar con algo inocente.",
+    "importance": "Afecta a cualquier sitio que pueda ser embebido en iframe.",
+    "howItWorks": "Atacante crea sitio con iframe transparente sobre el sitio objetivo.",
+    "example": "Clic en boton de premio realmente acepta terminos en cuenta de Facebook embebida.",
+    "advantages": [
+      "Previene interacciones no autorizadas",
+      "Protege acciones de un clic"
+    ],
+    "disadvantages": [
+      "No implementar X-Frame-Options",
+      "No usar SameSite en cookies"
+    ],
+    "bestPractices": [
+      "X-Frame-Options",
+      "Frame Busting"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Clickjacking",
+      "X-Frame-Options",
+      "CSP",
+      "Frame Ancestors"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 38,
+    "title": "Cross-Origin Resource Sharing (CORS)",
+    "slug": "cors",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Intermedio",
+    "shortDescription": "Mecanismo que permite o restringe peticiones entre dominios diferentes.",
+    "description": "Controla que dominios pueden acceder a recursos de otro dominio. Define headers HTTP para origenes permitidos.",
+    "importance": "Protege contra ataques que explotan confianza del navegador en usuario autenticado.",
+    "howItWorks": "Navegador envia Origin header. Servidor responde con Access-Control-Allow-Origin.",
+    "example": "API permite peticiones solo desde https://miapp.com.",
+    "advantages": [
+      "Controla acceso cross-origin",
+      "Base de politica del mismo origen"
+    ],
+    "disadvantages": [
+      "Usar Allow-Origin: * en produccion",
+      "No validar header Origin"
+    ],
+    "bestPractices": [
+      "CORS Anywhere",
+      "Express CORS middleware"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "CORS",
+      "Same-Origin Policy",
+      "Access-Control-Allow-Origin"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 39,
+    "title": "Content Security Policy (CSP)",
+    "slug": "csp",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Intermedio",
+    "shortDescription": "Mecanismo que previene XSS y otros ataques de inyeccion.",
+    "description": "Permite definir que recursos pueden cargarse y desde donde. Defensa contra XSS, clickjacking e inyeccion.",
+    "importance": "Una de las defensas mas efectivas contra XSS. Puede impedir ejecucion de codigo inyectado.",
+    "howItWorks": "Se configura via header HTTP o meta tag. Se definen directivas como script-src.",
+    "example": "Politica CSP permite scripts solo desde mismo dominio y Google Analytics.",
+    "advantages": [
+      "Defensa robusta contra XSS",
+      "Previene carga de recursos maliciosos"
+    ],
+    "disadvantages": [
+      "CSP restrictiva rompe funcionalidad",
+      "No usar nonce para scripts inline"
+    ],
+    "bestPractices": [
+      "CSP Evaluator",
+      "Report-Uri",
+      "Security Headers"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "CSP",
+      "XSS Prevention",
+      "Content Security"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 40,
+    "title": "Security Headers",
+    "slug": "security-headers",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Basico",
+    "shortDescription": "Cabeceras HTTP que anaden capas de seguridad al navegador.",
+    "description": "Cabeceras que el servidor envia para instruir al navegador sobre seguridad. Incluyen HSTS, X-Frame-Options, X-Content-Type-Options.",
+    "importance": "Faciles de implementar y proporcionan proteccion inmediata.",
+    "howItWorks": "Se configuran en el servidor. Cada header controla un aspecto de seguridad.",
+    "example": "Strict-Transport-Security fuerza al navegador a usar HTTPS durante un ano.",
+    "advantages": [
+      "Proteccion inmediata",
+      "Facil de implementar"
+    ],
+    "disadvantages": [
+      "Configuracion incorrecta puede romper funcionalidad",
+      "Olvidar actualizar headers"
+    ],
+    "bestPractices": [
+      "Security Headers",
+      "Mozilla Observatory",
+      "Helmet.js"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Security Headers",
+      "HSTS",
+      "X-Frame-Options"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 41,
+    "title": "OWASP Top 10",
+    "slug": "owasp-top-10",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Basico",
+    "shortDescription": "Lista de las 10 vulnerabilidades web mas criticas segun OWASP.",
+    "description": "Documento de referencia que enumera las vulnerabilidades mas comunes. Actualizado cada 3-4 anos con datos reales.",
+    "importance": "Estandar de facto para priorizar seguridad en desarrollo web.",
+    "howItWorks": "OWASP recopila datos de miles de apps. Clasifica por frecuencia e impacto.",
+    "example": "Empresa usa OWASP Top 10 como checklist para code review y descubre problemas de autenticacion.",
+    "advantages": [
+      "Referencia estandar para desarrollo seguro",
+      "Basado en datos reales"
+    ],
+    "disadvantages": [
+      "No actualizarse con frecuencia",
+      "No cubre todas las vulnerabilidades"
+    ],
+    "bestPractices": [
+      "OWASP ZAP",
+      "OWASP ASVS",
+      "OWASP Testing Guide"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "OWASP",
+      "Web Security",
+      "Top 10",
+      "Application Security"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 42,
+    "title": "Validacion de Entrada",
+    "slug": "validacion-entrada",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Intermedio",
+    "shortDescription": "Verificar y sanitizar datos antes de procesarlos en el servidor.",
+    "description": "Verifica que datos cumplan formatos y longitudes esperadas. Primera linea de defensa contra inyeccion SQL y XSS.",
+    "importance": "Previene que datos maliciosos lleguen a componentes sensibles.",
+    "howItWorks": "Se definen reglas de validacion por campo. Se usa allowlist. Se rechazan datos invalidos.",
+    "example": "Campo de email valida formato correcto y ausencia de caracteres especiales.",
+    "advantages": [
+      "Previene multiples tipos de ataques",
+      "Reduce superficie de ataque"
+    ],
+    "disadvantages": [
+      "Validar solo en el lado del cliente",
+      "Usar denylist en lugar de allowlist"
+    ],
+    "bestPractices": [
+      "OWASP Validation",
+      "Joi",
+      "Hibernate Validator"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Input Validation",
+      "Sanitization",
+      "Allowlist"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 43,
+    "title": "Codificacion de Salida",
+    "slug": "codificacion-salida",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Intermedio",
+    "shortDescription": "Convertir caracteres especiales en representaciones seguras antes de renderizar.",
+    "description": "Convierte caracteres especiales en entidades seguras. Defensa mas efectiva contra XSS porque garantiza interpretacion como texto plano.",
+    "importance": "La defensa mas efectiva contra XSS. Universalmente efectiva.",
+    "howItWorks": "Se identifica contexto de salida (HTML, JS, URL). Se aplica codificacion apropiada.",
+    "example": "Se convierte <script> en &lt;script&gt; para que se muestre como texto.",
+    "advantages": [
+      "Defensa mas efectiva contra XSS",
+      "Universalmente aplicable"
+    ],
+    "disadvantages": [
+      "Usar una sola codificacion para todos los contextos",
+      "Aplicar antes de validacion"
+    ],
+    "bestPractices": [
+      "OWASP ESAPI",
+      "OWASP Java Encoder",
+      "DOMPurify"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Output Encoding",
+      "XSS Prevention",
+      "HTML Encoding"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 44,
+    "title": "Cookies SameSite",
+    "slug": "samesite-cookies",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Intermedio",
+    "shortDescription": "Atributo que controla como se envian cookies en peticiones cross-origin.",
+    "description": "Controla envio de cookies en peticiones cross-origin. Valores: Strict, Lax, None. Defensa efectiva contra CSRF.",
+    "importance": "Proteccion automatica contra CSRF sin tokens personalizados. Lax es defecto en navegadores modernos.",
+    "howItWorks": "Se configura SameSite en la cookie. Strict bloquea cross-origin. Lax permite en navegacion superior.",
+    "example": "Cookie de sesion con SameSite=Lax se envia en clics de enlaces pero no en formularios embebidos.",
+    "advantages": [
+      "Proteccion automatica contra CSRF",
+      "Soportado por todos los navegadores"
+    ],
+    "disadvantages": [
+      "Usar None sin Secure en produccion",
+      "No reemplaza completamente tokens CSRF"
+    ],
+    "bestPractices": [
+      "Browser DevTools",
+      "OWASP Cookies"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "SameSite",
+      "CSRF Prevention",
+      "Cookie Security"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 45,
+    "title": "Rate Limiting",
+    "slug": "rate-limiting",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Intermedio",
+    "shortDescription": "Controlar el numero de peticiones que un cliente puede realizar.",
+    "description": "Restringe peticiones por ventana de tiempo. Previene fuerza bruta, scraping y DDoS.",
+    "importance": "Esencial para disponibilidad y proteccion contra abusos.",
+    "howItWorks": "Se define limite por ventana, se monitorean peticiones, se retorna HTTP 429 al exceder.",
+    "example": "API limita a 100 peticiones por minuto por IP.",
+    "advantages": [
+      "Previene fuerza bruta y DDoS",
+      "Protege disponibilidad"
+    ],
+    "disadvantages": [
+      "Limites demasiado permisivos",
+      "No retornar headers Retry-After"
+    ],
+    "bestPractices": [
+      "Nginx rate limiting",
+      "Cloudflare",
+      "API Gateway"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Rate Limiting",
+      "Throttling",
+      "DDoS Prevention"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 46,
+    "title": "Seguridad de APIs",
+    "slug": "seguridad-apis",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Intermedio",
+    "shortDescription": "Practicas para proteger endpoints de API.",
+    "description": "Abarca autenticacion, autorizacion, validacion, rate limiting y monitoreo para APIs.",
+    "importance": "Las APIs son columna vertebral de apps modernas. Un ataque puede comprometer multiples clientes.",
+    "howItWorks": "Se implementa auth robusta, validacion, autorizacion granular y rate limiting.",
+    "example": "API bancaria requiere OAuth 2.0, valida campos y limita a 1000 llamadas/hora.",
+    "advantages": [
+      "Protege datos de multiples clientes",
+      "Previene abusos automatizados"
+    ],
+    "disadvantages": [
+      "No implementar auth en todas las APIs",
+      "No validar tipos de datos"
+    ],
+    "bestPractices": [
+      "OWASP API Security",
+      "API Gateway"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "API Security",
+      "REST Security",
+      "GraphQL Security"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 47,
+    "title": "Firewall",
+    "slug": "firewall",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Basico",
+    "shortDescription": "Sistema que monitorea y controla trafico de red segun reglas.",
+    "description": "Dispositivo o software que inspecciona trafico entrante y saliente, aplicando reglas para permitir o bloquear paquetes.",
+    "importance": "Componente fundamental de la seguridad perimetral.",
+    "howItWorks": "Se definen reglas de filtrado por IP, puerto y protocolo. Cada paquete se compara contra reglas.",
+    "example": "Firewall bloquea todo trafico entrante excepto puertos 80 y 443.",
+    "advantages": [
+      "Proteccion perimetral basica",
+      "Filtra trafico malicioso conocido"
+    ],
+    "disadvantages": [
+      "Configuracion incorrecta bloquea trafico legitimo",
+      "No inspecciona trafico cifrado"
+    ],
+    "bestPractices": [
+      "pfSense",
+      "iptables",
+      "Fortinet",
+      "Cisco ASA"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Firewall",
+      "Network Security",
+      "Packet Filtering"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 48,
+    "title": "IDS/IPS",
+    "slug": "ids-ips",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Intermedio",
+    "shortDescription": "Sistemas de deteccion y prevencion de intrusiones.",
+    "description": "IDS monitorea trafico buscando patrones sospechosos. IPS bloquea activamente trafico malicioso. Usan firmas y ML.",
+    "importance": "Complementa al firewall detectando amenazas que pasan filtros estaticos.",
+    "howItWorks": "Se despliegan en puntos estrategicos. Analizan trafico en tiempo real.",
+    "example": "Snort IDS detecta patron de escaneo de puertos y genera alerta.",
+    "advantages": [
+      "Detecta amenazas que escapan al firewall",
+      "Monitoreo continuo"
+    ],
+    "disadvantages": [
+      "Genera falsos positivos",
+      "Puede introducir latencia"
+    ],
+    "bestPractices": [
+      "Snort",
+      "Suricata",
+      "OSSEC",
+      "Zeek"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "IDS",
+      "IPS",
+      "Intrusion Detection",
+      "Snort"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 49,
+    "title": "Red Privada Virtual (VPN)",
+    "slug": "vpn",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Basico",
+    "shortDescription": "Tecnologia que crea tunnel cifrado a traves de red publica.",
+    "description": "Establece conexion cifrada entre dispositivo y red. Cifra todo el trafico y oculta IP original.",
+    "importance": "Permite trabajo remoto seguro. Protege privacidad en redes publicas.",
+    "howItWorks": "Se establece tunnel cifrado. Todo el trafico pasa a traves de el.",
+    "example": "Empleado desde casa se conecta a VPN corporativa para acceder a servidores internos.",
+    "advantages": [
+      "Permite acceso remoto seguro",
+      "Cifra todo el trafico"
+    ],
+    "disadvantages": [
+      "Puede reducir velocidad",
+      "No oculta actividad del proveedor VPN"
+    ],
+    "bestPractices": [
+      "WireGuard",
+      "OpenVPN",
+      "NordVPN",
+      "Tailscale"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "VPN",
+      "WireGuard",
+      "OpenVPN",
+      "Remote Access"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 50,
+    "title": "Zero Trust",
+    "slug": "zero-trust",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Intermedio",
+    "shortDescription": "Modelo que asume que ninguna entidad es confiable por defecto.",
+    "description": "Elimina perimetro confiable. Cada solicitud debe ser autenticada, autorizada y cifrada.",
+    "importance": "Modelo recomendado para entornos modernos con trabajo remoto y cloud.",
+    "howItWorks": "Se verifica identidad, asignan privilegios minimos, monitorean accesos y aplica cifrado.",
+    "example": "Google implemento BeyondCorp permitiendo trabajar desde cualquier lugar sin VPN.",
+    "advantages": [
+      "Elimina confianza implicita",
+      "Adaptable a entornos cloud"
+    ],
+    "disadvantages": [
+      "Complejo de implementar",
+      "Requiere inversion significativa"
+    ],
+    "bestPractices": [
+      "Google BeyondCorp",
+      "Zscaler",
+      "Okta"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Zero Trust",
+      "Never Trust Always Verify",
+      "Microsegmentation"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 51,
+    "title": "Segmentacion de Red",
+    "slug": "segmentacion-red",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Intermedio",
+    "shortDescription": "Division de red en segmentos aislados.",
+    "description": "Divide red en segmentos aislados con reglas de acceso. Limita movimiento lateral.",
+    "importance": "Reduce impacto de brechas. Un segmento comprometido no afecta todos los demas.",
+    "howItWorks": "Se definen segmentos por funcion y sensibilidad. Se implementan controles entre segmentos.",
+    "example": "Empresa separa redes de oficina, servidores, invitados e IoT en segmentos aislados.",
+    "advantages": [
+      "Limita movimiento lateral",
+      "Contiene impacto de brechas"
+    ],
+    "disadvantages": [
+      "Configuracion incorrecta puede aislar servicios",
+      "No monitorear trafico"
+    ],
+    "bestPractices": [
+      "pfSense",
+      "Cisco ASA",
+      "VMware NSX"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Network Segmentation",
+      "Microsegmentation",
+      "VLAN"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 52,
+    "title": "Web Application Firewall (WAF)",
+    "slug": "waf",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Intermedio",
+    "shortDescription": "Firewall especializado para proteger aplicaciones web.",
+    "description": "Opera en capa 7 y protege contra XSS, SQL Injection, CSRF. Analiza HTTP/HTTPS en profundidad.",
+    "importance": "Proteccion especifica para apps web que firewalls generales no ofrecen.",
+    "howItWorks": "Se despliega frente a apps web. Analiza cada peticion HTTP buscando patrones maliciosos.",
+    "example": "WAF de Cloudflare bloquea automaticamente ataque SQL Injection.",
+    "advantages": [
+      "Proteccion especifica para amenazas web",
+      "Capa adicional de defensa"
+    ],
+    "disadvantages": [
+      "Puede introducir latencia",
+      "Requiere tuning para falsos positivos"
+    ],
+    "bestPractices": [
+      "Cloudflare WAF",
+      "AWS WAF",
+      "ModSecurity",
+      "Imperva"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "WAF",
+      "Web Security",
+      "OWASP",
+      "Application Firewall"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 53,
+    "title": "Proteccion contra DDoS",
+    "slug": "proteccion-ddos",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Intermedio",
+    "shortDescription": "Estrategias para mitigar ataques de denegacion de servicio distribuido.",
+    "description": "Deteccion, mitigacion y limpieza de trafico. Ataques capa 3 (volumetricos), 4 (protocolo) o 7 (aplicacion).",
+    "importance": "Ataques DDoS pueden causar indisponibilidad total y perdidas masivas.",
+    "howItWorks": "Se implementa deteccion anomala, servicios CDN, rate limits y scrubbing centers.",
+    "example": "GitHub resistio ataque DDoS de 1.35 Tbps con Akamai Prolexic.",
+    "advantages": [
+      "Protege contra ataques de alta magnitud",
+      "Mantiene disponibilidad"
+    ],
+    "disadvantages": [
+      "Costoso a escala completa",
+      "Ataques de baja velocidad dificiles de detectar"
+    ],
+    "bestPractices": [
+      "Cloudflare",
+      "Akamai",
+      "AWS Shield"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "DDoS",
+      "Denial of Service",
+      "DDoS Mitigation"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 54,
+    "title": "Traduccion de Direcciones de Red (NAT)",
+    "slug": "nat",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Basico",
+    "shortDescription": "Tecnica que mapea direcciones IP privadas a publicas.",
+    "description": "Traduce IPs privadas a publicas. Permite multiples dispositivos compartir una IP publica.",
+    "importance": "Conserva direcciones IPv4 y proporciona ocultamiento basico.",
+    "howItWorks": "Router mantiene tabla de traduccion. Reemplaza IP origen en peticiones externas.",
+    "example": "Router NAT permite 20 dispositivos con IPs privadas acceder a Internet con una IP publica.",
+    "advantages": [
+      "Conserva direcciones IPv4",
+      "Oculta estructura interna"
+    ],
+    "disadvantages": [
+      "No es mecanismo de seguridad robusto",
+      "Complica conexiones P2P"
+    ],
+    "bestPractices": [
+      "Linux iptables NAT",
+      "Router NAT"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "NAT",
+      "Network Address Translation",
+      "Port Address Translation"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 55,
+    "title": "Proxy",
+    "slug": "proxy",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Intermedio",
+    "shortDescription": "Servidor intermediario entre clientes y servidores.",
+    "description": "Actua como intermediario entre clientes e Internet. Proporciona anonimato, cache, filtrado y registro.",
+    "importance": "Control del trafico saliente, cache y capa adicional de seguridad.",
+    "howItWorks": "Cliente envia peticion al proxy. Proxy evalua reglas, reenvia al destino y retorna respuesta.",
+    "example": "Empresa usa proxy corporativo para filtrar acceso a sitios no relacionados.",
+    "advantages": [
+      "Control del trafico saliente",
+      "Cache y mejora de rendimiento"
+    ],
+    "disadvantages": [
+      "Punto unico de fallo",
+      "Puede introducir latencia"
+    ],
+    "bestPractices": [
+      "Squid",
+      "Nginx",
+      "HAProxy",
+      "Envoy"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Proxy",
+      "Forward Proxy",
+      "Web Proxy"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 56,
+    "title": "Reverse Proxy",
+    "slug": "reverse-proxy",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Intermedio",
+    "shortDescription": "Servidor que distribuye peticiones a servidores backend.",
+    "description": "Recibe peticiones de Internet y reenvia a servidores backend. Balanceo de carga, terminacion TLS y proteccion.",
+    "importance": "Protege servidores backend ocultandolos. Distribuye carga y termina TLS.",
+    "howItWorks": "Cliente envia peticion al reverse proxy. Proxy selecciona backend segun algoritmo de balanceo.",
+    "example": "Nginx actua como reverse proxy frente a app Node.js.",
+    "advantages": [
+      "Protege servidores backend",
+      "Balanceo de carga y alta disponibilidad"
+    ],
+    "disadvantages": [
+      "Punto unico de fallo critico",
+      "Puede introducir latencia"
+    ],
+    "bestPractices": [
+      "Nginx",
+      "HAProxy",
+      "Traefik",
+      "Envoy"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Reverse Proxy",
+      "Load Balancer",
+      "Nginx"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 57,
+    "title": "Terminacion TLS",
+    "slug": "tls-termination",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Intermedio",
+    "shortDescription": "Terminar conexiones TLS en punto intermedio.",
+    "description": "Proxy o balanceador termina TLS y reenvia trafico a backend. Centraliza gestion de certificados.",
+    "importance": "Reduce carga computacional en servidores backend.",
+    "howItWorks": "Cliente establece TLS con proxy. Proxy descifra y reenvia al backend.",
+    "example": "Balanceador terminates TLS y reenvia HTTP a servidores backend en red privada.",
+    "advantages": [
+      "Centraliza gestion de certificados",
+      "Reduce carga en backend"
+    ],
+    "disadvantages": [
+      "Trafico interno sin cifrar",
+      "Proxy se convierte en punto critico"
+    ],
+    "bestPractices": [
+      "Nginx",
+      "HAProxy",
+      "AWS ALB"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "TLS Termination",
+      "SSL Termination",
+      "Load Balancer"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 58,
+    "title": "Certificate Pinning",
+    "slug": "certificate-pinning",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Avanzado",
+    "shortDescription": "Vincular aplicacion a certificado especifico de servidor.",
+    "description": "Asocia app con certificado o clave publica especifica. Solo acepta conexiones con ese certificado.",
+    "importance": "Capa adicional mas alla de validacion estandar. Especial para apps moviles.",
+    "howItWorks": "Se almacena hash del certificado esperado. Se verifica durante handshake TLS.",
+    "example": "App bancaria almacena hash del certificado y rechaza cualquier otro.",
+    "advantages": [
+      "Protege contra CAs comprometidas",
+      "Previene MITM"
+    ],
+    "disadvantages": [
+      "Dificil de mantener con rotacion",
+      "Pin obsoleto rompe la app"
+    ],
+    "bestPractices": [
+      "Android Network Security Config",
+      "iOS ATS"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Certificate Pinning",
+      "SSL Pinning",
+      "HPKP"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 59,
+    "title": "Monitoreo de Red",
+    "slug": "monitoreo-red",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Intermedio",
+    "shortDescription": "Supervisar continuamente trafico y actividad de red.",
+    "description": "Observar y analizar trafico, rendimiento y patrones. Usa SNMP, NetFlow y analisis de paquetes.",
+    "importance": "Esencial para deteccion temprana de incidentes.",
+    "howItWorks": "Se implementan sensores en puntos clave. Se recopilan metricas. Se configuran alertas.",
+    "example": "Equipo detecta trafico inusual hacia Rusia a las 3 AM mediante monitoreo NetFlow.",
+    "advantages": [
+      "Deteccion temprana de incidentes",
+      "Cumplimiento de auditoria"
+    ],
+    "disadvantages": [
+      "No monitorear todos los segmentos",
+      "Demasiados falsos positivos"
+    ],
+    "bestPractices": [
+      "Wireshark",
+      "Zeek",
+      "PRTG",
+      "Nagios"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Network Monitoring",
+      "NetFlow",
+      "SNMP",
+      "SIEM"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 60,
+    "title": "Analisis de Paquetes",
+    "slug": "analisis-paquetes",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Intermedio",
+    "shortDescription": "Examen detallado del contenido de paquetes de red.",
+    "description": "Capturar y examinar paquetes de red. Diagnostico, analisis de seguridad y forense digital.",
+    "importance": "Visibilidad granular del trafico de red.",
+    "howItWorks": "Se capturan paquetes, filtran, decodifican capas y analizan patrones.",
+    "example": "Administrador usa Wireshark para identificar porque app de BD es lenta.",
+    "advantages": [
+      "Diagnostico preciso de problemas de red",
+      "Esencial para forense digital"
+    ],
+    "disadvantages": [
+      "Capturar trafico sin autorizacion es ilegal",
+      "Paquetes cifrados tienen limitaciones"
+    ],
+    "bestPractices": [
+      "Wireshark",
+      "tcpdump",
+      "tshark",
+      "Zeek"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Packet Analysis",
+      "Wireshark",
+      "tcpdump",
+      "Network Forensics"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 61,
+    "title": "Escaneo de Puertos",
+    "slug": "escaneo-puertos",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Intermedio",
+    "shortDescription": "Identificar puertos abiertos y servicios activos en un host.",
+    "description": "Envia paquetes a diferentes puertos para determinar abiertos, cerrados o filtrados. Herramienta basica de reconocimiento.",
+    "importance": "Herramienta fundamental para auditoria de seguridad.",
+    "howItWorks": "Se envian paquetes a rangos de puertos. Se analizan respuestas (ACK, RST, SYN-ACK).",
+    "example": "Nmap revela puertos 22 (SSH), 80 (HTTP) y 3306 (MySQL) abiertos.",
+    "advantages": [
+      "Herramienta esencial para auditoria",
+      "Identifica servicios expuestos"
+    ],
+    "disadvantages": [
+      "Escaneos sin autorizacion son ilegales",
+      "Puede activar IDS/IPS"
+    ],
+    "bestPractices": [
+      "Nmap",
+      "Masscan",
+      "Rustscan"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Port Scanning",
+      "Nmap",
+      "Network Discovery"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 62,
+    "title": "OAuth 2.0",
+    "slug": "oauth-20",
+    "category": "Seguridad",
+    "subcategory": "Identidad y Acceso",
+    "level": "Intermedio",
+    "shortDescription": "Estandar de autorizacion para que apps accedan a recursos del usuario.",
+    "description": "Protocolo que permite acceso limitado a recursos sin exponer credenciales. Usa tokens de acceso y refresh tokens.",
+    "importance": "Estandar de facto para autorizacion en apps web y moviles.",
+    "howItWorks": "Usuario autoriza en proveedor. Se emite codigo. App lo intercambia por token de acceso.",
+    "example": "App usa OAuth 2.0 con Google para acceder al calendario con permisos de solo lectura.",
+    "advantages": [
+      "No compartir contrasenas con terceros",
+      "Acceso granular y revocable"
+    ],
+    "disadvantages": [
+      "Tokens largos pueden ser comprometidos",
+      "Implementaciones incorrectas exponen tokens"
+    ],
+    "bestPractices": [
+      "Auth0",
+      "Keycloak",
+      "OAuth 2.0 Proxy"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "OAuth",
+      "Authorization",
+      "Token",
+      "Access Token"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 63,
+    "title": "OpenID Connect (OIDC)",
+    "slug": "openid-connect",
+    "category": "Seguridad",
+    "subcategory": "Identidad y Acceso",
+    "level": "Intermedio",
+    "shortDescription": "Capa de autenticacion sobre OAuth 2.0.",
+    "description": "Protocolo construido sobre OAuth. Emite ID Token (JWT) con informacion del usuario. Estandar para SSO.",
+    "importance": "Estandar moderno para autenticacion federada. Simplifica login.",
+    "howItWorks": "Usuario inicia sesion en proveedor OIDC. Se emite ID Token con claims.",
+    "example": "Sitio permite 'Iniciar sesion con Google' usando OIDC.",
+    "advantages": [
+      "Autenticacion estandarizada y federada",
+      "Reduce gestion de contrasenas"
+    ],
+    "disadvantages": [
+      "Requiere confianza en proveedor",
+      "Manejo incorrecto compromete cuentas"
+    ],
+    "bestPractices": [
+      "Auth0",
+      "Keycloak",
+      "Google Identity"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "OpenID Connect",
+      "OIDC",
+      "SSO",
+      "ID Token"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 64,
+    "title": "SAML",
+    "slug": "saml",
+    "category": "Seguridad",
+    "subcategory": "Identidad y Acceso",
+    "level": "Intermedio",
+    "shortDescription": "Estandar XML para autenticacion y autorizacion entre dominios.",
+    "description": "Estandar XML basado en tokens para intercambio de datos de autenticacion entre IdP y SP. Uso empresarial.",
+    "importance": "SSO maduro y ampliamente soportado para aplicaciones empresariales.",
+    "howItWorks": "Usuario accede a SP. SP redirige al IdP. IdP autentica y emite assertion SAML.",
+    "example": "Empleado accede a Salesforce usando SAML desde Active Directory.",
+    "advantages": [
+      "SSO empresarial ampliamente soportado",
+      "Ideal para apps empresariales"
+    ],
+    "disadvantages": [
+      "Basado en XML, mas verboso que OIDC",
+      "Complejo de implementar"
+    ],
+    "bestPractices": [
+      "Okta",
+      "OneLogin",
+      "Azure AD"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "SAML",
+      "SSO",
+      "Enterprise SSO",
+      "Identity Provider"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 65,
+    "title": "JSON Web Token (JWT)",
+    "slug": "jwt",
+    "category": "Seguridad",
+    "subcategory": "Identidad y Acceso",
+    "level": "Intermedio",
+    "shortDescription": "Estandar para crear tokens firmados con informacion sobre una entidad.",
+    "description": "Token firmado con header, payload y signature. Compacto y verificable sin consultar al emisor.",
+    "importance": "Token mas utilizado en APIs modernas. Autenticacion stateless.",
+    "howItWorks": "Se crea JWT, servidor firma, cliente envia en cada peticion.",
+    "example": "API REST emite JWT con ID de usuario, roles y tiempo de expiracion.",
+    "advantages": [
+      "Autenticacion stateless y eficiente",
+      "Autocontenido y verificable"
+    ],
+    "disadvantages": [
+      "No cifra el payload",
+      "Tokens largos sin gestion adecuada"
+    ],
+    "bestPractices": [
+      "jwt.io",
+      "python-jose",
+      "jsonwebtoken"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "JWT",
+      "JSON Web Token",
+      "Bearer Token",
+      "API Authentication"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 66,
+    "title": "Autenticacion Multifactor (MFA/2FA)",
+    "slug": "mfa-2fa",
+    "category": "Seguridad",
+    "subcategory": "Identidad y Acceso",
+    "level": "Basico",
+    "shortDescription": "Requiere dos o mas factores de verificacion.",
+    "description": "MFA requiere dos factores: algo que sabe, tiene y es. Medida mas efectiva contra compromiso de credenciales.",
+    "importance": "Reduce dramaticamente riesgo de compromiso de cuentas.",
+    "howItWorks": "Usuario ingresa contrasena, confirma con TOTP, push o llave de seguridad.",
+    "example": "Usuario ingresa contrasena y confirma con notificacion push en telefono.",
+    "advantages": [
+      "Reduce dramaticamente riesgo de compromiso",
+      "Factor disuasorio"
+    ],
+    "disadvantages": [
+      "Puede inconvenienciar usuarios",
+      "SMS vulnerable a SIM swapping"
+    ],
+    "bestPractices": [
+      "Google Authenticator",
+      "Authy",
+      "YubiKey",
+      "Duo"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "MFA",
+      "Two-Factor Authentication",
+      "TOTP",
+      "FIDO2"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 67,
+    "title": "Single Sign-On (SSO)",
+    "slug": "sso",
+    "category": "Seguridad",
+    "subcategory": "Identidad y Acceso",
+    "level": "Basico",
+    "shortDescription": "Acceder a multiples aplicaciones con una sola autenticacion.",
+    "description": "Autenticarse una vez y acceder a multiples apps sin reingresar credenciales. Usa SAML o OIDC.",
+    "importance": "Reduce fatiga de contrasenas y mejora productividad.",
+    "howItWorks": "Usuario se autentica con proveedor central. Token aceptado por cada app.",
+    "example": "Empleado se autentica con Active Directory y accede a Gmail, Slack y Jira.",
+    "advantages": [
+      "Mejora experiencia del usuario",
+      "Reduce administracion de contrasenas"
+    ],
+    "disadvantages": [
+      "Punto unico de fallo",
+      "Compromiso afecta todas las apps"
+    ],
+    "bestPractices": [
+      "Okta",
+      "Azure AD",
+      "Keycloak",
+      "Auth0"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "SSO",
+      "Single Sign-On",
+      "Federated Login"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 68,
+    "title": "Control de Acceso Basado en Roles (RBAC)",
+    "slug": "rbac",
+    "category": "Seguridad",
+    "subcategory": "Identidad y Acceso",
+    "level": "Intermedio",
+    "shortDescription": "Asignar permisos a usuarios a traves de roles predefinidos.",
+    "description": "Asigna permisos a roles y usuarios a roles. Simplifica gestion de accesos.",
+    "importance": "Simplifica administracion de permisos en organizaciones grandes.",
+    "howItWorks": "Se definen roles (admin, editor, viewer), se asignan permisos y usuarios.",
+    "example": "En CMS, 'Editor' crea articulos, 'Viewer' solo lee.",
+    "advantages": [
+      "Simplifica gestion de permisos",
+      "Escala bien"
+    ],
+    "disadvantages": [
+      "Roles con demasiados permisos",
+      "No revisar asignaciones"
+    ],
+    "bestPractices": [
+      "Keycloak",
+      "Spring Security",
+      "AWS IAM"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "RBAC",
+      "Role-Based Access Control",
+      "Permissions"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 69,
+    "title": "Control de Acceso Basado en Atributos (ABAC)",
+    "slug": "abac",
+    "category": "Seguridad",
+    "subcategory": "Identidad y Acceso",
+    "level": "Avanzado",
+    "shortDescription": "Decisiones de acceso basadas en atributos de entidad y contexto.",
+    "description": "Evalua atributos de usuario, recurso, ambiente y accion. Politicas muy granulares y dinamicas.",
+    "importance": "Politicas de acceso extremadamente detalladas que consideran contexto.",
+    "howItWorks": "Se definen atributos, crean politicas con operadores logicos, motor evalua en tiempo de acceso.",
+    "example": "Acceso a documentos confidenciales solo desde oficina, en horario laboral, a gerentes.",
+    "advantages": [
+      "Politicas extremadamente granulares",
+      "Adaptable a contexto"
+    ],
+    "disadvantages": [
+      "Complejo de implementar",
+      "Puede degradar rendimiento"
+    ],
+    "bestPractices": [
+      "Open Policy Agent",
+      "AWS IAM",
+      "XACML"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "ABAC",
+      "Attribute-Based Access Control",
+      "Policy Engine"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 70,
+    "title": "LDAP",
+    "slug": "ldap",
+    "category": "Seguridad",
+    "subcategory": "Identidad y Acceso",
+    "level": "Intermedio",
+    "shortDescription": "Protocolo para acceder a directorios distribuidos.",
+    "description": "Protocolo para acceder a directorios con informacion sobre usuarios, grupos y dispositivos.",
+    "importance": "Estandar para gestion de directorios empresariales.",
+    "howItWorks": "Cliente envia consultas LDAP. Busca objetos por atributos y retorna resultados.",
+    "example": "Empresa usa Active Directory (basado en LDAP) para gestionar cuentas de 5000 empleados.",
+    "advantages": [
+      "Estandar ampliamente soportado",
+      "Centraliza gestion de identidades"
+    ],
+    "disadvantages": [
+      "Configuracion compleja",
+      "Vulnerabilidades LDAP injection"
+    ],
+    "bestPractices": [
+      "OpenLDAP",
+      "Microsoft Active Directory"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "LDAP",
+      "Directory Service",
+      "Active Directory"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 71,
+    "title": "Gestion de Acceso Privilegiado (PAM)",
+    "slug": "pam",
+    "category": "Seguridad",
+    "subcategory": "Identidad y Acceso",
+    "level": "Intermedio",
+    "shortDescription": "Controlar, monitorear y auditar accesos de alto nivel.",
+    "description": "Controla cuentas con privilegios elevados. Gestion de contrasenas, grabacion de sesiones y auditoria.",
+    "importance": "Cuentas privilegiadas son principal objetivo de atacantes.",
+    "howItWorks": "Credenciales en vault seguro. Acceso temporal. Sesiones grabadas. Contrasenas rotadas.",
+    "example": "Administrador solicita acceso temporal a root. Sesion grabada y contrasena rota despues de 1 hora.",
+    "advantages": [
+      "Control granular de accesos criticos",
+      "Auditoria completa"
+    ],
+    "disadvantages": [
+      "Complejo de implementar",
+      "Puede impactar respuesta a incidentes"
+    ],
+    "bestPractices": [
+      "CyberArk",
+      "BeyondTrust",
+      "HashiCorp Vault"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "PAM",
+      "Privileged Access",
+      "Vault",
+      "Session Recording"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 72,
+    "title": "Gestion de Sesiones",
+    "slug": "gestion-sesiones",
+    "category": "Seguridad",
+    "subcategory": "Identidad y Acceso",
+    "level": "Intermedio",
+    "shortDescription": "Control del ciclo de vida de sesiones de usuario.",
+    "description": "Controla creacion, mantenimiento y destruccion de sesiones. Timeouts, invalidacion y proteccion contra secuestro.",
+    "importance": "Mala gestion permite secuestro de sesiones y acceso persistente.",
+    "howItWorks": "IDs aleatorios de alta entropia, almacenamiento seguro, timeouts de inactividad.",
+    "example": "Sitio bancario expira sesion despues de 5 minutos de inactividad.",
+    "advantages": [
+      "Previene secuestro de sesiones",
+      "Control de acceso continuo"
+    ],
+    "disadvantages": [
+      "Tokens predecibles",
+      "No implementar timeouts"
+    ],
+    "bestPractices": [
+      "Spring Session",
+      "Express Session"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Session Management",
+      "Session Fixation",
+      "Secure Cookies"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 73,
+    "title": "Revocacion de Tokens",
+    "slug": "revocacion-tokens",
+    "category": "Seguridad",
+    "subcategory": "Identidad y Acceso",
+    "level": "Intermedio",
+    "shortDescription": "Invalidar tokens de acceso antes de su expiracion.",
+    "description": "Invalidar tokens que aun no han expirado. Esencial para cierre de sesion y respuesta a compromisos.",
+    "importance": "Sin revocacion, token comprometido sigue valido hasta expirar.",
+    "howItWorks": "Lista de revocacion (blacklist) o tokens de corta duracion con refresh tokens.",
+    "example": "Usuario cierra sesion y JWT se anade a blacklist en Redis.",
+    "advantages": [
+      "Cierre de sesion inmediato",
+      "Respuesta a compromisos"
+    ],
+    "disadvantages": [
+      "Listas afectan rendimiento",
+      "Complejo en sistemas distribuidos"
+    ],
+    "bestPractices": [
+      "Redis Blocklist",
+      "JWT Blacklist",
+      "Token Introspection"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Token Revocation",
+      "Token Blacklist",
+      "JWT Revocation"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 74,
+    "title": "Politicas de Contrasenas",
+    "slug": "politicas-contrasenas",
+    "category": "Seguridad",
+    "subcategory": "Identidad y Acceso",
+    "level": "Basico",
+    "shortDescription": "Reglas de composicion y gestion de contrasenas.",
+    "description": "Definen longitud minima, complejidad, historia y bloqueo. NIST favorece contrasenas largas sobre complejas.",
+    "importance": "Protegen contra fuerza bruta y credential stuffing.",
+    "howItWorks": "Se definen requisitos (minimo 12 caracteres), bloqueo tras intentos fallidos, MFA complementario.",
+    "example": "Empresa requiere 14+ caracteres, no reutilizar 12 ultimas, bloqueo tras 5 intentos.",
+    "advantages": [
+      "Protegen contra fuerza bruta",
+      "Estandar de cumplimiento"
+    ],
+    "disadvantages": [
+      "Politicas excesivas generan debilidad",
+      "Expiracion periodica reduce seguridad"
+    ],
+    "bestPractices": [
+      "Have I Been Pwned",
+      "NIST SP 800-63B",
+      "zxcvbn"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Password Policy",
+      "NIST",
+      "Account Lockout"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 75,
+    "title": "Credential Stuffing",
+    "slug": "credential-stuffing",
+    "category": "Seguridad",
+    "subcategory": "Identidad y Acceso",
+    "level": "Intermedio",
+    "shortDescription": "Ataque que usa credenciales filtradas de brechas anteriores.",
+    "description": "Listas masivas de credenciales filtradas para acceder a otras cuentas. Aprovecha reutilizacion.",
+    "importance": "Vector mas exitoso y dificil de prevenir. Millones de cuentas comprometidas.",
+    "howItWorks": "Atacantes obtienen listas, usan bots para probar combinaciones, venden credenciales validas.",
+    "example": "Atacante usa un millon de pares de LinkedIn para intentar acceder a bancos.",
+    "advantages": [
+      "Previene impacto de reutilizacion",
+      "MFA es la defensa mas efectiva"
+    ],
+    "disadvantages": [
+      "Rate limiting insuficiente distribuido",
+      "No detectar multiples IPs"
+    ],
+    "bestPractices": [
+      "Akamai Account Protect",
+      "Cloudflare Bot Management"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Credential Stuffing",
+      "Password Reuse",
+      "Bot Protection"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 76,
+    "title": "Proteccion contra Fuerza Bruta",
+    "slug": "fuerza-bruta",
+    "category": "Seguridad",
+    "subcategory": "Identidad y Acceso",
+    "level": "Intermedio",
+    "shortDescription": "Mecanismos para prevenir intentos repetidos de acceso.",
+    "description": "Bloqueo tras intentos fallidos, rate limiting, CAPTCHAs y monitoreo de patrones.",
+    "importance": "Sin proteccion, contrasenas de 8 caracteres se descifran en minutos.",
+    "howItWorks": "Bloqueo temporal, rate limiting progresivo, CAPTCHAs y monitoreo de IPs.",
+    "example": "Sistema bloquea cuenta 15 minutos despues de 5 intentos fallidos.",
+    "advantages": [
+      "Hace inviables ataques de fuerza bruta",
+      "Detecta patrones automatizados"
+    ],
+    "disadvantages": [
+      "Bloqueo insuficiente contra distribuido",
+      "Puede afectar usuarios legitimos"
+    ],
+    "bestPractices": [
+      "fail2ban",
+      "Account Lockout",
+      "CAPTCHA"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Brute Force Protection",
+      "Account Lockout",
+      "CAPTCHA"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 77,
+    "title": "Analisis Estatico de Seguridad (SAST)",
+    "slug": "sast",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Examinar codigo fuente sin ejecutarlo buscando vulnerabilidades.",
+    "description": "Analiza codigo fuente o bytecode buscando patrones inseguros. Se integra en IDE y CI/CD.",
+    "importance": "Detecta vulnerabilidades en la fase mas temprana con costo minimo de correccion.",
+    "howItWorks": "Se ejecuta sobre codigo sin compilar. Usa analisis de flujo y reglas de seguridad.",
+    "example": "SonarQube detecta funcion de login que no valida longitud de password.",
+    "advantages": [
+      "Deteccion temprana",
+      "Cobertura completa del codigo"
+    ],
+    "disadvantages": [
+      "Genera falsos positivos",
+      "No detecta vulnerabilidades runtime"
+    ],
+    "bestPractices": [
+      "SonarQube",
+      "Checkmarx",
+      "Semgrep",
+      "CodeQL"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "SAST",
+      "Static Analysis",
+      "Shift Left"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 78,
+    "title": "Analisis Dinamico de Seguridad (DAST)",
+    "slug": "dast",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Probar aplicacion en ejecucion buscando vulnerabilidades.",
+    "description": "Prueba app desplegada con peticiones HTTP. Detecta XSS, SQLi, headers faltantes.",
+    "importance": "Detecta vulnerabilidades runtime. Simula atacante real.",
+    "howItWorks": "Se envian peticiones HTTP. Se analizan respuestas buscando patrones vulnerables.",
+    "example": "OWASP ZAP descubre endpoint que acepta XML sin validar Content-Type.",
+    "advantages": [
+      "Detecta vulnerabilidades runtime",
+      "No requiere acceso al codigo"
+    ],
+    "disadvantages": [
+      "No analiza codigo no ejecutado",
+      "Lento para apps grandes"
+    ],
+    "bestPractices": [
+      "OWASP ZAP",
+      "Burp Suite",
+      "Nuclei",
+      "Nikto"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "DAST",
+      "Dynamic Analysis",
+      "OWASP ZAP"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 79,
+    "title": "Analisis de Componentes de Software (SCA)",
+    "slug": "sca",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Analizar dependencias y componentes de codigo abierto.",
+    "description": "Identifica dependencias open source, detecta CVEs, licencias conflictivas y componentes obsoletos.",
+    "importance": "El 70-90% del codigo moderno son dependencias. Esencial para gestion de cadena de suministro.",
+    "howItWorks": "Se escanea manifiesto de dependencias, cruzan versiones con CVEs, analizan licencias.",
+    "example": "Escaneo SCA revela version de OpenSSL con CVE permitiendo actualizacion.",
+    "advantages": [
+      "Detecta vulnerabilidades en dependencias",
+      "Gestiona riesgo de licencias"
+    ],
+    "disadvantages": [
+      "Genera mucha alerta en proyectos grandes",
+      "No detecta vulnerabilidades en codigo custom"
+    ],
+    "bestPractices": [
+      "Snyk",
+      "Dependabot",
+      "OWASP Dependency-Check",
+      "Trivy"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "SCA",
+      "Dependency Scanning",
+      "CVE",
+      "Supply Chain"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 80,
+    "title": "Seguridad de Contenedores",
+    "slug": "seguridad-contenedores",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Proteger contenedores Docker y orquestadores.",
+    "description": "Escaneo de imagenes, minimo privilegios, hardening del runtime y proteccion de redes.",
+    "importance": "Contenedores comparten kernel del host creando superficies de ataque unicas.",
+    "howItWorks": "Se escanean imagenes, usan imagenes minimas, ejecutan sin root, implementan politicas de red.",
+    "example": "Equipo usa Trivy para escanear imagenes Docker y bloquea despliegues con CVEs criticos.",
+    "advantages": [
+      "Protege infraestructura de contenedores",
+      "Integracion con CI/CD"
+    ],
+    "disadvantages": [
+      "Imagenes base no actualizadas",
+      "Ejecutar como root"
+    ],
+    "bestPractices": [
+      "Trivy",
+      "Clair",
+      "Falco",
+      "Aqua Security"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Container Security",
+      "Docker Security",
+      "Kubernetes Security"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 81,
+    "title": "Gestion de Secretos",
+    "slug": "gestion-secretos",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Almacenar, gestionar y rotar secretos de forma segura.",
+    "description": "Contrasenas, claves API y certificados. Nunca en codigo, usar vaults, rotar automaticamente.",
+    "importance": "Secretos en repositorios son causa comun de brechas.",
+    "howItWorks": "Se almacenan en vault centralizado, se recuperan en runtime, se rotan, se auditan accesos.",
+    "example": "Empresa migra claves API de archivos de configuracion a HashiCorp Vault.",
+    "advantages": [
+      "Previene exposicion de credenciales",
+      "Rotacion automatica reduce ventana de ataque"
+    ],
+    "disadvantages": [
+      "Secretos en repositorios Git",
+      "Compartir secretos sin control"
+    ],
+    "bestPractices": [
+      "HashiCorp Vault",
+      "AWS Secrets Manager",
+      "Azure Key Vault"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Secrets Management",
+      "Vault",
+      "Credential Rotation"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 82,
+    "title": "SIEM (Security Information and Event Management)",
+    "slug": "siem",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Plataforma que recopila, analiza y correlaciona eventos de seguridad.",
+    "description": "Centraliza logs, correlaciona eventos de multiples fuentes. Dashboards, alertas y analisis forense.",
+    "importance": "Componente central de SOC. Sin SIEM, visibilidad fragmentada.",
+    "howItWorks": "Se recopilan logs de firewalls, IDS, servidores. Se correlacionan y aplican reglas de deteccion.",
+    "example": "SIEM detecta login desde Rusia y luego desde Brasil, generando alerta.",
+    "advantages": [
+      "Visibilidad centralizada",
+      "Correlacion de eventos complejos"
+    ],
+    "disadvantages": [
+      "Requiere tuning constante",
+      "Costoso en almacenamiento"
+    ],
+    "bestPractices": [
+      "Splunk",
+      "Elastic SIEM",
+      "Microsoft Sentinel",
+      "Wazuh"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "SIEM",
+      "Log Management",
+      "Security Monitoring"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 83,
+    "title": "Escaneo de Vulnerabilidades",
+    "slug": "escaneo-vulnerabilidades",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Identificar vulnerabilidades en sistemas y redes de forma automatizada.",
+    "description": "Herramientas automatizadas que identifican CVEs. Diferente de pentest, reporta sin explotar.",
+    "importance": "Mantiene inventario actualizado y prioriza correcciones.",
+    "howItWorks": "Se definen rangos de IP, ejecutan escaneos con CVEs, clasifican por severidad.",
+    "example": "Escaneo mensual de Qualys descubre 15 servidores con CVE critico de OpenSSL.",
+    "advantages": [
+      "Identificacion automatizada",
+      "Cumplimiento normativo"
+    ],
+    "disadvantages": [
+      "Puede causar interrupciones",
+      "No detecta todas las vulnerabilidades"
+    ],
+    "bestPractices": [
+      "Nessus",
+      "Qualys",
+      "OpenVAS",
+      "Rapid7"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Vulnerability Scanning",
+      "CVE",
+      "Nessus"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 84,
+    "title": "Pruebas de Penetracion",
+    "slug": "pentest",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Avanzado",
+    "shortDescription": "Evaluacion autorizada que simula ataques reales.",
+    "description": "Profesionales autorizados simulan ataques para identificar vulnerabilidades que herramientas no detectan.",
+    "importance": "Evaluacion mas completa. Demuestra impacto real con evidencia concreta.",
+    "howItWorks": "Se define alcance, reconocimiento, enumeracion, explotacion controlada y documentacion.",
+    "example": "Pentest descubre escalada de privilegios via IDOR en API.",
+    "advantages": [
+      "Demuestra impacto real",
+      "Identifica lo que herramientas no detectan"
+    ],
+    "disadvantages": [
+      "Costoso y periodico",
+      "Puede causar interrupciones"
+    ],
+    "bestPractices": [
+      "Burp Suite",
+      "Metasploit",
+      "Kali Linux"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Penetration Testing",
+      "Pentest",
+      "Ethical Hacking",
+      "Red Team"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 85,
+    "title": "Bug Bounty",
+    "slug": "bug-bounty",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Programa que recompensa a investigadores por vulnerabilidades.",
+    "description": "Organizaciones invitan a investigadores a encontrar vulnerabilidades por recompensas.",
+    "importance": "Acceso a miles de investigadores. Amplia cobertura.",
+    "howItWorks": "Organizacion define alcance. Investigadores buscan. Se validan y pagan recompensas.",
+    "example": "Google paga hasta $250,000 por vulnerabilidades criticas en Chrome.",
+    "advantages": [
+      "Acceso a talento diverso",
+      "Costo-efectivo"
+    ],
+    "disadvantages": [
+      "Riesgo de exposicion",
+      "Gestion de reportes abrumadora"
+    ],
+    "bestPractices": [
+      "HackerOne",
+      "Bugcrowd",
+      "Intigriti"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Bug Bounty",
+      "Responsible Disclosure"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 86,
+    "title": "Security Operations Center (SOC)",
+    "slug": "soc",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Equipo dedicado a monitorear y responder a incidentes.",
+    "description": "Equipo centralizado que monitorea 24/7. Detecta, analiza y responde a incidentes.",
+    "importance": "Respuesta continua. Sin SOC, deteccion pasiva.",
+    "howItWorks": "Tres niveles: L1 (monitoreo), L2 (analisis), L3 (hunting). Playbooks estandarizados.",
+    "example": "SOC detecta malware a las 2 AM, contiene maquina, investiga y coordina remediacion.",
+    "advantages": [
+      "Respuesta continua",
+      "Deteccion temprana"
+    ],
+    "disadvantages": [
+      "Costoso 24/7",
+      "Requiere talento escaso"
+    ],
+    "bestPractices": [
+      "Splunk SOAR",
+      "Microsoft Sentinel",
+      "Palo Alto XSOAR"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "SOC",
+      "Incident Response",
+      "Threat Detection"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 87,
+    "title": "Respuesta a Incidentes",
+    "slug": "respuesta-incidentes",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Proceso estructurado para detectar, contener y recuperarse.",
+    "description": "NIST SP 800-61: preparacion, deteccion, contencion, erradicacion, recuperacion y lecciones.",
+    "importance": "Plan efectivo reduce significativamente impacto y costo de una brecha.",
+    "howItWorks": "Se prepara equipo, detecta incidente, analiza alcance, contiene, erradica y recupera.",
+    "example": "Al detectar ransomware, se aisan maquinas, identifica fuente, elimina malware y restaura.",
+    "advantages": [
+      "Reduce impacto significativamente",
+      "Mejora recuperacion"
+    ],
+    "disadvantages": [
+      "No tener plan documentado",
+      "No probar con simulacros"
+    ],
+    "bestPractices": [
+      "CISA Incident Response",
+      "NIST SP 800-61",
+      "SANS"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Incident Response",
+      "IR Plan",
+      "Forensics"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 88,
+    "title": "Reglamento General de Proteccion de Datos (GDPR)",
+    "slug": "gdpr",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Regulacion europea de proteccion de datos personales.",
+    "description": "Regula tratamiento de datos personales. Derechos ciudadanos y obligaciones organizacionales. Multas hasta 4% facturacion.",
+    "importance": "Regulacion mas estricta. Afecta a quien trate datos de ciudadanos UE.",
+    "howItWorks": "Se identifican datos personales, establecen bases legales, implementan controles, notifican brechas en 72h.",
+    "example": "Empresa estadounidense que vende a clientes europeos debe cumplir GDPR.",
+    "advantages": [
+      "Protege derechos de privacidad",
+      "Estandar global"
+    ],
+    "disadvantages": [
+      "Multas significativas",
+      "Complejo en sistemas legacy"
+    ],
+    "bestPractices": [
+      "OneTrust",
+      "TrustArc",
+      "Cookiebot"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "GDPR",
+      "Data Privacy",
+      "Privacy Regulation"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 89,
+    "title": "HIPAA",
+    "slug": "hipaa",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Regulacion estadounidense de proteccion de informacion de salud.",
+    "description": "Regula proteccion de informacion de salud (PHI). Estandares de seguridad tecnica, administrativa y fisica.",
+    "importance": "Referencia para proteccion de datos de salud en EE.UU. Multas hasta $1.5M por categoria.",
+    "howItWorks": "Controles de acceso, cifrado de PHI, logs de auditoria, evaluaciones anuales.",
+    "example": "Hospital implementa cifrado de historiales y auditoria de cada acceso a registros de pacientes.",
+    "advantages": [
+      "Estandar de proteccion de salud",
+      "Requisitos claros"
+    ],
+    "disadvantages": [
+      "Complejo en entornos cloud",
+      "Sanciones severas"
+    ],
+    "bestPractices": [
+      "Microsoft Compliance Manager",
+      "AWS HIPAA"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "HIPAA",
+      "Health Data",
+      "PHI",
+      "Healthcare Compliance"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 90,
+    "title": "PCI-DSS",
+    "slug": "pci-dss",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Estandar de seguridad para datos de tarjetas de pago.",
+    "description": "12 requisitos para organizaciones que procesan datos de tarjetas. Firewall, cifrado, auditorias y pruebas.",
+    "importance": "Obligatorio para comercios y procesadores de pagos.",
+    "howItWorks": "Se implementan 12 requisitos: firewall, contrasenas, proteccion, cifrado, antivirus, desarrollo seguro.",
+    "example": "Comercio implementa cifrado de datos de tarjeta y auditorias trimestrales.",
+    "advantages": [
+      "Estandar global para pagos",
+      "Requisitos claros"
+    ],
+    "disadvantages": [
+      "Costoso de implementar",
+      "Requiere auditorias regulares"
+    ],
+    "bestPractices": [
+      "Qualys PCI",
+      "Trustwave",
+      "SecurityMetrics"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "PCI-DSS",
+      "Payment Security",
+      "Compliance"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 91,
+    "title": "ISO 27001",
+    "slug": "iso-27001",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Estandar internacional para gestion de seguridad de la informacion.",
+    "description": "Requisitos para SGSI. Marco sistematico basado en ciclo PHVA. Certificacion mas reconocida.",
+    "importance": "Certificacion reconocida internacionalmente. Demuestra compromiso con seguridad.",
+    "howItWorks": "Se define alcance, analisis de riesgos, seleccionan controles, implementan y certifican.",
+    "example": "Empresa de software obtiene certificacion ISO 27001 para demostrar gestion sistematica.",
+    "advantages": [
+      "Certificacion reconocida globalmente",
+      "Marco sistematico"
+    ],
+    "disadvantages": [
+      "Costoso de implementar y certificar",
+      "Requiere compromiso continuo"
+    ],
+    "bestPractices": [
+      "ISMS",
+      "ISO 27002",
+      "ISO 27005"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "ISO 27001",
+      "ISMS",
+      "Information Security Management"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 92,
+    "title": "Phishing",
+    "slug": "phishing",
+    "category": "Seguridad",
+    "subcategory": "Amenazas y Malware",
+    "level": "Basico",
+    "shortDescription": "Ingenieria social que engana al usuario para revelar informacion.",
+    "description": "Atacante se hace pasar por entidad confiable para obtener credenciales o instalar malware. Usa correos, sitios falsos, SMS y llamadas.",
+    "importance": "Vector de ataque mas comun. El 82% de brechas involucran componente humano.",
+    "howItWorks": "Atacante crea mensaje que imita entidad confiable con enlace o adjunto malicioso.",
+    "example": "Empleado recibe correo que parece de su banco y es llevado a sitio falso que roba credenciales.",
+    "advantages": [
+      "Prevencion primaria contra brechas",
+      "Facil de detectar con formacion"
+    ],
+    "disadvantages": [
+      "Evoluciona constantemente",
+      "Dificil de distinguir de comunicaciones legitimas"
+    ],
+    "bestPractices": [
+      "KnowBe4",
+      "Proofpoint",
+      "Mimecast"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Phishing",
+      "Social Engineering",
+      "Email Security",
+      "Smishing",
+      "Vishing"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 93,
+    "title": "Ransomware",
+    "slug": "ransomware",
+    "category": "Seguridad",
+    "subcategory": "Amenazas y Malware",
+    "level": "Intermedio",
+    "shortDescription": "Malware que cifra archivos y exige rescate por liberacion.",
+    "description": "Software malicioso que cifra archivos y exige pago en criptomonedas. Puede incluir doble extorsion con filtracion.",
+    "importance": "Una de las amenazas mas devastadoras. Miles de millones en perdidas.",
+    "howItWorks": "Malware cifra archivos con criptografia fuerte. Se muestra mensaje de rescate.",
+    "example": "Colonial Pipeline pago $4.4M en rescate despues de ataque que paralizo suministro.",
+    "advantages": [
+      "Backups offline son mejor defensa",
+      "Segmentacion limita propagacion"
+    ],
+    "disadvantages": [
+      "No tener backups probados",
+      "No segmentar la red"
+    ],
+    "bestPractices": [
+      "CrowdStrike",
+      "SentinelOne",
+      "Cylance"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Ransomware",
+      "Encryption Malware",
+      "Double Extorsion"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 94,
+    "title": "Troyano",
+    "slug": "troyano",
+    "category": "Seguridad",
+    "subcategory": "Amenazas y Malware",
+    "level": "Intermedio",
+    "shortDescription": "Malware que se disfraza de software legitimo.",
+    "description": "Programa malicioso presentado como util. Contiene funcionalidad oculta. Crea backdoors, roba datos o da control remoto.",
+    "importance": "Dificil de detectar porque el usuario lo instala voluntariamente.",
+    "howItWorks": "Atacante disfraza malware como utilidad popular. Usuario lo instala y ejecuta funciones maliciosas.",
+    "example": "Usuario descarga herramienta de optimizacion que instala keylogger capturando contrasenas.",
+    "advantages": [
+      "Educacion del usuario es mejor defensa",
+      "Antivirus actualizados detectan troyanos"
+    ],
+    "disadvantages": [
+      "Descargar software de fuentes no oficiales",
+      "No verificar hashes"
+    ],
+    "bestPractices": [
+      "Malwarebytes",
+      "Windows Defender",
+      "ClamAV"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Trojan",
+      "Backdoor",
+      "Remote Access Trojan",
+      "RAT"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 95,
+    "title": "Virus",
+    "slug": "virus",
+    "category": "Seguridad",
+    "subcategory": "Amenazas y Malware",
+    "level": "Basico",
+    "shortDescription": "Codigo malicioso que se replica adjuntandose a archivos.",
+    "description": "Programa que se replica insertandose en otros archivos. Requiere interaccion del usuario. Puede dañar datos o crear puertas traseras.",
+    "importance": "Aunque menos comun, sigue siendo amenaza para sistemas sin proteccion.",
+    "howItWorks": "Virus se adjunta a archivo. Al ejecutarlo, se activa y replica a otros archivos.",
+    "example": "Archivo Word con macro virus se propaga enviando documentos infectados por correo.",
+    "advantages": [
+      "Mantener antivirus actualizado",
+      "No abrir archivos de fuentes desconocidas"
+    ],
+    "disadvantages": [
+      "No actualizar antivirus",
+      "Abrir adjuntos sin verificar"
+    ],
+    "bestPractices": [
+      "ClamAV",
+      "Windows Defender",
+      "Kaspersky"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Computer Virus",
+      "Macro Virus",
+      "File Infector"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 96,
+    "title": "Gusano (Worm)",
+    "slug": "worm",
+    "category": "Seguridad",
+    "subcategory": "Amenazas y Malware",
+    "level": "Intermedio",
+    "shortDescription": "Malware que se replica sin archivos huésped.",
+    "description": "Programa autonomo que se replica y propaga por la red sin intervencion del usuario.",
+    "importance": "Puede propagarse rapidamente causando dano masivo en poco tiempo.",
+    "howItWorks": "Gusano explota vulnerabilidades de red o utiliza credenciales comprometidas.",
+    "example": "WannaCry se propago como gusano explotando EternalBlue, afectando 200,000+ computadoras.",
+    "advantages": [
+      "Segmentacion limita propagacion",
+      "Parches actualizados cierran vectores"
+    ],
+    "disadvantages": [
+      "No parchar vulnerabilidades",
+      "No segmentar la red"
+    ],
+    "bestPractices": [
+      "Wireshark",
+      "Snort",
+      "CrowdStrike"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Computer Worm",
+      "WannaCry",
+      "EternalBlue"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 97,
+    "title": "Spyware",
+    "slug": "spyware",
+    "category": "Seguridad",
+    "subcategory": "Amenazas y Malware",
+    "level": "Intermedio",
+    "shortDescription": "Software que recopila informacion del usuario sin consentimiento.",
+    "description": "Monitorea y recopila actividad: navegacion, teclas, capturas. Puede ser instalado sin conocimiento.",
+    "importance": "Amenaza grave para la privacidad. Puede robar credenciales y datos financieros.",
+    "howItWorks": "Se instala silenciosamente. Opera en segundo plano capturando y enviando datos al atacante.",
+    "example": "Spyware captura pulsaciones de teclado y envia credenciales bancarias al atacante.",
+    "advantages": [
+      "Bloqueadores de anuncios reducen vectores",
+      "Antivirus con anti-spyware"
+    ],
+    "disadvantages": [
+      "Instalar software sin verificar origen",
+      "No revisar permisos de apps"
+    ],
+    "bestPractices": [
+      "Malwarebytes",
+      "Spybot",
+      "Windows Defender"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Spyware",
+      "Privacy Threat",
+      "Keylogger"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 98,
+    "title": "Rootkit",
+    "slug": "rootkit",
+    "category": "Seguridad",
+    "subcategory": "Amenazas y Malware",
+    "level": "Avanzado",
+    "shortDescription": "Herramientas que ocultan la presencia de malware.",
+    "description": "Software que oculta procesos, archivos o conexiones maliciosas. Opera a nivel de kernel o usuario.",
+    "importance": "Una de las amenazas mas peligrosas. Puede ocultar actividad maliciosa durante anos.",
+    "howItWorks": "Rootkit modifica componentes del SO para interceptar y ocultar actividad maliciosa.",
+    "example": "Rootkit de kernel oculta procesos de minero y puertas traseras durante anos sin detectar.",
+    "advantages": [
+      "Herramientas especializadas de deteccion",
+      "Secure Boot previene rootkits de boot"
+    ],
+    "disadvantages": [
+      "Deteccion muy dificil",
+      "Puede requerir reinstall del SO"
+    ],
+    "bestPractices": [
+      "GMER",
+      "RootkitRevealer",
+      "chkrootkit"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Rootkit",
+      "Kernel Rootkit",
+      "Bootkit",
+      "System Integrity"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 99,
+    "title": "Puerta Trasera (Backdoor)",
+    "slug": "backdoor",
+    "category": "Seguridad",
+    "subcategory": "Amenazas y Malware",
+    "level": "Intermedio",
+    "shortDescription": "Acceso oculto que evita autenticacion normal.",
+    "description": "Punto de acceso secreto que permite entrar sin credenciales legitimas. Creada por malware o insider.",
+    "importance": "Permite acceso persistente y no detectado. Objetivo principal de atacantes avanzados.",
+    "howItWorks": "Atacante instala servicio oculto o modifica componente para aceptar conexiones especiales.",
+    "example": "Backdoor permite re-acceder al sistema incluso despues de cambiar contrasenas.",
+    "advantages": [
+      "Auditorias y pentesting detectan backdoors",
+      "Monitoreo de integridad"
+    ],
+    "disadvantages": [
+      "No implementar monitoreo de integridad",
+      "No realizar revisiones periodicas"
+    ],
+    "bestPractices": [
+      "OSSEC",
+      "Tripwire",
+      "AIDE"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Backdoor",
+      "Persistent Access",
+      "C2",
+      "Command and Control"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 100,
+    "title": "Ataque a la Cadena de Suministro",
+    "slug": "supply-chain-attack",
+    "category": "Seguridad",
+    "subcategory": "Amenazas y Malware",
+    "level": "Avanzado",
+    "shortDescription": "Comprometer software o hardware en la cadena de suministro.",
+    "description": "Atacante compromete dependencia, herramienta o proveedor para distribuir malware a traves de actualizaciones legitimas.",
+    "importance": "Extremadamente peligroso porque explota confianza en proveedores. SolarWinds afecto 18,000 organizaciones.",
+    "howItWorks": "Atacante compromete build o distribucion de proveedor. Clientes instalan version comprometida.",
+    "example": "Atacante inyecta codigo en libreria popular de npm descargada millones de veces.",
+    "advantages": [
+      "Verificar integridad de dependencias",
+      "Usar SBOM para gestionar componentes"
+    ],
+    "disadvantages": [
+      "Confiar ciegamente en proveedores",
+      "No verificar hashes de descargas"
+    ],
+    "bestPractices": [
+      "Snyk",
+      "Dependabot",
+      "Sigstore",
+      "SLSA"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Supply Chain Attack",
+      "SBOM",
+      "SolarWinds",
+      "Dependency Confusion"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 101,
+    "title": "Man-in-the-Middle (MitM)",
+    "slug": "man-in-the-middle",
+    "category": "Seguridad",
+    "subcategory": "Amenazas y Malware",
+    "level": "Intermedio",
+    "shortDescription": "Ataque donde el atacante intercepta comunicaciones.",
+    "description": "Atacante se posiciona entre emisor y receptor, interceptando y modificando comunicacion sin que sepan.",
+    "importance": "Puede resultar en robo de credenciales y datos. Prevalente en Wi-Fi publicas.",
+    "howItWorks": "Atacante captura trafico en red. Usa ARP spoofing o DNS poisoning.",
+    "example": "En red Wi-Fi de cafeteria, atacante intercepta sesion HTTPS y obtiene token de autenticacion.",
+    "advantages": [
+      "Usar siempre HTTPS",
+      "VPN en redes publicas",
+      "Certificate pinning"
+    ],
+    "disadvantages": [
+      "Confiar en WiFi publicas sin VPN",
+      "No verificar certificados SSL"
+    ],
+    "bestPractices": [
+      "Wireshark",
+      "Bettercap",
+      "mitmproxy"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Man-in-the-Middle",
+      "MitM",
+      "ARP Spoofing",
+      "SSL Stripping"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 102,
+    "title": "Escalada de Privilegios",
+    "slug": "escalada-privilegios",
+    "category": "Seguridad",
+    "subcategory": "Amenazas y Malware",
+    "level": "Intermedio",
+    "shortDescription": "Obtener permisos superiores a los concedidos.",
+    "description": "Tecnica para obtener privilegios elevados partiendo de acceso menor. Vertical (mayor nivel) u horizontal (mismo nivel).",
+    "importance": "Permite a atacante con acceso limitado obtener control total.",
+    "howItWorks": "Atacante explota vulnerabilidades, configuraciones incorrectas o credenciales debiles.",
+    "example": "Usuario normal explota buffer overflow en servicio con permisos de root.",
+    "advantages": [
+      "Principio de minimo privilegio",
+      "Actualizaciones rapidas"
+    ],
+    "disadvantages": [
+      "Servicios con privilegios excesivos",
+      "No parchar vulnerabilidades"
+    ],
+    "bestPractices": [
+      "LinPEAS",
+      "WinPEAS",
+      "GTFOBins"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Privilege Escalation",
+      "Vertical Escalation",
+      "GTFOBins"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 103,
+    "title": "Ingenieria Social",
+    "slug": "ingenieria-social",
+    "category": "Seguridad",
+    "subcategory": "Amenazas y Malware",
+    "level": "Basico",
+    "shortDescription": "Tecnicas que manipulan psicologicamente para obtener informacion.",
+    "description": "Conjunto de tecnicas que explotan psicologia humana. Incluye phishing, pretexting, baiting y vishing.",
+    "importance": "El factor humano es el eslabon mas debil de la cadena de seguridad.",
+    "howItWorks": "Atacante estudia victima (reconocimiento), crea escenario creible (pretexting) y manipula emociones.",
+    "example": "Atacante se hace pasar por tecnico de TI por telefono y obtiene credenciales.",
+    "advantages": [
+      "Formacion continua y simulacros",
+      "Cultura de seguridad organizacional"
+    ],
+    "disadvantages": [
+      "Confiar en solicitudes no verificadas",
+      "No tener protocolos de verificacion"
+    ],
+    "bestPractices": [
+      "KnowBe4",
+      "Proofpoint Security Awareness",
+      "GoPhish"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Social Engineering",
+      "Pretexting",
+      "Baiting",
+      "Vishing"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 104,
+    "title": "Filtracion de Datos (Data Breach)",
+    "slug": "data-breach",
+    "category": "Seguridad",
+    "subcategory": "Amenazas y Malware",
+    "level": "Intermedio",
+    "shortDescription": "Acceso no autorizado y extraccion de datos sensibles.",
+    "description": "Datos confidenciales accedidos, robados o expuestos sin autorizacion. Involucra datos de clientes o propiedad intelectual.",
+    "importance": "Filtraciones cuestan millones en sanciones y perdida de confianza. Costo promedio $4.45M segun IBM.",
+    "howItWorks": "Atacante explota vulnerabilidades, obtiene credenciales o usa ingenieria social para exfiltrar datos.",
+    "example": "Filtracion en hospital expone historiales de 500,000 pacientes con multas GDPR de millones.",
+    "advantages": [
+      "Cifrar datos sensibles",
+      "Implementar DLP y monitoreo"
+    ],
+    "disadvantages": [
+      "No tener plan de respuesta",
+      "No cifrar datos en reposo"
+    ],
+    "bestPractices": [
+      "Varonis",
+      "Digital Guardian",
+      "Symantec DLP"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Data Breach",
+      "Data Exfiltration",
+      "DLP",
+      "Breach Notification"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 105,
+    "title": "Amenaza Interna (Insider Threat)",
+    "slug": "insider-threat",
+    "category": "Seguridad",
+    "subcategory": "Amenazas y Malware",
+    "level": "Intermedio",
+    "shortDescription": "Riesgo proveniente de personas dentro de la organizacion.",
+    "description": "Empleados, contratistas o socios con acceso legitimo. Puede ser maliciosa (intencional) o inadvertida (negligencia).",
+    "importance": "Los insiders tienen acceso legitimo y conocimiento, extremadamente dificiles de detectar.",
+    "howItWorks": "Empleado descontento copia bases de datos antes de renunciar. O empleado inadvertidamente envia datos sensibles.",
+    "example": "Administrador de sistemas copia clientes de CRM y los lleva a la competencia.",
+    "advantages": [
+      "Monitoreo de comportamiento (UBA)",
+      "Principio de minimo privilegio"
+    ],
+    "disadvantages": [
+      "No monitorear usuarios privilegiados",
+      "No tener politicas de salida"
+    ],
+    "bestPractices": [
+      "Exabeam",
+      "Securonix",
+      "Varonis"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Insider Threat",
+      "UEBA",
+      "Employee Monitoring"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 106,
+    "title": "Amenazas Persistentes Avanzadas (APT)",
+    "slug": "apt",
+    "category": "Seguridad",
+    "subcategory": "Amenazas y Malware",
+    "level": "Avanzado",
+    "shortDescription": "Ataques prolongados y dirigidos por actores con recursos significativos.",
+    "description": "Grupos organizados (usualmente estatales) que llevan a cabo cyberespionaje durante meses o anos. Multiples tecnicas avanzadas.",
+    "importance": "Amenazas mas sofisticadas. Pueden operar anos antes de ser descubiertos.",
+    "howItWorks": "Grupo APT realiza reconocimiento, acceso inicial, movimiento lateral, persistencia y exfiltracion gradual.",
+    "example": "APT28 (Fancy Bear) opero anos comprometiendo agencias gubernamentales en multiples paises.",
+    "advantages": [
+      "Monitoreo de comportamiento (EDR/NDR)",
+      "Threat intelligence"
+    ],
+    "disadvantages": [
+      "No monitorear trafico interno",
+      "No tener deteccion avanzada"
+    ],
+    "bestPractices": [
+      "CrowdStrike Falcon",
+      "Palo Alto Cortex",
+      "FireEye"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "APT",
+      "Advanced Persistent Threat",
+      "Nation-State",
+      "Threat Intelligence"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 107,
+    "title": "Gestion de Incidentes de Seguridad",
+    "slug": "gestion-incidentes",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Intermedio",
+    "shortDescription": "Marco formal para manejar y resolver incidentes de seguridad.",
+    "description": "Conjunto de procedimientos y herramientas para detectificar, contener, erradicar y recuperarse de incidentes de seguridad de forma estructurada.",
+    "importance": "Un enfoque sistematico reduce el tiempo de respuesta y minimiza el dano de los incidentes de seguridad.",
+    "howItWorks": "Se definen roles, procedimientos de escalamiento, herramientas de comunicacion y documentacion de cada incidente para futuras lecciones.",
+    "example": "Una empresa define un equipo de respuesta que se activa automaticamente cuando se detecta un compromiso.",
+    "advantages": [
+      "Reduce tiempo de respuesta a incidentes",
+      "Mejora la recuperacion ante incidentes"
+    ],
+    "disadvantages": [
+      "No tener un equipo designado de respuesta",
+      "No documentar los incidentes para futuras lecciones"
+    ],
+    "bestPractices": [
+      "PagerDuty",
+      "VictorOps",
+      "Splunk SOAR"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Incident Management",
+      "IR Playbook",
+      "Escalation"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 108,
+    "title": "Modelo de Madurez de Seguridad",
+    "slug": "modelo-madurez-seguridad",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Avanzado",
+    "shortDescription": "Marco para evaluar el nivel de madurez de las practicas de seguridad de una organizacion.",
+    "description": "Escala que mide que tan avanzadas son las practicas de seguridad de una organizacion, desde reactivo hasta optimizado. Utiliza marcos como CMMC, NIST CSF y BSIMM.",
+    "importance": "Permite identificar brechas en la estrategia de seguridad y establecer un camino claro de mejora continua.",
+    "howItWorks": "Se evaluan practicas en multiples dominios como gestion de amenazas, control de acceso y respuesta a incidentes. Se asigna un nivel de madurez.",
+    "example": "Una empresa evalua su nivel CMMC para demostrar a clientes del gobierno que tiene practicas de seguridad adecuadas.",
+    "advantages": [
+      "Proporciona una hoja de ruta clara para mejorar seguridad",
+      "Facilita la comunicacion con la direccion"
+    ],
+    "disadvantages": [
+      "Puede convertirse en un ejercicio burocratico si no se ejecuta bien",
+      "Requiere compromiso continuo de la organizacion"
+    ],
+    "bestPractices": [
+      "NIST Cybersecurity Framework",
+      "CMMC",
+      "BSIMM"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Maturity Model",
+      "Security Posture",
+      "NIST CSF",
+      "CMMC"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 109,
+    "title": "Honeypot",
+    "slug": "honeypot",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Intermedio",
+    "shortDescription": "Sistema de trampa disenado para atraer y detectar intentos de acceso no autorizado.",
+    "description": "Dispositivo o servicio ficticio que simula ser un sistema vulnerable para detectar, estudiar y retrasar intentos de ataque. Puede ser pasivo (observacion) o activo (interaccion).",
+    "importance": "Proporciona inteligencia sobre tecnicas de ataque actuales y desvia atacantes de sistemas criticos.",
+    "howItWorks": "Se despliegan servicios que parecen reales pero son monitoreados. Se registra cada interaccion para estudiar tecnicas de ataque y crear firmas de deteccion.",
+    "example": "Un honeypot de una empresa simula un servidor de base de datos vulnerable que registra todos los intentos de escaneo y acceso no autorizado.",
+    "advantages": [
+      "Recopila inteligencia sobre amenazas",
+      "Desvia atacantes de sistemas criticos"
+    ],
+    "disadvantages": [
+      "Requiere monitoreo constante para ser efectivo",
+      "Un atacante avanzado puede detectar que es una trampa"
+    ],
+    "bestPractices": [
+      "Cowrie",
+      "T-Pot",
+      "HoneyDB"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Honeypot",
+      "Deception Technology",
+      "Threat Intelligence",
+      "Canary"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 110,
+    "title": "Seguridad de Aplicaciones Móviles",
+    "slug": "seguridad-apps-moviles",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Intermedio",
+    "shortDescription": "Practicas y herramientas para proteger aplicaciones moviles contra amenazas.",
+    "description": "Incluye proteccion contra逆工程, almacenamiento seguro de datos, autenticacion robusta, cifrado de comunicaciones y proteccion contra interceptacion de tráfico.",
+    "importance": "Las aplicaciones moviles tienen superficies de ataque unicas como almacenamiento local, comunicacion inalambrica y permisos del dispositivo.",
+    "howItWorks": "Se implementa ofuscacion de codigo, cifrado de datos en almacenamiento local, certificados de seguridad y controles de autenticacion avanzados.",
+    "example": "Una app bancaria implementa deteccion de rootkit, ofuscacion de codigo y almacena tokens de autenticacion en el enclave seguro del dispositivo.",
+    "advantages": [
+      "Protege datos sensibles en dispositivos moviles",
+      "Previene逆 engineering y reverse engineering"
+    ],
+    "disadvantages": [
+      "Puede afectar el rendimiento de la app",
+      "Requiere conocimiento de multiples plataformas (iOS, Android)"
+    ],
+    "bestPractices": [
+      "OWASP Mobile Top 10",
+      "MobSF",
+      "Frida"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Mobile Security",
+      "OWASP Mobile",
+      "Android Security",
+      "iOS Security"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 111,
+    "title": "Proteccion contra Fraude",
+    "slug": "proteccion-fraude",
+    "category": "Seguridad",
+    "subcategory": "Web Security",
+    "level": "Intermedio",
+    "shortDescription": "Tecnologias y procesos para detectar y prevenir transacciones fraudulentas.",
+    "description": "Utiliza analisis comportamental, machine learning y reglas de negocio para identificar transacciones sospechosas en tiempo real y prevenir perdidas financieras.",
+    "importance": "El fraude digital cuesta miles de millones anualmente. La deteccion en tiempo real es critica para proteger tanto a la empresa como a los usuarios.",
+    "howItWorks": "Se analizan patrones de transacciones, comportamiento del usuario, dispositivos utilizados y ubicacion geografica para asignar un puntaje de riesgo a cada transaccion.",
+    "example": "Un sistema detecta que un usuario realiza 15 transacciones en 5 minutos desde 3 paises diferentes y bloquea la cuenta automaticamente.",
+    "advantages": [
+      "Reduce perdidas por fraude significativamente",
+      "Mejora la experiencia del usuario al reducir falsos positivos"
+    ],
+    "disadvantages": [
+      "Puede generar falsos positivos que afecten a usuarios legitimos",
+      "Requiere grandes volumes de datos para ser efectivo"
+    ],
+    "bestPractices": [
+      "Sift Science",
+      "Featurespace",
+      "Kount"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Fraud Detection",
+      "Transaction Monitoring",
+      "Risk Scoring",
+      "Anti-Fraud"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 112,
+    "title": "Gestion de Certificados y Llaves (CMK)",
+    "slug": "gestion-certificados-llaves",
+    "category": "Seguridad",
+    "subcategory": "Criptografia",
+    "level": "Avanzado",
+    "shortDescription": "Automatizacion de gestion de ciclo de vida de certificados y llaves criptograficas.",
+    "description": "Incluye emision automatica, renovacion, revocacion y monitoreo de certificados y llaves. Previene interrupciones por certificados expirados y mejora la postura de seguridad.",
+    "importance": "Los certificados expirados causan interrupciones de servicio. La gestion manual es propensa a errores humanos costosos.",
+    "howItWorks": "Se implementan herramientas que monitorean la fecha de expiracion, renuevan automaticamente y distribuyen certificados a todos los servicios.",
+    "example": "Una empresa implementa certbot con renovacion automatica para mantener todos sus certificados Let's Encrypt actualizados.",
+    "advantages": [
+      "Previene interrupciones por certificados expirados",
+      "Reduce la carga administrativa del equipo"
+    ],
+    "disadvantages": [
+      "Dependencia de automatizacion puede causar problemas si falla",
+      "Requiere integracion con multiples servicios"
+    ],
+    "bestPractices": [
+      "Let's Encrypt",
+      "cert-manager",
+      "Venafi"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Certificate Lifecycle Management",
+      "Automated Renewal",
+      "cert-manager",
+      "ACME"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 113,
+    "title": "Desarrollo Seguro de Software (SSDLC)",
+    "slug": "ssdlc",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Integracion de practicas de seguridad en cada fase del ciclo de vida del desarrollo de software.",
+    "description": "Framework que incorpora actividades de seguridad como modelado de amenazas, revisiones de codigo y pruebas de seguridad desde la conception hasta el mantenimiento.",
+    "importance": "Detectar vulnerabilidades en fases tempranas reduce significativamente el costo de correccion y mejora la calidad del software.",
+    "howItWorks": "Se integran revisiones de seguridad en cada fase: requisitos, diseno, implementacion, pruebas y despliegue. Se utilizan herramientas automatizadas.",
+    "example": "Una empresa implementa revisiones de seguridad obligatorios antes de cada merge a la rama principal.",
+    "advantages": [
+      "Reduce vulnerabilidades desde el origen",
+      "Mejora la calidad general del software"
+    ],
+    "disadvantages": [
+      "Requiere cambio cultural en el equipo de desarrollo",
+      "Puede add latency al proceso de desarrollo si no se automatiza bien"
+    ],
+    "bestPractices": [
+      "OWASP SAMM",
+      "Microsoft SDL",
+      "NIST SSDF"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Secure SDLC",
+      "Security in Development",
+      "OWASP SAMM",
+      "Microsoft SDL"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 114,
+    "title": "Monitoreo de Comportamiento y Análisis de Usuarios (UEBA)",
+    "slug": "ueba",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Tecnología que analiza patrones de comportamiento de usuarios para detectar amenazas.",
+    "description": "Utiliza machine learning para establecer patrones normales de comportamiento y detectar anomalias que pueden indicar compromiso de cuenta o amenazas internas.",
+    "importance": "Detecta amenazas que los controles tradicionales pasan por alto, como el movimiento lateral de atacantes con credenciales legitimas.",
+    "howItWorks": "Se baseline el comportamiento normal de cada usuario y se comparan desviaciones significativas que generan alertas para investigacion.",
+    "example": "El sistema detecta que un empleado accede a archivos que nunca habia consultado a las 2 AM y genera una alerta de investigacion.",
+    "advantages": [
+      "Detecta amenazas que evaden controles tradicionales",
+      "Reduce falsos positivos al entender contexto de comportamiento"
+    ],
+    "disadvantages": [
+      "Requiere tiempo para establecer baseline de comportamiento",
+      "Puede generar falsos positivos durante el periodo de aprendizaje"
+    ],
+    "bestPractices": [
+      "Exabeam",
+      "Securonix",
+      "Microsoft Sentinel UEBA"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "UEBA",
+      "Behavioral Analytics",
+      "Anomaly Detection",
+      "User Behavior"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 115,
+    "title": "Seguridad en la Nube",
+    "slug": "seguridad-nube",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Intermedio",
+    "shortDescription": "Conjunto de practicas y controles para proteger activos en entornos de computacion en la nube.",
+    "description": "Incluye configuracion segura de servicios cloud, gestion de identidades en la nube, cifrado de datos, monitoreo y cumplimiento normativo en plataformas como AWS, Azure y GCP.",
+    "importance": "El modelo de responsabilidad compartida hace que la seguridad en la nube sea una responsabilidad tanto del proveedor como del cliente.",
+    "howItWorks": "Se implementan politicas IAM estrictas, se configuran VPCs, se habilita CloudTrail, se revisan configuraciones de seguridad regularmente.",
+    "example": "Una empresa configura AWS Security Hub para monitorear automaticamente la postura de seguridad de todos sus recursos en la nube.",
+    "advantages": [
+      "Visibilidad centralizada de la seguridad en la nube",
+      "Automatizacion de controles de seguridad"
+    ],
+    "disadvantages": [
+      "Configuracion incorrecta es la causa principal de brechas en la nube",
+      "El modelo de responsabilidad compartida puede generar confusion"
+    ],
+    "bestPractices": [
+      "AWS Security Hub",
+      "Azure Security Center",
+      "GCP Security Command Center"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Cloud Security",
+      "AWS Security",
+      "Azure Security",
+      "Shared Responsibility Model"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 116,
+    "title": "Seguridad de Sistemas CI/CD",
+    "slug": "seguridad-cicd",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Proteccion de pipelines de integracion y despliegue continuo contra compromisos.",
+    "description": "Incluye acceso restringido a pipelines, firmado de artefactos, verificacion de integridad de codigo fuente y auditoria de cambios en la configuracion de CI/CD.",
+    "importance": "Un pipeline CI/CD comprometido puede inyectar malware en cada despliegue futuro, afectando a todos los usuarios del software.",
+    "howItWorks": "Se implementan controles de acceso estrictos, se firman artefactos de build, se auditan cambios y se monitorean activamente los pipelines.",
+    "example": "Una empresa implementa SLSA para garantizar la integridad del codigo desde el commit hasta el despliegue en produccion.",
+    "advantages": [
+      "Previene compromisos a traves de la cadena de suministro",
+      "Garantiza la integridad del software desplegado"
+    ],
+    "disadvantages": [
+      "Requiere inversion significativa en herramientas y procesos",
+      "Puede add complejidad al proceso de desarrollo"
+    ],
+    "bestPractices": [
+      "Sigstore",
+      "SLSA",
+      "in-toto",
+      "GitHub Actions Security"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "CI/CD Security",
+      "Pipeline Security",
+      "SLSA",
+      "Supply Chain Security"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 117,
+    "title": "Seguridad de Datos y Privacidad",
+    "slug": "seguridad-datos-privacidad",
+    "category": "Seguridad",
+    "subcategory": "Conceptos Fundamentales",
+    "level": "Intermedio",
+    "shortDescription": "Practicas para proteger datos personales y sensibles a lo largo de su ciclo de vida.",
+    "description": "Incluye clasificacion de datos, cifrado, anonimizacion, pseudonimizacion, politicas de retencion y gestion de derechos de los titulares de datos.",
+    "importance": "Los datos son el activo mas valioso de una organizacion y su proteccion es requisito legal en multiples jurisdicciones.",
+    "howItWorks": "Se clasifican datos por sensibilidad, se implementan controles proporcionales al nivel de riesgo y se gestionan los derechos de los titulares.",
+    "example": "Una empresa implementa herramientas de DLP que detectan y bloquean automaticamente el envio de datos de tarjetas de credito por correo electronico.",
+    "advantages": [
+      "Protege el activo mas valioso de la organizacion",
+      "Cumple con multiples regulaciones de privacidad"
+    ],
+    "disadvantages": [
+      "La clasificacion de datos puede ser subjetiva y propensa a errores",
+      "El volumen de datos hace dificil la gestion manual"
+    ],
+    "bestPractices": [
+      "BigID",
+      "Varonis",
+      "Seclore"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Data Privacy",
+      "Data Classification",
+      "DLP",
+      "Privacy by Design"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 118,
+    "title": "Seguridad de Dispositivos IoT",
+    "slug": "seguridad-iot",
+    "category": "Seguridad",
+    "subcategory": "Redes y Infraestructura",
+    "level": "Intermedio",
+    "shortDescription": "Proteccion de dispositivos de Internet de las cosas contra amenazas y vulnerabilidades.",
+    "description": "Incluye autenticacion de dispositivos, cifrado de comunicaciones, actualizaciones seguras, segmentacion de red y monitoreo de comportamiento anormal.",
+    "importance": "Los dispositivos IoT suelen tener recursos limitados y pueden ser puntos de entrada faciles para atacantes si no estan adecuadamente protegidos.",
+    "howItWorks": "Se implementa autenticacion unica por dispositivo, se actualizan firmware regularmente, se segmenta la red IoT y se monitorea el trafico.",
+    "example": "Una planta industrial segementa sus dispositivos IoT en una red dedicada con acceso restringido a traves de un firewall.",
+    "advantages": [
+      "Previene que dispositivos IoT sean usados como puntos de entrada",
+      "Protege contra botnets como Mirai"
+    ],
+    "disadvantages": [
+      "Los dispositivos IoT pueden no soportar actualizaciones de seguridad",
+      "La gran cantidad de dispositivos dificulta la gestion"
+    ],
+    "bestPractices": [
+      "AWS IoT Device Defender",
+      "Azure IoT Security",
+      "Forescout"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "IoT Security",
+      "Industrial IoT",
+      "SCADA Security",
+      "Smart Device Security"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 119,
+    "title": "Respuesta Automatica a Incidentes (SOAR)",
+    "slug": "soar",
+    "category": "Seguridad",
+    "subcategory": "DevSecOps y Compliance",
+    "level": "Intermedio",
+    "shortDescription": "Plataformas que automatizan la respuesta a incidentes de seguridad.",
+    "description": "Security Orchestration, Automation and Response (SOAR) integra herramientas de seguridad, automatiza playbooks de respuesta y facilita la orquestacion de flujos de trabajo entre multiples herramientas.",
+    "importance": "La automatizacion reduce el tiempo de respuesta de horas a minutos y permite al equipo de seguridad enfocarse en tareas de mayor valor.",
+    "howItWorks": "Se definen playbooks de respuesta para cada tipo de incidente. La plataforma integra alertas de multiples fuentes y ejecuta acciones automaticas predefinidas.",
+    "example": "Cuando se detecta un malware, SOAR automaticamente aísla la maquina, bloquea la IP de origen, escanea el resto de la red y genera un ticket de incidente.",
+    "advantages": [
+      "Reduce tiempo de respuesta dramaticamente",
+      "Permite al equipo enfocarse en tareas estrategicas"
+    ],
+    "disadvantages": [
+      "Requiere una inversion inicial significativa en configuracion",
+      "Los playbooks deben mantenerse actualizados"
+    ],
+    "bestPractices": [
+      "Splunk SOAR",
+      "Palo Alto XSOAR",
+      "IBM Resilient"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "SOAR",
+      "Security Orchestration",
+      "Automated Response",
+      "Playbook Automation"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  },
+  {
+    "id": 120,
+    "title": "Forense Digital",
+    "slug": "forense-digital",
+    "category": "Seguridad",
+    "subcategory": "Amenazas y Malware",
+    "level": "Avanzado",
+    "shortDescription": "Metodologia para recopilar, preservar y analizar evidencia digital de incidentes de seguridad.",
+    "description": "Disciplina que utiliza tecnicas cientificas para investigar incidentes de seguridad, preservar la cadena de custodia de la evidencia y presentar hallazgos en un formato utilizable legalmente.",
+    "importance": "Es fundamental para la investigacion post-incidente, la persecucion de ciberdelitos y la mejora de las defensas basada en hallazgos reales.",
+    "howItWorks": "Se preserva la evidencia digital, se adquieren imagenes forenses, se analizan logs, memoria y trafico de red. Se documentan hallazgos.",
+    "example": "Un equipo forense analiza imagenes de disco y logs de firewall para determinar como un atacante comprometio el servidor y que datos fueron exfiltrados.",
+    "advantages": [
+      "Proporciona evidencia legal utilizable en tribunales",
+      "Permite entender completamente un incidente"
+    ],
+    "disadvantages": [
+      "Requiere herramientas y capacitacion especializadas",
+      "La preservacion incorrecta de evidencia puede invalidar hallazgos"
+    ],
+    "bestPractices": [
+      "Autopsy",
+      "Volatility",
+      "FTK Imager",
+      "SIFT Workstation"
+    ],
+    "commonMistakes": [],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatSheets": [
+      "Digital Forensics",
+      "Incident Investigation",
+      "Chain of Custody",
+      "Memory Forensics"
+    ],
+    "relatedComparisons": [],
+    "faq": [],
+    "tags": []
+  }
+]

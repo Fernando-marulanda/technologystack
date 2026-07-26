@@ -1,0 +1,46 @@
+{
+  "id": "bash-arrays-advanced",
+  "title": "Arreglos avanzados",
+  "introduction": "En este tutorial profundizaremos en técnicas avanzadas de manejo de arreglos, incluyendo operaciones complejas, slicing y manipulación de arreglos asociativos para resolver problemas del mundo real.",
+  "sections": [
+    {
+      "title": "Slicing de arreglos",
+      "content": "El slicing permite extraer subarreglos usando la sintaxis ${array[@]:inicio:longitud}.",
+      "code": "numeros=(10 20 30 40 50 60 70 80 90)\n\n# Extraer desde posición\necho \"Desde índice 3: ${numeros[@]:3}\"  # 40 50 60 70 80 90\n\n# Extraer con longitud\necho \"Primeros 4: ${numeros[@]:0:4}\"  # 10 20 30 40\n\n# Extraer rango específico\necho \"Del 2 al 5: ${numeros[@]:2:4}\"  # 30 40 50 60\n\n# Últimos elementos\necho \"Últimos 3: ${numeros[@]: -3}\"  # 70 80 90\n\n# Función para obtener elementos únicos\nfunction obtener_unicos() {\n    local -n arr_ref=$1\n    local vistos=()\n    local unicos=()\n    \n    for elem in \"${arr_ref[@]}\"; do\n        local encontrado=false\n        for visto in \"${vistos[@]}\"; do\n            if [ \"$elem\" = \"$visto\" ]; then\n                encontrado=true\n                break\n            fi\n        done\n        if [ \"$encontrado\" = false ]; then\n            vistos+=(\"$elem\")\n            unicos+=(\"$elem\")\n        fi\n    done\n    \n    echo \"${unicos[@]}\"\n}\n\nduplicados=(1 2 2 3 3 3 4 4 4 4)\necho \"Únicos: $(obtener_unicos duplicados)\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Operaciones de conjunto",
+      "content": "Implementa operaciones de teoría de conjuntos como unión, intersección y diferencia.",
+      "code": "conjunto_a=(1 2 3 4 5)\nconjunto_b=(4 5 6 7 8)\n\n# Función para unión\nfunction union() {\n    local -n arr1=$1\n    local -n arr2=$2\n    local resultado=(\"${arr1[@]}\")\n    \n    for elem in \"${arr2[@]}\"; do\n        local encontrado=false\n        for existente in \"${resultado[@]}\"; do\n            if [ \"$elem\" = \"$existente\" ]; then\n                encontrado=true\n                break\n            fi\n        done\n        if [ \"$encontrado\" = false ]; then\n            resultado+=(\"$elem\")\n        fi\n    done\n    \n    echo \"${resultado[@]}\"\n}\n\n# Función para intersección\nfunction interseccion() {\n    local -n arr1=$1\n    local -n arr2=$2\n    local resultado=()\n    \n    for elem in \"${arr1[@]}\"; do\n        for elem2 in \"${arr2[@]}\"; do\n            if [ \"$elem\" = \"$elem2\" ]; then\n                resultado+=(\"$elem\")\n                break\n            fi\n        done\n    done\n    \n    echo \"${resultado[@]}\"\n}\n\n# Función para diferencia\nfunction diferencia() {\n    local -n arr1=$1\n    local -n arr2=$2\n    local resultado=()\n    \n    for elem in \"${arr1[@]}\"; do\n        local encontrado=false\n        for elem2 in \"${arr2[@]}\"; do\n            if [ \"$elem\" = \"$elem2\" ]; then\n                encontrado=true\n                break\n            fi\n        done\n        if [ \"$encontrado\" = false ]; then\n            resultado+=(\"$elem\")\n        fi\n    done\n    \n    echo \"${resultado[@]}\"\n}\n\necho \"Unión: $(union conjunto_a conjunto_b)\"\necho \"Intersección: $(interseccion conjunto_a conjunto_b)\"\necho \"Diferencia A-B: $(diferencia conjunto_a conjunto_b)\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Arreglos multinivel y estructuras complejas",
+      "content": "Puedes crear estructuras de datos complejas usando arreglos anidados y arreglos asociativos.",
+      "code": "#!/bin/bash\n\n# Arreglo de arreglos (matriz)\ndeclare -a matriz\nmatriz[0]=\"10,20,30\"\nmatriz[1]=\"40,50,60\"\nmatriz[2]=\"70,80,90\"\n\n# Imprimir matriz\nfor ((i=0; i<3; i++)); do\n    IFS=',' read -ra fila <<< \"${matriz[$i]}\"\n    for ((j=0; j<3; j++)); do\n        printf \"%4d\" \"${fila[$j]}\"\n    done\n    echo\ndone\n\n# Estructura tipo base de datos\ndeclare -A productos\nproductos[1_nombre]=\"Laptop\"\nproductos[1_precio]=999\nproductos[1_stock]=15\nproductos[2_nombre]=\"Mouse\"\nproductos[2_precio]=25\nproductos[2_stock]=150\n\n# Función para mostrar productos\nfunction mostrar_productos() {\n    for clave in \"${!productos[@]}\"; do\n        echo \"$clave: ${productos[$clave]}\"\n    done | sort\n}\n\nmostrar_productos",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ordenar arreglos",
+      "content": "Implementa diferentes algoritmos de ordenamiento para arreglos en Bash.",
+      "code": "#!/bin/bash\n\n# Ordenamiento con comando sort\ncolores=(\"rojo\" \"azul\" \"verde\" \"amarillo\" \"naranja\")\nordenados=($(printf '%s\\n' \"${colores[@]}\" | sort))\necho \"Ordenados: ${ordenados[@]}\"\n\n# Ordenamiento numérico\nnumeros=(5 2 8 1 9 3 7 4 6)\nordenados_num=($(printf '%s\\n' \"${numeros[@]}\" | sort -n))\necho \"Numéricos: ${ordenados_num[@]}\"\n\n# Ordenamiento inverso\ninverso=($(printf '%s\\n' \"${numeros[@]}\" | sort -rn))\necho \"Inverso: ${inverso[@]}\"\n\n# Función para ordenar con Bubble Sort\nfunction bubble_sort() {\n    local -n arr_ref=$1\n    local n=${#arr_ref[@]}\n    \n    for ((i=0; i<n; i++)); do\n        for ((j=0; j<n-i-1; j++)); do\n            if [ \"${arr_ref[$j]}\" -gt \"${arr_ref[$((j+1))]}\" ]; then\n                # Intercambiar\n                local temp=${arr_ref[$j]}\n                arr_ref[$j]=${arr_ref[$((j+1))]}\n                arr_ref[$((j+1))]=$temp\n            fi\n        done\n    done\n}\n\nnumeros=(64 34 25 12 22 11 90)\necho \"Antes: ${numeros[@]}\"\nbubble_sort numeros\necho \"Después: ${numeros[@]}\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Las técnicas avanzadas de arreglos te permiten resolver problemas complejos de manipulación de datos en Bash. Con slicing, operaciones de conjunto y estructuras de datos complejas, puedes crear scripts poderosos y eficientes.",
+  "faq": [
+    {
+      "question": "¿Cómo puedo invertir un arreglo en Bash?",
+      "answer": "Puedes usar: reversed=(\"${array[@]: -1}\"). O iterar en reverso: for ((i=${#array[@]}-1; i>=0; i--)); do echo \"${array[$i]}\"; done"
+    },
+    {
+      "question": "¿Es eficiente ordenar arreglos grandes en Bash?",
+      "answer": "Bash no es ideal para arreglos muy grandes (miles de elementos). Para datos grandes, usa herramientas externas como sort, awk o considera un lenguaje como Python o Perl."
+    },
+    {
+      "question": "¿Cómo puedo verificar si un elemento existe en un arreglo?",
+      "answer": "Usa un bucle for para comparar cada elemento, o usa [[ \" ${array[@]} \" =~ \" ${elemento} \" ]] para una verificación más eficiente con expresiones regulares."
+    }
+  ]
+}

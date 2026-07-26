@@ -1,0 +1,42 @@
+{
+  "id": "git-stash",
+  "title": "Usar git stash",
+  "introduction": "Git stash te permite guardar temporalmente los cambios sin commitear para poder trabajar en otra cosa. Es extremadamente útil cuando necesitas cambiar de contexto rápidamente sin perder tu trabajo.",
+  "sections": [
+    {
+      "title": "Guardar cambios en stash",
+      "content": "El comando git stash guarda los cambios del directorio de trabajo y del staging area en una pila temporal, dejando el directorio de trabajo limpio.",
+      "code": "git stash save \"Progreso en la funcionalidad de login\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Listar y ver stashes",
+      "content": "Puedes ver todos los stashes guardados con git stash list. Cada stash tiene un identificador como stash@{0}.",
+      "code": "git stash list\ngit stash show stash@{0} -p",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Aplicar y eliminar stash",
+      "content": "Para recuperar los cambios guardados puedes usar git stash pop (aplica y elimina) o git stash apply (solo aplica sin eliminar el stash).",
+      "code": "git stash pop\ngit stash apply stash@{1}",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar stash",
+      "content": "Si ya no necesitas un stash específico o todos, puedes eliminarlos para mantener la lista limpia.",
+      "code": "git stash drop stash@{0}\ngit stash clear",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Git stash es una herramienta poderosa para gestionar cambios temporales. Recuerda aplicar o eliminar tus stashes regularmente para no olvidarlos.",
+  "faq": [
+    {
+      "question": "¿Git stash guarda archivos sin rastrear?",
+      "answer": "Por defecto no. Usa 'git stash -u' para incluir archivos nuevos sin rastrear en el stash."
+    },
+    {
+      "question": "¿Cuántos stashes puedo guardar?",
+      "answer": "No hay límite, pero es buena práctica usarlos solo para pausas temporales y no como almacenamiento prolongado."
+    }
+  ]
+}

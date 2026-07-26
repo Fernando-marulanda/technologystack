@@ -1,0 +1,46 @@
+{
+  "id": "js-websockets",
+  "title": "WebSockets",
+  "introduction": "WebSockets proporcionan una conexión de comunicación bidireccional en tiempo real entre el cliente y el servidor. A diferencia de HTTP, la conexión se mantiene abierta, permitiendo actualizaciones instantáneas.",
+  "sections": [
+    {
+      "title": "Conexión básica",
+      "content": "Para usar WebSockets, creas una conexión con new WebSocket('wss://...') y escuchas eventos como open, message, close y error.",
+      "code": "// Conexión WebSocket\nconst socket = new WebSocket('wss://echo.websocket.org');\n\n// Evento: conexión abierta\nsocket.onopen = (event) => {\n  console.log('Conexión establecida');\n  socket.send('¡Hola servidor!');\n};\n\n// Evento: mensaje recibido\nsocket.onmessage = (event) => {\n  console.log('Mensaje del servidor:', event.data);\n};\n\n// Evento: conexión cerrada\nsocket.onclose = (event) => {\n  console.log('Conexión cerrada:', event.code, event.reason);\n};\n\n// Evento: error\nsocket.onerror = (error) => {\n  console.error('Error WebSocket:', error);\n};",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Enviar y recibir datos",
+      "content": "WebSockets puede enviar y recibir strings, blobs y ArrayBuffers. Para datos estructurados, se usa JSON.stringify y JSON.parse.",
+      "code": "class ChatClient {\n  constructor(url) {\n    this.url = url;\n    this.socket = null;\n    this.mensajes = [];\n    this.conectado = false;\n  }\n  \n  conectar() {\n    this.socket = new WebSocket(this.url);\n    \n    this.socket.onopen = () => {\n      this.conectado = true;\n      console.log('Conectado al chat');\n      this.enviar({ tipo: 'conexion', timestamp: Date.now() });\n    };\n    \n    this.socket.onmessage = (event) => {\n      try {\n        const mensaje = JSON.parse(event.data);\n        this.mensajes.push(mensaje);\n        this.procesarMensaje(mensaje);\n      } catch (error) {\n        console.error('Error parseando mensaje:', error);\n      }\n    };\n    \n    this.socket.onclose = () => {\n      this.conectado = false;\n      console.log('Desconectado');\n      // Reconexión automática\n      setTimeout(() => this.conectar(), 3000);\n    };\n  }\n  \n  enviar(datos) {\n    if (this.conectado) {\n      this.socket.send(JSON.stringify(datos));\n    }\n  }\n  \n  enviarMensaje(texto, usuario) {\n    this.enviar({\n      tipo: 'mensaje',\n      texto,\n      usuario,\n      timestamp: Date.now()\n    });\n  }\n  \n  procesarMensaje(mensaje) {\n    console.log(`${mensaje.usuario}: ${mensaje.texto}`);\n  }\n}\n\nconst chat = new ChatClient('wss://chat.example.com');\nchat.conectar();",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Reconexión automática",
+      "content": "Las conexiones WebSocket pueden caer. Implementar reconexión con backoff exponencial es esencial para aplicaciones robustas.",
+      "code": "class WebSocketReconectable {\n  constructor(url, opciones = {}) {\n    this.url = url;\n    this.maxReintentos = opciones.maxReintentos || 10;\n    this.tiempoBase = opciones.tiempoBase || 1000;\n    this.reintentos = 0;\n    this.socket = null;\n    this.handlers = {};\n  }\n  \n  conectar() {\n    this.socket = new WebSocket(this.url);\n    \n    this.socket.onopen = () => {\n      this.reintentos = 0;\n      this.emit('conectado');\n    };\n    \n    this.socket.onmessage = (event) => {\n      this.emit('mensaje', event.data);\n    };\n    \n    this.socket.onclose = (event) => {\n      if (!event.wasClean) {\n        this.reconectar();\n      }\n    };\n    \n    this.socket.onerror = (error) => {\n      this.emit('error', error);\n    };\n  }\n  \n  reconectar() {\n    if (this.reintentos >= this.maxReintentos) {\n      this.emit('maxReintentos');\n      return;\n    }\n    \n    const delay = this.tiempoBase * Math.pow(2, this.reintentos);\n    console.log(`Reconectando en ${delay}ms (intento ${this.reintentos + 1})`);\n    \n    setTimeout(() => {\n      this.reintentos++;\n      this.conectar();\n    }, delay);\n  }\n  \n  on(evento, callback) {\n    if (!this.handlers[evento]) this.handlers[evento] = [];\n    this.handlers[evento].push(callback);\n  }\n  \n  emit(evento, data) {\n    (this.handlers[evento] || []).forEach(cb => cb(data));\n  }\n}\n\nconst ws = new WebSocketReconectable('wss://api.example.com/ws');\nws.on('conectado', () => console.log('¡Conectado!'));\nws.on('mensaje', (data) => console.log('Dato:', data));\nws.conectar();",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Protocolo y compresión",
+      "content": "WebSockets soporta subprotocolos y compresión para optimizar la comunicación. Esto es útil para APIs complejas y reducir el ancho de banda.",
+      "code": "// Con subprotocolo\nconst socket = new WebSocket(\n  'wss://api.example.com/ws',\n  ['graphql-ws', 'json'] // Subprotocolos soportados\n);\n\n// Envío de datos binarios\nconst datos = new ArrayBuffer(1024);\nsocket.send(datos);\n\n// Heartbeat para mantener conexión\nclass WebSocketConHeartbeat {\n  constructor(url) {\n    this.url = url;\n    this.socket = null;\n    this.heartbeatInterval = null;\n    this.conectar();\n  }\n  \n  conectar() {\n    this.socket = new WebSocket(this.url);\n    \n    this.socket.onopen = () => {\n      this.iniciarHeartbeat();\n    };\n    \n    this.socket.onclose = () => {\n      this.detenerHeartbeat();\n      setTimeout(() => this.conectar(), 5000);\n    };\n  }\n  \n  iniciarHeartbeat() {\n    this.heartbeatInterval = setInterval(() => {\n      if (this.socket.readyState === WebSocket.OPEN) {\n        this.socket.send(JSON.stringify({ tipo: 'ping' }));\n      }\n    }, 30000);\n  }\n  \n  detenerHeartbeat() {\n    if (this.heartbeatInterval) {\n      clearInterval(this.heartbeatInterval);\n    }\n  }\n}\n\n// Uso en tiempo real: tabla de posiciones\nfunction manejarActualizaciones(data) {\n  const posiciones = JSON.parse(data);\n  posiciones.forEach(pos => {\n    const element = document.querySelector(`[data-user=\"${pos.userId}\"]`);\n    if (element) {\n      element.style.transform = `translate(${pos.x}px, ${pos.y}px)`;\n    }\n  });\n}",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "WebSockets son ideales para aplicaciones en tiempo real como chats, juegos, trading y colaboración. Implementa reconexión automática, heartbeat para detectar conexiones muertas, y maneja errores gracefully.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar WebSocket vs HTTP?",
+      "answer": "WebSocket para comunicación bidireccional en tiempo real (chats, juegos, live updates). HTTP para peticiones request-response (APIs REST, formularios). WebSocket mantiene la conexión abierta, HTTP la cierra tras cada respuesta."
+    },
+    {
+      "question": "¿WebSockets son seguros?",
+      "answer": "Usa wss:// (WebSocket Secure) que cifra la conexión con TLS, similar a HTTPS. Nunca uses ws:// en producción. Implementa autenticación al conectar y valida cada mensaje recibido."
+    },
+    {
+      "question": "¿Cuántas conexiones WebSocket puedo tener?",
+      "answer": "Depende del navegador y servidor. Los navegadores limitan a ~6 conexiones por dominio. Los servidores manejan miles de conexiones. Para escalabilidad, usa salas (rooms) y canales."
+    }
+  ]
+}

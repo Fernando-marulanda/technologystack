@@ -1,0 +1,40 @@
+{
+  "id": "css-clearfix",
+  "title": "Clearfix",
+  "introduction": "Clearfix es una técnica CSS que soluciona el problema del colapso de contenedores con hijos flotados. Aunque Flexbox y Grid han reducido su necesidad, entender clearfix es importante para mantener código legado.",
+  "sections": [
+    {
+      "title": "El problema del colapso",
+      "content": "Cuando un contenedor solo tiene hijos con float, su altura colapsa a cero porque los elementos flotados salen del flujo normal. Esto rompe fondos, bordes y diseños dependientes de la altura del contenedor.",
+      "code": "/* El problema */\n.padre-colapsado {\n  background: #3498db;\n  border: 3px solid #2c3e50;\n  /* Altura: 0px - colapsado */\n}\n\n.padre-colapsado .hijo-float {\n  float: left;\n  width: 200px;\n  height: 150px;\n  background: white;\n  margin: 10px;\n  padding: 1rem;\n}\n\n/* El padre no 've' a los hijos float */\n/* El fondo y borde no se extienden */\n\n/* Ejemplo visual */\n.ejemplo-problema {\n  background: #ecf0f1;\n  padding: 1rem;\n  border: 2px dashed #e74c3c;\n  margin-bottom: 2rem;\n}\n\n.ejemplo-problema .caja {\n  float: left;\n  width: 120px;\n  height: 120px;\n  background: #3498db;\n  color: white;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  margin: 8px;\n  border-radius: 8px;\n}\n\n/* El padre tiene altura 0: las cajas se salen */",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Soluciones modernas",
+      "content": "Existen varias formas de solucionar el colapso. La más recomendada actualmente es display: flow-root, que crea un BFC (Block Formatting Context) explícitamente. Otras opciones incluyen overflow y pseudo-elementos.",
+      "code": "/* Solución 1: display: flow-root (RECOMENDADA) */\n.padre-moderno {\n  display: flow-root;\n  background: #3498db;\n}\n\n/* Solución 2: overflow */\n.padre-overflow {\n  overflow: hidden;  /* crea BFC */\n  background: #3498db;\n}\n\n/* Cuidado: overflow: hidden puede cortar contenido */\n.padre-overflow-visible {\n  overflow: visible;  /* NO crea BFC */\n}\n\n/* overflow: auto también funciona */\n.padre-overflow-auto {\n  overflow: auto;  /* crea BFC */\n}\n\n/* Solución 3: pseudo-elemento clearfix */\n.clearfix-modern::after {\n  content: '';\n  display: block;\n  clear: both;\n}\n\n/* Clearfix clásico (IE support) */\n.clearfix::before,\n.clearfix::after {\n  content: '';\n  display: table;\n}\n\n.clearfix::after {\n  clear: both;\n}\n\n/* Solución 4: display: flow-root en el padre */\n.contenedor-floats {\n  display: flow-root;\n  background: #ecf0f1;\n  padding: 1rem;\n  border-radius: 8px;\n}\n\n.contenedor-floats .columna {\n  float: left;\n  width: 30%;\n  margin-right: 5%;\n  background: white;\n  padding: 1rem;\n  border-radius: 4px;\n}\n\n.contenedor-floats .columna:last-child {\n  margin-right: 0;\n}\n\n/* Antes vs Después */\n/* ANTES (sin clearfix): */\n/* <div class=\"padre\">\n  <div class=\"float\"> contenido </div>\n</div> */\n/* El padre tiene altura 0 */\n\n/* DESPUÉS (con clearfix): */\n/* <div class=\"padre clearfix\">\n  <div class=\"float\"> contenido </div>\n</div> */\n/* El padre ahora tiene altura correcta */\n\n/* O mejor aún: */\n/* <div class=\"padre\" style=\"display: flow-root;\">\n  <div class=\"float\"> contenido </div>\n</div> */\n",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Clearfix en componentes prácticos",
+      "content": "Clearfix se aplica a cualquier componente donde los hijos usan float. Es común en layouts de tarjetas, sidebars, galerías de imágenes y formularios con campos flotados.",
+      "code": "/* Tarjetas con clearfix */\n.lista-tarjetas-float {\n  display: flow-root;\n  gap: 0;\n  margin: -0.5rem;\n}\n\n.lista-tarjetas-float .tarjeta {\n  float: left;\n  width: calc(33.333% - 1rem);\n  margin: 0.5rem;\n  background: white;\n  border-radius: 8px;\n  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);\n  padding: 1.5rem;\n}\n\n/* Responsive */\n@media (max-width: 768px) {\n  .lista-tarjetas-float .tarjeta {\n    float: none;\n    width: 100%;\n    margin: 0.5rem 0;\n  }\n}\n\n/* Sidebar + contenido */\n.layout-sidebar-float {\n  display: flow-root;\n  min-height: 100vh;\n}\n\n.layout-sidebar-float .sidebar {\n  float: left;\n  width: 260px;\n  background: #2c3e50;\n  color: white;\n  padding: 1.5rem;\n  min-height: 100vh;\n}\n\n.layout-sidebar-float .contenido-principal {\n  margin-left: 260px;\n  padding: 2rem;\n  min-height: 100vh;\n}\n\n/* Galería de imágenes */\n.galeria-float-clearfix {\n  display: flow-root;\n  margin: -4px;\n}\n\n.galeria-float-clearfix .imagen-item {\n  float: left;\n  width: 25%;\n  padding: 4px;\n  box-sizing: border-box;\n}\n\n.galeria-float-clearfix .imagen-item img {\n  width: 100%;\n  height: 200px;\n  object-fit: cover;\n  border-radius: 4px;\n  display: block;\n}\n\n/* Formulario con campos en fila */\n.formulario-floateado {\n  display: flow-root;\n}\n\n.formulario-floateado .campo {\n  float: left;\n  width: calc(50% - 12px);\n  margin: 6px;\n}\n\n.formulario-floateado .campo.completo {\n  float: none;\n  width: 100%;\n  margin: 6px 0;\n}\n\n.formulario-floateado .campo label {\n  display: block;\n  margin-bottom: 4px;\n  font-weight: 500;\n  font-size: 14px;\n}\n\n.formulario-floateado .campo input,\n.formulario-floateado .campo select {\n  width: 100%;\n  padding: 10px 12px;\n  border: 1px solid #ddd;\n  border-radius: 6px;\n  font-size: 14px;\n}\n\n/* Media query para responsive */\n@media (max-width: 600px) {\n  .formulario-floateado .campo {\n    float: none;\n    width: 100%;\n    margin: 6px 0;\n  }\n}\n\n/* Clase utility para clearfix */\n.clearfix {\n  display: flow-root;\n}\n\n/* Alternativa con clase BFC */\n.bfc {\n  display: flow-root;\n}\n\n/* Uso: */\n/* <div class=\"bfc\"> */\n/*   <div class=\"float-left\">...</div> */\n/*   <div class=\"float-left\">...</div> */\n/* </div> */",
+      "codeLanguage": "css"
+    }
+  ],
+  "conclusion": "Clearfix resuelve el problema del colapso de contenedores con hijos flotados. La solución moderna es display: flow-root, que es más limpia que las técnicas anteriores. Sin embargo, para layouts nuevos, usa Flexbox o Grid en lugar de floats.",
+  "faq": [
+    {
+      "question": "¿Clearfix sigue siendo necesario?",
+      "answer": "Si usas floats para layouts, sí. Pero la recomendación es usar Flexbox o Grid para layouts, donde clearfix no es necesario. Solo necesitas clearfix si estás manteniendo código legado que usa floats."
+    },
+    {
+      "question": "¿Qué es un Block Formatting Context (BFC)?",
+      "answer": "Un BFC es un área de layout donde los elementos se apilan verticalmente. Los elementos float se contienen dentro del BFC. Crea un BFC: overflow (hidden/auto), display: flow-root, position: absolute/fixed, float, o display: inline-block."
+    },
+    {
+      "question": "¿Cuál es la diferencia entre overflow: hidden y display: flow-root?",
+      "answer": "Ambos crean un BFC y contienen floats. La diferencia es que overflow: hidden oculta el contenido que se desborda del contenedor, mientras que flow-root no. flow-root es la solución más limpia y recomendada."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "wget",
+  "title": "Cómo usar wget",
+  "introduction": "wget es una herramienta de línea de comandos para descargar archivos de la web. Soporta reanudación, descargas recursivas y funciona en segundo plano.",
+  "sections": [
+    {
+      "title": "Descargar un archivo",
+      "content": "La forma más simple es pasar la URL y wget descargará el archivo manteniendo el nombre original.",
+      "code": "wget https://example.com/archivo.tar.gz",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Especificar nombre de salida",
+      "content": "Usa -O para guardar el archivo con un nombre diferente al original.",
+      "code": "wget -O mi_archivo.zip https://example.com/archivo.zip",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Reanudar descargas",
+      "content": "Si una descarga se interrumpe, puedes reanudarla con -c. wget retomará desde donde se quedó.",
+      "code": "wget -c https://example.com/archivo_grande.iso",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Descarga recursiva",
+      "content": "wget puede descargar un sitio web completo con todas sus páginas y recursos con -r. Usa limitaciones para evitar saturar el servidor.",
+      "code": "wget -r -l 2 -np https://docs.example.com/\nwget --limit-rate=200k -r https://example.com/",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ejecutar en segundo plano",
+      "content": "Usa -b para que wget ejecute la descarga en segundo plano, guardando el progreso en wget-log.",
+      "code": "wget -b https://example.com/archivo_grande.iso\ncat wget-log",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "wget es ideal para descargar archivos grandes y sitios web completos. Su capacidad de reanudación lo hace muy fiable en conexiones inestables.",
+  "faq": [
+    {"question": "¿Cómo verificar el progreso de wget?", "answer": "En modo foreground muestra una barra de progreso. En background, revisa el archivo wget-log."},
+    {"question": "¿wget funciona con HTTPS?", "answer": "Sí, wget soporta HTTPS de forma nativa y verifica certificados SSL automáticamente."}
+  ]
+}

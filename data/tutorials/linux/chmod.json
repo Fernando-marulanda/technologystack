@@ -1,0 +1,43 @@
+{
+  "id": "chmod",
+  "title": "Cómo cambiar permisos con chmod",
+  "introduction": "chmod es el comando fundamental para gestionar permisos en Linux. En este tutorial aprenderás a usar los modos numérico y simbólico para controlar quién puede leer, escribir y ejecutar archivos y directorios.",
+  "sections": [
+    {
+      "title": "Entender los permisos de archivos",
+      "content": "En Linux cada archivo tiene permisos de lectura (r), escritura (w) y ejecución (x) para tres categorías: propietario, grupo y otros. Los permisos se representan como drwxr-xr-x donde la primera letra indica el tipo de archivo.",
+      "code": "# Ver permisos de archivos en formato largo\nls -la\n\n# Salida ejemplo:\n# -rw-r--r-- 1 carlos usuarios  4096 Jul 15 10:00 archivo.txt\n# drwxr-xr-x 2 carlos usuarios  4096 Jul 15 10:00 directorio\n# ^^^^ ^^^ ^^^\n# tipo owner group others",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Permisos con modo numérico",
+      "content": "El modo numérico usa números del 0 al 7 para representar combinaciones de permisos: 4 (lectura), 2 (escritura), 1 (ejecución). Se suman para obtener el valor deseado. Por ejemplo, 755 significa rwxr-xr-x.",
+      "code": "# Permisos 755: propietario=rwx, grupo=rx, otros=rx (ejecutables)\nchmod 755 script.sh\n\n# Permisos 644: propietario=rw, grupo=r, otros=r (archivos normales)\nchmod 644 archivo.txt\n\n# Permisos 600: solo propietario rw (archivos sensibles)\nchmod 600 clave.pem\n\n# Permisos 700: solo propietario rwx (directorios privados)\nchmod 700 ~/.ssh",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Permisos con modo simbólico",
+      "content": "El modo simblico usa letras para especificar quién recibe el cambio: u (usuario/propietario), g (grupo), o (otros), a (todos). Los operadores son + (agregar), - (quitar), = (establecer exactamente).",
+      "code": "# Agregar ejecución al propietario\nchmod u+x script.sh\n\n# Quitar lectura a otros\nchmod o-r archivo_secreto.txt\n\n# Establecer permisos exactos para el grupo\nchmod g=rw archivo.txt\n\n# Agregar lectura y escritura a todos\nchmod a+rw archivo_compartido.txt\n\n# Quitar todos los permisos a otros\nchmod o= archivo_sensible.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Cambiar permisos recursivamente",
+      "content": "Cuando necesitas cambiar permisos de todos los archivos dentro de un directorio, usa la bandera -R para aplicar los cambios recursivamente. Ten cuidado con este comando en directorios del sistema.",
+      "code": "# Cambiar permisos de todo un directorio y su contenido\nchmod -R 755 /var/www/html\n\n# Cambiar solo archivos recursivamente\nfind /var/www -type f -exec chmod 644 {} \\;\n\n# Cambiar solo directorios recursivamente\nfind /var/www -type d -exec chmod 755 {} \\;\n\n# Cambiar permisos de archivos específicos por patrón\nchmod -R 600 /home/carlos/*.conf",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Permisos especiales",
+      "content": "Linux tiene permisos especiales como SUID, SGID y sticky bit que alteran el comportamiento estándar de ejecución y eliminación de archivos en directorios compartidos.",
+      "code": "# SUID: ejecutar como propietario del archivo (ejemplo: passwd)\nchmod u+s /usr/bin/mi_programa\nchmod 4755 /usr/bin/mi_programa\n\n# SGID: ejecutar con privilegios del grupo\nchmod g+s /directorio_compartido\nchmod 2755 /directorio_compartido\n\n# Sticky bit: solo el propietario puede eliminar archivos\nchmod +t /tmp/compartido\nchmod 1777 /tmp/compartido\n\n# Verificar permisos especiales\nls -la /usr/bin/passwd\nls -la /tmp/",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "chmod es una herramienta esencial para la seguridad en Linux. Siempre establece los permisos mínimos necesarios y usa el modo numérico para configuraciones rápidas y el simbólico para cambios específicos.",
+  "faq": [
+    {"question": "¿Cuál es la diferencia entre chmod 755 y 777?", "answer": "755 permite que solo el propietario escriba, mientras que 777 permite que todos lean, escriban y ejecuten. Nunca uses 777 en archivos o directorios importantes por razones de seguridad."},
+    {"question": "¿Cómo revierto un cambio de permisos accidental?", "answer": "Si no tienes una copia del estado anterior, puedes restaurar permisos predeterminados para archivos (644) y ejecutables (755) manualmente con chmod."},
+    {"question": "¿Qué significa el permiso rws en lugar de rwx?", "answer": "La 's' indica que el bit SUID está activado. Significa que el archivo se ejecuta con los privilegios de su propietario en lugar de quien lo ejecuta. Es útil para programas como passwd que necesitan permisos de root."}
+  ]
+}

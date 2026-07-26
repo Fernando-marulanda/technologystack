@@ -1,0 +1,46 @@
+{
+  "id": "js-jest",
+  "title": "Jest",
+  "introduction": "Jest es el framework de testing más popular para JavaScript. Ofrece una API simple, ejecución rápida, code coverage integrado y matchers potentes para verificar resultados de forma concisa.",
+  "sections": [
+    {
+      "title": "Configurar Jest",
+      "content": "Jest se instala con npm y se configura en package.json o en un archivo jest.config.js. Viene con todo lo necesario para empezar a testear.",
+      "code": "// Instalación\n// npm install --save-dev jest\n\n// package.json\n{\n  \"scripts\": {\n    \"test\": \"jest\",\n    \"test:watch\": \"jest --watch\",\n    \"test:coverage\": \"jest --coverage\"\n  }\n}\n\n// jest.config.js\nmodule.exports = {\n  testEnvironment: 'node',\n  coverageThreshold: {\n    global: {\n      branches: 80,\n      functions: 80,\n      lines: 80\n    }\n  }\n};\n\n// Primero test: math.test.js\nfunction sumar(a, b) {\n  return a + b;\n}\n\ndescribe('sumar', () => {\n  test('suma dos números positivos', () => {\n    expect(sumar(1, 2)).toBe(3);\n  });\n  \n  test('suma números negativos', () => {\n    expect(sumar(-1, -2)).toBe(-3);\n  });\n  \n  test('suma con cero', () => {\n    expect(sumar(5, 0)).toBe(5);\n  });\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Matchers de Jest",
+      "content": "Jest ofrece muchos matchers para diferentes tipos de aserciones: toBe, toEqual, toContain, toThrow, y muchos más.",
+      "code": "// Comparación exacta\nexpect(2 + 2).toBe(4);\n\n// Igualdad profunda (objetos)\nexpect({ nombre: 'Ana', edad: 25 }).toEqual({\n  nombre: 'Ana',\n  edad: 25\n});\n\n// Verdadero/falso\nexpect(true).toBeTruthy();\nexpect(null).toBeNull();\nexpect(undefined).toBeUndefined();\nexpect('texto').toBeDefined();\n\n// Números\nexpect(10).toBeGreaterThan(5);\nexpect(0.1 + 0.2).toBeCloseTo(0.3, 5);\n\n// Strings\nexpect('Hola mundo').toMatch(/hola/i);\nexpect('usuario@email.com').toContain('@');\n\n// Arrays\nexpect([1, 2, 3]).toContain(2);\nexpect([1, 2, 3]).toHaveLength(3);\n\n// Objetos\nexpect({ nombre: 'Ana' }).toHaveProperty('nombre');\nexpect({ nombre: 'Ana', edad: 25 }).toHaveProperty('nombre', 'Ana');\n\n// Errores\nexpect(() => {\n  throw new Error('Error');\n}).toThrow('Error');\n\n// Promesas\nawait expect(fetch('/api')).resolves.toBeDefined();\nawait expect(fetch('/no-existe')).rejects.toThrow();",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Setup, teardown y mock",
+      "content": "Jest ofrece funciones de lifecycle para configurar y limpiar tests, así como herramientas poderosas para mockear dependencias.",
+      "code": "// Archivo de tests: usuario.test.js\nconst { crearUsuario, validarEmail } = require('./usuario');\nconst db = require('./db');\n\n// Mock del módulo completo\njest.mock('./db');\n\ndescribe('crearUsuario', () => {\n  // Configuración antes de cada test\n  beforeEach(() => {\n    jest.clearAllMocks();\n  });\n  \n  test('crea usuario en la base de datos', async () => {\n    const usuarioMock = { id: 1, nombre: 'Ana', email: 'ana@test.com' };\n    db.insertar.mockResolvedValue(usuarioMock);\n    \n    const usuario = await crearUsuario('Ana', 'ana@test.com');\n    \n    expect(db.insertar).toHaveBeenCalledWith('usuarios', {\n      nombre: 'Ana',\n      email: 'ana@test.com'\n    });\n    expect(usuario).toEqual(usuarioMock);\n  });\n  \n  test('lanza error si el email es inválido', async () => {\n    await expect(\n      crearUsuario('Ana', 'invalido')\n    ).rejects.toThrow('Email inválido');\n  });\n});\n\n// Mock parcial\nconst mockFuncion = jest.fn((x) => x * 2);\n\nexpect(mockFuncion(5)).toBe(10);\nexpect(mockFuncion).toHaveBeenCalledTimes(1);\nexpect(mockFuncion).toHaveBeenCalledWith(5);\n\n// Spy en método existente\nconst spy = jest.spyOn(console, 'log');\nconsole.log('test');\nexpect(spy).toHaveBeenCalledWith('test');\nspy.mockRestore();",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Tests asíncronos y timers",
+      "content": "Jest maneja código asíncrono con async/await y Promesas, y ofrece control total sobre timers para testear funciones con setTimeout/setInterval.",
+      "code": "// Tests asíncronos\ndescribe('obtenerDatos', () => {\n  test('retorna datos de la API', async () => {\n    global.fetch = jest.fn(() => \n      Promise.resolve({\n        ok: true,\n        json: () => Promise.resolve({ nombre: 'Test' })\n      })\n    );\n    \n    const datos = await obtenerDatos('/api/test');\n    expect(datos).toEqual({ nombre: 'Test' });\n    expect(fetch).toHaveBeenCalledWith('/api/test');\n  });\n  \n  test('lanza error cuando la API falla', async () => {\n    global.fetch = jest.fn(() => \n      Promise.resolve({ ok: false, status: 404 })\n    );\n    \n    await expect(obtenerDatos('/api/no-existe'))\n      .rejects.toThrow('HTTP 404');\n  });\n});\n\n// Control de timers\njest.useFakeTimers();\n\ndescribe('debounce', () => {\n  test('ejecuta después de la espera', () => {\n    const mock = jest.fn();\n    const debounced = debounce(mock, 500);\n    \n    debounced();\n    expect(mock).not.toHaveBeenCalled();\n    \n    jest.advanceTimersByTime(500);\n    expect(mock).toHaveBeenCalledTimes(1);\n  });\n  \n  test('cancela ejecución anterior', () => {\n    const mock = jest.fn();\n    const debounced = debounce(mock, 500);\n    \n    debounced();\n    jest.advanceTimersByTime(300);\n    debounced();\n    jest.advanceTimersByTime(500);\n    \n    expect(mock).toHaveBeenCalledTimes(1);\n  });\n});",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Jest es una herramienta completa para testing en JavaScript. Su API intuitiva, matchers expresivos y herramientas de mock lo hacen ideal para cualquier tipo de proyecto. Usa --watch durante el desarrollo y --coverage para medir la cobertura.",
+  "faq": [
+    {
+      "question": "¿Jest vs Vitest?",
+      "answer": "Jest es maduro y está ampliamente adoptado. Vitest es más rápido (usa Vite), tiene mejor soporte para ESM y TypeScript nativo. Para proyectos nuevos con Vite, Vitest puede ser mejor. Para proyectos existentes, Jest es seguro."
+    },
+    {
+      "question": "¿Cómo testeo componentes React con Jest?",
+      "answer": "Usa React Testing Library (@testing-library/react) junto con Jest. Proporciona utilidades para renderizar componentes y verificar su comportamiento desde la perspectiva del usuario."
+    },
+    {
+      "question": "¿Cómo ejecuto tests específicos?",
+      "answer": "Usa jest --testNamePattern='nombre del test' o jest path/to/test.test.js. También puedes usar .skip para saltar tests y .only para ejecutar solo uno."
+    }
+  ]
+}

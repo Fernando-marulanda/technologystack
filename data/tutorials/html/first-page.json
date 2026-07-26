@@ -1,0 +1,52 @@
+{
+  "id": "first-page",
+  "title": "Crear tu primera página HTML",
+  "introduction": "HTML es el lenguaje de marcado fundamental para crear páginas web. En este tutorial aprenderás a estructurar tu primer documento HTML desde cero, incluyendo todas las partes esenciales de una página web básica.",
+  "sections": [
+    {
+      "title": "¿Qué es HTML?",
+      "content": "HTML significa HyperText Markup Language (Lenguaje de Marcado de Hipertexto). No es un lenguaje de programación, sino un lenguaje de marcado que define la estructura y el contenido de una página web. Los navegadores interpretan el código HTML para mostrar los elementos en pantalla.",
+      "code": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Mi primera página</title>\n</head>\n<body>\n  <h1>Hola, mundo</h1>\n  <p>Esta es mi primera página web.</p>\n</body>\n</html>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "El DOCTYPE y la raíz del documento",
+      "content": "La primera línea de todo archivo HTML es la declaración del tipo de documento (DOCTYPE). Le indica al navegador que el documento está escrito en HTML5. Después viene la etiqueta <html>, que envuelve todo el contenido del documento. El atributo lang establece el idioma del contenido para los navegadores y motores de búsqueda.",
+      "code": "<!DOCTYPE html>\n<html lang=\"es\">\n  <!-- Todo el contenido va aquí -->\n</html>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "La sección <head>",
+      "content": "El <head> contiene metadatos sobre el documento que no se muestran directamente en la página. Aquí se define el charset, el título que aparece en la pestaña del navegador, enlaces a hojas de estilos CSS, scripts y configuraciones importantes para SEO y compatibilidad.",
+      "code": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Mi Página Web</title>\n  <meta name=\"description\" content=\"Descripción de mi página web\">\n  <link rel=\"stylesheet\" href=\"estilos.css\">\n</head>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "La sección <body>",
+      "content": "El <body> contiene todo el contenido visible de la página web: textos, imágenes, enlaces, formularios, videos, etc. Todo lo que el usuario pueda ver e interactuar va dentro de esta etiqueta.",
+      "code": "<body>\n  <header>\n    <h1>Mi Sitio Web</h1>\n    <nav>\n      <a href=\"index.html\">Inicio</a>\n      <a href=\"about.html\">Acerca de</a>\n    </nav>\n  </header>\n\n  <main>\n    <h2>Bienvenidos</h2>\n    <p>Esta es la página principal de mi sitio.</p>\n    <img src=\"foto.jpg\" alt=\"Descripción de la foto\">\n  </main>\n\n  <footer>\n    <p>&copy; 2026 Mi Sitio Web</p>\n  </footer>\n</body>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Plantilla completa con mejores prácticas",
+      "content": "Esta es una plantilla completa y moderna para iniciar cualquier proyecto web. Incluye las configuraciones esenciales para compatibilidad, responsive design y buenas prácticas de desarrollo. Puedes guardarla como base para futuras páginas.",
+      "code": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Descripción de la página para buscadores\">\n  <title>Título de la Página | Mi Sitio</title>\n  <link rel=\"icon\" href=\"favicon.ico\" type=\"image/x-icon\">\n  <link rel=\"stylesheet\" href=\"css/estilos.css\">\n</head>\n<body>\n  <header>\n    <h1>Mi Sitio Web</h1>\n  </header>\n\n  <main>\n    <section>\n      <h2>Sección Principal</h2>\n      <p>Contenido principal de la página.</p>\n    </section>\n  </main>\n\n  <footer>\n    <p>&copy; 2026 Mi Sitio Web. Todos los derechos reservados.</p>\n  </footer>\n\n  <script src=\"js/app.js\"></script>\n</body>\n</html>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "Ya tienes los conocimientos fundamentales para crear tu primera página HTML. Practica modificando el contenido del body y explorando diferentes elementos HTML para familiarizarte con el lenguaje.",
+  "faq": [
+    {
+      "question": "¿Necesito un editor especial para escribir HTML?",
+      "answer": "Puedes usar cualquier editor de texto como Notepad, pero se recomienda usar editores especializados como VS Code, Sublime Text o Atom que ofrecen resaltado de sintaxis y autocompletado."
+    },
+    {
+      "question": "¿Cómo veo el resultado de mi código HTML?",
+      "answer": "Guarda el archivo con extensión .html y ábrelo con cualquier navegador web como Chrome, Firefox o Edge haciendo doble clic sobre el archivo."
+    },
+    {
+      "question": "¿Qué es la codificación UTF-8?",
+      "content": "UTF-8 es un estándar de codificación de caracteres que permite representar caracteres especiales del español como tildes, ñ y otros caracteres internacionales. Siempre debes incluir la meta etiqueta charset UTF-8."
+    }
+  ]
+}

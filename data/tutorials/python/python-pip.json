@@ -1,0 +1,52 @@
+{
+  "id": "python-pip",
+  "title": "Gestor de paquetes pip",
+  "introduction": "pip es el gestor de paquetes oficial de Python que te permite instalar, actualizar y gestionar librerías de terceros. En este tutorial aprenderás a dominar pip para gestionar las dependencias de tus proyectos.",
+  "sections": [
+    {
+      "title": "Instalar paquetes",
+      "content": "pip permite instalar paquetes desde PyPI, el repositorio oficial de Python. Puedes instalar versiones específicas o la última versión disponible.",
+      "code": "# Instalar la última versión de un paquete\n# pip install requests\n\n# Instalar una versión específica\n# pip install requests==2.28.0\n\n# Instalar con rango de versiones\n# pip install 'requests>=2.25,<3.0'\n\n# Verificar instalación\nimport subprocess\nresult = subprocess.run(['pip', 'list', '--format=columns'], capture_output=True, text=True)\nprint(result.stdout[:500])",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Gestionar dependencias con requirements.txt",
+      "content": "El archivo requirements.txt lista todas las dependencias de tu proyecto con versiones exactas. Esto garantiza que todos los desarrolladores usen las mismas versiones.",
+      "code": "# Generar requirements.txt con versiones exactas\n# pip freeze > requirements.txt\n\n# Ejemplo de requirements.txt:\n# requests==2.31.0\n# flask==3.0.0\n# sqlalchemy==2.0.23\n# python-dotenv==1.0.0\n\n# Instalar todas las dependencias\n# pip install -r requirements.txt\n\n# Para desarrollo (con dependencias adicionales)\n# pip install -r requirements.txt\n# pip install -r requirements-dev.txt\n\nprint('Gestión de dependencias con requirements.txt')\nprint('Siempre fija versiones en producción')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Entornos virtuales y pip",
+      "content": "Siempre usa entornos virtuales para aislar las dependencias de cada proyecto. Esto evita conflictos de versiones entre proyectos diferentes.",
+      "code": "# Crear entorno virtual\n# python -m venv venv\n\n# Activar (Windows)\n# venv\\Scripts\\activate\n\n# Activar (Linux/macOS)\n# source venv/bin/activate\n\n# Dentro del entorno, pip instala solo ahí\n# pip install flask\n# pip freeze > requirements.txt\n\n# Desactivar el entorno\n# deactivate\n\n# Eliminar entorno\n# rm -rf venv  (Linux/macOS)\n# rmdir /s venv  (Windows)\n\nprint('Siempre usa entornos virtuales para tus proyectos')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Comandos útiles de pip",
+      "content": "pip tiene muchos comandos útiles para gestionar paquetes. Conocer estos comandos te ahorrará tiempo en el desarrollo diario.",
+      "code": "# Buscar paquetes\n# pip search requests  (descontinuado, usar PyPI web)\n\n# Ver información de un paquete\n# pip show flask\n\n# Listar paquetes instalados\n# pip list\n# pip list --outdated  # Paquetes con actualizaciones\n\n# Actualizar un paquete\n# pip install --upgrade requests\n\n# Desinstalar un paquete\n# pip uninstall requests\n\n# Verificar dependencias rotas\n# pip check\n\nprint('Comandos esenciales de pip:')\nprint('- pip install <paquete>')\nprint('- pip freeze > requirements.txt')\nprint('- pip install -r requirements.txt')\nprint('- pip list --outdated')\nprint('- pip show <paquete>')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Pip y herramientas modernas",
+      "content": "Existen herramientas modernas que mejoran la experiencia de pip como uv, poetry y pip-tools. Estas ofrecen resolución de dependencias, lock files y mejor rendimiento.",
+      "code": "# pip-tools para control exacto\n# pip install pip-compile\n# pip-compile requirements.in  # Genera requirements.txt con hashes\n# pip-sync  # Instala exactamente lo especificado\n\n# Poetry para gestión completa\n# pip install poetry\n# poetry new mi-proyecto\n# poetry add requests\n# poetry install\n# poetry run python script.py\n\n# uv (ultra rápido)\n# pip install uv\n# uv pip install requests\n# uv pip compile requirements.in\n\nprint('Herramientas modernas de gestión de paquetes:')\nprint('- pip-tools: control exacto de versiones')\nprint('- Poetry: gestión completa de proyectos')\nprint('- uv: alternativa ultrarrápida a pip')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Ya dominas pip y las mejores prácticas para gestionar dependencias en Python. Siempre usa entornos virtuales y fija versiones en producción para evitar problemas.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre pip freeze y pip list?",
+      "answer": "pip freeze muestra paquetes en formato requirements.txt (paquete==versión). pip list muestra una tabla más legible con más información. Usa freeze para generar requirements.txt."
+    },
+    {
+      "question": "¿Qué hago si una instalación falla?",
+      "answer": "Primero actualiza pip: python -m pip install --upgrade pip. Si persiste, verifica que tienes las herramientas de compilación instaladas. En Windows necesitas Visual C++ Build Tools para paquetes con código C."
+    },
+    {
+      "question": "¿Debo instalar paquetes globalmente?",
+      "answer": "No, evita instalar paquetes globalmente. Usa entornos virtuales por proyecto para aislar dependencias y evitar conflictos. Solo instala globalmente herramientas como pip, poetry o black."
+    }
+  ]
+}

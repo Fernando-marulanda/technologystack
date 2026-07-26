@@ -1,0 +1,46 @@
+{
+  "id": "js-map-set",
+  "title": "Map y Set en JavaScript",
+  "introduction": "Map y Set son estructuras de datosIntroducedas en ES6 que ofrecen colecciones de clave-valor y valores únicos respectivamente. Son más eficientes que los objetos y arrays para ciertas operaciones y resuelven limitaciones de estos últimos.",
+  "sections": [
+    {
+      "title": "Map - Colecciones clave-valor",
+      "content": "Map almacena pares clave-valor donde las claves pueden ser cualquier tipo de dato (objetos, funciones, primitivos). A diferencia de Object, Map mantiene el orden de inserción, tiene tamaño conocido y es eficiente para búsquedas frecuentes.",
+      "code": "const usuarios = new Map();\n\n// Agregar elementos\nusuarios.set('maria', { nombre: 'María García', edad: 30 });\nusuarios.set(42, { nombre: 'Número secreto', tipo: 'numero' });\nusuarios.set(true, { nombre: 'Booleano', tipo: 'boolean' });\n\nconst objKey = { id: 'key1' };\nusuarios.set(objKey, { nombre: 'Objeto como clave' });\n\nconsole.log(usuarios.size); // 4\n\n// Obtener elementos\nconsole.log(usuarios.get('maria').nombre); // 'María García'\nconsole.log(usuarios.get(42).nombre); // 'Número secreto'\nconsole.log(usuarios.get(objKey).nombre); // 'Objeto como clave'\n\n// Verificar existencia\nconsole.log(usuarios.has('maria')); // true\nconsole.log(usuarios.has('no_existe')); // false\n\n// Eliminar\nusuarios.delete(42);\nconsole.log(usuarios.size); // 3\n\n// Iteración\nfor (const [clave, valor] of usuarios) {\n  console.log(`${clave}: ${valor.nombre}`);\n}\n\n// Métodos de iteración\nusuarios.forEach((valor, clave) => {\n  console.log(`${clave} => ${valor.nombre}`);\n});\n\n// Convertir a array\nconst entradas = [...usuarios];\nconsole.log(entradas); // [['maria', {...}], [true, {...}], [objKey, {...}]]\n\n// Crear desde array\nconst desdeArray = new Map([\n  ['a', 1],\n  ['b', 2],\n  ['c', 3]\n]);\nconsole.log(desdeArray.get('b')); // 2",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Set - Colecciones de valores únicos",
+      "content": "Set almacena valores únicos. Es ideal para eliminar duplicados, verificar existencia de elementos y trabajar con conjuntos matemáticos (unión, intersección, diferencia). Los valores se comparan con ZeroValueComparison.",
+      "code": "// Crear Set y eliminar duplicados\nconst numeros = new Set([1, 2, 3, 3, 4, 4, 5]);\nconsole.log([...numeros]); // [1, 2, 3, 4, 5]\n\n// Agregar y eliminar\nconst colores = new Set();\ncolores.add('rojo');\ncolores.add('azul');\ncolores.add('verde');\ncolores.add('rojo'); // No se agrega (duplicado)\n\nconsole.log(colores.size); // 3\nconsole.log(colores.has('azul')); // true\n\n// Eliminar\ncolores.delete('verde');\nconsole.log(colores.size); // 2\n\n// Iteración\nfor (const color of colores) {\n  console.log(color); // 'rojo', 'azul'\n}\n\n// Eliminar duplicados de un array complejo\nconst usuarios = [\n  { id: 1, nombre: 'Ana' },\n  { id: 2, nombre: 'Carlos' },\n  { id: 1, nombre: 'Ana' }, // Duplicado\n  { id: 3, nombre: 'María' }\n];\n\nconst idsUnicos = new Set(usuarios.map(u => u.id));\nconsole.log([...idsUnicos]); // [1, 2, 3]\n\nconst sinDuplicados = [...new Map(usuarios.map(u => [u.id, u])).values()];\nconsole.log(sinDuplicados); // [{id:1, nombre:'Ana'}, {id:2, nombre:'Carlos'}, {id:3, nombre:'María'}]",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Operaciones con conjuntos",
+      "content": "Set permite implementar operaciones de teoría de conjuntos como unión, intersección, diferencia y diferencia simétrica. Estas operaciones son fundamentales para comparar colecciones de datos.",
+      "code": "class Conjunto {\n  static union(setA, setB) {\n    return new Set([...setA, ...setB]);\n  }\n\n  static interseccion(setA, setB) {\n    return new Set([...setA].filter(x => setB.has(x)));\n  }\n\n  static diferencia(setA, setB) {\n    return new Set([...setA].filter(x => !setB.has(x)));\n  }\n\n  static diferenciaSimetrica(setA, setB) {\n    return new Set(\n      [...setA].filter(x => !setB.has(x))\n        .concat([...setB].filter(x => !setA.has(x)))\n    );\n  }\n\n  static esSubconjunto(setA, setB) {\n    for (const elem of setA) {\n      if (!setB.has(elem)) return false;\n    }\n    return true;\n  }\n}\n\nconst matematicas = new Set(['álgebra', 'cálculo', 'geometría', 'estadística']);\nconst programacion = new Set(['Python', 'JavaScript', 'cálculo', 'álgebra']);\n\n// Unión\nconst todas = Conjunto.union(matematicas, programacion);\nconsole.log([...todas]);\n// ['álgebra', 'cálculo', 'geometría', 'estadística', 'Python', 'JavaScript']\n\n// Intersección (común)\nconst comunes = Conjunto.interseccion(matematicas, programacion);\nconsole.log([...comunes]); // ['álgebra', 'cálculo']\n\n// Diferencia (solo en matemáticas)\nconst soloMat = Conjunto.diferencia(matematicas, programacion);\nconsole.log([...soloMat]); // ['geometría', 'estadística']\n\n// Diferencia simétrica\nconst exclusivos = Conjunto.diferenciaSimetrica(matematicas, programacion);\nconsole.log([...exclusivos]);\n// ['geometría', 'estadística', 'Python', 'JavaScript']\n\n// Verificar subconjunto\nconst subconjunto = new Set(['álgebra', 'cálculo']);\nconsole.log(Conjunto.esSubconjunto(subconjunto, matematicas)); // true",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "WeakMap y WeakSet para memoria",
+      "content": "WeakMap y WeakSet son versiones 'débiles' que permiten al garbage collector eliminar claves/elementos cuando no hay referencias externas. Son ideales para caches y metadatos que deben desaparecer con los objetos.",
+      "code": "// WeakMap - Caché de resultados\nconst cache = new WeakMap();\n\nfunction calcularPesado(obj) {\n  if (cache.has(obj)) {\n    return cache.get(obj);\n  }\n\n  // Simular cálculo costoso\n  const resultado = Object.keys(obj)\n    .reduce((acc, key) => acc + (typeof obj[key] === 'number' ? obj[key] : 0), 0);\n\n  cache.set(obj, resultado);\n  return resultado;\n}\n\nlet datos = { a: 10, b: 20, c: 30 };\nconsole.log(calcularPesado(datos)); // 60 (calculado)\nconsole.log(calcularPesado(datos)); // 60 (desde caché)\n\ndatos = null; // Cuando datos se elimine, el caché se limpiará\n\n// WeakSet - Rastreo de objetos\nconst procesados = new WeakSet();\n\nfunction procesar(elemento) {\n  if (procesados.has(elemento)) {\n    console.log('Ya procesado');\n    return;\n  }\n\n  procesados.add(elemento);\n  console.log('Procesando:', elemento.nombre);\n}\n\nconst items = [\n  { nombre: 'item1' },\n  { nombre: 'item2' },\n  { nombre: 'item1' } // Mismo objeto, no duplicado\n];\n\n// Usar Map para estadísticas\nclass Estadisticas {\n  constructor() {\n    this.contadores = new Map();\n  }\n\n  registrar(categoria) {\n    const actual = this.contadores.get(categoria) || 0;\n    this.contadores.set(categoria, actual + 1);\n  }\n\n  obtenerTop(n = 3) {\n    return [...this.contadores.entries()]\n      .sort((a, b) => b[1] - a[1])\n      .slice(0, n);\n  }\n}\n\nconst stats = new Estadisticas();\nstats.registrar('ventas');\nstats.registrar('ventas');\nstats.registrar('usuarios');\nstats.registrar('ventas');\nstats.registrar('descargas');\nstats.registrar('usuarios');\n\nconsole.log(stats.obtenerTop());\n// [['ventas', 3], ['usuarios', 2], ['descargas', 1]]",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Map y Set son estructuras de datos esenciales en JavaScript moderno. Map supera las limitaciones de Object al soportar cualquier tipo de clave y mantener el orden. Set es la forma más eficiente de manejar valores únicos. Combinados con WeakMap y WeakSet, ofrecen soluciones completas para caches, metadatos y colecciones eficientes en memoria.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar Map en lugar de Object?",
+      "answer": "Usa Map cuando necesitas claves que no sean strings, cuando el orden de inserción es importante, cuando necesitas tamaño conocido o cuando realizas muchas inserciones/eliminaciones. Object es mejor para datos estructurados con claves conocidas y cuando necesitas serialización JSON."
+    },
+    {
+      "question": "¿Set o Array para eliminar duplicados?",
+      "answer": "Set es más eficiente para eliminar duplicados y verificar existencia (O(1) vs O(n)). Sin embargo, Set no tiene métodos como map, filter o reduce. Para operaciones de transformación, convierte a Array primero. Usa Set cuando solo necesitas unicidad."
+    },
+    {
+      "question": "¿Map mantiene el orden de inserción?",
+      "answer": "Sí, Map garantiza que las claves se iteran en orden de inserción. Esto es una ventaja sobre Object, donde el orden de las claves string no está garantizado en versiones antiguas de JavaScript. Para claves numéricas, Object ordena ascendente, pero Map mantiene el orden de inserción."
+    }
+  ]
+}

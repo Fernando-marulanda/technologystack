@@ -1,0 +1,37 @@
+{
+  "id": "pages",
+  "title": "GitHub Pages",
+  "introduction": "GitHub Pages te permite alojar sitios web estáticos directamente desde tu repositorio. Aprenderás a habilitar Pages, configurar un dominio personalizado y desplegar con Jekyll o archivos estáticos.",
+  "sections": [
+    {
+      "title": "Habilitar GitHub Pages",
+      "content": "Puedes habilitar GitHub Pages desde la configuración del repositorio o mediante la CLI de GitHub. Selecciona la rama fuente para el sitio.",
+      "code": "gh api repos/{owner}/{repo}/pages -X POST -f source.branch=main -f source.path=/",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Estructura del Proyecto",
+      "content": "Coloca tu sitio web en la rama main o en una rama gh-pages. Para sitios estáticos, crea un archivo index.html en la raíz del repositorio o en la carpeta docs/.",
+      "code": "mkdir docs\necho '<html><body><h1>Mi Sitio</h1></body></html>' > docs/index.html\ngit add docs/\ngit commit -m \"feat: agrega sitio web estático\"\ngit push",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar Dominio Personalizado",
+      "content": "Puedes usar tu propio dominio en lugar de la URL por defecto de GitHub Pages. Configura el archivo CNAME y ajusta la configuración DNS.",
+      "code": "echo \"www.misitio.com\" > CNAME\ngit add CNAME\ngit commit -m \"config: agrega dominio personalizado\"\ngit push",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Desplegar con GitHub Actions",
+      "content": "Para sitios estáticos más complejos, puedes usar GitHub Actions para construir y desplegar automáticamente tu sitio.",
+      "code": "mkdir -p .github/workflows\ncat > .github/workflows/deploy.yml << 'EOF'\nname: Deploy\non:\n  push:\n    branches: [main]\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/deploy-pages@v4\nEOF",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "GitHub Pages es ideal para documentación, portafolios y sitios estáticos. Es gratuito para repositorios públicos y se integra directamente con tu flujo de trabajo de Git.",
+  "faq": [
+    {"question": "¿GitHub Pages es gratuito?", "answer": "Sí, es gratuito para repositorios públicos. Los repositorios privados también pueden usar Pages en los planes gratuitos de GitHub."},
+    {"question": "¿Puedo usar HTTPS con mi dominio?", "answer": "Sí, GitHub Pages soporta HTTPS automáticamente para los dominios *.github.io. Para dominios personalizados, habilita la opción en la configuración de Pages."},
+    {"question": "¿Cuánto espacio de almacenamiento tengo?", "answer": "El sitio debe ser menor a 1 GB y los despliegues no pueden exceder 1 GB por hora."}
+  ]
+}

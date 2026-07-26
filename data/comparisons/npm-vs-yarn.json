@@ -1,0 +1,66 @@
+{
+  "id": "npm-vs-yarn",
+  "title": "npm vs Yarn",
+  "category": "Programming",
+  "summary": "npm es el gestor de paquetes nativo de Node.js. Yarn fue creado como alternativa mas rapida y con mejor lockfile.",
+  "a": {
+    "name": "npm",
+    "description": "Node Package Manager - gestor de paquetes incluido con Node.js desde la version 0.6.",
+    "advantages": [
+      "Incluido con Node.js (no necesita instalacion extra)",
+      "El ecosistema mas grande del mundo (npmjs.com)",
+      "Workspaces para monorepos",
+      "Scripts flexibles en package.json",
+      "npm audit para seguridad de dependencias"
+    ],
+    "disadvantages": [
+      "Historial de速度问题 (mejorado en v7+)",
+      "package-lock.json a veces genera diferencias",
+      "Instalaciones pueden ser mas lentas que Yarn PnP",
+      "Cambios de comportamiento entre versiones mayores"
+    ]
+  },
+  "b": {
+    "name": "Yarn",
+    "description": "Yet Another Resource Negotiator - creado por Facebook como alternativa rapida a npm.",
+    "advantages": [
+      "Plug'n'Play (PnP) elimina node_modules",
+      "Lockfile mas confiable (yarn.lock)",
+      "Instalaciones paralelas y cacheadas",
+      "Workspaces mejorados para monorepos",
+      "Selective version resolutions"
+    ],
+    "disadvantages": [
+      "Instalacion separada de Node.js",
+      "Yarn PnP tiene curva de aprendizaje",
+      "Algunas herramientas no son compatibles con PnP",
+      "Yarn Berry (v2+) rompió compatibilidad con v1"
+    ]
+  },
+  "items": [
+    {"aspect": "Instalacion", "a": "Incluido con Node.js", "b": "npm install -g yarn"},
+    {"aspect": "Velocidad", "a": "Buena (v7+)", "b": "Rapida (PnP)"},
+    {"aspect": "Lockfile", "a": "package-lock.json", "b": "yarn.lock"},
+    {"aspect": "node_modules", "a": "Siempre", "b": "Opcional (PnP)"},
+    {"aspect": "Monorepos", "a": "Workspaces", "b": "Workspaces mejorados"},
+    {"aspect": "Cache", "a": "Global cache", "b": "Global cache + offline mirror"},
+    {"aspect": "Scripts", "a": "npm run", "b": "yarn run (sin run)"}
+  ],
+  "whenToUseA": "Proyectos que ya usan npm, cuando quieres la menor friccion posible, proyectos que necesitan compatibilidad maxima con herramientas, CI/CD que instala Node.js directamente.",
+  "whenToUseB": "Monorepos grandes, cuando necesitas PnP para reducir tamano, proyectos donde la velocidad de instalacion es critica, cuando necesitas workspaces avanzados.",
+  "examples": [
+    {"title": "npm - Comandos basicos", "code": "# Instalar dependencias\nnpm install\n\n# Agregar paquete\nnpm install express\n\n# Dev dependency\nnpm install -D jest\n\n# Scripts\nnpm run build\nnpm test"},
+    {"title": "Yarn - Comandos basicos", "code": "# Instalar dependencias\nyarn\n\n# Agregar paquete\nyarn add express\n\n# Dev dependency\nyarn add -D jest\n\n# Scripts\nyarn build\nyarn test"}
+  ],
+  "faq": [
+    {"question": "Debo migrar de npm a Yarn?", "answer": "No necesariamente. npm moderno (v7+) es rapido y estable. Migra si tienes problemas especificos que Yarn resuelve, como monorepos complejos o necesitas PnP."},
+    {"question": "Yarn PnP es estable?", "answer": "Si, Yarn Berry (v2+) es estable y usado en produccion. Sin embargo, algunas herramientas de ecosistema pueden no ser compatibles. Verifica antes de adoptar."},
+    {"question": "Puedo usar ambos en el mismo proyecto?", "answer": "No es recomendable. Cada uno tiene su propio lockfile y pueden generar conflictos. Elige uno y se consistente en todo el proyecto."}
+  ],
+  "tags": ["package-manager", "javascript", "nodejs", "npm", "yarn"],
+  "relatedGlossary": ["webpack", "vite"],
+  "relatedTools": [],
+  "relatedTutorials": [],
+  "relatedCheatsheets": [],
+  "relatedPlaygrounds": []
+}

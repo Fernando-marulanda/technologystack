@@ -1,0 +1,52 @@
+{
+  "id": "python-sqlalchemy",
+  "title": "SQLAlchemy",
+  "introduction": "SQLAlchemy es el ORM más popular para Python. Permite trabajar con bases de datos usando código Python en lugar de SQL directo. En este tutorial aprenderás a definir modelos, hacer consultas y manejar transacciones.",
+  "sections": [
+    {
+      "title": "Configurar SQLAlchemy",
+      "content": "SQLAlchemy se configura con una URL de conexión y crea tablas a partir de modelos Python. Soporta múltiples bases de datos.",
+      "code": "from sqlalchemy import create_engine\nfrom sqlalchemy.orm import sessionmaker, DeclarativeBase\n\n# URLs de conexión\n# SQLite: sqlite:///base.db\n# PostgreSQL: postgresql://user:pass@localhost/db\n# MySQL: mysql://user:pass@localhost/db\n\nengine = create_engine('sqlite:///ejemplo.db', echo=True)\nSessionLocal = sessionmaker(bind=engine)\n\nclass Base(DeclarativeBase):\n    pass\n\n# Crear todas las tablas\nBase.metadata.create_all(bind=engine)\nprint('Base de datos configurada correctamente')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Definir modelos",
+      "content": "Los modelos son clases Python que representan tablas en la base de datos. Cada atributo es una columna y se definen relaciones entre tablas.",
+      "code": "from sqlalchemy import Column, Integer, String, Float, ForeignKey, DateTime\nfrom sqlalchemy.orm import relationship\nfrom sqlalchemy.sql import func\nfrom datetime import datetime\n\nclass Base:\n    pass\n\nclass Categoria(Base):\n    __tablename__ = 'categorias'\n\n    id = Column(Integer, primary_key=True)\n    nombre = Column(String(100), unique=True, nullable=False)\n    productos = relationship('Producto', back_populates='categoria')\n\n    def __repr__(self):\n        return f'<Categoria {self.nombre}>'\n\nclass Producto(Base):\n    __tablename__ = 'productos'\n\n    id = Column(Integer, primary_key=True)\n    nombre = Column(String(200), nullable=False)\n    precio = Column(Float, nullable=False)\n    stock = Column(Integer, default=0)\n    categoria_id = Column(Integer, ForeignKey('categorias.id'))\n    fecha_creacion = Column(DateTime, default=func.now())\n\n    categoria = relationship('Categoria', back_populates='productos')\n    def __repr__(self):\n        return f'<Producto {self.nombre} - ${self.precio}>'",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Operaciones CRUD",
+      "content": "SQLAlchemy ofrece una API elegante para crear, leer, actualizar y eliminar registros. Las consultas se construyen con métodos Python.",
+      "code": "from sqlalchemy import create_engine, select\nfrom sqlalchemy.orm import Session\n\ndef operaciones_crud(session):\n    # CREATE\n    cat = Categoria(nombre='Electrónica')\n    session.add(cat)\n    session.commit()\n\n    prod = Producto(nombre='Laptop', precio=999.99, categoria=cat)\n    session.add(prod)\n    session.commit()\n    print(f'Creado: {prod}')\n\n    # READ\n    producto = session.execute(\n        select(Producto).where(Producto.nombre == 'Laptop')\n    ).scalar_one()\n    print(f'Encontrado: {producto}')\n\n    # UPDATE\n    producto.precio = 899.99\n    session.commit()\n    print(f'Actualizado: {producto}')\n\n    # DELETE\n    session.delete(producto)\n    session.commit()\n    print('Producto eliminado')\n\n# Usar con context manager\nwith Session(engine) as session:\n    operaciones_crud(session)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Consultas avanzadas",
+      "content": "SQLAlchemy permite construir consultas complejas con joins, filtros, agrupaciones y subconsultas de forma segura y tipada.",
+      "code": "from sqlalchemy import select, func, and_, or_\nfrom sqlalchemy.orm import Session, joinedload\n\ndef consultas_avanzadas(session):\n    # Filtros múltiples\n    productos = session.execute(\n        select(Producto)\n        .where(\n            and_(\n                Producto.precio > 100,\n                Producto.stock > 0,\n                Producto.nombre.contains('laptop')\n            )\n        )\n        .order_by(Producto.precio.desc())\n        .limit(10)\n    ).scalars().all()\n\n    # JOIN con eager loading\n    productos_con_categoria = session.execute(\n        select(Producto)\n        .options(joinedload(Producto.categoria))\n        .join(Categoria)\n        .where(Categoria.nombre == 'Electrónica')\n    ).scalars().all()\n\n    # Agregaciones\n    estadisticas = session.execute(\n        select(\n            Categoria.nombre,\n            func.count(Producto.id).label('total'),\n            func.avg(Producto.precio).label('precio_promedio')\n        )\n        .join(Producto)\n        .group_by(Categoria.nombre)\n        .having(func.count(Producto.id) > 0)\n    ).all()\n\n    for stat in estadisticas:\n        print(f'{stat.nombre}: {stat.total} productos, promedio ${stat.precio_promedio:.2f}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Async SQLAlchemy",
+      "content": "SQLAlchemy soporta operaciones asíncronas con SQLAlchemy 2.0. Ideal para aplicaciones FastAPI que necesitan alto rendimiento.",
+      "code": "from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession\nfrom sqlalchemy.orm import DeclarativeBase\n\n# Configuración asíncrona\nengine = create_async_engine('sqlite+aiosqlite:///async.db', echo=True)\nAsyncSessionLocal = async_sessionmaker(engine, class_=AsyncSession)\n\nclass Base(DeclarativeBase):\n    pass\n\nasync def crear_tablas():\n    async with engine.begin() as conn:\n        await conn.run_sync(Base.metadata.create_all)\n\nasync def crear_producto(session, nombre, precio):\n    producto = Producto(nombre=nombre, precio=precio)\n    session.add(producto)\n    await session.commit()\n    return producto\n\nasync def listar_productos(session):\n    result = await session.execute(select(Producto))\n    return result.scalars().all()\n\n# Uso en FastAPI\nasync def endpoint_productos():\n    async with AsyncSessionLocal() as session:\n        productos = await listar_productos(session)\n        return [{'nombre': p.nombre, 'precio': p.precio} for p in productos]",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "SQLAlchemy es el ORM estándar para Python en producción. Ya sabes definir modelos, hacer operaciones CRUD, consultas avanzadas y usarlo de forma asíncrona. Es esencial para cualquier aplicación con base de datos.",
+  "faq": [
+    {
+      "question": "¿SQLAlchemy vs Django ORM?",
+      "answer": "SQLAlchemy es más flexible y funciona con cualquier framework. Django ORM está acoplado a Django pero es más simple para uso básico. SQLAlchemy es mejor para proyectos grandes en producción."
+    },
+    {
+      "question": "¿Cuándo usar raw SQL vs ORM?",
+      "answer": "Usa ORM para la mayoría de casos. Usa raw SQL para consultas muy complejas, optimización de rendimiento o cuando el ORM no soporta alguna funcionalidad de tu BD."
+    },
+    {
+      "question": "¿Cómo manejo migraciones?",
+      "answer": "Usa Alembic, la herramienta oficial de migraciones de SQLAlchemy. Permite crear y aplicar migraciones automáticamente basándose en cambios en tus modelos."
+    }
+  ]
+}

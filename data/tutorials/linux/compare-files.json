@@ -1,0 +1,43 @@
+{
+  "id": "compare-files",
+  "title": "Cómo comparar archivos",
+  "introduction": "Comparar archivos es esencial para detectar diferencias entre versiones, configuraciones y logs. En este tutorial aprenderás a usar diff, vimdiff, comm y md5sum para comparar archivos de forma efectiva.",
+  "sections": [
+    {
+      "title": "Comparar con diff",
+      "content": "diff es la herramienta estándar para comparar archivos en Linux. Muestra las diferencias línea por línea con indicadores como < (archivo1), > (archivo2) y números de línea.",
+      "code": "# Comparar dos archivos\ndiff archivo1.txt archivo2.txt\n\n# Comparar con formato unificado (git style)\ndiff -u archivo1.txt archivo2.txt\n\n# Comparar ignorando espacios en blanco\ndiff -b archivo1.txt archivo2.txt\n\n# Comparar ignorando mayúsculas\ndiff -i archivo1.txt archivo2.txt\n\n# Comparar directorios recursivamente\ndiff -r /dir1/ /dir2/",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Comparar con vimdiff",
+      "content": "vimdiff abre dos archivos lado a lado en vim con las diferencias resaltadas. Es ideal para comparaciones visuales donde necesitas editar el archivo directamente mientras ves las diferencias.",
+      "code": "# Abrir dos archivos en vimdiff\nvimdiff archivo1.txt archivo2.txt\n\n# Alternativa con vim\nvim -d archivo1.txt archivo2.txt\n\n# Atajos útiles en vimdiff:\n# ]c - siguiente diferencia\n# [c - diferencia anterior\n# do - obtener del otro archivo\n# dp - enviar al otro archivo\n# :qa - salir\n# :wqa - guardar y salir",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Comparar archivos ordenados con comm",
+      "content": "comm compara archivos que están ordenados línea por línea. Muestra tres columnas: líneas solo en archivo1, líneas solo en archivo2, y líneas comunes. Es útil para comparar listas.",
+      "code": "# Primero ordenar los archivos\nsort archivo1.txt > archivo1_sorted.txt\nsort archivo2.txt > archivo2_sorted.txt\n\n# Comparar con comm\ncomm archivo1_sorted.txt archivo2_sorted.txt\n\n# Mostrar solo líneas comunes\ncomm -12 archivo1_sorted.txt archivo2_sorted.txt\n\n# Mostrar solo líneas del archivo1\ncomm -23 archivo1_sorted.txt archivo2_sorted.txt\n\n# Mostrar solo líneas del archivo2\ncomm -13 archivo1_sorted.txt archivo2_sorted.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Verificar integridad con md5sum",
+      "content": "md5sum genera un hash único para cada archivo. Si dos archivos tienen el mismo hash MD5 son idénticos. Es útil para verificar que una copia es exacta al original o para detectar archivos duplicados.",
+      "code": "# Generar hash MD5 de un archivo\nmd5sum archivo.txt\n\n# Verificar integridad contra un hash conocido\nmd5sum -c checksum.md5\n\n# Generar hashes de múltiples archivos\nmd5sum *.txt > checksums.md5\n\n# Comparar dos archivos por hash\nhash1=$(md5sum archivo1.txt | awk '{print $1}')\nhash2=$(md5sum archivo2.txt | awk '{print $1}')\nif [ \"$hash1\" = \"$hash2\" ]; then\n  echo \"Los archivos son idénticos\"\nelse\n  echo \"Los archivos son diferentes\"\nfi",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Comparar archivos con side-by-side",
+      "content": "diff ofrece opciones para ver diferencias en formato lado a lado o contextual que facilitan la lectura de comparaciones largas.",
+      "code": "# Comparación lado a lado\ndiff -y archivo1.txt archivo2.txt\n\n# Comparación lado a lado sin truncar\ndiff -y --width=200 archivo1.txt archivo2.txt\n\n# Comparación contextual (muestra 3 líneas de contexto)\ndiff -C 3 archivo1.txt archivo2.txt\n\n# Guardar resultado de comparación\ndiff -u archivo1.txt archivo2.txt > cambios.diff\n\n# Aplicar parche\ncd /directorio/destino\npatch < cambios.diff",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "diff es ideal para comparaciones técnicas, vimdiff para comparaciones visuales con edición, comm para listas ordenadas y md5sum para verificar identidad exacta. Elige la herramienta según tu necesidad.",
+  "faq": [
+    {"question": "¿Cuál es la diferencia entre diff y vimdiff?", "answer": "diff es una herramienta de línea de comandos que muestra diferencias en texto. vimdiff abre una interfaz visual con dos paneles lado a lado que permite editar directamente las diferencias."},
+    {"question": "¿Cómo comparo archivos de configuración de servidores?", "answer": "Usa diff -u para ver las diferencias en formato parche. Para comparaciones visuales usa vimdiff. También puedes usar diff para generar parches que aplicar en otros servidores."},
+    {"question": "¿md5sum es seguro para verificar archivos?", "answer": "MD5 tiene vulnerabilidades conocidas pero es suficiente para verificación casual. Para mayor seguridad usa sha256sum que genera hashes SHA-256 más seguros contra colisiones."}
+  ]
+}

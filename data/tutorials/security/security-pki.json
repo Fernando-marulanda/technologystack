@@ -1,0 +1,46 @@
+{
+  "id": "security-pki",
+  "title": "Infraestructura de clave pública",
+  "introduction": "PKI (Public Key Infrastructure) gestiona certificados digitales y claves públicas para autenticación y cifrado. Aprende a crear y gestionar una PKI interna.",
+  "sections": [
+    {
+      "title": "Creación de CA interna",
+      "content": "Crea una Autoridad Certificadora (CA) interna para firmar certificados de tus servicios.",
+      "code": "#!/bin/bash\n# Crear CA interna con OpenSSL\n\nCA_DIR=\"/ca\"\nmkdir -p $CA_DIR/{certs,newcerts,private,crl}\ncd $CA_DIR\n\n# Crear estructura\ntouch index.txt\necho 1000 > serial\n\n# Crear clave privada de la CA\nopenssl genrsa -aes256 -out private/ca.key.pem 4096\nchmod 400 private/ca.key.pem\n\n# Crear certificado raíz de la CA\nopenssl req -new -x509 -days 3650 -key private/ca.key.pem \\\n  -out certs/ca.cert.pem \\\n  -subj \"/C=ES/ST=Madrid/O=MiEmpresa/OU=IT/CN=MiCA\"\n\nchmod 444 certs/ca.cert.pem\n\n# Verificar certificado CA\nopenssl x509 -in certs/ca.cert.pem -text -noout\n\necho \"CA interna creada en $CA_DIR\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Emisión de certificados",
+      "content": "Emite certificados para servidores, clientes y servicios internos usando tu CA.",
+      "code": "#!/bin/bash\n# Emitir certificado para servidor\n\nSERVIDOR=$1\nCA_DIR=\"/ca\"\n\n# Crear directorio para el servidor\nmkdir -p \"$CA_DIR/servers/$SERVIDOR\"\ncd \"$CA_DIR/servers/$SERVIDOR\"\n\n# Generar CSR\nopenssl genrsa -out server.key.pem 2048\nopenssl req -new -key server.key.pem \\\n  -out server.csr.pem \\\n  -subj \"/C=ES/ST=Madrid/O=MiEmpresa/CN=$SERVIDOR\"\n\n# Crear archivo de extensiones para certificado\ncat > server.ext << EOF\nauthorityKeyIdentifier=keyid,issuer\nbasicConstraints=CA:FALSE\nkeyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment\nextendedKeyUsage = serverAuth\nsubjectAltName = @alt_names\n\n[alt_names]\nDNS.1 = $SERVIDOR\nDNS.2 = *.$SERVIDOR\nIP.1 = 127.0.0.1\nEOF\n\n# Firmar certificado con la CA\nopenssl x509 -req -in server.csr.pem \\\n  -CA $CA_DIR/certs/ca.cert.pem \\\n  -CAkey $CA_DIR/private/ca.key.pem \\\n  -CAcreateserial \\\n  -out server.cert.pem \\\n  -days 365 \\\n  -extfile server.ext\n\n# Verificar certificado\nopenssl verify -CAfile $CA_DIR/certs/ca.cert.pem server.cert.pem\n\necho \"Certificado emitido para $SERVIDOR\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Certificados de cliente (mTLS)",
+      "content": "Implementa autenticación mutua (mTLS) donde tanto cliente como servidor se autentican con certificados.",
+      "code": "#!/bin/bash\n# Crear certificado de cliente para mTLS\n\nCLIENTE=$1\nCA_DIR=\"/ca\"\n\n# Crear directorio para el cliente\nmkdir -p \"$CA_DIR/clients/$CLIENTE\"\ncd \"$CA_DIR/clients/$CLIENTE\"\n\n# Generar clave y CSR\nopenssl genrsa -out client.key.pem 2048\nopenssl req -new -key client.key.pem \\\n  -out client.csr.pem \\\n  -subj \"/C=ES/ST=Madrid/O=MiEmpresa/CN=$CLIENTE\"\n\n# Crear extensiones para cliente\ncat > client.ext << EOF\nauthorityKeyIdentifier=keyid,issuer\nbasicConstraints=CA:FALSE\nkeyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment\nextendedKeyUsage = clientAuth\nEOF\n\n# Firmar\nopenssl x509 -req -in client.csr.pem \\\n  -CA $CA_DIR/certs/ca.cert.pem \\\n  -CAkey $CA_DIR/private/ca.key.pem \\\n  -CAcreateserial \\\n  -out client.cert.pem \\\n  -days 365 \\\n  -extfile client.ext\n\n# Configurar mTLS en Nginx\ncat << 'NGINX' > /etc/nginx/conf.d/mtls.conf\nserver {\n    listen 443 ssl;\n    server_name api.ejemplo.com;\n\n    ssl_certificate /ca/servers/api.ejemplo.com/server.cert.pem;\n    ssl_certificate_key /ca/servers/api.ejemplo.com/server.key.pem;\n    ssl_client_certificate /ca/certs/ca.cert.pem;\n    ssl_verify_client on;\n    ssl_verify_depth 2;\n\n    location / {\n        # Variable con DN del cliente\n        set $client_dn $ssl_client_s_dn;\n        return 200 \"Cliente autenticado: $client_dn\";\n    }\n}\nNGINX\n\necho \"Certificado de cliente creado para $CLIENTE con mTLS\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Revocación de certificados con CRL",
+      "content": "Implementa revocación de certificados usando Listas de Revocación de Certificados (CRL).",
+      "code": "#!/bin/bash\n# Gestión de CRL (Certificate Revocation List)\n\nCA_DIR=\"/ca\"\n\n# Crear archivo de configuración para CRL\ncat > $CA_DIR/openssl.cnf << 'EOF'\n[ca]\ndefault_ca = CA_default\n\n[CA_default]\ndir = /ca\ncerts = $dir/certs\ncrl_dir = $dir/crl\ndatabase = $dir/index.txt\nserial = $dir/serial\nnew_certs_dir = $dir/newcerts\ndefault_days = 365\ndefault_md = sha256\nname_opt = ca_default\ncert_opt = ca_default\ncrl_extensions = crl_ext\n\n[crl_ext]\nauthorityKeyIdentifier=keyid:always\nEOF\n\n# Revocar un certificado\nopenssl ca -revoke /ca/servers/expired.ejemplo.com/server.cert.pem \\\n  -config $CA_DIR/openssl.cnf\n\n# Generar CRL\nopenssl ca -gencrl -out $CA_DIR/crl/ca.crl.pem \\\n  -config $CA_DIR/openssl.cnf\n\n# Verificar CRL\nopenssl crl -in $CA_DIR/crl/ca.crl.pem -noout -text\n\n# Distribuir CRL\ncp $CA_DIR/crl/ca.crl.pem /etc/nginx/crl.pem\n\n# Configurar Nginx para usar CRL\n# ssl_crl /etc/nginx/crl.pem;\n\necho \"CRL generada y distribuida\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Una PKI interna da control total sobre certificados. Crea una CA raíz, emite certificados para servicios y clientes, y gestiona revocación con CRL.",
+  "faq": [
+    {
+      "question": "¿PKI interna o Let's Encrypt?",
+      "answer": "Let's Encrypt para servicios públicos (HTTPS). PKI interna para servicios internos, mTLS y autenticación de dispositivos. Puedes usar ambas."
+    },
+    {
+      "question": "¿Cuánto tiempo debe vivir mi CA?",
+      "answer": "La CA raíz debe vivir 10-20 años. Los certificados emitidos 1-2 años. CAs intermedias 5-10 años."
+    },
+    {
+      "question": "¿Qué es OCSP Stapling?",
+      "answer": "OCSP Stapling es más eficiente que CRL para verificar revocación. El servidor obtiene el status OCSP y lo incluye en el handshake TLS."
+    }
+  ]
+}

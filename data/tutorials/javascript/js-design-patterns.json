@@ -1,0 +1,46 @@
+{
+  "id": "js-design-patterns",
+  "title": "Patrones comunes",
+  "introduction": "Más allá de los patrones de diseño clásicos, JavaScript tiene patrones específicos del lenguaje que aprovechan sus características únicas como funciones de primera clase, closures y prototype-based inheritance.",
+  "sections": [
+    {
+      "title": "Debouncing",
+      "content": "Debouncing retrasa la ejecución de una función hasta que el usuario deja de invocarla un tiempo determinado. Es esencial para eventos de búsqueda, resize y scroll.",
+      "code": "function debounce(funcion, espera = 300) {\n  let timeoutId;\n  \n  return function(...args) {\n    clearTimeout(timeoutId);\n    \n    timeoutId = setTimeout(() => {\n      funcion.apply(this, args);\n    }, espera);\n  };\n}\n\n// Uso: búsqueda en tiempo real\nconst buscar = debounce(async (termino) => {\n  console.log(`Buscando: ${termino}`);\n  const resultados = await fetch(`/api/buscar?q=${termino}`);\n  const datos = await resultados.json();\n  mostrarResultados(datos);\n}, 500);\n\nconst inputBusqueda = document.querySelector('#busqueda');\ninputBusqueda.addEventListener('input', (e) => {\n  buscar(e.target.value);\n});\n\n// Debounce con cancelación\nfunction debounceConCancelacion(funcion, espera = 300) {\n  let timeoutId;\n  \n  const debounced = function(...args) {\n    clearTimeout(timeoutId);\n    timeoutId = setTimeout(() => funcion.apply(this, args), espera);\n  };\n  \n  debounced.cancel = () => clearTimeout(timeoutId);\n  return debounced;\n}\n\nconst resizeHandler = debounceConCancelacion(() => {\n  console.log('Ventana redimensionada');\n}, 250);\n\nwindow.addEventListener('resize', resizeHandler);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Throttling",
+      "content": "Throttling limita la ejecución de una función a una vez cada cierto intervalo. A diferencia de debounce, se ejecuta regularmente mientras el usuario siga activo.",
+      "code": "function throttle(funcion, limite = 300) {\n  let enEjecucion = false;\n  \n  return function(...args) {\n    if (!enEjecucion) {\n      funcion.apply(this, args);\n      enEjecucion = true;\n      \n      setTimeout(() => {\n        enEjecucion = false;\n      }, limite);\n    }\n  };\n}\n\n// Uso: posición del mouse\ndocument.addEventListener('mousemove', throttle((e) => {\n  console.log(`Mouse: ${e.clientX}, ${e.clientY}`);\n}, 100));\n\n// Uso: scroll handler\nconst scrollHandler = throttle(() => {\n  const scrollY = window.scrollY;\n  const navbar = document.querySelector('.navbar');\n  \n  if (scrollY > 100) {\n    navbar.classList.add('compacta');\n  } else {\n    navbar.classList.remove('compacta');\n  }\n}, 200);\n\nwindow.addEventListener('scroll', scrollHandler);\n\n// Throttle con trailing (ejecutar al final)\nfunction throttleConTrailing(funcion, limite = 300) {\n  let enEjecucion = false;\n  let ultimoArgs = null;\n  \n  return function(...args) {\n    if (!enEjecucion) {\n      funcion.apply(this, args);\n      enEjecucion = true;\n      \n      setTimeout(() => {\n        enEjecucion = false;\n        if (ultimoArgs) {\n          funcion.apply(this, ultimoArgs);\n          ultimoArgs = null;\n        }\n      }, limite);\n    } else {\n      ultimoArgs = args;\n    }\n  };\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Memoization",
+      "content": "Memoization cachea los resultados de funciones puras para evitar cálculos repetidos. Es ideal para funciones recursivas y cálculos costosos.",
+      "code": "function memoize(funcion) {\n  const cache = new Map();\n  \n  return function(...args) {\n    const clave = JSON.stringify(args);\n    \n    if (cache.has(clave)) {\n      console.log(`Cache hit: ${clave}`);\n      return cache.get(clave);\n    }\n    \n    const resultado = funcion.apply(this, args);\n    cache.set(clave, resultado);\n    return resultado;\n  };\n}\n\n// Fibonacci con memoización\nconst fibonacci = memoize((n) => {\n  if (n <= 1) return n;\n  return fibonacci(n - 1) + fibonacci(n - 2);\n});\n\nconsole.log(fibonacci(50)); // 12586269025 (instantáneo)\n\n// Memoize con TTL (time to live)\nfunction memoizeConTTL(funcion, ttl = 60000) {\n  const cache = new Map();\n  \n  return function(...args) {\n    const clave = JSON.stringify(args);\n    const entrada = cache.get(clave);\n    \n    if (entrada && Date.now() - entrada.timestamp < ttl) {\n      return entrada.valor;\n    }\n    \n    const resultado = funcion.apply(this, args);\n    cache.set(clave, { valor: resultado, timestamp: Date.now() });\n    return resultado;\n  };\n}\n\n// Uso con API\nconst obtenerUsuario = memoizeConTTL(async (id) => {\n  const res = await fetch(`/api/usuarios/${id}`);\n  return await res.json();\n}, 300000); // Cache 5 minutos",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Pub/Sub y Event Emitter",
+      "content": "El patrón Pub/Sub (Publish/Subscribe) desacopla los componentes mediante un intermediario de eventos. Es la base de la comunicación entre componentes en aplicaciones grandes.",
+      "code": "class EventEmitter {\n  constructor() {\n    this.eventos = {};\n  }\n  \n  on(evento, callback) {\n    if (!this.eventos[evento]) {\n      this.eventos[evento] = [];\n    }\n    this.eventos[evento].push(callback);\n    return () => this.off(evento, callback);\n  }\n  \n  off(evento, callback) {\n    if (!this.eventos[evento]) return;\n    this.eventos[evento] = this.eventos[evento]\n      .filter(cb => cb !== callback);\n  }\n  \n  emit(evento, ...args) {\n    if (!this.eventos[evento]) return;\n    this.eventos[evento].forEach(cb => cb(...args));\n  }\n  \n  once(evento, callback) {\n    const wrapper = (...args) => {\n      callback(...args);\n      this.off(evento, wrapper);\n    };\n    return this.on(evento, wrapper);\n  }\n}\n\n// Uso\ndefault const bus = new EventEmitter();\n\n// Componente: Carrito\ncarrito.on('item:agregado', (item) => {\n  console.log('Actualizar UI del carrito:', item);\n});\n\n// Componente: Inventario\ninventario.on('item:agregado', (item) => {\n  console.log('Reducir stock:', item);\n});\n\n// Componente: Notificaciones\ncarrito.on('item:agregado', (item) => {\n  notificaciones.mostrar(`${item.nombre} agregado al carrito`);\n});\n\n// Emitir desde cualquier lugar\ncarrito.emit('item:agregado', { nombre: 'Laptop', precio: 999 });",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Los patrones comunes de JavaScript resuelven problemas cotidianos: debounce/throttle para optimizar eventos, memoize para caché de funciones, y Pub/Sub para comunicación entre componentes. Estos patrones mejoran el rendimiento y la arquitectura de tus aplicaciones.",
+  "faq": [
+    {
+      "question": "¿Debounce vs Throttle?",
+      "answer": "Debounce ejecuta la función DESPUÉS de que el usuario deja de interactuar (búsqueda). Throttle ejecuta la función cada X tiempo mientras interactúa (scroll, mousemove). Debounce para pausas, throttle para ritmo constante."
+    },
+    {
+      "question": "¿Cuándo memoizar?",
+      "answer": "Memoiza funciones puras (mismos inputs = mismo output) que son costosas de calcular. No memoizes funciones con efectos secundarios o que dependen de estado externo cambiable."
+    },
+    {
+      "question": "¿Pub/Sub es lo mismo que Observer?",
+      "answer": "Son similares pero con diferencias: Observer tiene acoplamiento directo (sujeto-observador). Pub/Sub usa un intermediario (broker) desacoplando completamente. Pub/Sub es mejor para comunicación entre componentes no relacionados."
+    }
+  ]
+}

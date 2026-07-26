@@ -1,0 +1,52 @@
+{
+  "id": "python-flask",
+  "title": "Flask",
+  "introduction": "Flask es un microframework web ligero y flexible para Python. Es ideal para aprender desarrollo web y crear APIs rápidamente. En este tutorial aprenderás a crear tu primera aplicación con Flask.",
+  "sections": [
+    {
+      "title": "Instalar y crear app básica",
+      "content": "Flask se instala con pip y se ejecuta con Python. Una app mínima tiene solo unas líneas de código.",
+      "code": "from flask import Flask\n\napp = Flask(__name__)\n\n@app.route('/')\ndef inicio():\n    return '¡Hola desde Flask!'\n\n@app.route('/saludo/<nombre>')\ndef saludar(nombre):\n    return f'¡Hola, {nombre}!'\n\n@app.route('/api/datos')\ndef datos():\n    return {'mensaje': 'API funcionando', 'status': 'ok'}\n\nif __name__ == '__main__':\n    app.run(debug=True, port=5000)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Rutas y métodos HTTP",
+      "content": "Flask maneja diferentes métodos HTTP (GET, POST, PUT, DELETE) para crear APIs RESTful completas.",
+      "code": "from flask import Flask, request, jsonify\n\napp = Flask(__name__)\n\n# Base de datos en memoria\nproductos = []\n\n@app.route('/productos', methods=['GET'])\ndef listar_productos():\n    return jsonify(productos)\n\n@app.route('/productos', methods=['POST'])\ndef crear_producto():\n    datos = request.get_json()\n    producto = {\n        'id': len(productos) + 1,\n        'nombre': datos['nombre'],\n        'precio': datos['precio']\n    }\n    productos.append(producto)\n    return jsonify(producto), 201\n\n@app.route('/productos/<int:id>', methods=['PUT'])\ndef actualizar_producto(id):\n    for p in productos:\n        if p['id'] == id:\n            datos = request.get_json()\n            p.update(datos)\n            return jsonify(p)\n    return jsonify({'error': 'No encontrado'}), 404\n\n@app.route('/productos/<int:id>', methods=['DELETE'])\ndef eliminar_producto(id):\n    global productos\n    productos = [p for p in productos if p['id'] != id]\n    return jsonify({'mensaje': 'Eliminado'})",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Templates con Jinja2",
+      "content": "Flask usa Jinja2 como motor de plantillas. Permite renderizar HTML con datos dinámicos y usar herencia de templates.",
+      "code": "from flask import Flask, render_template_string\n\napp = Flask(__name__)\n\n@app.route('/perfil/<nombre>')\ndef perfil(nombre):\n    usuario = {\n        'nombre': nombre,\n        'email': f'{nombre.lower()}@email.com',\n        'activo': True\n    }\n    return render_template_string('''\n    <!DOCTYPE html>\n    <html>\n    <head><title>Perfil</title></head>\n    <body>\n        <h1>{{ usuario.nombre }}</h1>\n        <p>Email: {{ usuario.email }}</p>\n        {% if usuario.activo %}\n            <span style=\"color: green\">Activo</span>\n        {% else %}\n            <span style=\"color: red\">Inactivo</span>\n        {% endif %}\n        <h2>Características:</h2>\n        <ul>\n        {% for clave, valor in usuario.items() %}\n            <li>{{ clave }}: {{ valor }}</li>\n        {% endfor %}\n        </ul>\n    </body>\n    </html>\n    ''', usuario=usuario)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Manejo de formularios y sesiones",
+      "content": "Flask maneja formularios HTML y sesiones de usuario para crear aplicaciones interactivas con autenticación.",
+      "code": "from flask import Flask, request, session, redirect, url_for\nimport secrets\n\napp = Flask(__name__)\napp.secret_key = secrets.token_hex(32)\n\n@app.route('/login', methods=['GET', 'POST'])\ndef login():\n    if request.method == 'POST':\n        usuario = request.form.get('usuario')\n        password = request.form.get('password')\n\n        # Validación simple (en producción usa hashing)\n        if usuario == 'admin' and password == '1234':\n            session['usuario'] = usuario\n            return redirect(url_for('dashboard'))\n        return 'Credenciales incorrectas', 401\n\n    return '''\n    <form method=\"post\">\n        <input name=\"usuario\" placeholder=\"Usuario\">\n        <input name=\"password\" type=\"password\" placeholder=\"Contraseña\">\n        <button type=\"submit\">Entrar</button>\n    </form>\n    '''\n\n@app.route('/dashboard')\ndef dashboard():\n    if 'usuario' not in session:\n        return redirect(url_for('login'))\n    return f'Bienvenido, {session[\"usuario\"]}!'\n\n@app.route('/logout')\ndef logout():\n    session.pop('usuario', None)\n    return redirect(url_for('login'))",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Blueprints para organizar código",
+      "content": "Blueprints permiten dividir tu aplicación en módulos separados. Es esencial para mantener el código organizado en proyectos grandes.",
+      "code": "from flask import Blueprint, jsonify, request\n\n# Crear blueprint\napi = Blueprint('api', __name__, url_prefix='/api/v1')\n\n# Datos en memoria\nusuarios = [\n    {'id': 1, 'nombre': 'Ana', 'email': 'ana@email.com'},\n    {'id': 2, 'nombre': 'Carlos', 'email': 'carlos@email.com'}\n]\n\n@api.route('/usuarios', methods=['GET'])\ndef listar_usuarios():\n    return jsonify(usuarios)\n\n@api.route('/usuarios/<int:id>', methods=['GET'])\ndef obtener_usuario(id):\n    usuario = next((u for u in usuarios if u['id'] == id), None)\n    if usuario:\n        return jsonify(usuario)\n    return jsonify({'error': 'No encontrado'}), 404\n\n@api.route('/usuarios', methods=['POST'])\ndef crear_usuario():\n    datos = request.get_json()\n    nuevo = {\n        'id': len(usuarios) + 1,\n        'nombre': datos['nombre'],\n        'email': datos['email']\n    }\n    usuarios.append(nuevo)\n    return jsonify(nuevo), 201\n\n# Registrar blueprint en la app principal\n# app = Flask(__name__)\n# app.register_blueprint(api)\n\nprint('Blueprint api definido con rutas /api/v1/usuarios')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Flask es perfecto para empezar con desarrollo web en Python. Ya sabes crear rutas, manejar peticiones HTTP, renderizar templates y organizar código con Blueprints.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar Flask vs Django?",
+      "answer": "Flask es ideal para APIs, prototipos y proyectos pequeños-medianos donde quieres control total. Django es mejor para aplicaciones grandes con admin, ORM y funcionalidades built-in."
+    },
+    {
+      "question": "¿Cómo protejo mi API con autenticación?",
+      "answer": "Usa Flask-Login para sesiones, Flask-JWT-Extended para tokens JWT, o Flask-Security para una solución completa. Nunca almacenes contraseñas en texto plano."
+    },
+    {
+      "question": "¿Flask es escalable?",
+      "answer": "Sí, Flask es altamente escalable con la arquitectura adecuada. Usa gunicorn o uWSGI como servidor WSGI, Redis para caché, y despliega en contenedores Docker."
+    }
+  ]
+}

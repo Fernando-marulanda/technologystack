@@ -1,0 +1,42 @@
+{
+  "id": "functions",
+  "title": "Funciones",
+  "introduction": "Las funciones en SQL son bloques de código reutilizables que retornan un único valor. Son ideales para cálculos específicos, transformaciones de datos y lógica que se repite frecuentemente en consultas.",
+  "sections": [
+    {
+      "title": "Crear una función",
+      "content": "Las funciones se crean con CREATE FUNCTION, definiendo parámetros de entrada y un tipo de retorno. Deben contener RETURN para especificar el valor que retornan.",
+      "code": "DELIMITER //\nCREATE FUNCTION calcular_antiguedad(fecha_ingreso DATE)\nRETURNS INT\nDETERMINISTIC\nBEGIN\n    RETURN TIMESTAMPDIFF(YEAR, fecha_ingreso, CURDATE());\nEND //\nDELIMITER;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Usar funciones en consultas",
+      "content": "Las funciones definidas por el usuario se utilizan en cualquier lugar de una consulta WHERE, SELECT o JOIN, igual que las funciones integradas.",
+      "code": "SELECT \n    nombre,\n    apellido,\n    fecha_ingreso,\n    calcular_antiguedad(fecha_ingreso) AS antiguedad_anos\nFROM empleados\nWHERE calcular_antiguedad(fecha_ingreso) > 5;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Funciones deterministas y no deterministas",
+      "content": "Una función determinista retorna siempre el mismo resultado para los mismos parámetros de entrada. Las no deterministas pueden retornar resultados diferentes, como funciones que usan RAND() o NOW().",
+      "code": "DELIMITER //\nCREATE FUNCTION generar_codigo_producto(categoria VARCHAR(50), id INT)\nRETURNS VARCHAR(20)\nDETERMINISTIC\nBEGIN\n    RETURN CONCAT(UPPER(SUBSTRING(categoria, 1, 3)), '-', LPAD(id, 5, '0'));\nEND //\nDELIMITER;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Eliminar funciones",
+      "content": "Las funciones se eliminan con DROP FUNCTION y se pueden consultar con SHOW FUNCTION STATUS.",
+      "code": "DROP FUNCTION IF EXISTS calcular_antiguedad;\n\nSHOW FUNCTION STATUS WHERE Db = 'mi_base_de_datos';",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Las funciones personalizadas permiten crear lógica reutilizable y encapsular cálculos complejos, haciendo las consultas más limpias y mantenibles.",
+  "faq": [
+    {
+      "question": "¿Pueden las funciones modificar datos en tablas?",
+      "answer": "No, las funciones con DETERMINISTIC no pueden modificar datos. Las funciones NO SQL o READS SQL DATA pueden leer datos pero no modificarlos."
+    },
+    {
+      "question": "¿Qué significa DETERMINISTIC en una función?",
+      "answer": "Indica que la función siempre retorna el mismo resultado para los mismos argumentos de entrada, lo que permite al optimizador de consultas optimizar su uso."
+    }
+  ]
+}

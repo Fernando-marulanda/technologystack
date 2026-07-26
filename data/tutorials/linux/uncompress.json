@@ -1,0 +1,43 @@
+{
+  "id": "uncompress",
+  "title": "Cómo descomprimir archivos",
+  "introduction": "Linux soporta múltiples formatos de compresión. En este tutorial aprenderás a descomprimir archivos en diferentes formatos como tar.gz, zip, xz, 7z y otros formatos comunes que encontrarás en tu día a día.",
+  "sections": [
+    {
+      "title": "Descomprimir archivos tar.gz y tar.bz2",
+      "content": "Los archivos tar son los más comunes en Linux. La extracción automática detecta el tipo de compresión con las banderas correctas. Puedes extraer a un directorio específico con -C.",
+      "code": "# Descomprimir tar.gz\ntar -xzf archivo.tar.gz\n\n# Descomprimir tar.bz2\ntar -xjf archivo.tar.bz2\n\n# Descomprimir tar.xz\ntar -xJf archivo.tar.xz\n\n# Extraer a directorio específico\ntar -xzf archivo.tar.gz -C /home/carlos/\n\n# Extraer solo archivos específicos\ntar -xzf archivo.tar.gz directorio/archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Descomprimir archivos .gz y .bz2",
+      "content": "Los archivos .gz y .bz2 son archivos comprimidos individuales (no tar). Se descomprimen con gunzip o bunzip2 y generalmente se eliminan los archivos comprimidos originales.",
+      "code": "# Descomprimir .gz\ngunzip archivo.txt.gz\n\n# Alternativa\ngzip -d archivo.txt.gz\n\n# Descomprimir .bz2\nbunzip2 archivo.txt.bz2\n\n# Alternativa\nbzip2 -d archivo.txt.bz2\n\n# Descomprimir manteniendo el original\ngzip -dk archivo.txt.gz",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Descomprimir archivos .zip",
+      "content": "zip es el formato más compatible con Windows. Usa unzip para extraer archivos. Puedes especificar directorio destino, archivos específicos o ver el contenido sin extraer.",
+      "code": "# Descomprimir archivo zip\nunzip archivo.zip\n\n# Extraer a directorio específico\nunzip archivo.zip -d /destino/\n\n# Ver contenido sin extraer\nunzip -l archivo.zip\n\n# Extraer archivos específicos\nunzip archivo.zip archivo1.txt archivo2.txt\n\n# Descomprimir con contraseña\nunzip -P mi_contraseña archivo_secreto.zip",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Descomprimir archivos .7z",
+      "content": "7z ofrece la mejor compresión disponible. Necesitas instalar p7zip para manejar archivos .7z en Linux. Es ideal para archivos muy grandes que necesitan máxima compresión.",
+      "code": "# Instalar soporte 7z en Debian/Ubuntu\nsudo apt install p7zip-full\n\n# Descomprimir archivo 7z\n7z x archivo.7z\n\n# Descomprimir a directorio específico\n7z x archivo.7z -o/home/carlos/\n\n# Ver contenido sin extraer\n7z l archivo.7z\n\n# Descomprimir con contraseña\n7z x -p mi_contraseña archivo_secreto.7z",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Descomprimir archivos .rar",
+      "content": "Aunque rar es un formato propietario, puedes descomprimir archivos .rar en Linux usando herramientas como unrar o 7z que soportan este formato.",
+      "code": "# Instalar unrar\nsudo apt install unrar\n\n# Descomprimir archivo rar\nunrar x archivo.rar\n\n# Descomprimir a directorio específico\nunrar x archivo.rar /destino/\n\n# Ver contenido sin extraer\nunrar l archivo.rar\n\n# Alternativa con 7z\n7z x archivo.rar",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Cada formato de compresión tiene sus ventajas. Usa tar.gz para Linux, zip para compatibilidad multiplataforma y 7z para máxima compresión. Siempre verifica la integridad de archivos descargados antes de descomprimir.",
+  "faq": [
+    {"question": "¿Qué hago si el archivo está corrupto?", "answer": "Verifica el hash MD5 o SHA256 del archivo. Si está corrupto, descárgalo nuevamente. Para archivos tar, intenta extraer con --ignore-failed-read para ignorar partes dañadas."},
+    {"question": "¿Puedo descomprimir múltiples archivos a la vez?", "answer": "Sí, puedes usar comodines: gunzip *.gz o for archivo in *.tar.gz; do tar -xzf $archivo; done. También puedes usar find para descomprimir archivos recursivamente."},
+    {"question": "¿Cuál es la mejor herramienta para descomprimir todo?", "answer": "7z (p7zip-full) es la más versátil ya que soporta tar.gz, tar.bz2, zip, 7z, rar y muchos más formatos. Es la herramienta todo-en-uno más recomendada."}
+  ]
+}

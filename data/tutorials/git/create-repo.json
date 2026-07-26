@@ -1,0 +1,42 @@
+{
+  "id": "create-repo",
+  "title": "Crear un repositorio",
+  "introduction": "Un repositorio Git es el espacio de trabajo donde Git almacena el historial de cambios de tu proyecto. En este tutorial aprenderás a crear repositorios desde cero y a entender la estructura interna de Git.",
+  "sections": [
+    {
+      "title": "Inicializar un repositorio con git init",
+      "content": "El comando git init crea un nuevo repositorio Git en el directorio actual. Esto genera una carpeta oculta .git que contiene toda la información del control de versiones.",
+      "code": "mkdir mi-proyecto && cd mi-proyecto\ngit init",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Entender la carpeta .git",
+      "content": "La carpeta .git es el corazón del repositorio. Contiene los objetos Git, las referencias, la configuración del proyecto y el HEAD. No debes modificarla manualmente.",
+      "code": "ls -la .git/",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear un repositorio bare",
+      "content": "Un repositorio bare es un repositorio sin directorio de trabajo. Se utiliza como repositorio central en servidores donde los desarrolladores hacen push y pull.",
+      "code": "git init --bare mi-repositorio.git",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Inicializar con una rama predeterminada",
+      "content": "Puedes especificar el nombre de la rama principal al momento de inicializar el repositorio usando la opción -b.",
+      "code": "git init -b main mi-proyecto",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Ya sabes crear repositorios Git tanto estándar como bare. El repositorio está listo para que comiences a agregar archivos y realizar tu primer commit.",
+  "faq": [
+    {
+      "question": "¿Qué es un repositorio bare y cuándo lo uso?",
+      "answer": "Un repositorio bare no tiene archivos de trabajo y se usa típicamente como repositorio central en servidores para que los desarrolladores compartan código."
+    },
+    {
+      "question": "¿Puedo inicializar Git en un directorio que ya tiene archivos?",
+      "answer": "Sí, ejecuta git init en ese directorio y Git comenzará a rastrear los archivos a partir de tu próximo commit."
+    }
+  ]
+}

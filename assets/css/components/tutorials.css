@@ -1,0 +1,75 @@
+/**
+ * tutorials.css
+ * Estilos para listing y vistas de tutoriales.
+ */
+
+.tutorial-listing {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.tutorial-detail-header {
+  margin-bottom: var(--space-8);
+}
+
+.tutorial-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.tutorial-content h2 {
+  font-size: var(--font-size-2xl);
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-4);
+}
+
+.tutorial-content h3 {
+  font-size: var(--font-size-xl);
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
+}
+
+.tutorial-content p {
+  line-height: var(--line-height-relaxed);
+}
+
+.tutorial-content ul,
+.tutorial-content ol {
+  padding-left: var(--space-6);
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.tutorial-content li {
+  margin-bottom: var(--space-2);
+  line-height: var(--line-height-relaxed);
+}
+
+.tutorial-faq {
+  margin-top: var(--space-8);
+}
+
+.tutorial-faq-item {
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-4) 0;
+}
+
+.tutorial-faq-item:last-child {
+  border-bottom: none;
+}
+
+.tutorial-faq-item h4 {
+  font-size: var(--font-size-md);
+  margin-bottom: var(--space-2);
+  color: var(--color-text-main);
+}
+
+.tutorial-related {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}

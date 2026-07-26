@@ -1,0 +1,36 @@
+{
+  "id": "first-container",
+  "title": "Ejecutar tu primer contenedor",
+  "introduction": "Ejecutar un contenedor es la forma más básica de interactuar con Docker. En este tutorial aprenderás a ejecutar contenedores, exponer puertos y gestionar la vida de tus primeros contenedores. Comenzaremos con el contenedor más famoso: hello-world.",
+  "sections": [
+    {
+      "title": "El contenedor hello-world",
+      "content": "El comando docker run ejecuta un contenedor. Si la imagen no existe localmente, Docker la descargará automáticamente desde Docker Hub. hello-world es el contenedor de prueba más básico.",
+      "code": "docker run hello-world",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ejecutar un servidor web Nginx",
+      "content": "Vamos a ejecutar un servidor web Nginx en un contenedor. El flag -d ejecuta el contenedor en segundo plano (detached mode), y -p mapea un puerto de tu máquina al contenedor.",
+      "code": "docker run -d -p 8080:80 --name mi-servidor nginx",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Listar y gestionar contenedores",
+      "content": "Puedes listar todos los contenedores en ejecución o detenidos, ver sus detalles y detenerlos. Estos comandos son fundamentales para administrar tus contenedores.",
+      "code": "docker ps\ndocker ps -a\ndocker stop mi-servidor\ndocker rm mi-servidor",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Mapeo de puertos explicado",
+      "content": "El formato -p HOST:CONTAINER permite acceder al contenedor desde tu máquina local. Por ejemplo, -p 8080:80 redirige las peticiones al puerto 8080 de tu máquina al puerto 80 dentro del contenedor.",
+      "code": "docker run -d -p 3000:3000 --name mi-app node:18-alpine",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Ya sabes ejecutar contenedores, mapear puertos y gestionar el ciclo de vida básico. En el siguiente tutorial aprenderás a crear tus propias imágenes personalizadas.",
+  "faq": [
+    {"question": "¿Qué diferencia hay entre docker run y docker create?", "answer": "docker run crea e inicia el contenedor en un solo paso. docker create solo lo crea sin iniciarlo."},
+    {"question": "¿Cómo accedo a un contenedor en ejecución?", "answer": "Abre tu navegador en http://localhost:8080 si estás usando el ejemplo de Nginx."}
+  ]
+}

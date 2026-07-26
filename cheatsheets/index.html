@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <script>
+    (function() {
+      var t = localStorage.getItem('technology_stack_theme');
+      if (!t) t = matchMedia('(prefers-color-scheme:light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheat Sheets - Technology Stack</title>
+  <meta name="description" content="Cheat sheets de comandos: Git, Docker, Linux, Kubernetes, Nmap, Bash, Python, OpenSSL, Hashcat y mas. Referencia rapida.">
+  <meta name="keywords" content="cheat sheet, git commands, docker commands, linux commands, kubernetes, nmap, bash, python, openssl">
+  <meta name="robots" content="index, follow">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cheat Sheets - Technology Stack">
+  <meta name="twitter:description" content="Referencia rapida de comandos para desarrolladores y DevOps.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cheat Sheets - Technology Stack">
+  <meta property="og:description" content="Cheat sheets de comandos esenciales para tu flujo de trabajo.">
+  <meta property="og:url" content="https://techstack.example.com/cheatsheets/">
+  <link rel="canonical" href="https://techstack.example.com/cheatsheets/">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body class="fade-in">
+  <header class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-brand">
+        <div class="navbar-brand-logo">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </div>
+        TechStack
+      </a>
+      <div class="navbar-search">
+        <div class="search-input-fake">
+          <span style="display:flex; align-items:center; gap:8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            Buscar cheatsheets...
+          </span>
+          <div class="search-shortcut">
+            <span class="search-key">Ctrl</span><span class="search-key">K</span>
+          </div>
+        </div>
+      </div>
+      <div class="navbar-actions">
+        <button id="btn-toggle-menu" class="btn btn-icon btn-outline navbar-toggle" aria-label="Abrir menu de navegacion">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button id="btn-toggle-theme" class="btn btn-icon btn-outline" aria-label="Cambiar tema oscuro/claro">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="container mt-8 flex gap-8">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <main style="flex:1;">
+      <section class="demo-section">
+        <div class="flex justify-between items-center mb-6">
+          <h1 class="text-gradient">Cheat Sheets</h1>
+          <a href="/" class="btn btn-outline">Volver al inicio</a>
+        </div>
+
+        <div class="card" style="padding: 16px; margin-bottom: 20px;">
+          <div class="flex gap-3 flex-wrap" style="align-items: center;">
+            <input id="cheatsheets-search" type="search" placeholder="Buscar cheatsheets..." style="min-width: 260px; margin-right: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text);">
+          </div>
+          <div class="flex gap-2 flex-wrap mt-3" id="cheatsheets-filters" style="margin-top: 10px;"></div>
+          <div id="cheatsheets-results-count" class="mt-3 text-muted" style="margin-top: 10px;"></div>
+        </div>
+
+        <div id="cheatsheets-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <div id="cheatsheets-pagination" class="flex justify-center gap-2 mt-6" style="margin: 20px 0;"></div>
+      </section>
+    </main>
+  </div>
+  <footer class="footer mt-12">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">TechStack</div>
+        <p class="footer-desc">El conjunto definitivo de herramientas profesionales para desarrolladores, DevOps y Sysadmins.</p>
+      </div>
+      <div class="footer-nav">
+        <h3>Plataforma</h3>
+        <ul>
+          <li><a href="/tools/">Herramientas</a></li>
+          <li><a href="/tutorials/">Tutoriales</a></li>
+          <li><a href="/cheatsheets/">Cheat Sheets</a></li>
+          <li><a href="/glossary/">Glosario</a></li>
+          <li><a href="/comparisons/">Comparativas</a></li>
+          <li><a href="/playgrounds/">Playgrounds</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav">
+        <h3>Herramientas</h3>
+        <ul>
+          <li><a href="/tools/json-formatter/">JSON Formatter</a></li>
+          <li><a href="/tools/uuid-generator/">UUID Generator</a></li>
+          <li><a href="/tools/hash-generator/">Hash Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="/privacy/">Privacidad</a></li>
+          <li><a href="/terms/">Terminos</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <div id="search-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-content" style="margin-top: 10vh; margin-bottom: auto;">
+      <div class="modal-header">
+        <div style="flex:1; display:flex; align-items:center;">
+          <svg style="width:20px; height:20px; color:var(--color-text-muted); margin-right:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="search-input" class="search-modal-input" placeholder="Buscar cheatsheets..." autocomplete="off">
+        </div>
+        <button class="modal-close" title="Cerrar (Esc)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="modal-body" style="min-height: 200px;">
+        <div id="search-results" class="search-results-container">
+          <div class="p-4 text-center" style="color:var(--color-text-muted);">Comienza a escribir para buscar...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>

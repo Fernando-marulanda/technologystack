@@ -1,0 +1,40 @@
+{
+  "id": "bash-cut",
+  "title": "Cut",
+  "introduction": "El comando cut extrae secciones de cada línea de archivos o entrada estándar. En este tutorial aprenderás a usar cut para extraer columnas, campos y caracteres específicos.",
+  "sections": [
+    {
+      "title": "Extraer por caracteres",
+      "content": "Cut puede extraer caracteres específicos de cada línea.",
+      "code": "#!/bin/bash\n\n# Extraer primeros 5 caracteres\necho \"Hola Mundo Cruel\" | cut -c1-5\n\n# Extraer desde el carácter 7\n\necho \"Hola Mundo Cruel\" | cut -c7-\n\n# Extraer caracteres específicos\necho \"Hola Mundo Cruel\" | cut -c1,3,5\n\n# Extraer desde el final (usando negativos)\necho \"Hola Mundo Cruel\" | cut -c-5\n\n# Ejemplo práctico\necho \"2024-01-15\" | cut -c1-4  # Año\necho \"2024-01-15\" | cut -c6-7  # Mes\necho \"2024-01-15\" | cut -c9-10 # Día",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Extraer por campos",
+      "content": "Cut puede extraer columnas específicas usando un delimitador.",
+      "code": "#!/bin/bash\n\n# Crear archivo CSV\ncat << 'EOF' > datos.csv\nJuan,25,Madrid,Ingeniero\nMaría,30,Barcelona,Diseñadora\nCarlos,28,Valencia,Admin\nAna,22,Sevilla,Doctora\nEOF\n\n# Extraer primera columna\ncut -d',' -f1 datos.csv\n\n# Extraer primera y tercera columna\ncut -d',' -f1,3 datos.csv\n\n# Extraer desde la columna 2\ncut -d',' -f2- datos.csv\n\n# Usar espacios como delimitador\necho \"Hola Mundo Cruel\" | cut -d' ' -f2\n\n# Extraer campo específico\necho \"root:x:0:0:root:/root:/bin/bash\" | cut -d':' -f1,6",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Opciones avanzadas de cut",
+      "content": "Cut ofrece opciones para suprimir líneas sin delimitador y manejar bytes.",
+      "code": "#!/bin/bash\n\n# Suprimir líneas sin delimitador\necho -e \"a:b:c\\nd-e-f\\ng:h:i\" | cut -d':' -f1 --only-delimited\n\n# Extraer por bytes\necho \"Hola Mundo\" | cut -b1-5\n\n# Extraer por posición en multi-byte\necho \"¡Hola!\" | cut -c1-5\n\n# Ejemplo práctico: procesar /etc/passwd\ncat /etc/passwd | cut -d':' -f1,6 | head -5\n\n# Extraer URLs de un archivo\necho \"http://ejemplo.com/pagina\" | cut -d'/' -f3\n\n# Procesar salida de comandos\nls -la | awk '{print $9}' | cut -d'.' -f1",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Cut es una herramienta ligera y eficiente para extraer partes específicas de texto. Para transformaciones más complejas, combínalo con otros comandos como awk o sed.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre cut y awk?",
+      "answer": "Cut es más rápido para extracciones simples de columnas. Awk es más potente para procesamiento complejo con cálculos y lógica condicional."
+    },
+    {
+      "question": "¿Cómo extraigo la última columna de un archivo?",
+      "answer": "Usa: cut -d',' -f$(head -1 archivo.txt | tr -cd ',' | wc -c) o mejor: awk -F',' '{print $NF}'"
+    },
+    {
+      "question": "¿Puedo usar cut con múltiples delimitadores?",
+      "answer": "No directamente. Cut solo acepta un delimitador. Para múltiples delimitadores, usa awk o sed con expresiones regulares."
+    }
+  ]
+}

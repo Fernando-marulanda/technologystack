@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Password Generator - Technology Stack</title>
+</head>
+<body>
+  <main>
+    <div class="container mt-8 fade-in">
+      <header class="mb-8">
+        <h1 class="text-gradient">Password Generator</h1>
+        <p>Genera contraseñas robustas, seguras e impenetrables directamente en tu navegador.</p>
+      </header>
+
+      <div class="glass-panel p-6 max-w-2xl mx-auto">
+        
+        <!-- Display de Contraseña -->
+        <div class="mb-6">
+          <div class="input-icon-wrapper">
+            <input type="text" id="pwd-output" class="form-control" style="font-size: 1.5rem; text-align: center; letter-spacing: 2px; background: var(--color-input-bg);" readonly>
+          </div>
+        </div>
+
+        <div class="flex gap-4 mb-8">
+          <button id="btn-generate-pwd" class="btn btn-primary ripple flex-1">Generar Nueva</button>
+          <button id="btn-copy-pwd" class="btn btn-secondary ripple">Copiar</button>
+        </div>
+
+        <!-- Opciones -->
+        <div class="grid gap-6 sm:grid-cols-2">
+          
+          <div class="form-group">
+            <label class="form-label flex justify-between">
+              Longitud
+              <span id="pwd-length-display" class="text-primary font-bold">16</span>
+            </label>
+            <!-- Slider nativo -->
+            <input type="range" id="pwd-length" min="8" max="128" value="16" class="w-full mt-2" style="accent-color: var(--color-primary);">
+          </div>
+
+          <div class="form-group flex flex-col gap-3">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="opt-uppercase" checked style="accent-color: var(--color-primary); width:18px; height:18px;">
+              Mayúsculas (A-Z)
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="opt-lowercase" checked style="accent-color: var(--color-primary); width:18px; height:18px;">
+              Minúsculas (a-z)
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="opt-numbers" checked style="accent-color: var(--color-primary); width:18px; height:18px;">
+              Números (0-9)
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="opt-symbols" checked style="accent-color: var(--color-primary); width:18px; height:18px;">
+              Símbolos (!@#$...)
+            </label>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+</body>
+</html>

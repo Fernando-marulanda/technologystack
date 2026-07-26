@@ -1,0 +1,46 @@
+{
+  "id": "js-spread-rest",
+  "title": "Operadores Spread y Rest",
+  "introduction": "Los operadores spread (...) y rest (...) usan la misma sintaxis pero tienen propósitos opuestos. Spread expande elementos, mientras que rest los agrupa. Ambos son herramientas esenciales del JavaScript moderno.",
+  "sections": [
+    {
+      "title": "Spread en arreglos",
+      "content": "El operador spread expande un arreglo en elementos individuales. Es útil para copiar arreglos, combinarlos y pasar elementos como argumentos.",
+      "code": "const numeros = [1, 2, 3];\nconst otros = [4, 5, 6];\n\n// Copiar arreglo\nconst copia = [...numeros];\nconsole.log(copia); // [1, 2, 3]\n\n// Combinar arreglos\nconst todos = [...numeros, ...otros];\nconsole.log(todos); // [1, 2, 3, 4, 5, 6]\n\n// Agregar elementos\nconst conInit = [0, ...numeros, 7];\nconsole.log(conInit); // [0, 1, 2, 3, 7]\n\n// Encontrar máximo\nconst maximo = Math.max(...[5, 10, 15, 20]);\nconsole.log(maximo); // 20\n\n// Copiar y modificar\nconst original = [1, 2, 3];\nconst modificado = [...original, 4, 5];\nconsole.log(original);  // [1, 2, 3] (sin cambios)\nconsole.log(modificado); // [1, 2, 3, 4, 5]",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Spread en objetos",
+      "content": "El spread también funciona con objetos para copiar propiedades, combinar objetos y crear versiones actualizadas de objetos inmutables.",
+      "code": "const usuario = {\n  nombre: 'Ana',\n  edad: 25,\n  email: 'ana@email.com'\n};\n\n// Copiar objeto\nconst copiaUsuario = { ...usuario };\nconsole.log(copiaUsuario);\n\n// Agregar propiedades\nconst usuarioConRol = { ...usuario, rol: 'admin' };\n\n// Actualizar propiedades (inmutabilidad)\nconst usuarioActualizado = {\n  ...usuario,\n  edad: 26,\n  email: 'ana.nuevo@email.com'\n};\n\n// Combinar múltiples objetos\nconst defaults = { tema: 'claro', idioma: 'es', notificaciones: true };\nconst preferencias = { tema: 'oscuro' };\nconst config = { ...defaults, ...preferencias };\nconsole.log(config);\n// { tema: 'oscuro', idioma: 'es', notificaciones: true }\n\n// Spread anidado (shallow copy)\nconst original = {\n  nombre: 'Carlos',\n  direccion: { ciudad: 'Madrid' }\n};\nconst shallow = { ...original };\nshallow.direccion.ciudad = 'Barcelona';\nconsole.log(original.direccion.ciudad); // 'Barcelona' (misma referencia)",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Rest en parámetros",
+      "content": "Rest agrupa argumentos individuales en un array. Es útil cuando una función recibe un número variable de argumentos.",
+      "code": "function sumarTodos(...numeros) {\n  return numeros.reduce((sum, n) => sum + n, 0);\n}\n\nconsole.log(sumarTodos(1, 2, 3, 4, 5)); // 15\nconsole.log(sumarTodos(10, 20));           // 30\n\n// Rest con otros parámetros\nfunction log(nivel, ...mensaje) {\n  console.log(`[${nivel}]`, ...mensaje);\n}\n\nlog('INFO', 'Servidor', 'iniciado', 'en puerto 3000');\n\n// Rest en destructuring\nconst [primero, segundo, ...resto] = [1, 2, 3, 4, 5];\nconsole.log(resto); // [3, 4, 5]\n\nconst { nombre, ...datos } = {\n  nombre: 'Ana',\n  edad: 25,\n  email: 'ana@email.com'\n};\nconsole.log(datos); // { edad: 25, email: 'ana@email.com' }",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Patrones comunes con spread y rest",
+      "content": "Existen patrones frecuentes que combinan spread y rest para resolver problemas comunes de forma elegante y funcional.",
+      "code": "// Clonar objeto profundamente (con limitaciones)\nconst original = {\n  nombre: 'Carlos',\n  hobbies: ['leer', 'correr'],\n  direccion: { ciudad: 'Madrid' }\n};\n\n// Shallow copy con spread\nconst shallow = { ...original };\n\n// Deep copy con structuredClone (recomendado)\nconst deep = structuredClone(original);\n\n// Filtrar un objeto\nfunction filtrarObjeto(obj, clavesPermitidas) {\n  return Object.entries(obj)\n    .filter(([clave]) => clavesPermitidas.includes(clave))\n    .reduce((obj, [k, v]) => ({ ...obj, [k]: v }), {});\n}\n\nconst filtrado = filtrarObjeto(usuario, ['nombre', 'email']);\nconsole.log(filtrado);\n\n// Merge con prioridad\nfunction mergeConPrioridad(defaults, personalizado) {\n  return { ...defaults, ...personalizado };\n}\n\n// Crear array de rango\nfunction crearRango(inicio, fin) {\n  return [...Array(fin - inicio + 1)].map((_, i) => inicio + i);\n}\n\nconsole.log(crearRango(1, 5)); // [1, 2, 3, 4, 5]",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Spread y rest son operadores versátiles que simplifican la manipulación de arreglos y objetos. Spread expande, rest agrúa. Úsalos para copias, fusiones, parámetros variables y desestructuración.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre spread y rest?",
+      "answer": "Spread (...) expande un iterable en elementos individuales (de coleccion a elementos). Rest (...) agrupa elementos individuales en un array/objeto (de elementos a coleccion). Usan la misma sintaxis pero en contextos opuestos."
+    },
+    {
+      "question": "¿El spread crea copias profundas?",
+      "answer": "No, solo crea copias superficiales (shallow copy). Los objetos anidados siguen siendo la misma referencia. Para copias profundas usa structuredClone() o JSON.parse(JSON.stringify(obj))."
+    },
+    {
+      "question": "¿Puedo usar spread con strings?",
+      "answer": "Sí, un string es iterable, así que [...'hola'] retorna ['h', 'o', 'l', 'a']. Esto es útil para manejar caracteres Unicode correctamente, ya que spread respeta los puntos de código."
+    }
+  ]
+}

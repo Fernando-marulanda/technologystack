@@ -1,0 +1,46 @@
+{
+  "id": "security-xss",
+  "title": "Prevención de XSS",
+  "introduction": "XSS (Cross-Site Scripting) inyecta scripts maliciosos en páginas web. Es una de las vulnerabilidades más peligrosas y comunes. Aprende a prevenir XSS con sanitización, escaping y políticas de seguridad.",
+  "sections": [
+    {
+      "title": "Sanitización de entrada del usuario",
+      "content": "Nunca confíes en datos del usuario. Limpia todo el input antes de procesarlo. Usa bibliotecas especializadas para sanitización.",
+      "code": "const express = require('express');\nconst createDOMPurify = require('dompurify');\nconst { JSDOM } = require('jsdom');\nconst app = express();\n\nconst window = new JSDOM('').window;\nconst DOMPurify = createDOMPurify(window);\n\napp.use(express.json());\n\n// Función de sanitización\nfunction sanitizar(input) {\n  if (typeof input === 'string') {\n    // Eliminar tags HTML\n    return DOMPurify.sanitize(input, {\n      ALLOWED_TAGS: [], // No permitir ningún tag\n      ALLOWED_ATTR: []  // No permitir ningún atributo\n    });\n  }\n  return input;\n}\n\n// Sanitizar objetos recursivamente\nfunction sanitizarObjeto(obj) {\n  if (typeof obj === 'string') return sanitizar(obj);\n  if (Array.isArray(obj)) return obj.map(sanitizarObjeto);\n  if (typeof obj === 'object' && obj !== null) {\n    const limpio = {};\n    for (const [key, value] of Object.entries(obj)) {\n      limpio[sanitizar(key)] = sanitizarObjeto(value);\n    }\n    return limpio;\n  }\n  return obj;\n}\n\n// Middleware de sanitización\napp.use((req, res, next) => {\n  if (req.body) req.body = sanitizarObjeto(req.body);\n  if (req.query) req.query = sanitizarObjeto(req.query);\n  if (req.params) req.params = sanitizarObjeto(req.params);\n  next();\n});\n\napp.post('/api/comentario', (req, res) => {\n  const { texto } = req.body;\n  res.json({ mensaje: 'Comentario guardado', texto });\n});\n\napp.listen(3000);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Escaping de salida HTML",
+      "content": "Convierte caracteres especiales en sus entidades HTML para que el navegador los muestre como texto, no como código ejecutable.",
+      "code": "// Función de escaping manual\nfunction escapeHtml(texto) {\n  const mapa = {\n    '&': '&amp;',\n    '<': '&lt;',\n    '>': '&gt;',\n    '\"': '&quot;',\n    \"'\": '&#x27;',\n    '/': '&#x2F;',\n    '`': '&#96;'\n  };\n  \n  return texto.replace(/[&<>\"'\\/`]/g, (char) => mapa[char]);\n}\n\n// Ejemplo de XSS prevenido\nconst inputMalicioso = '<script>alert(\"XSS\")</script>';\nconst inputSeguro = escapeHtml(inputMalicioso);\n\nconsole.log('Input original:', inputMalicioso);\nconsole.log('Input escapado:', inputSeguro);\n// &lt;script&gt;alert(&quot;XSS&quot;)&lt;/script&gt;\n\n// Plantilla segura con escaping\nfunction crearComentario(usuario, texto) {\n  return `\n    <div class=\"comentario\">\n      <strong>${escapeHtml(usuario)}</strong>\n      <p>${escapeHtml(texto)}</p>\n      <small>${escapeHtml(new Date().toLocaleDateString())}</small>\n    </div>\n  `;\n}\n\n// Uso\nconst html = crearComentario(\n  '<img onerror=alert(1)>',\n  'Esto es <b>seguro</b>'\n);\nconsole.log(html);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Content Security Policy (CSP)",
+      "content": "CSP es una capa de defensa que restringe qué scripts pueden ejecutarse en tu página. Es la protección más efectiva contra XSS.",
+      "code": "const express = require('express');\nconst app = express();\n\n// CSP estricto\napp.use((req, res, next) => {\n  const nonce = Buffer.from(require('crypto').randomBytes(16)).toString('base64');\n  \n  res.setHeader(\n    'Content-Security-Policy',\n    [\n      \"default-src 'none'\",\n      `script-src 'nonce-${nonce}' 'strict-dynamic'`,\n      \"style-src 'self' 'unsafe-inline'\",\n      \"img-src 'self' data: https:\",\n      \"font-src 'self'\",\n      \"connect-src 'self'\",\n      \"media-src 'none'\",\n      \"object-src 'none'\",\n      \"frame-src 'none'\",\n      \"base-uri 'self'\",\n      \"form-action 'self'\",\n      \"frame-ancestors 'none'\",\n      \"upgrade-insecure-requests\"\n    ].join('; ')\n  );\n  \n  res.locals.cspNonce = nonce;\n  next();\n});\n\n// CSP con reporte\napp.use((req, res, next) => {\n  res.setHeader(\n    'Content-Security-Policy-Report-Only',\n    \"default-src 'self'; script-src 'self'; report-uri /csp-report\"\n  );\n  next();\n});\n\napp.get('/api/pagina-segura', (req, res) => {\n  const nonce = res.locals.cspNonce;\n  res.send(`\n    <!DOCTYPE html>\n    <html>\n    <head><title>Página Segura</title></head>\n    <body>\n      <h1>Contenido seguro</h1>\n      <script nonce=\"${nonce}\">\n        console.log('Script con nonce - permitido');\n      </script>\n      <!-- Script sin nonce sería bloqueado -->\n    </body>\n    </html>\n  `);\n});\n\n// Endpoint para reportes CSP\napp.post('/csp-report', express.json({ type: 'application/csp-report' }), (req, res) => {\n  console.log('CSP Violation:', JSON.stringify(req.body, null, 2));\n  res.sendStatus(204);\n});\n\napp.listen(3001);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Sanitización de DOM en tiempo real",
+      "content": "Para aplicaciones con contenido dinámico, sanitiza el DOM en tiempo real para prevenir XSS almacenado y reflejado.",
+      "code": "// Sanitización en el cliente\nconst sanitize = require('sanitize-html');\n\nfunction sanitizarComentario(html) {\n  return sanitize(html, {\n    allowedTags: ['b', 'i', 'em', 'strong', 'a', 'p', 'br'],\n    allowedAttributes: {\n      'a': ['href', 'title', 'target']\n    },\n    allowedSchemes: ['https', 'mailto'],\n    // Auto-corregir atributos peligrosos\n    allowedSchemesByTag: {\n      'a': ['https', 'mailto']\n    }\n  });\n}\n\n// Ejemplo de XSS prevenido\nconst xssStored = '<img src=x onerror=alert(\"XSS\")><b>Texto limpio</b>';\nconst xssReflected = '<svg onload=alert(1)>Click</svg>';\nconst xssDOM = 'javascript:alert(1)';\n\nconsole.log('Stored XSS:', sanitizarComentario(xssStored));\n// <b>Texto limpio</b>\n\nconsole.log('Reflected XSS:', sanitizarComentario(xssReflected));\n// Click\n\n// Protección contra DOM-based XSS\nfunction setContenidoSeguro(elemento, contenido) {\n  // Usar textContent en lugar de innerHTML\n  elemento.textContent = contenido;\n}\n\nfunction setHTMLSeguro(elemento, html) {\n  // Si necesitas HTML, sanitízalo primero\n  const limpio = sanitizarComentario(html);\n  // Crear elemento temporal\n  const temp = document.createElement('div');\n  temp.innerHTML = limpio;\n  // Mover nodos hijos\n  while (elemento.firstChild) elemento.removeChild(elemento.firstChild);\n  while (temp.firstChild) elemento.appendChild(temp.firstChild);\n}\n\nconsole.log('Protección DOM implementada');",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Prevenir XSS requiere múltiples capas: sanitización de entrada, escaping de salida, CSP estricto y manipulación segura del DOM. Nunca confíes en datos del usuario y valida todo en el servidor.",
+  "faq": [
+    {
+      "question": "¿XSS almacenado es peor que reflejado?",
+      "answer": "Sí, XSS almacenado es más peligroso porque persiste en la base de datos y afecta a todos los usuarios que visitan la página. El reflejado solo afecta a quien sigue el enlace malicioso."
+    },
+    {
+      "question": "¿innerHTML es inseguro?",
+      "answer": "Sí, innerHTML interpreta HTML incluyendo scripts. Usa textContent para texto plano o sanitiza el HTML con DOMPurify antes de usar innerHTML."
+    },
+    {
+      "question": "¿CSP previene todo XSS?",
+      "answer": "CSP es muy efectivo pero no perfecto. El unsafe-inline y unsafe-eval debilitan CSP. Usa nonces o hashes para scripts permitidos y evita eval()."
+    }
+  ]
+}

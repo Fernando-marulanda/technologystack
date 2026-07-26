@@ -1,0 +1,42 @@
+{
+  "id": "resolve-conflicts",
+  "title": "Resolver conflictos",
+  "introduction": "Los conflictos de merge ocurren cuando dos ramas modifican la misma línea de un archivo. Aprender a resolverlos es una habilidad esencial para trabajar en equipo con Git.",
+  "sections": [
+    {
+      "title": "Identificar conflictos",
+      "content": "Cuando Git no puede fusionar cambios automáticamente, marca los archivos en conflicto. El comando git status te muestra qué archivos tienen conflictos sin resolver.",
+      "code": "git status",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Entender los marcadores de conflicto",
+      "content": "Git inserta marcadores especiales en los archivos en conflicto. Las líneas entre <<<<<<< y ======= son tus cambios, y las líneas entre ======= y >>>>>>> son los cambios de la otra rama.",
+      "code": "<<<<<<< HEAD\nconsole.log('Hola mundo');\n=======\nconsole.log('Hello world');\n>>>>>>> feature/INGLES",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Resolver y completar el merge",
+      "content": "Una vez editado el archivo y eliminado los marcadores, debes agregar el archivo al staging y completar el merge haciendo commit.",
+      "code": "git add archivo.txt\ngit commit",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usar herramientas gráficas de merge",
+      "content": "Git integra herramientas gráficas para resolver conflictos de forma más visual y sencilla. Puedes configurar tu herramienta favorita como merge tool predeterminado.",
+      "code": "git mergetool\ngit config --global merge.tool vscode",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los conflictos son una parte normal del trabajo colaborativo. Con práctica aprenderás a resolverlos rápidamente y a minimizarlos con una buena estrategia de ramas.",
+  "faq": [
+    {
+      "question": "¿Cómo abortar un merge con conflictos?",
+      "answer": "Usa 'git merge --abort' para cancelar la fusión y volver al estado anterior del repositorio."
+    },
+    {
+      "question": "¿Cómo evitar conflictos?",
+      "answer": "Haz pull con frecuencia de la rama principal, fusiona cambios regularmente y mantén tus ramas de corta duración."
+    }
+  ]
+}

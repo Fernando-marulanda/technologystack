@@ -1,0 +1,42 @@
+{
+  "id": "pull-requests",
+  "title": "GitHub Pull Requests",
+  "introduction": "Los Pull Requests son la base de la colaboración en GitHub. Permiten revisar, discutir y aprobar cambios antes de fusionarlos en la rama principal. Este tutorial cubre todo el flujo de trabajo de PRs.",
+  "sections": [
+    {
+      "title": "Crear un Pull Request",
+      "content": "Primero crea una rama, haz push de tus cambios y luego abre un PR en GitHub. Describe los cambios realizados, referencia issues relacionadas y asigna revisores.",
+      "code": "git switch -c feature/nueva-funcionalidad\ngit add .\ngit commit -m \"feat: implementar nueva funcionalidad\"\ngit push -u origin feature/nueva-funcionalidad",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Describir el Pull Request",
+      "content": "Un buen PR incluye un título claro, una descripción detallada de los cambios, pasos para probarlos y referencias a issues relacionadas. Usa plantillas si tu proyecto las tiene.",
+      "code": "gh pr create --title \"feat: implementar sistema de notificaciones\" --body \"## Cambios\\n- Añadir servicio de notificaciones\\n- Crear componente de alertas\\n\\n## Testing\\n- Ejecutar npm test\\n\\nCloses #45\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Revisar un Pull Request",
+      "content": "Los revisores pueden comentar líneas específicas, sugerir cambios y aprobar o solicitar modificaciones. Es importante dar feedback constructivo y respetuoso.",
+      "code": "gh pr checkout 42\ngit pull origin feature/nueva-funcionalidad",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Fusionar un Pull Request",
+      "content": "Una vez aprobado, puedes fusionar el PR usando diferentes estrategias: merge commit, squash merge o rebase merge. Cada una tiene ventajas según el contexto.",
+      "code": "gh pr merge 42 --squash\ngit push origin --delete feature/nueva-funcionalidad",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los Pull Requests son fundamentales para el desarrollo colaborativo. Un flujo de PR bien definido mejora la calidad del código y facilita el conocimiento compartido del equipo.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar squash merge vs merge commit?",
+      "answer": "Squash combina todos los commits en uno solo, ideal para features con muchos commits intermedios. Merge commit preserva el historial completo."
+    },
+    {
+      "question": "¿Cómo actualizo un PR con cambios del origin?",
+      "answer": "Haz rebase de tu rama sobre la rama destino: 'git rebase origin/main' y luego 'git push --force-with-lease'."
+    }
+  ]
+}

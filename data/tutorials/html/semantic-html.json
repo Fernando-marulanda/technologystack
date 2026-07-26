@@ -1,0 +1,52 @@
+{
+  "id": "semantic-html",
+  "title": "Semantic HTML",
+  "introduction": "El HTML semántico usa etiquetas que describen el significado del contenido, no solo su apariencia. Esto mejora la accesibilidad, el SEO y la mantenibilidad del código. Aprenderás a reemplazar divs genéricos por elementos con significado real.",
+  "sections": [
+    {
+      "title": "Estructura semántica de página",
+      "content": "HTML5 introdujo elementos semánticos que definen secciones comunes de una página web. Cada elemento tiene un propósito claro: header para encabezados, nav para navegación, main para contenido principal, article para contenido independiente, section para agrupar contenido temático y footer para pies de página.",
+      "code": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Mi Blog - HTML Semántico</title>\n</head>\n<body>\n  <header>\n    <h1>Mi Blog de Tecnología</h1>\n    <nav>\n      <ul>\n        <li><a href=\"/\">Inicio</a></li>\n        <li><a href=\"/blog\">Blog</a></li>\n        <li><a href=\"/contacto\">Contacto</a></li>\n      </ul>\n    </nav>\n  </header>\n\n  <main>\n    <article>\n      <h2>Cómo aprender HTML semántico</h2>\n      <p>Contenido del artículo...</p>\n    </article>\n  </main>\n\n  <footer>\n    <p>&copy; 2026 Mi Blog. Todos los derechos reservados.</p>\n  </footer>\n</body>\n</html>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Header, nav y main",
+      "content": "<header> representa el encabezado de una sección o de toda la página. <nav> contiene los enlaces de navegación principales. <main> envuelve el contenido dominante de la página, debe ser único y no puede estar dentro de article, section o aside. Estos elementos ayudan a los lectores de pantalla a saltar directamente al contenido principal.",
+      "code": "<!-- Header de la página completa -->\n<header>\n  <div class=\"logo\">\n    <img src=\"logo.svg\" alt=\"Logo de Empresa\">\n  </div>\n  <nav aria-label=\"Navegación principal\">\n    <ul>\n      <li><a href=\"/\" aria-current=\"page\">Inicio</a></li>\n      <li><a href=\"/productos\">Productos</a></li>\n      <li><a href=\"/servicios\">Servicios</a></li>\n      <li><a href=\"/contacto\">Contacto</a></li>\n    </ul>\n  </nav>\n</header>\n\n<!-- Main como contenido dominante -->\n<main>\n  <section aria-label=\"Contenido principal\">\n    <h2>Bienvenidos a nuestra empresa</h2>\n    <p>Ofrecemos las mejores soluciones tecnológicas...</p>\n  </section>\n</main>\n\n<!-- Header dentro de un article -->\n<article>\n  <header>\n    <h2>Título del artículo</h2>\n    <p><time datetime=\"2026-07-24\">24 de julio de 2026</time></p>\n    <p>Por <a href=\"/autor/ana\">Ana García</a></p>\n  </header>\n  <p>Contenido del artículo...</p>\n</article>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Article, section y aside",
+      "content": "<article> representa contenido independiente que tiene sentido por sí solo, como un artículo de blog, una noticia o una entrada de foro. <section> agrupa contenido temático relacionado con un encabezado. <aside> contiene contenido complementario no directamente relacionado con el contenido principal, como barras laterales o publicidad.",
+      "code": "<main>\n  <article>\n    <h2>Introducción a CSS Grid</h2>\n    <section>\n      <h3>¿Qué es CSS Grid?</h3>\n      <p>CSS Grid es un sistema de layout bidimensional...</p>\n    </section>\n    <section>\n      <h3>Propiedades básicas</h3>\n      <p>Las propiedades principales son display: grid...</p>\n    </section>\n    <section>\n      <h3>Ejemplos prácticos</h3>\n      <p>Veamos cómo crear layouts comunes...</p>\n    </section>\n  </article>\n\n  <aside aria-label=\"Barra lateral\">\n    <h3>Artículos relacionados</h3>\n    <ul>\n      <li><a href=\"/flexbox\">Guía completa de Flexbox</a></li>\n      <li><a href=\"/responsive\">Diseño responsive</a></li>\n    </ul>\n\n    <h3>Suscríbete a nuestro boletín</h3>\n    <form action=\"/suscribir\" method=\"POST\">\n      <input type=\"email\" name=\"email\" placeholder=\"tu@email.com\" required>\n      <button type=\"submit\">Suscribir</button>\n    </form>\n  </aside>\n</main>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Footer y time",
+      "content": "<footer> representa el pie de una sección o de toda la página. Puede contener información de copyright, enlaces a políticas de privacidad, información de contacto y redes sociales. El elemento <time> representa una fecha o hora legible por humanos con un formato máquina en el atributo datetime.",
+      "code": "<!-- Footer de la página -->\n<footer>\n  <div class=\"footer-grid\">\n    <div>\n      <h4>Empresa</h4>\n      <ul>\n        <li><a href=\"/about\">Sobre nosotros</a></li>\n        <li><a href=\"/careers\">Empleo</a></li>\n        <li><a href=\"/press\">Prensa</a></li>\n      </ul>\n    </div>\n    <div>\n      <h4>Legal</h4>\n      <ul>\n        <li><a href=\"/privacidad\">Política de privacidad</a></li>\n        <li><a href=\"/cookies\">Política de cookies</a></li>\n        <li><a href=\"/terminos\">Términos y condiciones</a></li>\n      </ul>\n    </div>\n    <div>\n      <h4>Contacto</h4>\n      <p><a href=\"mailto:info@empresa.com\">info@empresa.com</a></p>\n      <p><a href=\"tel:+34912345678\">+34 912 345 678</a></p>\n    </div>\n  </div>\n  <p>&copy; <time datetime=\"2026\">2026</time> Empresa S.L. Todos los derechos reservados.</p>\n</footer>\n\n<!-- Time con diferentes formatos -->\n<p>Publicado el <time datetime=\"2026-07-24\">24 de julio de 2026</time></p>\n<p>Evento el <time datetime=\"2026-09-15T18:00:00+02:00\">15 de septiembre a las 18:00</time></p>\n<p>Publicado hace <time datetime=\"P2D\">2 días</time></p>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": " figure y figcaption",
+      "content": "El elemento <figure> representa contenido independiente como imágenes, diagramas, código o citas, que se referencian del contenido principal. <figcaption> proporciona una leyenda o descripción de figure. Juntos forman una unidad semántica completa.",
+      "code": "<!-- Imagen con leyenda -->\n<figure>\n  <img src=\"diagrama-arquitectura.png\"\n       alt=\"Diagrama de la arquitectura de microservicios\">\n  <figcaption>Figura 1: Arquitectura de microservicios del proyecto</figcaption>\n</figure>\n\n<!-- Código con leyenda -->\n<figure>\n  <pre><code>\nfunction saludar(nombre) {\n  return `¡Hola, ${nombre}!`;\n}\n  </code></pre>\n  <figcaption>Listado 1: Función de saludo en JavaScript</figcaption>\n</figure>\n\n<!-- Grupo de imágenes -->\n<figure>\n  <img src=\"before.jpg\" alt=\"Aspecto anterior del edificio\">\n  <img src=\"after.jpg\" alt=\"Aspecto actual del edificio\">\n  <figcaption>Comparativa antes y después de la rehabilitación</figcaption>\n</figure>\n\n<!-- Blockquote con cite -->\n<figure>\n  <blockquote>\n    <p>El mejor momento para plantar un árbol fue hace veinte años.\n    El segundo mejor momento es ahora.</p>\n  </blockquote>\n  <figcaption>— Proverbio chino</figcaption>\n</figure>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "El HTML semántico mejora significativamente la accesibilidad, SEO y mantenibilidad de tu sitio. Siempre elige la etiqueta que mejor describa el significado de tu contenido en lugar de usar divs genéricos. Los lectores de pantalla y motores de búsqueda te lo agradecerán.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre section y div?",
+      "answer": "section tiene un significado semántico: agrupa contenido temático relacionado, generalmente con un encabezado. div es un contenedor genérico sin significado semántico, usado únicamente para agrupar elementos para estilos CSS."
+    },
+    {
+      "question": "¿Cuántos main debo tener en mi página?",
+      "answer": "Solo uno. El elemento main representa el contenido dominante de la página y debe ser único. Puede contener múltiples article y section, pero solo debe existir un main por documento."
+    },
+    {
+      "question": "¿Cuándo usar article vs section?",
+      "answer": "Usa article cuando el contenido tiene sentido por sí mismo y podría distribuirse independientemente (un post, una noticia). Usa section para agrupar contenido temático relacionado dentro de un article u otro elemento."
+    }
+  ]
+}

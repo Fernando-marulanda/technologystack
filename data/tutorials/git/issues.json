@@ -1,0 +1,37 @@
+{
+  "id": "issues",
+  "title": "GitHub Issues",
+  "introduction": "GitHub Issues es el sistema de seguimiento de errores y tareas integrado en GitHub. Aprenderás a crear issues, usar etiquetas, hitos y a gestionar el ciclo de vida de un issue.",
+  "sections": [
+    {
+      "title": "Crear un Issue",
+      "content": "Los issues permiten reportar bugs, solicitar características o discutir mejoras. Puedes crearlos desde la interfaz web o usando la CLI de GitHub.",
+      "code": "gh issue create --title \"Error en login\" --body \"El formulario no valida campos vacíos\" --label bug",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Gestionar Etiquetas (Labels)",
+      "content": "Las etiquetas ayudan a categorizar y filtrar issues. Puedes crear etiquetas personalizadas o usar las predeterminadas como bug, enhancement o documentation.",
+      "code": "gh label create \"prioridad-alta\" --color \"FF0000\" --description \"Issues que requieren atención inmediata\"\ngh issue list --label bug",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usar Hitos (Milestones)",
+      "content": "Los hitos agrupan issues relacionados con un objetivo específico, como una versión o un sprint. Permiten hacer seguimiento del progreso general.",
+      "code": "gh api repos/{owner}/{repo}/milestones -f title='v2.0' -f due_on='2026-08-01T00:00:00Z'\ngh issue list --milestone v2.0",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Asignar y Cerrar Issues",
+      "content": "Puedes asignar issues a miembros del equipo y cerrarlos cuando se resuelvan. También puedes referenciar issues desde commits.",
+      "code": "gh issue edit 42 --add-assignee usuario1\ngit commit -m \"fix: corrige validación del formulario\"\ngit push\n# Cierra el issue automáticamente\ngit commit -m \"fix: corrige validación del formulario (cierra #42)\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "GitHub Issues es una herramienta poderosa para la gestión de proyectos. Usa etiquetas, hitos y asignaciones para mantener organizado el trabajo del equipo.",
+  "faq": [
+    {"question": "¿Cómo cierro un issue desde la CLI?", "answer": "Ejecuta 'gh issue close <número>' para cerrar un issue. Puedes agregar un comentario con --comment."},
+    {"question": "¿Puedo referenciar un issue desde un commit?", "answer": "Sí, escribe 'cierra #número' o 'fixes #número' en el mensaje del commit para cerrarlo automáticamente al hacer push."},
+    {"question": "¿Cómo filtro issues por etiqueta?", "answer": "Usa 'gh issue list --label bug' o 'gh issue list --label prioridad-alta' para filtrar por una o más etiquetas."}
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "partitions",
+  "title": "Cómo administrar particiones",
+  "introduction": "Administrar particiones te permite dividir discos en secciones lógicas para organizar datos, sistemas operativos o swap. Aprenderás a usar fdisk, parted, lsblk y growpart.",
+  "sections": [
+    {
+      "title": "Ver particiones con lsblk",
+      "content": "lsblk muestra una tabla visual de todos los discos y sus particiones, incluyendo tamaño, tipo y puntos de montaje.",
+      "code": "lsblk\nlsblk -f\nlsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear particiones con fdisk",
+      "content": "fdisk es la herramienta clásica para administrar particiones MBR. Es interactivo y permite crear, eliminar y modificar particiones.",
+      "code": "sudo fdisk /dev/sdb\n# Dentro de fdisk:\n# p  -> ver particiones\n# n  -> nueva partición\n# d  -> eliminar partición\n# w  -> escribir cambios\n# q  -> salir sin guardar",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear particiones con parted (GPT)",
+      "content": "parted soporta discos GPT y MBR, y es más moderno que fdisk. Ideal para discos mayores a 2TB.",
+      "code": "sudo parted /dev/sdb\n# Dentro de parted:\n# (parted) print\n# (parted) mklabel gpt\n# (parted) mkpart primary ext4 0% 100%\n# (parted) quit",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Formatear y montar la nueva partición",
+      "content": "Después de crear la partición, formátéala con un sistema de archivos y móntala para usarla.",
+      "code": "sudo mkfs.ext4 /dev/sdb1\nsudo mkdir -p /mnt/nueva\nsudo mount /dev/sdb1 /mnt/nueva\n# Montaje automático:\nsudo blkid /dev/sdb1\n# Agregar en /etc/fstab con el UUID",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Expandir particiones con growpart",
+      "content": "growpart permite ampliar una partición existente para llenar todo el espacio disponible en el disco.",
+      "code": "sudo apt install cloud-guest-utils\nsudo growpart /dev/sda 1\nsudo resize2fs /dev/sda1\n# Para XFS:\nsudo xfs_growfs /",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Usa lsblk para inspeccionar, fdisk para particiones MBR, parted para GPT, y growpart para expandir particiones existentes sin perder datos.",
+  "faq": [
+    {"question": "¿MBR o GPT?", "answer": "MBR soporta discos hasta 2TB y máximo 4 particiones primarias. GPT soporta discos ilimitados y más de 4 particiones. Usa GPT para discos modernos."},
+    {"question": "¿Puedo redimensionar una partición sin borrar datos?", "answer": "Sí, con growpart + resize2fs (ext4) o xfs_growfs (XFS). Asegúrate de hacer backup antes de cualquier operación de particionado."}
+  ]
+}

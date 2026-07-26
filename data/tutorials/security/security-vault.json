@@ -1,0 +1,46 @@
+{
+  "id": "security-vault",
+  "title": "HashiCorp Vault",
+  "introduction": "HashiCorp Vault es la herramienta líder para gestión de secretos. Ofrece cifrado como servicio,PKI, autenticación y auditoría. Aprende a configurar y usar Vault.",
+  "sections": [
+    {
+      "title": "Instalación y configuración de Vault",
+      "content": "Instala Vault en modo desarrollo para pruebas o en modo producción con storage seguro.",
+      "code": "# Instalar Vault\ncurl -fsSL https://releases.hashicorp.com/vault/1.15.0/vault_1.15.0_linux_amd64.zip -o vault.zip\nunzip vault.zip\nsudo mv vault /usr/local/bin/\n\n# Verificar instalación\nvault --version\n\n# Modo desarrollo (NO para producción)\nvault server -dev -dev-root-token-id=\"dev-root-token\" &\nexport VAULT_ADDR='http://127.0.0.1:8200'\n\n# Modo producción con storage file\ncat << 'HCL' > vault-config.hcl\nstorage \"file\" {\n  path = \"/vault/data\"\n}\n\nlistener \"tcp\" {\n  address     = \"0.0.0.0:8200\"\n  tls_disable = 1  # Habilitar TLS en producción\n}\n\napi_addr = \"http://0.0.0.0:8200\"\nui = true\nHCL\n\n# Iniciar en producción\nvault server -config=vault-config.hcl",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Gestión de secretos con Vault",
+      "content": "Almacena, recupera y rota secretos de forma segura con Vault.",
+      "code": "# Autenticarse (desarrollo)\nexport VAULT_TOKEN='dev-root-token'\n\n# Habilitar KV secrets engine v2\nvault secrets enable -path=secret kv-v2\n\n# Guardar secreto de base de datos\nvault kv put secret/myapp/database \\\n  username=admin \\\n  password=super-secret-password \\\n  host=db.ejemplo.com \\\n  port=5432\n\n# Obtener secreto\nvault kv get -field=password secret/myapp/database\nvault kv get secret/myapp/database  # Ver completo\n\n# Guardar API key\nvault kv put secret/myapp/api-keys \\\n  stripe=sk_live_abc123 \\\n  sendgrid=SG.xyz789 \\\n  aws_access_key=AKIAIOSFODNN7EXAMPLE\n\n# Listar secretos\nvault kv list secret/\nvault kv list secret/myapp/\n\n# Eliminar versión\nvault kv delete -versions=1 secret/myapp/database\n\n# Metadata y versiones\nvault kv metadata get secret/myapp/database",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Políticas y control de acceso",
+      "content": "Define políticas granulares que controlen quién puede acceder a qué secretos.",
+      "code": "# Política para desarrollo\ncat << 'HCL' > dev-policy.hcl\n# Permitir lectura de secretos de desarrollo\npath \"secret/data/dev/*\" {\n  capabilities = [\"read\", \"list\", \"create\", \"update\"]\n}\n\n# Solo lectura en producción\npath \"secret/data/production/*\" {\n  capabilities = [\"read\"]\n}\n\n# No acceso a secretos de otros equipos\npath \"secret/data/finance/*\" {\n  capabilities = []\n}\n\n# Crear tokens de corta duración\npath \"auth/token/create\" {\n  capabilities = [\"create\", \"read\", \"update\", \"delete\", \"list\"]\n  allowed_policies = [\"dev-policy\"]\n  max_ttl = \"1h\"\n}\nHCL\n\nvault policy write dev-policy dev-policy.hcl\n\n# Política para CI/CD\ncat << 'HCL' > cicd-policy.hcl\n# Solo lectura de secretos de deploy\npath \"secret/data/production/deploy/*\" {\n  capabilities = [\"read\"]\n}\n\n# No puede listar\npath \"secret/metadata/production/*\" {\n  capabilities = [\"deny\"]\n}\nHCL\n\nvault policy write cicd-policy cicd-policy.hcl\n\n# Asignar política a usuario/role\nvault write auth/userpass/users/deployer \\\n  password=secure-password \\\n  policies=cicd-policy\n\n# Verificar políticas\nvault policy read dev-policy",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "PKI con Vault",
+      "content": "Usa Vault como CA interna para emitir certificados TLS automáticamente.",
+      "code": "# Habilitar motor PKI\nvault secrets enable pki\nvault secrets tune -max-lease-ttl=87600h pki\n\n# Generar certificado raíz\nvault write -format=json pki/root/generate/internal \\\n  common_name=\"Mi CA\" \\\n  ttl=87600h | jq -r '.data.certificate' > ca.crt\n\n# Configurar URLs\nvault write pki/config/urls \\\n  issuing_certificates=\"http://vault.ejemplo.com:8200/v1/pki/ca\" \\\n  crl_distribution_points=\"http://vault.ejemplo.com:8200/v1/pki/crl\"\n\n# Crear rol para emitir certificados de servidor\nvault write pki/roles/web-server \\\n  allowed_domains=\"ejemplo.com,ejemplo.org\" \\\n  allow_subdomains=true \\\n  max_ttl=720h \\\n  key_type=ec \\\n  key_bits=256\n\n# Emitir certificado\nvault write -format=json pki/issue/web-server \\\n  common_name=\"app.ejemplo.com\" \\\n  ttl=72h | tee >(jq -r '.data.certificate' > app.crt) \\\n                      >(jq -r '.data.private_key' > app.key)\n\n# Verificar certificado\nopenssl x509 -in app.crt -text -noout\n\n# Configurar Nginx\n# ssl_certificate /path/to/app.crt;\n# ssl_certificate_key /path/to/app.key;",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Vault es la herramienta estándar para gestión de secretos. Úsalo para almacenamiento seguro, rotación automática, PKI y control de acceso granular.",
+  "faq": [
+    {
+      "question": "¿Vault es gratuito?",
+      "answer": "Vault open source es gratuito. Vault Enterprise tiene licencia comercial con funciones avanzadas como HA, namespaces y Sentinel policies."
+    },
+    {
+      "question": "¿Vault vs AWS Secrets Manager?",
+      "answer": "Vault es multi-nube y más flexible. AWS Secrets Manager es más fácil si solo usas AWS. Para multi-cloud o on-premise, Vault es preferible."
+    },
+    {
+      "question": "¿Qué storage usar con Vault en producción?",
+      "answer": "Consul para clustering, PostgreSQL/MySQL para simplicidad. Nunca uses file storage en producción sin replicación."
+    }
+  ]
+}

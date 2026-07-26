@@ -1,0 +1,46 @@
+{
+  "id": "bash-xargs",
+  "title": "Xargs",
+  "introduction": "Xargs construye y ejecuta comandos a partir de la entrada estándar. En este tutorial aprenderás a usar xargs para ejecutar comandos de forma masiva basándose en la salida de otros comandos.",
+  "sections": [
+    {
+      "title": "Uso básico de xargs",
+      "content": "Xargs toma la entrada estándar y la convierte en argumentos para un comando.",
+      "code": "#!/bin/bash\n\n# Crear archivos de ejemplo\ntouch archivo{1..5}.txt\n\n# Eliminar archivos encontrados\nfind . -name \"*.txt\" | xargs rm\n\n# Contar líneas de múltiples archivos\necho -e \"linea1\\nlinea2\\nlinea3\" | xargs -n 1 echo\n\n# Ejecutar comando por cada línea\necho -e \"archivo1.txt\\narchivo2.txt\\narchivo3.txt\" | xargs -I {} cp {} /backup/\n\n# Ejemplo práctico\necho -e \"1\\n2\\n3\\n4\\n5\" | xargs -n 1 -I {} echo \"Procesando: {}\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Opciones de xargs",
+      "content": "Xargs ofrece opciones para controlar cómo se ejecutan los comandos.",
+      "code": "#!/bin/bash\n\n# Ejecutar con número específico de argumentos\necho -e \"1\\n2\\n3\\n4\\n5\" | xargs -n 2 echo \"Grupo:\"\n\n# Ejecutar con confirmación\necho -e \"a\\nb\\nc\" | xargs -p echo\n\n# Usar placeholder personalizado\necho -e \"juan\\nmaria\\ncarlos\" | xargs -I {} echo \"Usuario: {}\"\n\n# Ejecutar en paralelo\necho -e \"1\\n2\\n3\\n4\" | xargs -P 4 -I {} echo \"Hilo {}\"\n\n# Ejemplo práctico: buscar y eliminar\ngrep -rl \"texto_buscado\" /ruta/ | xargs rm -f",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "xargs con find",
+      "content": "La combinación find | xargs es poderosa para operaciones masivas de archivos.",
+      "code": "#!/bin/bash\n\n# Encontrar y eliminar\necho \"Archivos .tmp:\"\nfind . -name \"*.tmp\" | xargs ls -la\n\n# Encontrar y comprimir\nfind . -name \"*.log\" -mtime +30 | xargs tar -czf logs_antiguos.tar.gz\n\n# Encontrar y procesar\ncount_files() {\n    find \"$1\" -type f | wc -l\n}\n\n# Usar null-separated para nombres con espacios\nfind . -name \"*.txt\" -print0 | xargs -0 rm -f\n\n# Ejemplo práctico: backup de archivos modificados\nfind /home -name \"*.conf\" -mtime -7 -print0 | xargs -0 cp --parents -t /backup/\n\necho \"Archivos de configuración respaldados\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "xargs con comandos complejos",
+      "content": "Puedes usar xargs con comandos que requieren múltiples argumentos.",
+      "code": "#!/bin/bash\n\n# Ejecutar comandos con múltiples argumentos\necho -e \"1\\n2\\n3\" | xargs -n 1 -I {} sh -c 'echo \"Cuadrado de {} es $(({} * {}))\"'\n\n# Procesar lista de usuarios\necho -e \"juan\\nmaria\\ncarlos\" | xargs -I {} sh -c 'echo \"Creando usuario {}\" && sudo useradd -m {} 2>/dev/null || echo \"Usuario {} ya existe\"'\n\n# Ejemplo práctico: verificar servicios\nfor servicio in nginx mysql redis; do\n    echo \"$servicio\" | xargs -I {} systemctl is-active --quiet {} && echo \"{} activo\" || echo \"{} inactivo\"\ndone\n\n# Combinar con awk\necho -e \"Juan 500\\nMaría 1200\\nCarlos 800\" | awk '{print $1}' | xargs -I {} echo \"Procesando usuario: {}\"\n\n# Ejemplo avanzado: paralelizar descargas\necho -e \"http://ejemplo.com/arch1.zip\\nhttp://ejemplo.com/arch2.zip\" | xargs -P 2 -I {} wget -q {}",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Xargs es una herramienta poderosa para ejecutar comandos de forma masiva. Combinado con find y otros comandos, permite automatizar tareas de administración de sistemas de forma eficiente.",
+  "faq": [
+    {
+      "question": "¿Por qué usar -print0 con find y xargs?",
+      "answer": "Para manejar nombres de archivo con espacios o caracteres especiales. -print0 usa null como separador en lugar de saltos de línea, y xargs -0 lee este formato."
+    },
+    {
+      "question": "¿Cómo ejecuto comandos en paralelo con xargs?",
+      "answer": "Usa -P N donde N es el número de procesos paralelos. Ejemplo: find . -name '*.jpg' | xargs -P 4 -I {} convert {} -resize 800x600 {}.resized"
+    },
+    {
+      "question": "¿Qué pasa si la entrada está vacía?",
+      "answer": "Por defecto, xargs ejecuta el comando una vez aunque la entrada está vacía. Usa -r para evitar ejecutar el comando si no hay entrada."
+    }
+  ]
+}

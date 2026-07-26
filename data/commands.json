@@ -1,0 +1,6 @@
+[
+  {"id":"linux","title":"Linux","commands":[{"desc":"Listar archivos ocultos","cmd":"ls -la"},{"desc":"Buscar texto en archivos","cmd":"grep -R \"texto\" /ruta"}]},
+  {"id":"git","title":"Git","commands":[{"desc":"Crear rama","cmd":"git checkout -b feature/nueva"},{"desc":"Ver estado","cmd":"git status"}]},
+  {"id":"docker","title":"Docker","commands":[{"desc":"Listar contenedores","cmd":"docker ps"},{"desc":"Ver logs","cmd":"docker logs <id>"}]},
+  {"id":"networking","title":"Networking","commands":[{"desc":"Probar conectividad","cmd":"ping 8.8.8.8"},{"desc":"Ver puertos abiertos","cmd":"nmap -p- localhost"}]}
+]

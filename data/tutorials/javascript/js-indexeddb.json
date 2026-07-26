@@ -1,0 +1,46 @@
+{
+  "id": "js-indexeddb",
+  "title": "IndexedDB",
+  "introduction": "IndexedDB es una base de datos del navegador que almacena grandes cantidades de datos estructurados de forma asíncrona. Es ideal para aplicaciones offline, caché de datos y almacenamiento de archivos grandes.",
+  "sections": [
+    {
+      "title": "Crear y abrir base de datos",
+      "content": "IndexedDB usa un modelo basado en eventos. Primero abres o creas una base de datos, defines su estructura (object stores) y luego realizas operaciones de lectura/escritura.",
+      "code": "function abrirBaseDatos(nombre, version = 1) {\n  return new Promise((resolve, reject) => {\n    const solicitud = indexedDB.open(nombre, version);\n    \n    solicitud.onerror = () => reject(solicitud.error);\n    solicitud.onsuccess = () => resolve(solicitud.result);\n    \n    solicitud.onupgradeneeded = (event) => {\n      const db = event.target.result;\n      \n      // Crear object store (tabla)\n      if (!db.objectStoreNames.contains('usuarios')) {\n        const store = db.createObjectStore('usuarios', {\n          keyPath: 'id',\n          autoIncrement: true\n        });\n        \n        // Crear índices\n        store.createIndex('email', 'email', { unique: true });\n        store.createIndex('nombre', 'nombre', { unique: false });\n      }\n      \n      if (!db.objectStoreNames.contains('productos')) {\n        const store = db.createObjectStore('productos', {\n          keyPath: 'id'\n        });\n        store.createIndex('categoria', 'categoria');\n        store.createIndex('precio', 'precio');\n      }\n    };\n  });\n}\n\n// Uso\nconst db = await abrirBaseDatos('MiTienda', 1);\nconsole.log('Base de datos abierta:', db.name);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Agregar y obtener datos",
+      "content": "Las operaciones de escritura y lectura se realizan dentro de transacciones. Esto garantiza la consistencia de los datos y permite operaciones atómicas.",
+      "code": "function agregarUsuario(db, usuario) {\n  return new Promise((resolve, reject) => {\n    const transaction = db.transaction(['usuarios'], 'readwrite');\n    const store = transaction.objectStore('usuarios');\n    const solicitud = store.add(usuario);\n    \n    solicitud.onsuccess = () => resolve(solicitud.result);\n    solicitud.onerror = () => reject(solicitud.error);\n  });\n}\n\nfunction obtenerUsuario(db, id) {\n  return new Promise((resolve, reject) => {\n    const transaction = db.transaction(['usuarios'], 'readonly');\n    const store = transaction.objectStore('usuarios');\n    const solicitud = store.get(id);\n    \n    solicitud.onsuccess = () => resolve(solicitud.result);\n    solicitud.onerror = () => reject(solicitud.error);\n  });\n}\n\nfunction obtenerTodos(db) {\n  return new Promise((resolve, reject) => {\n    const transaction = db.transaction(['usuarios'], 'readonly');\n    const store = transaction.objectStore('usuarios');\n    const solicitud = store.getAll();\n    \n    solicitud.onsuccess = () => resolve(solicitud.result);\n    solicitud.onerror = () => reject(solicitud.error);\n  });\n}\n\n// Uso\nconst id = await agregarUsuario(db, {\n  nombre: 'Ana',\n  email: 'ana@email.com',\n  edad: 25\n});\nconsole.log('ID insertado:', id);\n\nconst usuario = await obtenerUsuario(db, id);\nconsole.log('Usuario:', usuario);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Actualizar y eliminar",
+      "content": "IndexedDB permite actualizar registros existentes y eliminarlos. Las actualizaciones mantienen la misma clave primaria.",
+      "code": "function actualizarUsuario(db, usuario) {\n  return new Promise((resolve, reject) => {\n    const transaction = db.transaction(['usuarios'], 'readwrite');\n    const store = transaction.objectStore('usuarios');\n    const solicitud = store.put(usuario); // put actualiza o crea\n    \n    solicitud.onsuccess = () => resolve(solicitud.result);\n    solicitud.onerror = () => reject(solicitud.error);\n  });\n}\n\nfunction eliminarUsuario(db, id) {\n  return new Promise((resolve, reject) => {\n    const transaction = db.transaction(['usuarios'], 'readwrite');\n    const store = transaction.objectStore('usuarios');\n    const solicitud = store.delete(id);\n    \n    solicitud.onsuccess = () => resolve(true);\n    solicitud.onerror = () => reject(solicitud.error);\n  });\n}\n\n// Buscar por índice\nfunction buscarPorEmail(db, email) {\n  return new Promise((resolve, reject) => {\n    const transaction = db.transaction(['usuarios'], 'readonly');\n    const store = transaction.objectStore('usuarios');\n    const index = store.index('email');\n    const solicitud = index.get(email);\n    \n    solicitud.onsuccess = () => resolve(solicitud.result);\n    solicitud.onerror = () => reject(solicitud.error);\n  });\n}\n\n// Uso\nawait actualizarUsuario(db, {\n  id: 1,\n  nombre: 'Ana García',\n  email: 'ana@email.com',\n  edad: 26\n});\n\nawait eliminarUsuario(db, 2);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Wrapper moderno con Promesas",
+      "content": "Para simplificar el uso de IndexedDB, puedes crear un wrapper que convierta las operaciones en Promesas async/await más amigables.",
+      "code": "class BaseDatos {\n  constructor(nombre, version = 1) {\n    this.nombre = nombre;\n    this.version = version;\n    this.db = null;\n  }\n  \n  async abrir(esquema) {\n    return new Promise((resolve, reject) => {\n      const solicitud = indexedDB.open(this.nombre, this.version);\n      \n      solicitud.onupgradeneeded = (e) => {\n        const db = e.target.result;\n        esquema(db);\n      };\n      \n      solicitud.onsuccess = (e) => {\n        this.db = e.target.result;\n        resolve(this.db);\n      };\n      \n      solicitud.onerror = (e) => reject(e.target.error);\n    });\n  }\n  \n  async agregar(storeName, datos) {\n    return this._operacion(storeName, 'readwrite', store => store.add(datos));\n  }\n  \n  async obtener(storeName, clave) {\n    return this._operacion(storeName, 'readonly', store => store.get(clave));\n  }\n  \n  async actualizar(storeName, datos) {\n    return this._operacion(storeName, 'readwrite', store => store.put(datos));\n  }\n  \n  async eliminar(storeName, clave) {\n    return this._operacion(storeName, 'readwrite', store => store.delete(clave));\n  }\n  \n  async obtenerTodos(storeName) {\n    return this._operacion(storeName, 'readonly', store => store.getAll());\n  }\n  \n  _operacion(storeName, modo, operacion) {\n    return new Promise((resolve, reject) => {\n      const tx = this.db.transaction(storeName, modo);\n      const store = tx.objectStore(storeName);\n      const solicitud = operacion(store);\n      solicitud.onsuccess = () => resolve(solicitud.result);\n      solicitud.onerror = () => reject(solicitud.error);\n    });\n  }\n}\n\n// Uso\nconst db = new BaseDatos('MiApp', 1);\nawait db.abrir((db) => {\n  db.createObjectStore('notas', { keyPath: 'id', autoIncrement: true });\n});\n\nawait db.agregar('notas', { titulo: 'Mi nota', contenido: 'Texto...' });\nconst notas = await db.obtenerTodos('notas');",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "IndexedDB es la opción más potente para almacenamiento en el navegador. Aunque su API es verbosa, puedes crear wrappers que la simplifiquen. Es ideal para aplicaciones offline, caché de datos grandes y sincronización con servidores.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar IndexedDB vs LocalStorage?",
+      "answer": "IndexedDB para grandes cantidades de datos (MBs), datos estructurados, búsquedas por índices y operaciones asíncronas. LocalStorage para datos simples y pequeños (<5MB), acceso síncrono y preferencias."
+    },
+    {
+      "question": "¿IndexedDB funciona offline?",
+      "answer": "Sí, IndexedDB está diseñado para funcionar sin conexión. Los datos persisten en el navegador y están disponibles cuando no hay internet. Esto lo hace ideal para Progressive Web Apps (PWAs)."
+    },
+    {
+      "question": "¿Cómo limpiar datos de IndexedDB?",
+      "answer": "Puedes eliminar una base de datos con indexedDB.deleteDatabase(nombre). Para eliminar un object store, necesitas incrementar la versión y no crearlo en onupgradeneeded."
+    }
+  ]
+}

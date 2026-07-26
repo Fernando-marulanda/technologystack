@@ -1,0 +1,52 @@
+{
+  "id": "html-web-workers",
+  "title": "Web Workers en HTML",
+  "introduction": "Los Web Workers permiten ejecutar JavaScript en segundo plano sin bloquear la interfaz de usuario. Son ideales para tareas pesadas como procesamiento de datos, cálculos matemáticos y transformación de contenido.",
+  "sections": [
+    {
+      "title": "Web Worker básico",
+      "content": "Un Web Worker se crea con el constructor Worker pasando la ruta de un archivo JavaScript externo. El worker se ejecuta en un contexto separado con su propio event loop, sin acceso al DOM principal. La comunicación se realiza mediante mensajes.",
+      "code": "<!-- index.html -->\n<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Web Worker Básico</title>\n</head>\n<body>\n  <h1>Web Worker - Cálculo pesado</h1>\n  <div>\n    <label>Número a calcular:</label>\n    <input type=\"number\" id=\"numero\" value=\"5000000\">\n    <button onclick=\"iniciarCalculo()\">Calcular</button>\n  </div>\n  <div id=\"estado\">Estado: Listo</div>\n  <div id=\"resultado\"></div>\n\n  <script>\n    let worker = null;\n\n    function iniciarCalculo() {\n      const numero = parseInt(document.getElementById('numero').value);\n      document.getElementById('estado').textContent = 'Estado: Calculando...';\n      document.getElementById('resultado').textContent = '';\n\n      if (worker) worker.terminate();\n\n      worker = new Worker('worker.js');\n\n      worker.postMessage({ tipo: 'calcular_primos', limite: numero });\n\n      worker.onmessage = (evento) => {\n        const { tipo, resultado, tiempo } = evento.data;\n        if (tipo === 'progreso') {\n          document.getElementById('estado').textContent =\n            `Estado: ${resultado}% completado`;\n        } else if (tipo === 'completado') {\n          document.getElementById('estado').textContent = 'Estado: Completado';\n          document.getElementById('resultado').innerHTML =\n            `<p>Primos encontrados: ${resultado.cantidad}</p>\n             <p>Primeros 10: ${resultado.primos.slice(0, 10).join(', ')}</p>\n             <p>Tiempo: ${tiempo}ms</p>`;\n          worker.terminate();\n          worker = null;\n        }\n      };\n\n      worker.onerror = (error) => {\n        document.getElementById('estado').textContent =\n          `Error: ${error.message}`;\n      };\n    }\n  </script>\n</body>\n</html>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "El archivo del Worker",
+      "content": "El archivo del worker se ejecuta independientemente del hilo principal. Tiene acceso a APIs como fetch, setTimeout,IndexedDB y WebSocket, pero no puede acceder al DOM, document, window ni elementos HTML.",
+      "code": "// worker.js\nself.onmessage = (evento) => {\n  const { tipo, limite } = evento.data;\n\n  if (tipo === 'calcular_primos') {\n    const primos = [];\n    const inicio = Date.now();\n\n    for (let num = 2; num <= limite; num++) {\n      if (esPrimo(num)) {\n        primos.push(num);\n      }\n\n      if (num % 100000 === 0) {\n        const progreso = Math.round((num / limite) * 100);\n        self.postMessage({ tipo: 'progreso', resultado: progreso });\n      }\n    }\n\n    const tiempo = Date.now() - inicio;\n    self.postMessage({\n      tipo: 'completado',\n      resultado: { primos: primos, cantidad: primos.length },\n      tiempo: tiempo\n    });\n  }\n};\n\nfunction esPrimo(numero) {\n  if (numero < 2) return false;\n  if (numero === 2) return true;\n  if (numero % 2 === 0) return false;\n  for (let i = 3; i <= Math.sqrt(numero); i += 2) {\n    if (numero % i === 0) return false;\n  }\n  return true;\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "SharedWorker para múltiples pestañas",
+      "content": "SharedWorker es un tipo de Web Worker que puede ser compartido entre múltiples pestañas o ventanas del mismo origen. Es útil para mantener un estado sincronizado, como un contador de visitas o una conexión WebSocket compartida.",
+      "code": "<!-- shared-worker.js -->\nlet contadorConexiones = 0;\nconst puertos = [];\n\nself.onconnect = (evento) => {\n  const puerto = evento.port;\n  puertos.push(puerto);\n  contadorConexiones++;\n\n  puerto.postMessage({\n    tipo: 'conexion',\n    mensaje: `Bienvenido. Conexiones activas: ${contadorConexiones}`,\n    conexiones: contadorConexiones\n  });\n\n  // Notificar a todos los clientes\n  broadcast({\n    tipo: 'actualizacion',\n    conexiones: contadorConexiones\n  });\n\n  puerto.onmessage = (evento) => {\n    const { tipo, datos } = evento.data;\n\n    switch (tipo) {\n      case 'mensaje':\n        broadcast({ tipo: 'mensaje', remitente: puerto.id, datos });\n        break;\n      case 'contador_incrementar':\n        broadcast({ tipo: 'contador', valor: contadorConexiones });\n        break;\n    }\n  };\n\n  puerto.onclose = () => {\n    const indice = puertos.indexOf(puerto);\n    if (indice > -1) puertos.splice(indice, 1);\n    contadorConexiones--;\n    broadcast({\n      tipo: 'actualizacion',\n      conexiones: contadorConexiones\n    });\n  };\n};\n\nfunction broadcast(mensaje) {\n  puertos.forEach(puerto => puerto.postMessage(mensaje));\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Composición y encadenamiento de Workers",
+      "content": "Los Workers pueden crearse dinámicamente desde otro Worker, permitiendo crear patrones de procesamiento en cadena. Esto es útil para pipelines de datos donde cada etapa realiza una transformación específica.",
+      "code": "<!-- pipeline-worker.js - Worker maestro -->\nself.onmessage = (evento) => {\n  const { tipo, datos } = evento.data;\n\n  if (tipo === 'pipeline_procesamiento') {\n    // Crear workers para cada etapa\n    const etapa1 = new Worker('transformar-worker.js');\n    const etapa2 = new Worker('filtrar-worker.js');\n    const etapa3 = new Worker('agregar-worker.js');\n\n    // Etapa 1: Transformar datos\n    etapa1.postMessage({ datos: datos });\n    etapa1.onmessage = (e) => {\n      self.postMessage({ tipo: 'progreso', etapa: 1, mensaje: 'Transformación completa' });\n\n      // Etapa 2: Filtrar datos\n      etapa2.postMessage({ datos: e.data.resultado });\n      etapa2.onmessage = (e2) => {\n        self.postMessage({ tipo: 'progreso', etapa: 2, mensaje: 'Filtrado completo' });\n\n        // Etapa 3: Agregar/estadísticas\n        etapa3.postMessage({ datos: e2.data.resultado });\n        etapa3.onmessage = (e3) => {\n          self.postMessage({\n            tipo: 'completado',\n            resultado: e3.data.resultado,\n            tiempo_total: Date.now()\n          });\n        };\n      };\n    };\n  }\n};",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Manejo de errores y terminación",
+      "content": "Es importante manejar errores en los Workers para evitar que la aplicación se comporté de forma inesperada. El método terminate() detiene el worker inmediatamente, mientras que close() permite una terminación ordenada.",
+      "code": "<!-- Gestor de workers con errores -->\n<script>\n  class WorkerManager {\n    constructor() {\n      this.workers = new Map();\n    }\n\n    crear(id, ruta) {\n      try {\n        const worker = new Worker(ruta);\n\n        worker.onerror = (error) => {\n          console.error(`Worker ${id} error:`, error.message);\n          this.manejarError(id, error);\n        };\n\n        this.workers.set(id, worker);\n        return worker;\n      } catch (error) {\n        console.error(`No se pudo crear worker ${id}:`, error);\n        return null;\n      }\n    }\n\n    enviar(id, mensaje) {\n      const worker = this.workers.get(id);\n      if (worker) {\n        worker.postMessage(mensaje);\n      } else {\n        console.warn(`Worker ${id} no encontrado`);\n      }\n    }\n\n    terminar(id) {\n      const worker = this.workers.get(id);\n      if (worker) {\n        worker.terminate();\n        this.workers.delete(id);\n      }\n    }\n\n    terminarTodos() {\n      this.workers.forEach((worker, id) => {\n        console.log(`Terminando worker: ${id}`);\n        worker.terminate();\n      });\n      this.workers.clear();\n    }\n\n    manejarError(id, error) {\n      // Intentar recrear el worker después de un error\n      const ruta = this.workers.get(id)?.scriptURL;\n      this.terminar(id);\n\n      setTimeout(() => {\n        console.log(`Reintentando crear worker: ${id}`);\n        this.crear(id, ruta);\n      }, 1000);\n    }\n  }\n\n  // Uso\n  const gestor = new WorkerManager();\n  const miWorker = gestor.crear('calculos', 'calculadora-worker.js');\n\n  if (miWorker) {\n    miWorker.onmessage = (e) => {\n      console.log('Resultado:', e.data);\n    };\n    gestor.enviar('calculos', { tipo: 'calcular', datos: [1, 2, 3] });\n  }\n\n  // Terminar todos los workers al cerrar la página\n  window.addEventListener('beforeunload', () => {\n    gestor.terminarTodos();\n  });\n</script>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "Los Web Workers son esenciales para crear aplicaciones web fluidas al mover tareas pesadas al segundo plano. Usa Workers normales para tareas independientes, SharedWorker para sincronización entre pestañas, y siempre implementa manejo de errores y terminación adecuada.",
+  "faq": [
+    {
+      "question": "¿Qué no puede hacer un Web Worker?",
+      "answer": "Un Web Worker no puede acceder al DOM (document, window, elementos HTML), no puede usar localStorage directamente (puede usar IndexedDB), y no puede modificar variables del hilo principal. Solo puede comunicarse a través de postMessage y tiene su propio scope self."
+    },
+    {
+      "question": "¿Cuándo usar Web Workers vs Async/Await?",
+      "answer": "Los Web Workers son ideales para tareas CPU-intensivas que bloquearían la interfaz, como procesamiento de imágenes o cálculos matemáticos pesados. Async/Await es para operaciones de E/S como peticiones HTTP o lectura de archivos. No uses workers para lo que async puede resolver."
+    },
+    {
+      "question": "¿Cuántos Web Workers puedo crear?",
+      "answer": "El límite varía según el navegador, pero generalmente puedes crear entre 4 y 20 workers. Cada worker consume memoria y recursos del sistema. Crea solo los workers que necesites y termínalos cuando terminen su trabajo."
+    }
+  ]
+}

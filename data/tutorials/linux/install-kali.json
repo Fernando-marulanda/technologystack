@@ -1,0 +1,43 @@
+{
+  "id": "install-kali",
+  "title": "Cómo instalar Kali Linux",
+  "introduction": "Kali Linux es una distribución especializada en pruebas de penetración y seguridad informática. En este tutorial aprenderás a instalar Kali Linux con todas las herramientas de seguridad que ofrece para profesionales del área.",
+  "sections": [
+    {
+      "title": "Descargar Kali Linux",
+      "content": "Kali Linux ofrece múltiples imágenes preconfiguradas según el entorno que necesites: escritorio completo, imagen ligera o imágenes para máquinas virtuales. Descarga la versión adecuada desde la web oficial.",
+      "code": "# Verificar la integridad de la imagen ISO\nsha256sum kali-linux-2024.1-installer-amd64.iso\n\n# Comparar con el hash oficial publicado en kali.org",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Instalar Kali Linux",
+      "content": "El instalador de Kali está basado en el instalador de Debian. Puedes elegir entre una instalación con escritorio gráfico completo o una instalación mínima de línea de comandos. Se recomienda asignar al menos 20 GB de disco y 2 GB de RAM.",
+      "code": "# Durante la instalación selecciona los metapaquetes de herramientas\n# Metapaquete completo con todas las herramientas\nsudo apt install -y kali-linux-large\n\n# Solo herramientas esenciales (instalación ligera)\nsudo apt install -y kali-linux-headless",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar actualizaciones",
+      "content": "Es crucial mantener Kali actualizado para tener las últimas versiones de las herramientas de seguridad. Kali tiene repositorios propios que se actualizan constantemente.",
+      "code": "# Actualizar el sistema después de la instalación\nsudo apt update && sudo apt full-upgrade -y\n\n# Verificar la versión de Kali\ncat /etc/os-release\n\n# Ver las herramientas instaladas\ndpkg -l | grep kali | wc -l",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Instalar herramientas adicionales",
+      "content": "Kali viene con cientos de herramientas preinstaladas agrupadas en categorías. Puedes instalar herramientas individuales o paquetes completos según las tareas de seguridad que necesites realizar.",
+      "code": "# Instalar herramientas de reconocimiento\nsudo apt install -y nmap recon-ng theharvester\n\n# Instalar herramientas de análisis de vulnerabilidades\nsudo apt install -y nikto sqlmap wpscan\n\n# Listar todas las categorías de herramientas\ncd /usr/share/kali-menu && ls",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar usuario y permisos",
+      "content": "En Kali, el usuario root tiene acceso directo por defecto para ejecutar herramientas de seguridad. Sin embargo, es recomendable trabajar con un usuario normal con permisos sudo para mayor seguridad.",
+      "code": "# Crear un usuario no root para trabajo diario\nsudo adduser auditor\nsudo usermod -aG sudo auditor\n\n# Verificar que el usuario tiene acceso sudo\nsudo -l -U auditor",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Kali Linux es una herramienta poderosa para profesionales de la ciberseguridad. Mantén siempre el sistema actualizado y utiliza las herramientas de forma ética y responsable, solo en entornos autorizados.",
+  "faq": [
+    {"question": "¿Puedo usar Kali Linux como sistema operativo principal?", "answer": "Kali está diseñado para pruebas de seguridad y no como sistema de uso diario. Aunque puedes usarlo así, no se recomienda por motivos de seguridad y estabilidad a largo plazo."},
+    {"question": "¿Necesito ser experto para usar Kali Linux?", "answer": "Kali es un sistema avanzado que requiere conocimientos de seguridad informática. Sin embargo, puedes aprender a usar las herramientas gradualmente con tutoriales y práctica en entornos controlados."},
+    {"question": "¿Kali Linux es gratis?", "answer": "Sí, Kali Linux es gratuito y de código abierto. Puedes descargarlo, instalarlo y usarlo sin costo. Los desarrolladores ofrecen también imágenes preconfiguradas para máquinas virtuales."}
+  ]
+}

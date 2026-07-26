@@ -1,0 +1,42 @@
+{
+  "id": "create-database",
+  "title": "Crear una base de datos",
+  "introduction": "Crear una base de datos es el primer paso para almacenar y organizar información en MySQL. Aprenderás a crear, seleccionar y gestionar bases de datos con comandos simples.",
+  "sections": [
+    {
+      "title": "Crear una nueva base de datos",
+      "content": "El comando CREATE DATABASE crea una nueva base de datos en el servidor MySQL. Puedes especificar si no quieres que se genere un error si la base de datos ya existe.",
+      "code": "CREATE DATABASE mi_tienda;\nCREATE DATABASE IF NOT EXISTS mi_tienda;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Seleccionar una base de datos",
+      "content": "Antes de trabajar con tablas, debes indicarle a MySQL qué base de datos deseas usar. El comando USE selecciona la base de datos activa para las consultas siguientes.",
+      "code": "USE mi_tienda;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Mostrar todas las bases de datos",
+      "content": "Puedes listar todas las bases de datos existentes en el servidor utilizando el comando SHOW DATABASES, lo cual es útil para verificar qué está disponible.",
+      "code": "SHOW DATABASES;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Eliminar una base de datos",
+      "content": "Si necesitas eliminar una base de datos completa, puedes usar DROP DATABASE. Ten mucho cuidado, ya que esta acción elimina permanentemente todos los datos.",
+      "code": "DROP DATABASE mi_tienda;\nDROP DATABASE IF EXISTS mi_tienda;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Ya sabes crear, seleccionar, listar y eliminar bases de datos. El siguiente paso es crear tablas dentro de tu base de datos.",
+  "faq": [
+    {
+      "question": "¿Hay un límite de bases de datos que puedo crear?",
+      "answer": "MySQL permite hasta 64,000 bases de datos, aunque el límite práctico depende del sistema de archivos y los recursos del servidor."
+    },
+    {
+      "question": "¿Cómo nombro correctamente una base de datos?",
+      "answer": "Usa nombres en minúsculas, sin espacios y con guiones bajos para separar palabras, por ejemplo: mi_base_de_datos."
+    }
+  ]
+}

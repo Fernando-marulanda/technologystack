@@ -1,0 +1,42 @@
+{
+  "id": "primary-keys",
+  "title": "Llaves primarias",
+  "introduction": "La llave primaria identifica de forma única cada registro en una tabla. Es un concepto fundamental en bases de datos relacionales para mantener la integridad de los datos.",
+  "sections": [
+    {
+      "title": "Definir una PRIMARY KEY",
+      "content": "Una llave primaria garantiza que cada fila sea única dentro de la tabla. Solo puede haber una PRIMARY KEY por tabla y los valores nunca pueden ser NULL.",
+      "code": "CREATE TABLE usuarios (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    nombre VARCHAR(100) NOT NULL,\n    email VARCHAR(150) NOT NULL\n);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "PRIMARY KEY con AUTO_INCREMENT",
+      "content": "AUTO_INCREMENT genera automáticamente un número secuencial único para cada nuevo registro. Es la forma más común de implementar llaves primarias numéricas.",
+      "code": "CREATE TABLE productos (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    nombre VARCHAR(200) NOT NULL,\n    precio DECIMAL(10, 2) NOT NULL\n);\n\nINSERT INTO productos (nombre, precio) VALUES ('Laptop', 999.99);\nINSERT INTO productos (nombre, precio) VALUES ('Mouse', 29.99);\n-- Los ids serán 1 y 2 automáticamente",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "PRIMARY KEY compuesta",
+      "content": "Una PRIMARY KEY compuesta usa dos o más columnas para identificar únicamente cada registro. Es útil en tablas de relación donde ninguna columna individual es suficiente.",
+      "code": "CREATE TABLE inscripciones (\n    usuario_id INT,\n    curso_id INT,\n    fecha_inscripcion DATE DEFAULT (CURRENT_DATE),\n    PRIMARY KEY (usuario_id, curso_id)\n);\n\n-- Con PK compuesta, un usuario no puede inscribirse dos veces al mismo curso",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Agregar PRIMARY KEY a tabla existente",
+      "content": "Puedes agregar o modificar una PRIMARY KEY en una tabla existente usando ALTER TABLE. La columna debe contener valores únicos y no puede tener NULLs.",
+      "code": "ALTER TABLE usuarios ADD PRIMARY KEY (id);\nALTER TABLE usuarios ADD CONSTRAINT pk_usuarios PRIMARY KEY (id);\n\n-- Eliminar una PRIMARY KEY\nALTER TABLE usuarios DROP PRIMARY KEY;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "La PRIMARY KEY es el pilar de la integridad referencial en bases de datos. Siempre define una PRIMARY KEY en cada tabla para garantizar que los registros sean identificables de forma única.",
+  "faq": [
+    {
+      "question": "¿Puedo usar VARCHAR como PRIMARY KEY?",
+      "answer": "Sí, pero las llaves primarias numéricas con AUTO_INCREMENT son más eficientes en rendimiento y espacio de almacenamiento."
+    },
+    {
+      "question": "¿Cuándo usar PRIMARY KEY compuesta?",
+      "answer": "Úsala en tablas de relación (muchos a muchos) donde la combinación de dos columnas es la que garantiza la unicidad, como inscripciones usuario-curso."
+    }
+  ]
+}

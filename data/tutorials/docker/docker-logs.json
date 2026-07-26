@@ -1,0 +1,36 @@
+{
+  "id": "docker-logs",
+  "title": "Logs",
+  "introduction": "Los logs son esenciales para monitorear y depurar contenedores Docker. En este tutorial aprenderás a ver, filtrar y gestionar los logs de tus contenedores. Docker recopila la salida estándar y los errores estándar de cada contenedor.",
+  "sections": [
+    {
+      "title": "Ver logs de un contenedor",
+      "content": "El comando docker logs muestra la salida de un contenedor. Puedes ver todos los logs o solo los más recientes. Es la primera herramienta para diagnosticar problemas.",
+      "code": "docker logs mi-contenedor\ndocker logs -t mi-contenedor\ndocker logs --tail 100 mi-contenedor",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Seguir logs en tiempo real",
+      "content": "El flag -f permite seguir los logs en tiempo real, similar a tail -f. Útil para monitorear una aplicación en ejecución mientras realizas cambios.",
+      "code": "docker logs -f mi-contenedor\ndocker logs -f --since 10m mi-contenedor\ndocker logs -f --until 2024-01-01T12:00:00 mi-contenedor",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Logging drivers",
+      "content": "Docker soporta diferentes drivers de logging para enviar logs a distintos destinos. El driver por defecto es json-file. Puedes configurar rotación de logs para evitar llenar el disco.",
+      "code": "docker run -d \\\n  --log-driver=json-file \\\n  --log-opt max-size=10m \\\n  --log-opt max-file=3 \\\n  --name app nginx",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Logs en Docker Compose",
+      "content": "Docker Compose ofrece comandos simplificados para ver logs de todos los servicios o de uno específico. Puedes filtrar y seguir logs de múltiples contenedores a la vez.",
+      "code": "docker compose logs\ndocker compose logs -f web\ndocker compose logs --tail=50 db\ndocker compose logs --since 1h app",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Gestionar logs correctamente es clave para el monitoreo y la depuración. Configura drivers de logging apropiados para cada entorno y revisa los logs regularmente.",
+  "faq": [
+    {"question": "¿Cómo limpio los logs de un contenedor?", "answer": "Puedes truncar los logs con: truncate -s 0 /var/lib/docker/containers/ID del contenedor/*-json.log"},
+    {"question": "¿Los logs persisten después de docker compose down?", "answer": "Con el driver json-file por defecto, los logs se eliminan. Usa un volumen para persistirlogs o un driver como syslog."}
+  ]
+}

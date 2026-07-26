@@ -1,0 +1,48 @@
+{
+  "id": "configure-git",
+  "title": "Configurar Git",
+  "introduction": "Después de instalar Git, es fundamental configurar tu nombre de usuario y correo electrónico. Estos datos se asocian a cada commit que realices y son visibles para cualquier persona que revise el historial del proyecto.",
+  "sections": [
+    {
+      "title": "Configurar nombre y correo electrónico",
+      "content": "Los valores globales se aplican a todos los repositorios de tu sistema. Usa --global para configurarlos una sola vez.",
+      "code": "git config --global user.name \"Tu Nombre\"\ngit config --global user.email \"tu@email.com\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar el editor predeterminado",
+      "content": "Git utiliza un editor de texto para mensajes de commit, merge conflicts y otras operaciones. Puedes configurar tu editor favorito con la siguiente instrucción.",
+      "code": "git config --global core.editor \"code --wait\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear alias útiles",
+      "content": "Los alias te permiten crear atajos para comandos largos. Por ejemplo, puedes configurar un alias para que 'git s' ejecute 'git status'.",
+      "code": "git config --global alias.s status\ngit config --global alias.lg \"log --oneline --graph --all\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configuración global vs local",
+      "content": "La configuración global se aplica a todos los repositorios y se guarda en ~/.gitconfig. La configuración local se aplica solo al repositorio actual y se guarda en .git/config.",
+      "code": "git config --global --list\ngit config --local user.email \"proyecto@empresa.com\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar el nombre de la rama predeterminada",
+      "content": "Puedes cambiar el nombre de la rama principal predeterminada de Git de 'master' a 'main' u otro nombre que prefieras.",
+      "code": "git config --global init.defaultBranch main",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Tu configuración de Git está lista. Recuerda que los valores locales tienen prioridad sobre los globales, lo cual es útil cuando trabajas en múltiples proyectos con diferentes identidades.",
+  "faq": [
+    {
+      "question": "¿Qué sucede si no configuro mi usuario y correo?",
+      "answer": "Git usaría valores por defecto que probablemente no se correspondan con tu identidad real. Los commits no tendrán tu información correcta."
+    },
+    {
+      "question": "¿Cómo cambio la configuración de un repositorio específico?",
+      "answer": "Usa 'git config --local' o simplemente 'git config' sin --global estando dentro del repositorio."
+    }
+  ]
+}

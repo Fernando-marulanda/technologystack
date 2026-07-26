@@ -1,0 +1,46 @@
+{
+  "id": "js-session-storage",
+  "title": "SessionStorage",
+  "introduction": "SessionStorage es similar a LocalStorage pero con un alcance limitado a la pestaña del navegador y una duración de sesión. Los datos se eliminan cuando se cierra la pestaña o ventana.",
+  "sections": [
+    {
+      "title": "Operaciones básicas",
+      "content": "SessionStorage tiene la misma API que LocalStorage: setItem, getItem, removeItem y clear. La diferencia es el alcance y duración de los datos.",
+      "code": "// Guardar datos de sesión\nsessionStorage.setItem('tokenSesion', 'abc123');\nsessionStorage.setItem('usuarioActual', JSON.stringify({\n  nombre: 'Carlos',\n  rol: 'admin'\n}));\n\n// Leer datos\nconst token = sessionStorage.getItem('tokenSesion');\nconsole.log(token); // 'abc123'\n\n// Verificar si existe\nconst existe = sessionStorage.getItem('tokenSesion') !== null;\nconsole.log(existe); // true\n\n// Eliminar\nsessionStorage.removeItem('tokenSesion');\n\n// Limpiar toda la sesión\nsessionStorage.clear();",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Gestión de formularios multi-paso",
+      "content": "SessionStorage es ideal para formularios de varios pasos, donde necesitas preservar los datos mientras el usuario navega entre pasos en la misma sesión.",
+      "code": "class FormularioMultiPaso {\n  constructor(nombreFormulario) {\n    this.clave = `formulario_${nombreFormulario}`;\n    this.datos = this.cargar();\n  }\n  \n  cargar() {\n    try {\n      return JSON.parse(sessionStorage.getItem(this.clave)) || {};\n    } catch {\n      return {};\n    }\n  }\n  \n  guardar() {\n    sessionStorage.setItem(this.clave, JSON.stringify(this.datos));\n  }\n  \n  actualizar(campo, valor) {\n    this.datos[campo] = valor;\n    this.guardar();\n  }\n  \n  obtener() {\n    return { ...this.datos };\n  }\n  \n  limpiar() {\n    sessionStorage.removeItem(this.clave);\n    this.datos = {};\n  }\n}\n\n// Uso\nconst formulario = new FormularioMultiPaso('registro');\n\n// Paso 1: Datos personales\nformulario.actualizar('nombre', 'Ana García');\nformulario.actualizar('email', 'ana@email.com');\n\n// Paso 2: Dirección (en otro paso)\nformulario.actualizar('calle', 'Calle Mayor 15');\nformulario.actualizar('ciudad', 'Madrid');\n\n// Paso 3: Recuperar todos los datos\nconsole.log(formulario.obtener());\n// { nombre: 'Ana García', email: 'ana@email.com', calle: 'Calle Mayor 15', ciudad: 'Madrid' }",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Almacenar estado temporal",
+      "content": "SessionStorage es útil para datos temporales que solo necesitas durante la sesión actual, como filtros de búsqueda, estado de modales o datos de formularios.",
+      "code": "function guardarFiltros(filtros) {\n  sessionStorage.setItem('filtrosBusqueda', JSON.stringify(filtros));\n}\n\nfunction obtenerFiltros() {\n  try {\n    return JSON.parse(sessionStorage.getItem('filtrosBusqueda')) || {\n      categoria: 'todos',\n      precio: { min: 0, max: Infinity },\n      ordenar: 'relevancia'\n    };\n  } catch {\n    return {};\n  }\n}\n\n// Guardar estado del usuario al buscar\nfunction buscarProductos(termino) {\n  const filtros = {\n    termino,\n    fecha: new Date().toISOString(),\n    pagina: 1\n  };\n  guardarFiltros(filtros);\n  \n  // Realizar búsqueda...\n  return fetch(`/api/buscar?q=${termino}`)\n    .then(r => r.json());\n}\n\n// Recuperar búsqueda al recargar\nfunction restaurarBusqueda() {\n  const filtros = obtenerFiltros();\n  if (filtros.termino) {\n    document.querySelector('#busqueda').value = filtros.termino;\n    buscarProductos(filtros.termino);\n  }\n}\n\n// Estado de modal\ndefault function toggleModal(idModal, abierto) {\n  const estado = JSON.parse(\n    sessionStorage.getItem('modalesAbiertos') || '{}'\n  );\n  estado[idModal] = abierto;\n  sessionStorage.setItem('modalesAbiertos', JSON.stringify(estado));\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Comparación con LocalStorage",
+      "content": "LocalStorage y SessionStorage tienen la misma API pero diferencias clave en comportamiento. Elegir uno u otro depende de la duración que necesites para los datos.",
+      "code": "// LocalStorage: persiste hasta ser eliminado manualmente\nlocalStorage.setItem('preferencia', 'oscuro');\n// Sigue disponible después de cerrar y abrir el navegador\n\n// SessionStorage: se elimina al cerrar la pestaña\nsessionStorage.setItem('temporal', 'dato');\n// Se pierde al cerrar la pestaña\n\n// Cada pestaña tiene su propio SessionStorage\n// Pestaña A: sessionStorage.setItem('usuario', 'Ana')\n// Pestaña B: sessionStorage.getItem('usuario') // null\n\n// LocalStorage comparte entre pestañas\n// Pestaña A: localStorage.setItem('usuario', 'Ana')\n// Pestaña B: localStorage.getItem('usuario') // 'Ana'\n\n// Verificar soporte\nfunction verificarSoporte() {\n  try {\n    const test = '__test__';\n    localStorage.setItem(test, test);\n    localStorage.removeItem(test);\n    return true;\n  } catch (e) {\n    return false;\n  }\n}\n\n// Usar en modo privado/incógnito\nconst storageDisponible = verificarSoporte();\nif (!storageDisponible) {\n  console.warn('Storage no disponible, usando fallback');\n  // Usar objeto en memoria como alternativa\n}",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "SessionStorage es ideal para datos temporales que necesitan durar solo durante la sesión de la pestaña. Úsalo para formularios multi-paso, filtros de búsqueda y estado temporal. Para persistencia a largo plazo, usa LocalStorage.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar SessionStorage vs LocalStorage?",
+      "answer": "SessionStorage para datos temporales de la sesión (filtros, formularios, estado). LocalStorage para persistencia a largo plazo (preferencias, caché, autenticación). SessionStorage se limpia al cerrar la pestaña."
+    },
+    {
+      "question": "¿SessionStorage comparte entre pestañas?",
+      "answer": "No, cada pestaña tiene su propio SessionStorage independiente. Los datos de una pestaña no son visibles en otra. LocalStorage sí comparte entre pestañas del mismo dominio."
+    },
+    {
+      "question": "¿Qué pasa si el navegador recarga la página?",
+      "answer": "SessionStorage persiste durante una recarga de página. Los datos se mantienen. Solo se eliminan cuando se cierra la pestaña o ventana completamente."
+    }
+  ]
+}

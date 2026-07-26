@@ -1,0 +1,52 @@
+{
+  "id": "html-multimedia",
+  "title": "Multimedia en HTML",
+  "introduction": "HTML5 ofrece elementos nativos para incorporar audio, video y contenido embebido sin depender de plugins externos. Este tutorial te enseña a usar multimedia de forma semántica y accesible.",
+  "sections": [
+    {
+      "title": "Reproducción de video con `<video>`",
+      "content": "El elemento <video> permite incrustar videos directamente en la página con controles nativos. Soporta múltiples formatos de fuente para compatibilidad entre navegadores y ofrece atributos de control como autoplay, loop y muted.",
+      "code": "<video controls width=\"720\" height=\"405\"\n       poster=\"miniatura.jpg\"\n       preload=\"metadata\">\n  <source src=\"video.mp4\" type=\"video/mp4\">\n  <source src=\"video.webm\" type=\"video/webm\">\n  <source src=\"video.ogv\" type=\"video/ogg\">\n  <track kind=\"subtitles\" src=\"subtitulos-es.vtt\"\n         srclang=\"es\" label=\"Español\" default>\n  <track kind=\"subtitles\" src=\"subtitulos-en.vtt\"\n         srclang=\"en\" label=\"English\">\n  <track kind=\"descriptions\" src=\"descripciones-es.vtt\"\n         srclang=\"es\" label=\"Descripciones en español\">\n  <p>Tu navegador no soporta video HTML5.\n     <a href=\"video.mp4\">Descarga el video</a>.\n  </p>\n</video>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Reproducción de audio con `<audio>`",
+      "content": "El elemento <audio> funciona de forma similar al video pero para contenido de audio. Es ideal para podcasts, música, efectos de sonido o narraciones. Los atributos de control son idénticos a los del video.",
+      "code": "<audio controls preload=\"metadata\">\n  <source src=\"podcast.mp3\" type=\"audio/mpeg\">\n  <source src=\"podcast.ogg\" type=\"audio/ogg\">\n  <source src=\"podcast.wav\" type=\"audio/wav\">\n  <track kind=\"captions\" src=\"capitulos-es.vtt\"\n         srclang=\"es\" label=\"Capítulos\">\n  <p>Tu navegador no soporta audio HTML5.\n     <a href=\"podcast.mp3\">Descarga el audio</a>.\n  </p>\n</audio>\n\n<!-- Audio sin controles visuales (para efectos de sonido) -->\n<audio id=\"efecto-exito\" preload=\"auto\" hidden>\n  <source src=\"exito.mp3\" type=\"audio/mpeg\">\n</audio>\n\n<button onclick=\"document.getElementById('efecto-exito').play()\">\n  Reproducir efecto de sonido\n</button>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Contenido embebido con `<iframe>`",
+      "content": "El elemento <iframe> permite incrustar contenido de fuentes externas como videos de YouTube, mapas de Google o widgets de terceros. Los atributos de permisos permiten controlar qué funcionalidades está permitidas.",
+      "code": "<!-- Video de YouTube con parámetros de accesibilidad -->\n<iframe\n  width=\"560\" height=\"315\"\n  src=\"https://www.youtube-nocookie.com/embed/VIDEO_ID\"\n  title=\"Tutorial de JavaScript - Explicación de variables\"\n  frameborder=\"0\"\n  allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\"\n  allowfullscreen\n  loading=\"lazy\">\n</iframe>\n\n<!-- Mapa embebido -->\n<iframe\n  width=\"100%\" height=\"400\"\n  src=\"https://www.openstreetmap.org/export/embed.html?bbox=-0.1,51.5,-0.05,51.55\"\n  title=\"Mapa de ubicación de la oficina\"\n  loading=\"lazy\">\n</iframe>\n\n<!-- Widget de terceros con sandbox por seguridad -->\n<iframe\n  src=\"https://widget.ejemplo.com\"\n  width=\"300\" height=\"250\"\n  title=\"Widget de clima\"\n  sandbox=\"allow-scripts allow-same-origin\"\n  loading=\"lazy\">\n</iframe>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Picture y imágenes responsivas",
+      "content": "El elemento <picture> permite servir diferentes versiones de una imagen según las condiciones del dispositivo, como resolución, formato o tamaño de pantalla. Esto optimiza el rendimiento y la experiencia visual.",
+      "code": "<!-- Picture con formatos modernos y fallback -->\n<picture>\n  <source srcset=\"imagen.avif\" type=\"image/avif\">\n  <source srcset=\"imagen.webp\" type=\"image/webp\">\n  <img src=\"imagen.jpg\"\n       alt=\"Paisaje montañoso al atardecer\"\n       width=\"800\" height=\"600\"\n       loading=\"lazy\"\n       decoding=\"async\">\n</picture>\n\n<!-- Imagen responsiva con srcset -->\n<img srcset=\"hero-400.jpg 400w,\n            hero-800.jpg 800w,\n            hero-1200.jpg 1200w\"\n     sizes=\"(max-width: 600px) 400px,\n            (max-width: 1000px) 800px,\n            1200px\"\n     src=\"hero-800.jpg\"\n     alt=\"Banner principal del sitio web\"\n     width=\"1200\" height=\"600\"\n     loading=\"eager\"\n     fetchpriority=\"high\">\n\n<!-- Picture con media queries para arte direccional -->\n<picture>\n  <source media=\"(min-width: 1024px)\"\n          srcset=\"producto-landscape.webp\">\n  <source media=\"(min-width: 640px)\"\n          srcset=\"producto-tablet.webp\">\n  <img src=\"producto-mobile.webp\"\n       alt=\"ProductoXYZ visto desde varios ángulos\"\n       width=\"600\" height=\"400\"\n       loading=\"lazy\">\n</picture>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Tracks y subtítulos",
+      "content": "El elemento <track> dentro de <video> o <audio> proporciona pistas de subtítulos, descripciones de audio y capítulos. Los archivos WebVTT (.vtt) son el formato estándar para estos tracks, mejorando la accesibilidad y la experiencia del usuario.",
+      "code": "<!-- Estructura de un archivo WebVTT (subtitulos-es.vtt) -->\n<!--\nWEBVTT\n\n00:00:01.000 --> 00:00:04.000\nBienvenidos al tutorial de HTML5\n\n00:00:04.500 --> 00:00:08.000\nHoy vamos a aprender sobre elementos multimedia\n\n00:00:08.500 --> 00:00:12.000\nComenzaremos con el elemento video\n-->\n\n<!-- Video con múltiples tracks -->\n<video controls width=\"720\">\n  <source src=\"tutorial.mp4\" type=\"video/mp4\">\n\n  <!-- Subtítulos en español -->\n  <track kind=\"subtitles\"\n         src=\"subtitulos-es.vtt\"\n         srclang=\"es\"\n         label=\"Español\">\n\n  <!-- Subtítulos en inglés -->\n  <track kind=\"subtitles\"\n         src=\"subtitulos-en.vtt\"\n         srclang=\"en\"\n         label=\"English\">\n\n  <!-- Descripciones de audio para personas con discapacidad auditiva -->\n  <track kind=\"descriptions\"\n         src=\"descripciones-es.vtt\"\n         srclang=\"es\"\n         label=\"Descripciones\">\n\n  <!-- Capítulos para navegación -->\n  <track kind=\"chapters\"\n         src=\"capitulos-es.vtt\"\n         srclang=\"es\"\n         label=\"Capítulos\">\n</video>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "HTML5 multimedia es poderoso y accesible por defecto. Siempre proporciona subtítulos, descripciones de audio y texto alternativo. Usa <picture> y srcset para optimizar el rendimiento. El atributo loading=\"lazy\" ayuda a cargar contenido multimedia solo cuando es necesario.",
+  "faq": [
+    {
+      "question": "¿Qué formatos de video debo usar para compatibilidad?",
+      "answer": "Proporciona al menos MP4 (H.264) para compatibilidad universal, y WebM como alternativa de código abierto. Para audio, MP3 y OGG son las opciones más compatibles. Usa el elemento <source> para ofrecer múltiples formatos."
+    },
+    {
+      "question": "¿Cómo evito que los iframes afecten el rendimiento?",
+      "answer": "Usa el atributo loading=\"lazy\" para cargar iframes solo cuando son visibles en el viewport. Para mayor seguridad, usa el atributo sandbox para restringir permisos. Considera usar la API de embeds de YouTube con el parámetro privacy-enhanced-mode."
+    },
+    {
+      "question": "¿Los subtítulos son necesarios?",
+      "answer": "Sí, los subtítulos son esenciales para la accesibilidad. Benefician a personas con discapacidad auditiva, personas en entornos ruidosos y personas que hablan otros idiomas. También mejoran el SEO al proporcionar texto indexable del contenido del video."
+    }
+  ]
+}

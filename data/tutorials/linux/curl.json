@@ -1,0 +1,42 @@
+{
+  "id": "curl",
+  "title": "Cómo usar curl",
+  "introduction": "curl es una herramienta versátil para transferir datos mediante protocolos HTTP, HTTPS, FTP y muchos más. En este tutorial aprenderás las operaciones más comunes con curl.",
+  "sections": [
+    {
+      "title": "Realizar peticiones GET",
+      "content": "La operación por defecto de curl es hacer una petición GET. Puedes ver el contenido de una URL directamente.",
+      "code": "curl https://api.example.com/users\ncurl -s https://api.example.com/users | python3 -m json.tool",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Enviar datos con POST",
+      "content": "Usa -X POST con -d para enviar datos JSON o form-data a una API.",
+      "code": "curl -X POST https://api.example.com/users -H \"Content-Type: application/json\" -d '{\"name\": \"Juan\", \"email\": \"juan@email.com\"}'",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Mostrar headers",
+      "content": "Puedes ver los headers de la respuesta con -I, o enviar headers personalizados con -H.",
+      "code": "curl -I https://example.com\ncurl -H \"Authorization: Bearer token123\" https://api.example.com/protected",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Descargar archivos",
+      "content": "Curl puede descargar archivos con -o o mantener el nombre original con -O.",
+      "code": "curl -O https://example.com/archivo.zip\ncurl -o mi_archivo.zip https://example.com/archivo.zip",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Autenticación básica",
+      "content": "Curl soporta autenticación básica con -u y también autenticación por token o certificados.",
+      "code": "curl -u usuario:password https://api.example.com/protected\ncurl --cert client.pem --key client-key.pem https://secure.example.com",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "curl es una herramienta imprescindible para probar APIs y transferir datos. Practica con diferentes opciones para dominarla.",
+  "faq": [
+    {"question": "¿curl o wget, cuál debo usar?", "answer": "curl es mejor para APIs y transferencias complejas. wget es mejor para descargar archivos y soporta reanudación nativa."},
+    {"question": "¿Cómo seguir redirecciones?", "answer": "Usa -L para que curl siga las redirecciones HTTP 3xx automáticamente."}
+  ]
+}

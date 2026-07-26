@@ -1,0 +1,46 @@
+{
+  "id": "python-inheritance",
+  "title": "Herencia en Python",
+  "introduction": "La herencia permite crear nuevas clases basadas en clases existentes, reutilizando código y estableciendo jerarquías lógicas. En este tutorial aprenderás herencia simple, múltiple y super() en la práctica.",
+  "sections": [
+    {
+      "title": "Herencia simple",
+      "content": "Una clase hija hereda todos los atributos y métodos de la clase padre. Puede sobreescribir métodos o añadir nuevos atributos específicos.",
+      "code": "class Animal:\n    def __init__(self, nombre, especie):\n        self.nombre = nombre\n        self.especie = especie\n\n    def hacer_sonido(self):\n        return f'{self.nombre} hace un sonido'\n\n    def __str__(self):\n        return f'{self.nombre} ({self.especie})'\n\nclass Perro(Animal):\n    def __init__(self, nombre, raza):\n        super().__init__(nombre, especie='Perro')\n        self.raza = raza\n\n    def hacer_sonido(self):  # Sobreescribir método\n        return f'{self.nombre} dice: ¡Guau!'\n\n    def buscar(self, objeto):\n        return f'{self.nombre} busca el {objeto}'\n\ncan = Perro('Rex', 'Pastor Alemán')\nprint(can)                    # Rex (Perro)\nprint(can.hacer_sonido())    # Rex dice: ¡Guau!\nprint(can.buscar('palito'))   # Rex busca el palito",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Herencia múltiple",
+      "content": "Python permite que una clase herede de múltiples padres. Esto es útil para combinar funcionalidades de diferentes clases. El orden de los padres determina el MRO (Method Resolution Order).",
+      "code": "class Volador:\n    def volar(self):\n        return f'{self.nombre} está volando'\n\nclass Nadador:\n    def nadar(self):\n        return f'{self.nombre} está nadando'\n\nclass Pato(Animal, Volador, Nadador):\n    def __init__(self, nombre):\n        super().__init__(nombre, especie='Pato')\n\n    def hacer_sonido(self):\n        return f'{self.nombre} dice: ¡Cuac!'\n\ndonald = Pato('Donald')\nprint(donald.hacer_sonido())  # Donald dice: ¡Cuac!\nprint(donald.volar())         # Donald está volando\nprint(donald.nadar())         # Donald está nadando\nprint(Pato.__mro__)           # Muestra el orden de resolución",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "isinstance y issubclass",
+      "content": "Estas funciones integradas te permiten verificar la jerarquía de clases. Son útiles para validar tipos antes de ejecutar código específico.",
+      "code": "class Vehiculo:\n    def __init__(self, marca, modelo):\n        self.marca = marca\n        self.modelo = modelo\n\nclass Coche(Vehiculo):\n    def __init__(self, marca, modelo, puertas):\n        super().__init__(marca, modelo)\n        self.puertas = puertas\n\nclass Moto(Vehiculo):\n    def __init__(self, marca, modelo, cilindrada):\n        super().__init__(marca, modelo)\n        self.cilindrada = cilindrada\n\ncoche = Coche('Toyota', 'Corolla', 4)\nmoto = Moto('Honda', 'CBR', 600)\n\nprint(isinstance(coche, Coche))      # True\nprint(isinstance(coche, Vehiculo))   # True\nprint(isinstance(moto, Coche))       # False\n\nprint(issubclass(Coche, Vehiculo))   # True\nprint(issubclass(Moto, Coche))       # False",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Clase abstracta con ABC",
+      "content": "Las clases abstractas definen una interfaz que las clases hijas deben implementar. No se pueden instanciar directamente, lo que garantiza que todas las subclases tengan los métodos necesarios.",
+      "code": "from abc import ABC, abstractmethod\n\nclass Forma(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\n    @abstractmethod\n    def perimetro(self):\n        pass\n\n    def describir(self):\n        return f'Forma con área {self.area():.2f}'\n\nclass Rectangulo(Forma):\n    def __init__(self, ancho, alto):\n        self.ancho = ancho\n        self.alto = alto\n\n    def area(self):\n        return self.ancho * self.alto\n\n    def perimetro(self):\n        return 2 * (self.ancho + self.alto)\n\nclass Circulo(Forma):\n    def __init__(self, radio):\n        self.radio = radio\n\n    def area(self):\n        import math\n        return math.pi * self.radio ** 2\n\n    def perimetro(self):\n        import math\n        return 2 * math.pi * self.radio\n\nformas = [Rectangulo(5, 3), Circulo(4)]\nfor f in formas:\n    print(f'{f.describir()}, Perímetro: {f.perimetro():.2f}')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "La herencia es un pilar fundamental de la programación orientada a objetos. Ahora sabes crear jerarquías de clases, usar herencia múltiple y definir interfaces con clases abstractas.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar herencia múltiple?",
+      "answer": "Usa herencia múltiple cuando necesitas combinar funcionalidades de clases independientes (como mixins). Si solo necesitas extender una clase, la herencia simple es suficiente y más simple."
+    },
+    {
+      "question": "¿Qué es super() y cuándo usarlo?",
+      "answer": "super() retorna un proxy que delega llamadas a la clase padre. Úsalo en __init__ para inicializar el padre sin escribir su nombre explícitamente, lo que facilita el mantenimiento."
+    },
+    {
+      "question": "¿Puedo sobreescribir un método del padre?",
+      "answer": "Sí, simplemente define un método con el mismo nombre en la clase hija. Usa super() si necesitas ejecutar también el método del padre además del nuevo comportamiento."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "install-docker",
+  "title": "Instalar Docker",
+  "introduction": "Docker es una plataforma que permite crear, desplegar y ejecutar aplicaciones en contenedores. En este tutorial aprenderás a instalar Docker en los sistemas operativos más comunes. Sigue los pasos según tu sistema operativo para comenzar a usar Docker.",
+  "sections": [
+    {
+      "title": "Instalar Docker en Linux (Ubuntu/Debian)",
+      "content": "En sistemas basados en Debian como Ubuntu, puedes instalar Docker usando el gestor de paquetes apt. Primero actualiza los índices de paquetes y luego instala Docker Engine.",
+      "code": "sudo apt-get update\nsudo apt-get install -y docker.io\nsudo systemctl start docker\nsudo systemctl enable docker",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Instalar Docker en macOS",
+      "content": "En macOS, la forma más sencilla es descargar e instalar Docker Desktop desde la página oficial de Docker. También puedes usar Homebrew para instalarlo desde la línea de comandos.",
+      "code": "brew install --cask docker",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Instalar Docker en Windows",
+      "content": "En Windows, descarga Docker Desktop desde la página oficial. Asegúrate de tener habilitada la virtualización en tu BIOS y el subsistema de Windows para Linux (WSL2) si es necesario.",
+      "code": "winget install Docker.DockerDesktop",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Verificar la instalación",
+      "content": "Una vez instalado Docker, verifica que la instalación fue exitosa ejecutando los siguientes comandos. Estos comandos confirman que Docker está instalado y funcionando correctamente.",
+      "code": "docker --version\ndocker run hello-world",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Docker está instalado y listo para usar. Ahora puedes crear tu primer contenedor y comenzar a explorar todas las funcionalidades que Docker ofrece.",
+  "faq": [
+    {"question": "¿Qué versión de Docker debo instalar?", "answer": "Docker Desktop es ideal para desarrollo local en macOS y Windows. En servidores Linux, Docker Engine es la opción recomendada."},
+    {"question": "¿Necesito ser root para ejecutar Docker?", "answer": "En Linux necesitas sudo o agregar tu usuario al grupo docker con: sudo usermod -aG docker $USER"}
+  ]
+}

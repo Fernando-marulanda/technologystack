@@ -1,0 +1,43 @@
+{
+  "id": "releases",
+  "title": "GitHub Releases",
+  "introduction": "Las releases de GitHub permiten empaquetar versiones de tu software de forma oficial. Aprenderás a crear tags, redactar notas de release y adjuntar archivos compilados.",
+  "sections": [
+    {
+      "title": "Crear un Tag Anotado",
+      "content": "Antes de crear una release, necesitas un tag anotado que marque la versión específica del código. Los tags anotados incluyen metadatos como el autor y una descripción.",
+      "code": "git tag -a v1.0.0 -m \"Versión 1.0.0: funcionalidad principal\"\ngit push origin v1.0.0",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear una Release con GitHub CLI",
+      "content": "Puedes crear releases directamente desde la línea de comandos, incluyendo notas de release generadas automáticamente desde los commits.",
+      "code": "gh release create v1.0.0 --title \"Versión 1.0.0\" --notes \"## Cambios\\n- Nueva funcionalidad X\\n- Corrección del bug Y\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Generar Notas Automáticas",
+      "content": "GitHub puede generar notas de release automáticamente basándose en los commits y pull requests desde la última release.",
+      "code": "gh release create v1.1.0 --generate-notes",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Adjuntar Assets a una Release",
+      "content": "Puedes adjuntar archivos compilados como binarios, paquetes o documentación a tu release para que los usuarios los descarguen directamente.",
+      "code": "gh release upload v1.0.0 ./dist/app-linux ./dist/app-windows.exe ./dist/app-macos",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Listar y Eliminar Releases",
+      "content": "Puedes gestionar las releases existentes, listarlas o eliminarlas que ya no sean necesarias.",
+      "code": "gh release list\ngit push origin --delete v1.0.0\ngit tag -d v1.0.0",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Las releases son la forma estándar de distribuir versiones estables de tu software. Combina tags descriptivos con notas de release claras para una buena experiencia de usuario.",
+  "faq": [
+    {"question": "¿Cuál es la diferencia entre tag y release?", "answer": "Un tag es una referencia a un commit específico en Git. Una release es una funcionalidad de GitHub que incluye el tag, notas de cambio y archivos adjuntos."},
+    {"question": "¿Puedo editar una release después de crearla?", "answer": "Sí, usa 'gh release edit v1.0.0 --title \"Nuevo título\"' o 'gh release upload v1.0.0 ./archivo' para modificar o agregar assets."},
+    {"question": "¿Cómo marco una release como pre-release?", "answer": "Usa el flag --prerelease al crear la release: 'gh release create v1.1-beta --prerelease'."}
+  ]
+}

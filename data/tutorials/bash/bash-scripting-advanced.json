@@ -1,0 +1,52 @@
+{
+  "id": "bash-scripting-advanced",
+  "title": "Scripting avanzado",
+  "introduction": "En este tutorial aprenderás técnicas avanzadas de scripting Bash para crear scripts profesionales y robustos.",
+  "sections": [
+    {
+      "title": "Parsing de argumentos con getopts",
+      "content": "Getopts permite parsear argumentos de línea de comandos de forma estándar.",
+      "code": "#!/bin/bash\n\n# Función de uso\nusage() {\n    cat << EOF\nUso: $0 [OPCIONES]\n\nOpciones:\n  -a          Modo agregar\n  -d FILE     Archivo de datos\n  -o FILE     Archivo de salida\n  -v          Modo verbose\n  -h          Mostrar ayuda\nEOF\n    exit 1\n}\n\n# Variables por defecto\nAGREGAR=false\nVERBOSE=false\nARCHIVO_DATA=\"\"\nARCHIVO_SALIDA=\"\"\n\n# Parsear argumentos\nwhile getopts \"ad:o:vh\" opt; do\n    case $opt in\n        a) AGREGAR=true ;;\n        d) ARCHIVO_DATA=\"$OPTARG\" ;;\n        o) ARCHIVO_SALIDA=\"$OPTARG\" ;;\n        v) VERBOSE=true ;;\n        h) usage ;;\n        *) usage ;;\n    esac\ndone\n\n# Validar argumentos requeridos\nif [ -z \"$ARCHIVO_DATA\" ]; then\n    echo \"Error: Archivo de datos requerido (-d)\" >&2\n    usage\nfi\n\n# Mostrar configuración\nif $VERBOSE; then\n    echo \"Modo agregar: $AGREGAR\"\n    echo \"Archivo datos: $ARCHIVO_DATA\"\n    echo \"Archivo salida: $ARCHIVO_SALIDA\"\nfi",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Procesamiento de comandos complejos",
+      "content": "Técnicas para ejecutar comandos de forma dinámica y procesar su salida.",
+      "code": "#!/bin/bash\n\n# Ejecutar comando y capturar salida y código\noutput=$(comando_que_puede_fallar 2>&1)\nexit_code=$?\n\nif [ $exit_code -ne 0 ]; then\n    echo \"Error: $output\" >&2\n    exit $exit_code\nfi\n\n# Ejecutar comandos desde variables\nCMD=\"ls -la\"\nresult=$(eval $CMD)\necho \"$result\"\n\n# Procesar salida de comandos complejos\nwhile IFS= read -r linea; do\n    echo \"Procesando: $linea\"\ndone < <(find . -name \"*.sh\" -type f)\n\n# Capturar tanto stdout como stderr\n{\n    output=$(comando 2>&1)\n    rc=$?\n}\n\nif [ $rc -ne 0 ]; then\n    echo \"Fallo con salida: $output\"\nfi",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Programación concurrente",
+      "content": "Ejecuta múltiples tareas en paralelo de forma controlada.",
+      "code": "#!/bin/bash\n\n# Limitar procesos paralelos\nMAX_JOBS=4\nrunning=0\n\nfor archivo in *.txt; do\n    (\n        echo \"Procesando $archivo...\"\n        sleep $((RANDOM % 3))  # Simular trabajo\n        echo \"$archivo completado\"\n    ) &\n    \n    ((running++))\n    if [ $running -ge $MAX_JOBS ]; then\n        wait -n  # Esperar a que termine al menos uno\n        ((running--))\n    fi\ndone\n\nwait  # Esperar a que terminen todos\necho \"Todos los archivos procesados\"\n\n# Usar GNU parallel si está disponible\nif command -v parallel &> /dev/null; then\n    cat archivos.txt | parallel -j 4 procesar {} \nelse\n    echo \"parallel no está instalado\"\nfi",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Metaprogramación con eval",
+      "content": "Eval permite ejecutar código dinámicamente, pero úsalo con precaución.",
+      "code": "#!/bin/bash\n\n# Variable dinámica\ncampo=\"nombre\"\nvalor=\"Juan\"\neval \"${campo}='${valor}'\"\necho \"Nombre: $nombre\"\n\n# Función dinámica\nfunction crear_funcion() {\n    local nombre=$1\n    local cuerpo=$2\n    eval \"function $nombre() { $cuerpo }\"\n}\n\ncrear_funcion \"saludar\" \"echo \\\"¡Hola!\\\"\"\nsaludar\n\n# Arrays dinámicos\ndeclare -A datos\nfor clave in nombre edad ciudad; do\n    eval \"datos[$clave]='valor_$clave'\"\ndone\n\nfor clave in \"${!datos[@]}\"; do\n    echo \"$clave: ${datos[$clave]}\"\ndone\n\n# Alternativas más seguras a eval\n# Usar declare en lugar de eval\ndeclare -n ref=variable_original\nref=\"nuevo valor\"\necho \"$variable_original\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Patrones de diseño en Bash",
+      "content": "Implementa patrones de diseño comunes en Bash.",
+      "code": "#!/bin/bash\n\n# Patrón Singleton - Variables de configuración\nif [ -z \"$CONFIG_LOADED\" ]; then\n    CONFIG_LOADED=1\n    CONFIG_DIR=\"/etc/mi_app\"\n    CONFIG_FILE=\"$CONFIG_DIR/config.conf\"\nfi\n\n# Patrón Factory - Crear objetos\ndeclare -A OBJETOS\ncrear_objeto() {\n    local tipo=$1\n    local nombre=$2\n    \n    case $tipo in\n        archivo)\n            eval \"OBJETOS[$nombre]='/tmp/${nombre}.tmp'\"\n            touch \"${OBJETOS[$nombre]}\"\n            ;;\n        directorio)\n            eval \"OBJETOS[$nombre]='/tmp/${nombre}'\"\n            mkdir -p \"${OBJETOS[$nombre]}\"\n            ;;\n    esac\n}\n\n# Patrón Observer - Notificaciones\ndeclare -a OBSERVERS=()\nregistrar_observer() {\n    OBSERVERS+=(\"$1\")\n}\n\nnotificar() {\n    local evento=$1\n    for observer in \"${OBSERVERS[@]}\"; do\n        $observer \"$evento\"\n    done\n}\n\n# Ejemplo de uso\nfunction log_observer() {\n    echo \"[LOG] Evento: $1\"\n}\n\nregistrar_observer log_observer\nnotificar \"inicio_del_sistema\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "El scripting avanzado te permite crear aplicaciones Bash complejas y profesionales. Con patrones de diseño, programación concurrente y metaprogramación, puedes construir soluciones robustas.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar eval en Bash?",
+      "answer": "Evita eval cuando sea posible. Úsalo solo cuando necesites ejecutar código dinámicamente y no haya alternativa. Considera usar declare -n para referencias indirectas."
+    },
+    {
+      "question": "¿Cómo limito procesos paralelos?",
+      "answer": "Usa un contador y wait -n: incrementa el contador al iniciar, decrementa al terminar, y espera cuando alcances el límite."
+    },
+    {
+      "question": "¿Bash es adecuado para aplicaciones complejas?",
+      "answer": "Bash es excelente para scripts de administración y automatización. Para aplicaciones complejas, considera Python o Go, pero Bash sigue siendo poderoso para tareas de sistema."
+    }
+  ]
+}

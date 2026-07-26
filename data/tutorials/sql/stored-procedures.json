@@ -1,0 +1,42 @@
+{
+  "id": "stored-procedures",
+  "title": "Procedimientos almacenados",
+  "introduction": "Los procedimientos almacenados son bloques de código SQL que se guardan en la base de datos y se ejecutan bajo demanda. Permiten encapsular lógica compleja, reutilizar código y mejorar la seguridad de las operaciones de datos.",
+  "sections": [
+    {
+      "title": "Crear un procedimiento almacenado",
+      "content": "Los procedimientos se crean con CREATE PROCEDURE y pueden contener lógica SQL compleja con variables, bucles y condicionales.",
+      "code": "DELIMITER //\nCREATE PROCEDURE obtener_empleados_por_departamento(\n    IN p_departamento_id INT\n)\nBEGIN\n    SELECT e.nombre, e.apellido, e.salario\n    FROM empleados e\n    WHERE e.departamento_id = p_departamento_id\n    ORDER BY e.apellido;\nEND //\nDELIMITER;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Ejecutar un procedimiento",
+      "content": "Los procedimientos almacenados se ejecutan con la instrucción CALL, pasando los parámetros requeridos entre paréntesis.",
+      "code": "CALL obtener_empleados_por_departamento(3);\n\nCALL obtener_empleados_por_departamento(DEFAULT);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Parámetros IN, OUT e INOUT",
+      "content": "Los procedimientos pueden recibir parámetros de entrada (IN), salida (OUT) o ambos (INOUT), lo que permite datos bidireccionales.",
+      "code": "DELIMITER //\nCREATE PROCEDURE calcular_estadisticas_departamento(\n    IN p_departamento_id INT,\n    OUT p_total_empleados INT,\n    OUT p_salario_promedio DECIMAL(10,2)\n)\nBEGIN\n    SELECT COUNT(*), AVG(salario)\n    INTO p_total_empleados, p_salario_promedio\n    FROM empleados\n    WHERE departamento_id = p_departamento_id;\nEND //\nDELIMITER;\n\nCALL calcular_estadisticas_departamento(5, @total, @promedio);\nSELECT @total AS total_empleados, @promedio AS salario_promedio;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Modificar y eliminar procedimientos",
+      "content": "Los procedimientos pueden actualizarse con ALTER PROCEDURE o eliminarse con DROP PROCEDURE.",
+      "code": "DROP PROCEDURE IF EXISTS obtener_empleados_por_departamento;\n\nSHOW PROCEDURE STATUS WHERE Db = 'mi_base_de_datos';",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Los procedimientos almacenados son esenciales para encapsular lógica de negocio, mejorar el rendimiento de consultas frecuentes y centralizar la lógica en el servidor de base de datos.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre un procedimiento y una función?",
+      "answer": "Un procedimiento puede retornar múltiples valores mediante parámetros OUT y ejecutar operaciones de modificación de datos. Una función retorna un único valor y se usa dentro de expresiones SQL."
+    },
+    {
+      "question": "¿Los procedimientos mejoran el rendimiento?",
+      "answer": "Sí, los procedimientos almacenados se compilan y optimizan una vez, reduciendo el tráfico de red y mejorando el rendimiento en consultas complejas repetitivas."
+    }
+  ]
+}

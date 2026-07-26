@@ -1,0 +1,46 @@
+{
+  "id": "js-finalization-registry",
+  "title": "FinalizationRegistry en JavaScript",
+  "introduction": "FinalizationRegistry permite registrar un callback que se ejecuta cuando un objeto es recolectado por el garbage collector. Es útil para liberar recursos externos como handles de archivos, conexiones de base de datos o memoria de WebGL.",
+  "sections": [
+    {
+      "title": "Crear y usar FinalizationRegistry",
+      "content": "FinalizationRegistry se crea pasando un callback que se ejecuta cuando el objeto registrado es recolectado. El callback recibe un valor de identificación (holding) que se pasa al registrar.",
+      "code": "let contadorDestrucciones = 0;\n\nconst registry = new FinalizationRegistry((identificador) => {\n  console.log('Objeto ' + identificador + ' fue recolectado');\n  contadorDestrucciones++;\n  console.log('Total de destrucciones: ' + contadorDestrucciones);\n});\n\nfunction crearRecurso(nombre) {\n  const recurso = {\n    nombre: nombre,\n    datos: new Array(1000).fill('x'),\n    activo: true\n  };\n  registry.register(recurso, nombre);\n  return recurso;\n}\n\nlet obj1 = crearRecurso('Conexion 1');\nlet obj2 = crearRecurso('Conexion 2');\nlet obj3 = crearRecurso('Conexion 3');\n\nobj1 = null;\nobj2 = null;\n\nsetTimeout(() => {\n  console.log('Recursos destruidos: ' + contadorDestrucciones);\n}, 1000);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Gestión de recursos externos",
+      "content": "El caso de uso principal de FinalizationRegistry es limpiar recursos externos cuando el objeto JavaScript es eliminado del heap. Esto evita fugas de memoria en recursos del sistema operativo.",
+      "code": "class ConexionDB {\n  #conexion = null;\n  #id;\n\n  constructor(host, puerto) {\n    this.#id = 'conn_' + Date.now();\n    this.#conexion = { host: host, puerto: puerto, abierta: true };\n    console.log('Conexion ' + this.#id + ' abierta a ' + host + ':' + puerto);\n  }\n\n  get id() { return this.#id; }\n\n  ejecutar(query) {\n    if (!this.#conexion || !this.#conexion.abierta) {\n      throw new Error('Conexion cerrada');\n    }\n    return 'Resultado de: ' + query;\n  }\n\n  cerrar() {\n    if (this.#conexion) {\n      this.#conexion.abierta = false;\n      console.log('Conexion ' + this.#id + ' cerrada correctamente');\n      this.#conexion = null;\n    }\n  }\n}\n\nconst conexionesRegistry = new FinalizationRegistry((conexion) => {\n  console.log('Limpiando conexion huerfana: ' + conexion.id);\n  conexion.cerrar();\n});\n\nfunction crearConexion(host, puerto) {\n  const conexion = new ConexionDB(host, puerto);\n  conexionesRegistry.register(conexion, conexion);\n  return conexion;\n}\n\nasync function usarConexiones() {\n  let conn1 = crearConexion('localhost', 5432);\n  let conn2 = crearConexion('db.replica.com', 5432);\n\n  console.log(conn1.ejecutar('SELECT * FROM usuarios'));\n  console.log(conn2.ejecutar('SELECT * FROM productos'));\n\n  conn1 = null;\n  conn2 = null;\n\n  setTimeout(() => {\n    console.log('Programa terminado. Las conexiones se limpiaran automaticamente.');\n  }, 2000);\n}\n\nusarConexiones();",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Prevencion de memory leaks con registry",
+      "content": "FinalizationRegistry ayuda a detectar y prevenir memory leaks monitoreando cuando los objetos son recolectados. Puedes usarlo para implementar un sistema de deteccion de fugas de memoria.",
+      "code": "class DetectorFugas {\n  constructor() {\n    this.objetosActivos = new Map();\n    this.objetosRecolectados = [];\n    this.totalRegistrados = 0;\n\n    this.registry = new FinalizationRegistry((metadata) => {\n      this.objetosRecolectados.push({\n        tipo: metadata.tipo,\n        timestamp: Date.now(),\n        tamano: metadata.tamano\n      });\n      this.objetosActivos.delete(metadata.id);\n      console.log('[FUGA] Objeto recolectado: ' + metadata.tipo + ' (' + metadata.tamano + ' bytes)');\n    });\n  }\n\n  registrar(objeto, tipo) {\n    const id = 'obj_' + this.totalRegistrados++;\n    const tamano = this.estimarTamano(objeto);\n    const metadata = { id: id, tipo: tipo, tamano: tamano, timestamp: Date.now() };\n\n    this.objetosActivos.set(id, metadata);\n    this.registry.register(objeto, metadata);\n    return id;\n  }\n\n  estimarTamano(objeto) {\n    try {\n      return JSON.stringify(objeto).length * 2;\n    } catch (e) {\n      return 0;\n    }\n  }\n\n  reporte() {\n    console.log('=== Reporte de Memoria ===');\n    console.log('Objetos activos: ' + this.objetosActivos.size);\n    console.log('Objetos recolectados: ' + this.objetosRecolectados.length);\n\n    const porTipo = {};\n    for (const [id, metadata] of this.objetosActivos) {\n      porTipo[metadata.tipo] = (porTipo[metadata.tipo] || 0) + 1;\n    }\n    console.log('Por tipo:', porTipo);\n\n    let bytesActivos = 0;\n    for (const [id, metadata] of this.objetosActivos) {\n      bytesActivos += metadata.tamano;\n    }\n    console.log('Memoria activa: ~' + (bytesActivos / 1024).toFixed(2) + ' KB');\n  }\n}\n\nconst detector = new DetectorFugas();\n\nfunction crearElementos(cantidad) {\n  const elementos = [];\n  for (let i = 0; i < cantidad; i++) {\n    const elemento = {\n      id: i,\n      datos: new Array(100).fill('item_' + i),\n      timestamp: Date.now()\n    };\n    detector.registrar(elemento, 'ElementoLista');\n    elementos.push(elemento);\n  }\n  return elementos;\n}\n\nlet items = crearElementos(100);\ndetector.reporte();\n\nitems = items.slice(50);\n\nsetTimeout(() => {\n  detector.reporte();\n}, 2000);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Unregister para cancelar limpieza",
+      "content": "El metodo unregister permite cancelar la limpieza de un objeto antes de que sea recolectado. Esto es util cuando el objeto es eliminado pero se quiere evitar la ejecucion del callback de limpieza.",
+      "code": "const cleanupRegistry = new FinalizationRegistry((id) => {\n  console.log('Limpiando recurso: ' + id);\n});\n\nclass RecursoGrafico {\n  #id;\n  #buffer;\n  #activo = true;\n\n  constructor(nombre) {\n    this.#id = nombre;\n    this.#buffer = new ArrayBuffer(1024 * 1024);\n    cleanupRegistry.register(this, this.#id);\n    console.log('Recurso ' + nombre + ' creado');\n  }\n\n  get activo() { return this.#activo; }\n\n  liberar() {\n    if (this.#activo) {\n      this.#activo = false;\n      this.#buffer = null;\n      cleanupRegistry.unregister(this);\n      console.log('Recurso ' + this.#id + ' liberado manualmente (sin cleanup)');\n    }\n  }\n}\n\nfunction pipelineProcesamiento() {\n  const recursos = [];\n\n  for (let i = 0; i < 5; i++) {\n    const recurso = new RecursoGrafico('buffer_' + i);\n    recursos.push(recurso);\n  }\n\n  function procesar(buffer) {\n    return 'Procesado: ' + buffer._id;\n  }\n\n  recursos.forEach((recurso, i) => {\n    if (i < 3) {\n      recurso.liberar();\n    }\n  });\n\n  return recursos.slice(3);\n}\n\nconst pendientes = pipelineProcesamiento();\nconsole.log('Recursos pendientes: ' + pendientes.length);\n\nsetTimeout(() => {\n  console.log('Pipeline completado');\n}, 1000);",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "FinalizationRegistry es una herramienta poderosa para la gestion de recursos en JavaScript. Permite limpiar recursos externos cuando los objetos son recolectados, lo que es esencial para prevenir fugas de memoria en aplicaciones de larga duracion. Sin embargo, no debe usarse como mecanismo principal de limpieza, sino como respaldo.",
+  "faq": [
+    {
+      "question": "¿Cuando se ejecuta el callback de FinalizationRegistry?",
+      "answer": "El callback se ejecuta en algun momento despues de que el objeto es recolectado por el garbage collector. No hay garantia de cuando o si se ejecutara. El garbage collector puede ejecutarlo inmediatamente, despues de un tiempo, o incluso nunca si la aplicacion termina antes."
+    },
+    {
+      "question": "¿Puedo confiar en FinalizationRegistry para limpiar recursos criticos?",
+      "answer": "No. FinalizationRegistry es un mecanismo de respaldo, no principal. Para recursos criticos como conexiones de base de datos o archivos, usa un metodo de limpieza explicito (como .close()). FinalizationRegistry es un seguro contra memory leaks, no un reemplazo de la gestion de recursos."
+    },
+    {
+      "question": "¿FinalizationRegistry tiene soporte en todos los navegadores?",
+      "answer": "FinalizationRegistry es soportado por Chrome 84+, Firefox 79+, Safari 12.1+ y Edge 84+. Para navegadores mas antiguos, implementa un WeakRef manual o usa un patron de registro con WeakMap/WeakSet."
+    }
+  ]
+}

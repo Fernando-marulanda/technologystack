@@ -1,0 +1,52 @@
+{
+  "id": "python-typer",
+  "title": "Typer",
+  "introduction": "Typer es un framework CLI moderno construido sobre Click que usa type hints de Python para definir comandos automaticamente. Es mas simple, rapido y Pythonico que Click.",
+  "sections": [
+    {
+      "title": "Crear tu primer CLI",
+      "content": "Typer convierte funciones Python en comandos CLI automaticamente usando type hints. No necesitas decoradores complicados.",
+      "code": "import typer\n\ndef saludar(nombre: str, color: str = 'azul'):\n    \"\"\"Saluda al usuario con su color favorito.\"\"\"\n    typer.echo(f'Hola, {nombre}! Tu color favorito es {color}.')\n\napp = typer.Typer()\napp.command()(saludar)\n\nif __name__ == '__main__':\n    app()\n\n# Ejecutar:\n# python cli.py Ana\n# python cli.py Ana --color verde\n# python cli.py --help",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Subcomandos y Typer.Typer()",
+      "content": "Typer permite crear CLIs con multiples subcomandos de forma muy natural usando Typer.Typer() anidados.",
+      "code": "import typer\n\napp = typer.Typer()\nusuarios_app = typer.Typer()\nproductos_app = typer.Typer()\n\napp.add_command(usuarios_app, 'usuarios')\napp.add_command(productos_app, 'productos')\n\n# Comandos de usuarios\n@usuarios_app.command('listar')\ndef listar_usuarios(activos: bool = typer.Option(False, '--activos', '-a')):\n    \"\"\"Lista todos los usuarios.\"\"\"\n    if activos:\n        typer.echo('Listando usuarios activos...')\n    else:\n        typer.echo('Listando todos los usuarios...')\n\n@usuarios_app.command('crear')\ndef crear_usuario(\n    nombre: str = typer.Argument(..., help='Nombre del usuario'),\n    email: str = typer.Option(..., '--email', '-e'),\n    rol: str = typer.Option('usuario', '--rol', '-r')\n):\n    \"\"\"Crea un nuevo usuario.\"\"\"\n    typer.echo(f'Usuario {nombre} creado con rol {rol}')\n\n# Comandos de productos\n@productos_app.command('buscar')\ndef buscar_producto(termino: str):\n    \"\"\"Busca productos por termino.\"\"\"\n    typer.echo(f'Buscando: {termino}')\n\nif __name__ == '__main__':\n    app()\n\n# Ejecutar:\n# python app.py usuarios crear Ana --email ana@email.com\n# python app.py usuarios listar --activos\n# python app.py productos buscar laptop",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Tipos de datos y opciones avanzadas",
+      "content": "Typer soporta tipos nativos de Python y ofrece opciones avanzadas como enums, passwords y archivos.",
+      "code": "import typer\nfrom enum import Enum\nfrom pathlib import Path\nfrom typing import Optional\n\nclass Color(str, Enum):\n    rojo = 'rojo'\n    verde = 'verde'\n    azul = 'azul'\n\ndef configurar(\n    nombre: str = typer.Argument(..., help='Nombre del proyecto'),\n    color: Color = typer.Option(Color.azul, help='Color del tema'),\n    puerto: int = typer.Option(8000, help='Puerto del servidor'),\n    debug: bool = typer.Option(False, '--debug/--no-debug', help='Modo debug'),\n    archivo_config: Optional[Path] = typer.Option(None, exists=True, help='Archivo de configuracion'),\n    password: str = typer.Option(..., prompt=True, confirmation_prompt=True, help='Contrasena'),\n    verbose: int = typer.Option(0, '-v', '--verbose', count=True, help='Nivel de verbosidad')\n):\n    \"\"\"Configura el proyecto.\"\"\"\n    typer.echo(f'Proyecto: {nombre}')\n    typer.echo(f'Color: {color.value}')\n    typer.echo(f'Puerto: {puerto}')\n    typer.echo(f'Debug: {debug}')\n    if archivo_config:\n        typer.echo(f'Config: {archivo_config}')\n    typer.echo(f'Verbose: {verbose}')\n\napp = typer.Typer()\napp.command()(configurar)\n\nif __name__ == '__main__':\n    app()",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Progress bars y salida formateada",
+      "content": "Typer ofrece progress bars, colores y confirmaciones para crear CLIs interactivas y visualmente agradables.",
+      "code": "import typer\nimport time\n\ndef procesar(cantidad: int = typer.Option(100, help='Elementos a procesar')):\n    \"\"\"Procesa elementos con barra de progreso.\"\"\"\n    typer.echo('Procesando elementos...')\n    with typer.progressbar(range(cantidad)) as progress:\n        for value in progress:\n            time.sleep(0.01)\n    typer.echo(typer.style(f'Completado: {cantidad} elementos', fg=typer.colors.GREEN))\n\napp = typer.Typer()\napp.command()(procesar)\n\nif __name__ == '__main__':\n    app()",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Typer con classes y Callbacks",
+      "content": "Typer soporta classes, callbacks antes de comandos y ejecucion condicional para logica compleja.",
+      "code": "import typer\n\ndef verificar_admin():\n    \"\"\"Callback que se ejecuta antes del comando.\"\"\"\n    typer.echo('Verificando permisos de administrador...')\n    # En produccion: verificar JWT, permisos, etc.\n\napp = typer.Typer(callback=verificar_admin)\n\n@app.command()\ndef ejecutar(tarea: str, force: bool = False):\n    \"\"\"Ejecuta una tarea del sistema.\"\"\"\n    if not force:\n        confirmar = typer.confirm(f'Ejecutar tarea {tarea}?')\n        if not confirmar:\n            typer.echo('Cancelado')\n            raise typer.Abort()\n    typer.echo(f'Tarea {tarea} ejecutada')\n\n@app.command()\ndef estado():\n    \"\"\"Muestra el estado del sistema.\"\"\"\n    typer.echo('Sistema: OK')\n    typer.echo('CPU: 45%')\n    typer.echo('RAM: 2.3 GB')\n\nif __name__ == '__main__':\n    app()\n\n# Ejecutar:\n# python app.py ejecutar backup --force\n# python app.py estado\n# python app.py --help",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Typer es la forma mas moderna y Pythonica de crear CLIs. Ya sabes crear comandos, subcomandos, usar type hints y crear interfaces interactivas. Es ideal para herramientas de desarrollo.",
+  "faq": [
+    {
+      "question": "Typer vs Click?",
+      "answer": "Typer es mas simple y rapido de usar. Click es mas maduro y flexible. Para nuevos proyectos, Typer es la recomendacion. Para proyectos existentes con Click, mantenlo."
+    },
+    {
+      "question": "Typer es tan potente como Click?",
+      "answer": "Si, Typer esta construido sobre Click y puede hacer todo lo que Click hace. La diferencia es la sintaxis: Typer usa type hints, Click usa decoradores."
+    },
+    {
+      "question": "Como distribuyo mi CLI Typer?",
+      "answer": "Misma forma que Click: crea un pyproject.toml con [project.scripts]. Typer genera automaticamente --help y autocompletado para shells."
+    }
+  ]
+}

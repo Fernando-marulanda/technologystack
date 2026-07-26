@@ -1,0 +1,43 @@
+{
+  "id": "create-user",
+  "title": "Cómo crear un usuario",
+  "introduction": "Crear usuarios es una tarea fundamental en la administración de Linux. En este tutorial aprenderás a crear usuarios con useradd y adduser, gestionar grupos y asignar privilegios sudo correctamente.",
+  "sections": [
+    {
+      "title": "Crear usuario con useradd",
+      "content": "El comando useradd es la herramienta baja nivel para crear usuarios en Linux. Permite configurar todos los parámetros del usuario de forma explícita, incluyendo directorio home, shell y grupos.",
+      "code": "# Crear usuario con directorio home y bash como shell\nsudo useradd -m -s /bin/bash carlos\n\n# Establecer contraseña para el nuevo usuario\nsudo passwd carlos\n\n# Verificar que el usuario fue creado\ngrep carlos /etc/passwd",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear usuario con adduser",
+      "content": "El comando adduser es una herramienta de nivel superior que interactúa con el usuario durante la creación. Pide información como nombre completo y contraseña de forma interactiva, creando también el directorio home con archivos de configuración por defecto.",
+      "code": "# Crear usuario de forma interactiva\nsudo adduser maria\n\n# Crear usuario especificando grupos\nsudo adduser --ingroup www-data javier\n\n# Verificar el usuario creado\nid javier",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Gestionar grupos",
+      "content": "Los grupos en Linux permiten gestionar permisos de forma colectiva. Puedes crear grupos, agregar usuarios a ellos y modificar las membresías para controlar el acceso a recursos del sistema.",
+      "code": "# Crear un nuevo grupo\nsudo groupadd desarrolladores\n\n# Agregar usuario a un grupo existente\nsudo usermod -aG desarrolladores carlos\n\n# Agregar usuario a múltiples grupos\nsudo usermod -aG sudo,docker,www-data carlos\n\n# Ver grupos de un usuario\ngroups carlos",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Asignar privilegios sudo",
+      "content": "Para que un usuario pueda ejecutar comandos de administración necesita permisos sudo. Puedes asignar estos permisos agregando el usuario al grupo sudo o configurando el archivo sudoers directamente.",
+      "code": "# Agregar usuario al grupo sudo\nsudo usermod -aG sudo carlos\n\n# Editar sudoers de forma segura (NUNCA editar /etc/sudoers directamente)\nsudo visudo\n\n# Dar permisos sudo a un usuario específico sin contraseña\necho 'carlos ALL=(ALL) NOPASSWD:ALL' | sudo tee /etc/sudoers.d/carlos",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar fecha de expiración",
+      "content": "Puedes configurar cuentas de usuario con fecha de expiración útil para cuentas temporales o de contratistas. También puedes bloquear cuentas sin eliminarlas.",
+      "code": "# Establecer fecha de expiración (formato YYYY-MM-DD)\nsudo chage -E 2026-12-31 carlos\n\n# Verificar políticas de contraseña del usuario\nsudo chage -l carlos\n\n# Bloquear cuenta de usuario temporalmente\nsudo usermod -L carlos\n\n# Desbloquear cuenta\nsudo usermod -U carlos",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "La gestión adecuada de usuarios y grupos es fundamental para la seguridad del sistema Linux. Siempre asigna privilegios mínimos necesarios y utiliza grupos para organizar permisos de forma eficiente.",
+  "faq": [
+    {"question": "¿Cuál es la diferencia entre useradd y adduser?", "answer": "useradd es el comando bajo nivel que requiere parámetros explícitos, mientras que adduser es un script interactivo que guía al usuario. En Debian/Ubuntu, adduser crea un directorio home con archivos de configuración por defecto."},
+    {"question": "¿Puedo cambiar el shell de un usuario existente?", "answer": "Sí, usa el comando sudo chsh -s /bin/bash usuario para cambiar el shell. También puedes editar manualmente el archivo /etc/passwd con sudo vipw."},
+    {"question": "¿Cómo veo todos los usuarios del sistema?", "answer": "Puedes ver todos los usuarios ejecutando cat /etc/passwd. Los usuarios normales tienen un UID mayor a 1000. Los usuarios del sistema tienen UIDs menores."}
+  ]
+}

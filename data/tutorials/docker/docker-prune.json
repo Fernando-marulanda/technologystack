@@ -1,0 +1,48 @@
+{
+  "id": "docker-prune",
+  "title": "Docker Prune: Limpieza de Recursos",
+  "introduction": "Docker Prune es una herramienta fundamental para mantener limpio y optimizado tu entorno Docker. Con ella puedes eliminar contenedores, imágenes, volúmenes y redes que ya no estás usando, liberando espacio en disco y mejorando el rendimiento del sistema.",
+  "sections": [
+    {
+      "title": "docker system prune",
+      "content": "El comando docker system prune elimina todos los contenedores detenidos, todas las redes no utilizadas, todas las imágenes sin etiquetar y todos los volúmenes huérfanos. Es una forma rápida de liberar espacio en disco. Puedes agregar el flag -a para eliminar todas las imágenes, no solo las sin etiquetar.",
+      "code": "docker system prune\n\n# Eliminar todo incluyendo imágenes sin usar\ndocker system prune -a\n\n# Eliminar sin confirmación\ndocker system prune -f\n\n# Incluir volúmenes\ndocker system prune -a --volumes",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "docker container prune",
+      "content": "Este comando elimina todos los contenedores que están en estado detenido. Es útil después de hacer pruebas o cuando tienes muchos contenedores que terminaron su ejecución. Solo afecta contenedores que no están corriendo.",
+      "code": "docker container prune\n\n# Eliminar sin confirmación\ndocker container prune -f\n\n# Eliminar contenedores detenidos hace más de 24 horas\ndocker container prune --filter \"until=24h\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "docker image prune",
+      "content": "Elimina todas las imágenes que no están siendo utilizadas por ningún contenedor. Puedes usar el flag -a para eliminar todas las imágenes, incluyendo las que están etiquetadas. Es muy útil cuando tienes muchas imágenes de versiones anteriores acumuladas.",
+      "code": "docker image prune\n\n# Eliminar todas las imágenes sin usar\ndocker image prune -a\n\n# Eliminar imágenes creadas hace más de 48 horas\ndocker image prune -a --filter \"until=48h\"\n\n# Eliminar imágenes que no están en uso\ndocker image prune --filter \"dangling=true\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "docker network prune y docker volume prune",
+      "content": "Estos comandos eliminan redes y volúmenes que no están siendo utilizados por ningún contenedor. Las redes huérfanas son comunes después de ejecutar docker-compose up y down repetidamente. Los volúmenes huérfanos pueden contener datos importantes, así que úsalos con precaución.",
+      "code": "# Eliminar redes no utilizadas\ndocker network prune\n\n# Eliminar volúmenes no utilizados\ndocker volume prune\n\n# Eliminar volúmenes con filtro\ndocker volume prune --filter \"label!=keep\"\n\n# Verificar antes de eliminar\ndocker volume ls --filter \"dangling=true\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Limpieza programada con filtros",
+      "content": "Puedes combinar docker prune con filtros para una limpieza más precisa. Los filtros te permiten eliminar recursos basados en etiquetas, fechas de creación y otros criterios. Esto es ideal para automatizar la limpieza en scripts o cron jobs.",
+      "code": "# Eliminar recursos con etiqueta específica\ndocker system prune --filter \"label=deprecated\"\n\n# Eliminar contenedores creados en la última hora\ndocker container prune --filter \"until=1h\"\n\n# Verificar espacio liberado\ndocker system df\n\n# Script de limpieza automatizada\n#!/bin/bash\necho \"Iniciando limpieza de Docker...\"\ndocker system prune -a --volumes -f\necho \"Limpieza completada.\"\necho \"Espacio liberado:\"\ndocker system df",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Docker Prune es una herramienta esencial para mantener tu entorno Docker limpio y eficiente. Usa los comandos de limpieza regularmente para evitar la acumulación de recursos no utilizados y libera espacio en disco. Recuerda siempre verificar qué se va a eliminar antes de ejecutar comandos de limpieza en producción.",
+  "faq": [
+    {
+      "question": "¿Es seguro usar docker system prune en producción?",
+      "answer": "Docker system prune solo elimina recursos que no están en uso. Sin embargo, en producción debes ser cuidadoso con los volúmenes ya que pueden contener datos importantes. Usa -f solo cuando estés seguro de lo que se eliminará."
+    },
+    {
+      "question": "¿Cómo puedo ver cuánto espacio está usando Docker?",
+      "answer": "Usa docker system df para ver un resumen del espacio utilizado por imágenes, contenedores y volúmenes. También puedes usar docker system df -v para ver detalles de cada imagen."
+    }
+  ]
+}

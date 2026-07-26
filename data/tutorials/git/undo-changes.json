@@ -1,0 +1,42 @@
+{
+  "id": "undo-changes",
+  "title": "Deshacer cambios",
+  "introduction": "Todos cometemos errores al programar. Git ofrece varias formas de deshacer cambios, desde restaurar un archivo específico hasta resetear todo el directorio de trabajo. Aprende a usar cada opción correctamente.",
+  "sections": [
+    {
+      "title": "Restaurar un archivo específico",
+      "content": "Si modificaste un archivo y quieres deshacer los cambios sin afectar otros archivos, puedes usar git restore para restaurar el archivo a su estado en el último commit.",
+      "code": "git restore archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Restaurar archivos del staging area",
+      "content": "Si agregaste archivos al staging area con git add pero no quieres incluirlos en el próximo commit, puedes quitarlos del staging con --staged.",
+      "code": "git restore --staged archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Resetear commits con git reset",
+      "content": "Git reset permite mover el puntero HEAD a un commit anterior. Con --soft mueve HEAD pero mantiene los cambios staged, con --mixed los desagrega, y con --hard los elimina completamente.",
+      "code": "git reset --soft HEAD~1\ngit reset --hard HEAD~1",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Restaurar un archivo de un commit anterior",
+      "content": "Puedes recuperar la versión de un archivo de un commit específico sin cambiar el estado actual del repositorio.",
+      "code": "git restore --source=HEAD~3 archivo.txt",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Git te ofrece múltiples niveles de deshacer cambios. Recuerda que --hard elimina cambios permanentemente, así que úsalo con precaución.",
+  "faq": [
+    {
+      "question": "¿Qué diferencia hay entre restore y reset?",
+      "answer": "restore trabaja a nivel de archivos individuales, mientras que reset mueve el puntero HEAD y puede afectar múltiples archivos."
+    },
+    {
+      "question": "¿Puedo recuperar un commit borrado con --hard?",
+      "answer": "Sí, si no has ejecutado git gc, puedes recuperarlo usando git reflog y luego git reset --hard al hash del commit."
+    }
+  ]
+}

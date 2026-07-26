@@ -1,0 +1,42 @@
+{
+  "id": "docker-mysql",
+  "title": "Ejecutar MySQL en Docker",
+  "introduction": "MySQL es uno de los sistemas de bases de datos relacionales más populares del mundo. Ejecutar MySQL en Docker te permite configurar entornos de base de datos reproducibles, aislados y fáciles de gestionar. Es ideal para desarrollo, pruebas y también para producción con la configuración adecuada.",
+  "sections": [
+    {
+      "title": "Ejecutar MySQL por primera vez",
+      "content": "Para ejecutar MySQL en Docker, necesitas especificar la contraseña del usuario root usando la variable de entorno MYSQL_ROOT_PASSWORD. Docker descargará automáticamente la imagen oficial de MySQL y creará un contenedor con la configuración por defecto.",
+      "code": "# Ejecutar MySQL con contraseña\ndocker run --name mi_mysql \\\n  -e MYSQL_ROOT_PASSWORD=mi_password_segura \\\n  -d mysql:8.0\n\n# Verificar que está corriendo\ndocker ps\n\n# Conectar a MySQL\ndocker exec -it mi_mysql mysql -u root -p\n\n# Ejecutar comando SQL directamente\ndocker exec mi_mysql mysql -u root -pmi_password_segura -e \"SHOW DATABASES;\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Variables de entorno importantes",
+      "content": "MySQL en Docker soporta múltiples variables de entorno para configurar la instancia. Puedes crear usuarios adicionales, bases de datos iniciales y configurar parámetros del servidor. Estas variables son esenciales para personalizar tu instalación.",
+      "code": "# Ejecutar con usuario y base de datos personalizados\ndocker run --name mi_mysql \\\n  -e MYSQL_ROOT_PASSWORD=mi_password \\\n  -e MYSQL_DATABASE=mibase \\\n  -e MYSQL_USER=mi_usuario \\\n  -e MYSQL_PASSWORD=mi_usuario_password \\\n  -p 3306:3306 \\\n  -d mysql:8.0\n\n# Configurar character set\ndocker run --name mi_mysql \\\n  -e MYSQL_ROOT_PASSWORD=mi_password \\\n  -e MYSQL_CHARSET=utf8mb4 \\\n  -e MYSQL_COLLATION=utf8mb4_unicode_ci \\\n  -d mysql:8.0\n\n# Verificar variables de entorno\ndocker inspect mi_mysql --format '{{ .Config.Env }}'",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Persistencia de datos con volúmenes",
+      "content": "Para que los datos de MySQL persistan después de eliminar el contenedor, debes usar volúmenes. Los datos de MySQL se almacenan en /var/lib/mysql dentro del contenedor. Puedes usar Named Volumes o Bind Mounts según tus necesidades.",
+      "code": "# Ejecutar con volumen persistente\ndocker run --name mi_mysql \\\n  -e MYSQL_ROOT_PASSWORD=mi_password \\\n  -v mysql_data:/var/lib/mysql \\\n  -p 3306:3306 \\\n  -d mysql:8.0\n\n# Ejecutar con Bind Mount\ndocker run --name mi_mysql \\\n  -e MYSQL_ROOT_PASSWORD=mi_password \\\n  -v /mi/host/data:/var/lib/mysql \\\n  -v /mi/host/config:/etc/mysql/conf.d \\\n  -p 3306:3306 \\\n  -d mysql:8.0\n\n# Backup de la base de datos\ndocker exec mi_mysql mysqldump -u root -pmi_password --all-databases > backup.sql\n\n# Restaurar backup\ndocker exec -i mi_mysql mysql -u root -pmi_password < backup.sql",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configuración personalizada",
+      "content": "Puedes personalizar la configuración de MySQL montando archivos de configuración. Esto te permite optimizar el rendimiento, configurar el log y establecer parámetros específicos para tu aplicación.",
+      "code": "# Archivo my.cnf personalizado\n# [mysqld]\n# max_connections = 200\n# innodb_buffer_pool_size = 256M\n# slow_query_log = 1\n# slow_query_log_file = /var/log/mysql/slow.log\n\n# Ejecutar con configuración personalizada\ndocker run --name mi_mysql \\\n  -e MYSQL_ROOT_PASSWORD=mi_password \\\n  -v mysql_data:/var/lib/mysql \\\n  -v ./my.cnf:/etc/mysql/conf.d/custom.cnf \\\n  -p 3306:3306 \\\n  -d mysql:8.0\n\n# Verificar configuración\ndocker exec mi_mysql mysql -u root -pmi_password -e \"SHOW VARIABLES LIKE '%max_connections%';\"\n\n# Monitorear rendimiento\ndocker exec mi_mysql mysql -u root -pmi_password -e \"SHOW STATUS LIKE 'Threads_connected';\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "MySQL en Docker es una solución robusta y flexible para gestionar bases de datos. Siempre usa volúmenes para persistencia de datos, configura variables de entorno para usuarios y bases de datos iniciales, y considera un archivo de configuración personalizado para optimizar el rendimiento.",
+  "faq": [
+    {
+      "question": "¿Cómo me conecto a MySQL desde otro contenedor?",
+      "answer": "Usa la IP del contenedor o el nombre del servicio si estás en Docker Compose. Ejemplo: mysql -u mi_usuario -p -h mi_mysql -P 3306. En Docker Compose, usa el nombre del servicio como hostname."
+    },
+    {
+      "question": "¿Cómo cambio la contraseña de root después de crear el contenedor?",
+      "answer": "Conéctate a MySQL y ejecuta: ALTER USER 'root'@'localhost' IDENTIFIED BY 'nueva_password'; Recuerda actualizar la variable de entorno si la estás usando en Docker Compose."
+    }
+  ]
+}

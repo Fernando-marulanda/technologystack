@@ -1,0 +1,37 @@
+{
+  "id": "cherry-pick",
+  "title": "Git Cherry Pick",
+  "introduction": "Git Cherry Pick permite seleccionar commits específicos de una rama y aplicarlos en otra. Aprenderás a elegir commits individuos, usar el flag -x y manejar conflictos.",
+  "sections": [
+    {
+      "title": "Cherry Pick Básico",
+      "content": "El cherry pick toma un commit específico de otra rama y lo aplica en la rama actual. Es útil para portar fixes sin merge completo.",
+      "code": "git checkout main\ngit cherry-pick abc1234",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Cherry Pick de Múltiples Commits",
+      "content": "Puedes aplicar varios commits de una vez especificando un rango o listando cada hash individualmente.",
+      "code": "git cherry-pick abc1234 def5678\n# O un rango de commits:\ngit cherry-pick abc1234..ghi9012",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usar el Flag -x",
+      "content": "El flag -x agrega automáticamente una referencia al commit original en el mensaje. Esto ayuda a rastrear de dónde vino el cambio.",
+      "code": "git cherry-pick -x abc1234\n# Resultado en el commit message:\n# (cherry picked from commit abc1234...)",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Resolver Conflictos en Cherry Pick",
+      "content": "Si hay conflictos al aplicar un cherry pick, resuélvelos manualmente y luego continúa con el proceso.",
+      "code": "# Resolver conflictos en los archivos modificados\ngit add .\ngit cherry-pick --continue\n# O para abortar:\ngit cherry-pick --abort",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Cherry pick es ideal para portar correcciones específicas entre ramas sin hacer un merge completo. Usa el flag -x para mantener un historial rastreable.",
+  "faq": [
+    {"question": "¿Cuándo usar cherry pick?", "answer": "Úsalo cuando necesites aplicar un fix específico de una rama a otra sin merge. Es común para portar hotfixes a múltiples versiones."},
+    {"question": "¿Cherry pick crea un nuevo commit?", "answer": "Sí, crea un nuevo commit con el mismo contenido pero un hash diferente. El commit original no se modifica."},
+    {"question": "¿Puedo cherry pick un merge commit?", "answer": "Sí, pero necesitas especificar la línea parental con -m 1: 'git cherry-pick -m 1 <hash-del-merge>'."}
+  ]
+}

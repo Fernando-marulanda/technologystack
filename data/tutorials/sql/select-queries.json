@@ -1,0 +1,42 @@
+{
+  "id": "select-queries",
+  "title": "Consultas SELECT",
+  "introduction": "El comando SELECT es la herramienta más utilizada en SQL para recuperar datos de una base de datos. Aprenderás a consultar toda la información o seleccionar solo las columnas que necesitas.",
+  "sections": [
+    {
+      "title": "SELECT todos los datos",
+      "content": "El asterisco (*) selecciona todas las columnas de una tabla. Es útil para explorar el contenido completo de una tabla, pero en producción se recomienda seleccionar solo las columnas necesarias.",
+      "code": "SELECT * FROM usuarios;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Seleccionar columnas específicas",
+      "content": "Puedes especificar exactamente qué columnas mostrar en los resultados, lo cual mejora el rendimiento y la claridad de la consulta.",
+      "code": "SELECT nombre, email FROM usuarios;\nSELECT nombre, email, telefono FROM usuarios WHERE id <= 10;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Aliases con AS",
+      "content": "Los aliases permiten renombrar temporalmente columnas o tablas en los resultados usando AS. Esto hace que los resultados sean más legibles y descriptivos.",
+      "code": "SELECT nombre AS NombreCompleto,\n       email AS CorreoElectronico,\n       fecha_registro AS FechaDeAlta\nFROM usuarios;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "DISTINCT para valores únicos",
+      "content": "La cláusula DISTINCT elimina los registros duplicados de los resultados, mostrando solo valores únicos. Es útil para ver qué valores existen en una columna.",
+      "code": "SELECT DISTINCT categoria FROM productos;\nSELECT DISTINCT estado FROM usuarios;\nSELECT COUNT(DISTINCT categoria) AS TotalCategorias FROM productos;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Ya dominas las consultas SELECT básicas. En los siguientes tutoriales aprenderás a filtrar resultados con WHERE, ordenarlos y agruparlos.",
+  "faq": [
+    {
+      "question": "¿Es malo usar SELECT * en producción?",
+      "answer": "Puede afectar el rendimiento ya que transfiere más datos de los necesarios. Es mejor especificar solo las columnas que realmente vas a usar."
+    },
+    {
+      "question": "¿Cómo funcionan los aliases temporales?",
+      "answer": "Los aliases solo existen durante la ejecución de la consulta y no modifican la estructura real de la tabla en la base de datos."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "security-owasp-top10",
+  "title": "OWASP Top 10",
+  "introduction": "El OWASP Top 10 enumera las 10 vulnerabilidades de seguridad más críticas en aplicaciones web. Aprende a identificar y prevenir cada una de ellas con ejemplos prácticos.",
+  "sections": [
+    {
+      "title": "A01:2021 - Broken Access Control",
+      "content": "El control de acceso roto es la vulnerabilidad #1 de OWASP. Ocurre cuando usuarios acceden a recursos que no les corresponden.",
+      "code": "// VULNERABLE: Sin verificación de permisos\napp.get('/api/users/:id', (req, res) => {\n  const user = db.findUser(req.params.id);\n  res.json(user); // Cualquier usuario puede ver cualquier perfil\n});\n\n// SEGURO: Con verificación de permisos\napp.get('/api/users/:id', autenticar, (req, res) => {\n  // Verificar que el usuario solo acceda a sus datos\n  if (req.usuario.id !== parseInt(req.params.id) && req.usuario.rol !== 'admin') {\n    return res.status(403).json({ error: 'Acceso denegado' });\n  }\n  \n  const user = db.findUser(req.params.id);\n  // Filtrar datos sensibles\n  const { passwordHash, ...seguro } = user;\n  res.json(seguro);\n});\n\n// IDOR prevenido\napp.put('/api/users/:id', autenticar, (req, res) => {\n  if (req.usuario.id !== parseInt(req.params.id)) {\n    return res.status(403).json({ error: 'No puedes modificar otros usuarios' });\n  }\n  // Procesar actualización...\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "A02:2021 - Cryptographic Failures",
+      "content": "Fallos criptográficos ocurren cuando datos sensibles no están cifrados correctamente o se usan algoritmos débiles.",
+      "code": "// MAL: Datos sensibles sin cifrar\nconst guardarTarjeta = (numero, cvv) => {\n  db.save({ numero, cvv }); // VULNERABLE\n};\n\n// MAL: Cifrado débil\nconst crypto = require('crypto');\nconst cifrar = (datos) => crypto.createHash('md5').update(datos).digest('hex'); // VULNERABLE\n\n// SEGURO: Cifrado con AES-256\nconst { createCipheriv, createDecipheriv, randomBytes } = require('crypto');\nconst ALGORITMO = 'aes-256-gcm';\nconst CLAVE = Buffer.from(process.env.CIPHER_KEY, 'hex');\n\nconst cifrarDato = (texto) => {\n  const iv = randomBytes(16);\n  const cipher = createCipheriv(ALGORITMO, CLAVE, iv);\n  let cifrado = cipher.update(texto, 'utf8', 'hex');\n  cifrado += cipher.final('hex');\n  const authTag = cipher.getAuthTag();\n  return { iv: iv.toString('hex'), data: cifrado, tag: authTag.toString('hex') };\n};\n\nconst descifrarDato = (encrypted) => {\n  const decipher = createDecipheriv(ALGORITMO, CLAVE, Buffer.from(encrypted.iv, 'hex'));\n  decipher.setAuthTag(Buffer.from(encrypted.tag, 'hex'));\n  let descifrado = decipher.update(encrypted.data, 'hex', 'utf8');\n  descifrado += decipher.final('utf8');\n  return descifrado;\n};\n\n// Uso seguro\nconst tarjetaCifrada = cifrarDato('4111111111111111');\nconsole.log('Cifrado:', tarjetaCifrada);\nconsole.log('Descifrado:', descifrarDato(tarjetaCifrada));",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "A03:2021 - Injection",
+      "content": "La inyección (SQL, NoSQL, OS, LDAP) ocurre cuando los datos del usuario se interpretan como código.",
+      "code": "// SQL Injection - VULNERABLE\nconst buscarUsuario = (nombre) => {\n  const query = `SELECT * FROM users WHERE name = '${nombre}'`;\n  return db.query(query);\n};\n\n// SEGURO: Consultas parametrizadas\nconst buscarUsuarioSeguro = (nombre) => {\n  return db.query('SELECT * FROM users WHERE name = $1', [nombre]);\n};\n\n// Command Injection - VULNERABLE\nconst ping = (host) => {\n  return execSync(`ping -c 1 ${host}`); // VULNERABLE\n};\n\n// SEGURO\nconst pingSeguro = (host) => {\n  if (!/^[a-zA-Z0-9.-]+$/.test(host)) throw new Error('Host inválido');\n  return execFileSync('ping', ['-c', '1', host]);\n};\n\n// LDAP Injection - VULNERABLE\nconst buscarLDAP = (usuario) => {\n  return ldap.search(`(uid=${usuario})`); // VULNERABLE\n};\n\n// SEGURO\nconst buscarLDAPSeguro = (usuario) => {\n  const escaped = usuario.replace(/[()*\\\\0]/g, '\\\\$&');\n  return ldap.search(`(uid=${escaped})`);\n};",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "A04:2021 - Insecure Design",
+      "content": "Diseño inseguro ocurre cuando la arquitectura de seguridad no se considera desde el inicio del desarrollo.",
+      "code": "// Ejemplo de diseño seguro: Rate limiting en diseño\nclass APISegura {\n  constructor() {\n    this.rateLimiters = new Map();\n    this.bloqueos = new Map();\n  }\n  \n  // Diseñar con seguridad desde el inicio\n  async procesarPeticion(userId, accion, datos) {\n    // 1. Verificar bloqueos\n    if (this.estaBloqueado(userId)) {\n      throw new Error('Usuario bloqueado');\n    }\n    \n    // 2. Rate limiting por acción\n    if (!this.verificarRateLimit(userId, accion)) {\n      this.registrarBloqueo(userId);\n      throw new Error('Límite de peticiones alcanzado');\n    }\n    \n    // 3. Validar datos de entrada\n    const datosValidados = this.validarDatos(accion, datos);\n    \n    // 4. Registrar auditoría\n    this.auditar(userId, accion, datosValidados);\n    \n    // 5. Procesar\n    return await this.ejecutarAccion(userId, accion, datosValidados);\n  }\n  \n  // Threat modeling incorporado\n  getAmenazas() {\n    return [\n      { amenaza: 'Brute Force', mitigacion: 'Rate limiting + CAPTCHA' },\n      { amenaza: 'Injection', mitigacion: 'Input validation + parameterized queries' },\n      { amenaza: 'IDOR', mitigacion: 'Access control checks' }\n    ];\n  }\n}\n\nconsole.log(new APISegura().getAmenazas());",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "El OWASP Top 10 es un checklist esencial de seguridad. Revisa cada categoría contra tu aplicación y asegúrate de tener controles para cada vulnerabilidad.",
+  "faq": [
+    {
+      "question": "¿El OWASP Top 10 cubre todas las vulnerabilidades?",
+      "answer": "No, cubre las más comunes y críticas. Debes complementar con OWASP ASVS, CWE Top 25 y análisis de amenazas específicas de tu aplicación."
+    },
+    {
+      "question": "¿Cada cuánto se actualiza el OWASP Top 10?",
+      "answer": "Cada 3-4 años. La versión actual es 2021. Monitorea las actualizaciones y adapta tus controles de seguridad."
+    },
+    {
+      "question": "¿Cómo uso OWASP Top 10 en mi organización?",
+      "answer": "Úsalo como checklist de revisión, guía para formación de desarrolladores y base para auditorías de seguridad. Mapea cada vulnerabilidad a tus controles."
+    }
+  ]
+}

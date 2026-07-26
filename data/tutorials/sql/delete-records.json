@@ -1,0 +1,42 @@
+{
+  "id": "delete-records",
+  "title": "Eliminar registros",
+  "introduction": "Eliminar registros es una operación que debe realizarse con precaución. Aprenderás a borrar datos específicos con DELETE y a limpiar tablas completamente con TRUNCATE.",
+  "sections": [
+    {
+      "title": "DELETE con WHERE",
+      "content": "El comando DELETE elimina registros específicos de una tabla. Siempre debes usar WHERE para indicar qué registros eliminar, ya que sin ella se borrarán todos los datos.",
+      "code": "DELETE FROM usuarios\nWHERE id = 5;\n\nDELETE FROM usuarios\nWHERE email = 'carlos@email.com';",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "DELETE con condiciones múltiples",
+      "content": "Puedes combinar múltiples condiciones con AND y OR para eliminar solo los registros que cumplan los criterios especificados.",
+      "code": "DELETE FROM usuarios\nWHERE estado = 'inactivo' AND ultimo_acceso < '2023-01-01';\n\nDELETE FROM productos\nWHERE stock = 0 OR precio < 1.00;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "TRUNCATE TABLE",
+      "content": "TRUNCATE elimina todos los registros de una tabla de forma rápida. Es más eficiente que DELETE sin WHERE porque no registra cada eliminación individual en el log de transacciones.",
+      "code": "TRUNCATE TABLE usuarios;\nTRUNCATE TABLE productos;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Diferencias entre DELETE y TRUNCATE",
+      "content": "DELETE es más flexible porque permite WHERE, puede ser reversible dentro de una transacción y dispara triggers. TRUNCATE es más rápido, resetea AUTO_INCREMENT y no puede revertirse fácilmente.",
+      "code": "-- DELETE: eliminación selectiva y reversible\nBEGIN;\nDELETE FROM usuarios WHERE estado = 'prueba';\nROLLBACK; -- deshace la eliminación\n\n-- TRUNCATE: eliminación rápida de todo\nTRUNCATE TABLE usuarios;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Ahora comprendes las diferencias entre DELETE y TRUNCATE y cuándo usar cada uno. Recuerda siempre hacer respaldos antes de eliminar datos importantes.",
+  "faq": [
+    {
+      "question": "¿Se puede deshacer un DELETE?",
+      "answer": "Sí, si se ejecuta dentro de una transacción con BEGIN y se usa ROLLBACK antes de hacer COMMIT. También se pueden recuperar datos desde un respaldo."
+    },
+    {
+      "question": "¿TRUNCATE libera espacio en disco?",
+      "answer": "En la mayoría de casos sí, TRUNCATE libera el espacio ocupado por los datos, mientras que DELETE puede no liberarlo inmediatamente dependiendo del motor de almacenamiento."
+    }
+  ]
+}

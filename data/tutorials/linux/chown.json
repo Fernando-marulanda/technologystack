@@ -1,0 +1,43 @@
+{
+  "id": "chown",
+  "title": "Cómo cambiar propietario con chown",
+  "introduction": "chown permite cambiar el propietario y grupo de archivos y directorios en Linux. En este tutorial aprenderás a gestionar la propiedad de archivos de forma individual y recursiva para mantener un sistema organizado y seguro.",
+  "sections": [
+    {
+      "title": "Cambiar propietario de un archivo",
+      "content": "El comando chown cambia el propietario de un archivo o directorio. Solo el usuario root puede cambiar la propiedad de archivos. La sintaxis es chown usuario:grupo archivo.",
+      "code": "# Cambiar propietario de un archivo\nsudo chown carlos archivo.txt\n\n# Cambiar propietario y grupo simultáneamente\nsudo chown carlos:desarrolladores archivo.txt\n\n# Verificar el cambio\nls -la archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Cambiar propietario recursivamente",
+      "content": "Para cambiar la propiedad de un directorio y todo su contenido, usa la bandera -R. Esto es útil al transferir archivos entre usuarios o configurar servidores web.",
+      "code": "# Cambiar propietario de directorio y todo su contenido\nsudo chown -R carlos:usuarios /var/www/html\n\n# Cambiar solo el propietario sin afectar el grupo\nsudo chown -R carlos /home/carlos/proyecto\n\n# Cambiar propietario de archivos específicos por extensión\nsudo chown -R carlos:usuarios /var/www/*.php",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Cambiar solo el grupo con chgrp",
+      "content": "Si solo necesitas cambiar el grupo propietario sin modificar el usuario, puedes usar chgrp que es más simple y no requiere especificar el formato usuario:grupo.",
+      "code": "# Cambiar el grupo de un archivo\nsudo chgrp desarrolladores script.sh\n\n# Cambiar grupo recursivamente\nsudo chgrp -R www-data /var/www\n\n# Alternativa con chown usando el formato :grupo\nsudo chown :www-data /var/www\n\n# Verificar el grupo actual\ngroups carlos\nid carlos",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Buscar y cambiar propietarios huérfanos",
+      "content": "A veces quedan archivos cuyo usuario o grupo propietario ya no existe. Puedes encontrar estos archivos y reasignarlos a un usuario o grupo válido.",
+      "code": "# Buscar archivos con propietario inexistente\nsudo find / -nouser -ls 2>/dev/null\n\n# Buscar archivos con grupo inexistente\nsudo find / -nogroup -ls 2>/dev/null\n\n# Reasignar propietarios huérfanos a un usuario específico\nsudo find / -nouser -exec chown carlos:usuarios {} \\; 2>/dev/null",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ejemplos prácticos de chown",
+      "content": "Aquí tienes ejemplos comunes de uso de chown en situaciones reales como configurar servidores web, bases de datos y directorios compartidos.",
+      "code": "# Configurar directorio web\nsudo chown -R www-data:www-data /var/www\nsudo chmod -R 755 /var/www\n\n# Configurar directorio de logs\nsudo chown -R syslog:adm /var/log\n\n# Configurar directorio compartido del equipo\ngroupadd equipo\nsudo chown -R :equipo /compartido\nsudo chmod -R 2775 /compartido\n\n# Verificar configuración final\nls -la /var/www\nls -la /compartido",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "chown y chgrp son herramientas esenciales para la administración de archivos en Linux. Siempre verifica la propiedad de archivos después de realizar cambios para asegurar que la configuración sea correcta.",
+  "faq": [
+    {"question": "¿Por qué no puedo cambiar el propietario de un archivo?", "answer": "Solo el usuario root puede cambiar propietarios con chown. Usa sudo antes del comando. También verifica que el usuario y grupo destino existan en el sistema."},
+    {"question": "¿Qué es la diferencia entre chown y chgrp?", "answer": "chown puede cambiar tanto el propietario como el grupo de un archivo, mientras que chgrp solo cambia el grupo. Ambos requieren privilegios de root para archivos que no te pertenecen."},
+    {"question": "¿Cómo evito romper permisos al cambiar propietarios recursivamente?", "answer": "Antes de hacer cambios recursivos, haz una copia de seguridad o verifica los permisos actuales con ls -la. Usa -v (verbose) para ver cada cambio mientras se realiza."}
+  ]
+}

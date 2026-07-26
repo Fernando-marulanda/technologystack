@@ -1,0 +1,46 @@
+{
+  "id": "js-patterns",
+  "title": "Patrones de diseño",
+  "introduction": "Los patrones de diseño son soluciones reutilizables a problemas comunes de programación. En JavaScript, estos patrones ayudan a crear código más mantenible, escalable y fácil de entender.",
+  "sections": [
+    {
+      "title": "Singleton",
+      "content": "Singleton garantiza que solo exista una instancia de una clase. Es útil para conexiones de base de datos, configuraciones globales y servicios compartidos.",
+      "code": "class Configuracion {\n  static #instancia = null;\n  #datos = {};\n  \n  constructor() {\n    if (Configuracion.#instancia) {\n      return Configuracion.#instancia;\n    }\n    Configuracion.#instancia = this;\n  }\n  \n  get(clave) {\n    return this.#datos[clave];\n  }\n  \n  set(clave, valor) {\n    this.#datos[clave] = valor;\n  }\n  \n  static getInstancia() {\n    if (!Configuracion.#instancia) {\n      Configuracion.#instancia = new Configuracion();\n    }\n    return Configuracion.#instancia;\n  }\n}\n\n// Uso\nconst config1 = Configuracion.getInstancia();\nconst config2 = Configuracion.getInstancia();\n\nconfig1.set('tema', 'oscuro');\nconsole.log(config2.get('tema')); // 'oscuro' (misma instancia)\nconsole.log(config1 === config2); // true",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Observer",
+      "content": "Observer define una relación de dependencia uno a muchos. Cuando un objeto cambia, todos sus dependientes son notificados automáticamente. Es la base de los eventos y el patrón pub/sub.",
+      "code": "class Observable {\n  constructor() {\n    this.observers = new Map();\n  }\n  \n  on(evento, callback) {\n    if (!this.observers.has(evento)) {\n      this.observers.set(evento, []);\n    }\n    this.observers.get(evento).push(callback);\n    \n    // Retornar función para desuscribirse\n    return () => this.off(evento, callback);\n  }\n  \n  off(evento, callback) {\n    const callbacks = this.observers.get(evento) || [];\n    this.observers.set(\n      evento,\n      callbacks.filter(cb => cb !== callback)\n    );\n  }\n  \n  emit(evento, datos) {\n    const callbacks = this.observers.get(evento) || [];\n    callbacks.forEach(cb => cb(datos));\n  }\n}\n\n// Uso\nconst tienda = new Observable();\n\n// Suscribirse a eventos\nconst unsub = tienda.on('pedido', (pedido) => {\n  console.log('Nuevo pedido:', pedido);\n});\ntienda.on('pedido', (pedido) => {\n  console.log('Actualizar inventario:', pedido);\n});\n\n// Emitir evento\ntienda.emit('pedido', { producto: 'Laptop', cantidad: 1 });\n\n// Desuscribirse\nunsub();",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Factory",
+      "content": "Factory encapsula la creación de objetos, permitiendo crear diferentes tipos sin especificar la clase exacta. Es útil cuando la creación es compleja o depende de condiciones.",
+      "code": "class Animal {\n  constructor(tipo, nombre) {\n    this.tipo = tipo;\n    this.nombre = nombre;\n  }\n  \n  hacerSonido() {\n    return `${this.nombre} hace un sonido`;\n  }\n}\n\nclass Perro extends Animal {\n  constructor(nombre) {\n    super('Perro', nombre);\n  }\n  hacerSonido() { return '¡Guau!'; }\n}\n\nclass Gato extends Animal {\n  constructor(nombre) {\n    super('Gato', nombre);\n  }\n  hacerSonido() { return '¡Miau!'; }\n}\n\n// Factory\nclass FabricaAnimales {\n  static crear(tipo, nombre) {\n    switch (tipo) {\n      case 'perro': return new Perro(nombre);\n      case 'gato': return new Gato(nombre);\n      default: return new Animal(tipo, nombre);\n    }\n  }\n  \n  static crearDesdeDatos(datos) {\n    return datos.map(d => this.crear(d.tipo, d.nombre));\n  }\n}\n\n// Uso\nconst animales = FabricaAnimales.crearDesdeDatos([\n  { tipo: 'perro', nombre: 'Max' },\n  { tipo: 'gato', nombre: 'Luna' },\n  { tipo: 'pájaro', nombre: 'Piolín' }\n]);\n\nanimales.forEach(a => console.log(a.hacerSonido()));",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Module y Revealing Module",
+      "content": "El patrón Module encapsula código en un scope privado exponiendo solo la API pública. El Revealing Module es una variante más limpia que expone solo lo necesario.",
+      "code": "// Module Pattern con IIFE\nconst Carrito = (function() {\n  // Estado privado\n  let items = [];\n  let descuento = 0;\n  \n  // Funciones privadas\n  function calcularTotal() {\n    return items.reduce((sum, item) => \n      sum + (item.precio * item.cantidad), 0\n    );\n  }\n  \n  function aplicarDescuento(total) {\n    return total * (1 - descuento);\n  }\n  \n  // API pública\n  return {\n    agregar(item) {\n      const existente = items.find(i => i.id === item.id);\n      if (existente) {\n        existente.cantidad++;\n      } else {\n        items.push({ ...item, cantidad: 1 });\n      }\n    },\n    \n    eliminar(id) {\n      items = items.filter(i => i.id !== id);\n    },\n    \n    setDescuento(porcentaje) {\n      descuento = porcentaje / 100;\n    },\n    \n    getTotal() {\n      return aplicarDescuento(calcularTotal());\n    },\n    \n    getItems() {\n      return [...items]; // Copia para evitar mutación externa\n    },\n    \n    vaciar() {\n      items = [];\n      descuento = 0;\n    }\n  };\n})();\n\n// Uso\nCarrito.agregar({ id: 1, nombre: 'Laptop', precio: 999 });\nCarrito.agregar({ id: 2, nombre: 'Mouse', precio: 25 });\nCarrito.setDescuento(10);\nconsole.log(Carrito.getTotal()); // 921.6",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Los patrones de diseño son herramientas poderosas para resolver problemas comunes. Singleton para instancias únicas, Observer para comunicación, Factory para creación flexible, y Module para encapsulamiento. Úsalos cuando resuelvan un problema real, no solo por usarlos.",
+  "faq": [
+    {
+      "question": "¿Debo usar patrones de diseño en cada proyecto?",
+      "answer": "No, los patrones deben usarse cuando resuelvan un problema específico. El código simple es mejor que el código con patrones innecesarios. Aprende los patrones pero úsalos con juicio."
+    },
+    {
+      "question": "¿Los patrones de diseño son lo mismo que los principios SOLID?",
+      "answer": "No. SOLID son principios de diseño (guías generales). Los patrones son soluciones concretas a problemas específicos. Ambos se complementan: SOLID te dice qué hacer, los patrones te muestran cómo."
+    },
+    {
+      "question": "¿JavaScript tiene patrones específicos del lenguaje?",
+      "answer": "Sí, patrones como Closure, Callback, Promise, Mixin y el Module Pattern son específicos de JavaScript debido a su naturaleza funcional y prototype-based."
+    }
+  ]
+}

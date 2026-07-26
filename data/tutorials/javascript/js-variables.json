@@ -1,0 +1,46 @@
+{
+  "id": "js-variables",
+  "title": "Variables y tipos de datos",
+  "introduction": "Las variables son contenedores para almacenar datos. En JavaScript existen tres formas de declarar variables: var, let y const. Cada una tiene un comportamiento diferente y es importante saber cuándo usar cada una.",
+  "sections": [
+    {
+      "title": "Declaración de variables",
+      "content": "JavaScript ofrece tres palabras clave para declarar variables. var es la forma antigua, let permite reasignación, y const crea constantes que no pueden cambiarse.",
+      "code": "// var - ámbito de función, puede redeclararse\nvar nombre = 'Ana';\nvar nombre = 'Luis'; // Sin error\n\n// let - ámbito de bloque, puede reasignarse\nlet edad = 25;\nedad = 26; // Correcto\n// let edad = 27; // Error: no se puede redeclarar\n\n// const - ámbito de bloque, no puede reasignarse\nconst PI = 3.14159;\n// PI = 3.14; // Error: no se puede reasignar",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Tipos de datos primitives",
+      "content": "JavaScript tiene varios tipos de datos primitivos: string, number, boolean, undefined, null, symbol y bigint. Cada tipo tiene características únicas.",
+      "code": "let texto = 'Hola mundo';       // string\nlet numero = 42;                // number\nlet decimal = 3.14;             // number (no hay distinción)\nlet verdadero = true;           // boolean\nlet indefinido = undefined;     // undefined\nlet nulo = null;                // null\nlet simbolo = Symbol('id');     // symbol\nlet grande = 9007199254740991n; // bigint\n\nconsole.log(typeof texto);      // 'string'\nconsole.log(typeof numero);     // 'number'\nconsole.log(typeof verdadero);  // 'boolean'\nconsole.log(typeof indefinido); // 'undefined'\nconsole.log(typeof nulo);       // 'object' (bug conocido)\nconsole.log(typeof simbolo);    // 'symbol'\nconsole.log(typeof grande);     // 'bigint'",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Template literals",
+      "content": "Los template literals permiten crear strings con expresiones incrustadas usando backticks. Son muy útiles para concatenar variables de forma limpia.",
+      "code": "let nombre = 'María';\nlet edad = 28;\nlet profesion = 'desarrolladora';\n\n// Concatenación antigua\nlet mensaje1 = 'Hola, soy ' + nombre + ' y tengo ' + edad + ' años.';\n\n// Template literal\nlet mensaje2 = `Hola, soy ${nombre} y tengo ${edad} años.`;\n\n// Expresiones dentro de template literals\nlet mensaje3 = `${nombre} es ${edad >= 18 ? 'mayor' : 'menor'} de edad`;\n\n// Multilínea\nlet biografia = `\n  Nombre: ${nombre}\n  Edad: ${edad}\n  Profesión: ${profesion}\n`;\n\nconsole.log(mensaje2);\nconsole.log(mensaje3);\nconsole.log(biografia);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Conversión de tipos",
+      "content": "JavaScript es un lenguaje de tipado dinámico, lo que permite convertir entre tipos de datos fácilmente. Esto puede ser útil pero también causar errores sorprendentes.",
+      "code": "let numString = '42';\nlet num = Number(numString);    // 42 (number)\nlet flotante = parseFloat('3.14'); // 3.14\nlet entero = parseInt('42abc');    // 42\n\nlet verdadero = Boolean(1);     // true\nlet falso = Boolean(0);         // false\nlet cadena = String(42);        // '42'\n\n// Comparaciones peligrosas\nconsole.log('5' == 5);   // true (coerción de tipo)\nconsole.log('5' === 5);  // false (sin coerción, recomendado)\nconsole.log(null == undefined);  // true\nconsole.log(null === undefined); // false",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Las variables y tipos de datos son la base de todo programa en JavaScript. Recuerda usar const por defecto, let cuando necesites reasignación, y evita var en código moderno. Siempre usa === en lugar de == para comparaciones.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre null y undefined?",
+      "answer": "undefined significa que una variable no ha sido asignada, mientras que null es un valor asignado intencionalmente que representa 'vacío' o 'sin valor'."
+    },
+    {
+      "question": "¿Por qué se recomienda usar let y const en lugar de var?",
+      "answer": "let y const tienen ámbito de bloque, lo que evita errores comunes como variables que 'escapan' de bucles o condicionales. var tiene ámbito de función, lo que puede causar comportamientos inesperados."
+    },
+    {
+      "question": "¿Qué es la coerción de tipos?",
+      "answer": "La coerción de tipos es la conversión automática de un tipo a otro por JavaScript. Por ejemplo, '5' + 3 da '53' (string), pero '5' - 3 da 2 (number). Es mejor usar conversiones explícitas."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "security-certificates",
+  "title": "Gestión de certificados",
+  "introduction": "La gestión adecuada de certificados previene interrupciones de servicio y vulnerabilidades de seguridad. Aprende a organizar, monitorear y automatizar la gestión del ciclo de vida de certificados.",
+  "sections": [
+    {
+      "title": "Inventario de certificados",
+      "content": "Mantén un inventario centralizado de todos los certificados de tu organización para evitar certificados olvidados.",
+      "code": "# Crear script de inventario de certificados\nsudo tee /usr/local/bin/inventario-certificados.sh << 'SCRIPT'\n#!/bin/bash\necho \"=== Inventario de Certificados ===\"\nFECHA=$(date +%Y-%m-%d)\n\n# Buscar certificados en ubicaciones comunes\nfor directorio in /etc/ssl /etc/nginx/ssl /etc/apache2/ssl /etc/letsencrypt/live; do\n    if [ -d \"$directorio\" ]; then\n        echo \"\\nDirectorio: $directorio\"\n        find \"$directorio\" -name \"*.pem\" -o -name \"*.crt\" 2>/dev/null | while read cert; do\n            if openssl x509 -in \"$cert\" -noout 2>/dev/null; then\n                FECHA_EXPIRA=$(openssl x509 -in \"$cert\" -noout -enddate 2>/dev/null | cut -d= -f2)\n                DOMINIO=$(openssl x509 -in \"$cert\" -noout -subject 2>/dev/null | sed 's/.*CN = //')\n                echo \"  Cert: $cert\"\n                echo \"    Dominio: $DOMINIO\"\n                echo \"    Expira: $FECHA_EXPIRA\"\n            fi\n        done\n    fi\ndone\n\n# Verificar certificados de Let's Encrypt\nif [ -d \"/etc/letsencrypt/live\" ]; then\n    echo \"\\nCertificados Let's Encrypt:\"\n    certbot certificates 2>/dev/null\nfi\nSCRIPT\n\nsudo chmod +x /usr/local/bin/inventario-certificados.sh\nsudo /usr/local/bin/inventario-certificados.sh",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Monitoreo de expiración",
+      "content": "Configura alertas para notificar antes de que los certificados expiren. Nunca permitas que expiren sin previo aviso.",
+      "code": "# Script de monitoreo de expiración\nsudo tee /usr/local/bin/monitorear-certificados.sh << 'SCRIPT'\n#!/bin/bash\n# Monitorear certificados y enviar alertas\n\nDIAS_AVISO=30  # Alertar 30 días antes de expirar\nLOG=/var/log/ssl-monitor.log\nALERTAS=/tmp/ssl-alertas.txt\n\n> \"$ALERTAS\"\n\nfor cert in $(find /etc/letsencrypt/live /etc/nginx/ssl -name \"*.pem\" 2>/dev/null); do\n    if ! openssl x509 -in \"$cert\" -noout 2>/dev/null; then\n        continue\n    fi\n    \n    FECHA_EXPIRA=$(openssl x509 -in \"$cert\" -noout -enddate | cut -d= -f2)\n    FECHA_EXPIRA_EPOCH=$(date -d \"$FECHA_EXPIRA\" +%s 2>/dev/null)\n    AHORA_EPOCH=$(date +%s)\n    DIAS_RESTANTES=$(( (FECHA_EXPIRA_EPOCH - AHORA_EPOCH) / 86400 ))\n    \n    DOMINIO=$(openssl x509 -in \"$cert\" -noout -subject | sed 's/.*CN = //')\n    \n    if [ $DIAS_RESTANTES -lt 0 ]; then\n        echo \"CRITICO: Certificado $DOMINIO EXPIRADO hace $((-DIAS_RESTANTES)) días\" >> \"$ALERTAS\"\n    elif [ $DIAS_RESTANTES -lt $DIAS_AVISO ]; then\n        echo \"ALERTA: Certificado $DOMINIO expira en $DIAS_RESTANTES días\" >> \"$ALERTAS\"\n    fi\ndone\n\nif [ -s \"$ALERTAS\" ]; then\n    echo \"$(date): $(cat $ALERTAS)\" >> \"$LOG\"\n    # Enviar notificación (email, Slack, etc.)\n    cat \"$ALERTAS\"\nelse\n    echo \"$(date): Todos los certificados OK\" >> \"$LOG\"\nfi\nSCRIPT\n\nsudo chmod +x /usr/local/bin/monitorear-certificados.sh\n\n# Ejecutar diariamente\necho \"0 9 * * * /usr/local/bin/monitorear-certificados.sh\" | sudo crontab -\n\necho \"Monitoreo de certificados configurado\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Revocación de certificados",
+      "content": "Cuando un certificado se compromete, revócalo inmediatamente y emite uno nuevo.",
+      "code": "# Revocar certificado con Let's Encrypt\nsudo certbot revoke --cert-name ejemplo.com\n\n# Revocar específico\nsudo certbot revoke --cert-path /etc/letsencrypt/live/ejemplo.com/cert.pem \\\n  --key-path /etc/letsencrypt/live/ejemplo.com/privkey.pem\n\n# Verificar revocación\nopenssl ocsp -issuer /etc/letsencrypt/live/ejemplo.com/chain.pem \\\n  -cert /etc/letsencrypt/live/ejemplo.com/cert.pem \\\n  -url http://ocsp.letsencrypt.org\n\n# Revocar certificado autofirmado (agregar a CRL)\n# Primero crear CRL\nopenssl ca -gencrl -out crl.pem -config openssl.cnf\n\n# Revocar certificado\nopenssl ca -revoke certificado_a_revocar.pem -config openssl.cnf\n\n# Regenerar CRL\nopenssl ca -gencrl -out crl.pem -config openssl.cnf\n\n# Instalar CRL en servidor\ncp crl.pem /etc/nginx/ssl/\n\n# Configurar Nginx para usar CRL\n# ssl_crl /etc/nginx/ssl/crl.pem;\n\necho \"Certificado revocado correctamente\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Rotación automática de certificados",
+      "content": "Implementa rotación automática para minimizar el tiempo de exposición de claves privadas.",
+      "code": "# Configurar renovación automática con Let's Encrypt\nsudo tee /etc/cron.d/certbot-renew << 'EOF'\n# Renovar certificados dos veces al día\n0 */12 * * * root certbot renew --quiet --post-hook \"systemctl reload nginx\"\nEOF\n\n# Script de rotación completa\ncat << 'SCRIPT' > /usr/local/bin/rotar-certificados.sh\n#!/bin/bash\n# Rotar certificados de forma segura\n\nset -e\n\nCERT_ACTUAL=\"/etc/nginx/ssl/cert.pem\"\nKEY_ACTUAL=\"/etc/nginx/ssl/clave_privada.pem\"\nCERT_NUEVO=\"/tmp/nuevo_cert.pem\"\nKEY_NUEVA=\"/tmp/nueva_key.pem\"\n\n# Generar nueva clave y certificado\nopenssl genrsa -out \"$KEY_NUEVA\" 4096\nopenssl req -new -x509 -key \"$KEY_NUEVA\" -out \"$CERT_NUEVO\" -days 365 \\\n  -subj \"/C=ES/ST=Madrid/O=Empresa/CN=ejemplo.com\"\n\n# Verificar que el nuevo certificado es válido\nif openssl x509 -in \"$CERT_NUEVO\" -noout 2>/dev/null; then\n    # Respaldar actual\ncp \"$CERT_ACTUAL\" \"${CERT_ACTUAL}.bak\"\n    cp \"$KEY_ACTUAL\" \"${KEY_ACTUAL}.bak\"\n    \n    # Instalar nuevo\ncp \"$CERT_NUEVO\" \"$CERT_ACTUAL\"\n    cp \"$KEY_NUEVA\" \"$KEY_ACTUAL\"\n    \n    # Establecer permisos\n    chmod 600 \"$KEY_ACTUAL\"\n    chmod 644 \"$CERT_ACTUAL\"\n    \n    # Recargar servidor\n    systemctl reload nginx\n    \n    echo \"Certificados rotados exitosamente\"\nelse\n    echo \"Error: Nuevo certificado inválido\"\n    exit 1\nfi\n\n# Limpiar\nrm -f \"$CERT_NUEVO\" \"$KEY_NUEVA\"\nSCRIPT\n\nsudo chmod +x /usr/local/bin/rotar-certificados.sh\n\necho \"Rotación automática configurada\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "La gestión de certificados requiere inventario, monitoreo, renovación automática y rotación segura. Implementa alertas de expiración y mantén respaldos de certificados actuales.",
+  "faq": [
+    {
+      "question": "¿Cada cuánto debo renovar certificados?",
+      "answer": "Let's Encrypt expira en 90 días; certbot renueva automáticamente a los 60 días. Para certificados comerciales, renueva 30 días antes de la expiración."
+    },
+    {
+      "question": "¿Qué hago si un certificado se compromete?",
+      "answer": "Revócalo inmediatamente, genera uno nuevo, actualiza el servidor y verifica la revocación. Notifica a usuarios si es necesario."
+    },
+    {
+      "question": "¿Debo usar certificados wildcard?",
+      "answer": "Solo si es necesario. Los wildcard (*.ejemplo.com) son menos seguros porque comprometen todos los subdominios. Usa certificados específicos cuando sea posible."
+    }
+  ]
+}

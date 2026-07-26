@@ -1,0 +1,42 @@
+{
+  "id": "window-functions",
+  "title": "Window Functions",
+  "introduction": "Las funciones de ventana realizan cálculos sobre un conjunto de filas relacionadas con la fila actual, sin agrupar los resultados como GROUP BY. Son ideales para ranking, acumulados y cálculos comparativos.",
+  "sections": [
+    {
+      "title": "ROW_NUMBER",
+      "content": "ROW_NUMBER asigna un número secuencial único a cada fila dentro de la ventana definida, sin importar si hay valores duplicados.",
+      "code": "SELECT \n    nombre,\n    departamento_id,\n    salario,\n    ROW_NUMBER() OVER (PARTITION BY departamento_id ORDER BY salario DESC) AS numero_fila\nFROM empleados;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "RANK y DENSE_RANK",
+      "content": "RANK asigna el mismo número a filas con valores iguales, saltando números siguientes. DENSE_RANK no salta números, manteniendo la secuencia continua.",
+      "code": "SELECT \n    nombre,\n    departamento_id,\n    salario,\n    RANK() OVER (PARTITION BY departamento_id ORDER BY salario DESC) AS ranking,\n    DENSE_RANK() OVER (PARTITION BY departamento_id ORDER BY salario DESC) AS ranking_denso\nFROM empleados;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Funciones de acumulación",
+      "content": "Las funciones de ventana permiten calcular acumulados, promedios móviles y diferencias entre filas usando ROWS BETWEEN y RANGE BETWEEN.",
+      "code": "SELECT \n    fecha,\n    monto,\n    SUM(monto) OVER (ORDER BY fecha ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS acumulado,\n    AVG(monto) OVER (ORDER BY fecha ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS promedio_movil_3dias\nFROM ventas\nWHERE YEAR(fecha) = 2025;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Funciones de comparación entre filas",
+      "content": "LAG y LEAD acceden a valores de filas anteriores o posteriores, permitiendo calcular diferencias y variaciones entre registros consecutivos.",
+      "code": "SELECT \n    fecha,\n    ventas_diarias,\n    LAG(ventas_diarias, 1) OVER (ORDER BY fecha) AS ventas_dia_anterior,\n    ventas_diarias - LAG(ventas_diarias, 1) OVER (ORDER BY fecha) AS variacion,\n    LEAD(ventas_diarias, 1) OVER (ORDER BY fecha) AS ventas_siguiente_dia\nFROM resumen_ventas\nWHERE MONTH(fecha) = 1;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Las funciones de ventana son una de las herramientas más poderosas de SQL moderno, permitiendo cálculos complejos sin subconsultas ni auto-joins.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre OVER() y GROUP BY?",
+      "answer": "GROUP BY agrupa filas y reduce el resultado. OVER() mantiene todas las filas originales y calcula sobre ventanas de filas relacionadas."
+    },
+    {
+      "question": "¿Se pueden usar múltiples funciones de ventana en una consulta?",
+      "answer": "Sí, se pueden usar múltiples funciones de ventana con diferentes cláusulas PARTITION BY y ORDER BY en la misma consulta SELECT."
+    }
+  ]
+}

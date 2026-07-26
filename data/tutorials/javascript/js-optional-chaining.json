@@ -1,0 +1,46 @@
+{
+  "id": "js-optional-chaining",
+  "title": "Optional chaining (?.)",
+  "introduction": "El optional chaining (?.) permite acceder a propiedades anidadas de forma segura, sin preocuparte si alguna parte de la cadena es null o undefined. Evita los errores comunes de acceso a propiedades.",
+  "sections": [
+    {
+      "title": "Acceso seguro a propiedades",
+      "content": "El optional chaining (?.) retorna undefined si la parte izquierda es null o undefined, en lugar de lanzar un error. Es como un ?. en lugar de . normal.",
+      "code": "const usuario = {\n  nombre: 'Ana',\n  direccion: {\n    calle: 'Calle Mayor',\n    numero: 15\n  }\n};\n\n// Sin optional chaining (puede fallar)\n// const ciudad = usuario.direccion.ciudad.pais; // Error\n\n// Con optional chaining (seguro)\nconst ciudad = usuario.direccion?.ciudad?.pais;\nconsole.log(ciudad); // undefined (sin error)\n\n// Acceso a propiedades\nconst telefono = usuario.telefono;\nconsole.log(telefono); // undefined\n\n// Con optional chaining\nconst codigo = usuario.direccion?.codigoPostal ?? 'No disponible';\nconsole.log(codigo); // 'No disponible'",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Optional chaining con métodos",
+      "content": "Puedes usar ?.() para llamar métodos que podrían no existir. Si el método es undefined o null, la expresión retorna undefined sin error.",
+      "code": "const usuario1 = {\n  nombre: 'Ana',\n  saludar() {\n    return `Hola, soy ${this.nombre}`;\n  }\n};\n\nconst usuario2 = { nombre: 'Luis' };\n\n// Llamar método que podría no existir\nconsole.log(usuario1.saludar?.()); // 'Hola, soy Ana'\nconsole.log(usuario2.saludar?.()); // undefined (sin error)\n\n// Ejemplo práctico con objetos de configuración\nconst config = {\n  getTheme() {\n    return this.tema || 'claro';\n  }\n};\n\n// Sin optional chaining\nif (config && typeof config.getTheme === 'function') {\n  console.log(config.getTheme());\n}\n\n// Con optional chaining\nconsole.log(config.getTheme?.()); // 'claro'\nconsole.log(config.getDarkMode?.()); // undefined",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Optional chaining con corchetes",
+      "content": "Puedes usar ?.[] para acceder a propiedades con notación de corchetes de forma segura, útil cuando el nombre de la propiedad está en una variable.",
+      "code": "const configuracion = {\n  temas: {\n    oscuro: { color: '#333' },\n    claro: { color: '#fff' }\n  }\n};\n\n// Acceso con notación de corchetes\nconst nombreTema = 'oscuro';\nconst color = configuracion.temas?.[nombreTema]?.color;\nconsole.log(color); // '#333'\n\n// Propiedad que no existe\nconst inexistente = configuracion.temas?.['neon']?.color;\nconsole.log(inexistente); // undefined\n\n// Ejemplo práctico: datos de API con estructura variable\nfunction obtenerPrimerComentario(post) {\n  return post?.comentarios?.[0]?.texto ?? 'Sin comentarios';\n}\n\nconst post1 = {\n  titulo: 'Mi post',\n  comentarios: [\n    { texto: '¡Genial!' },\n    { texto: 'Interesante' }\n  ]\n};\n\nconst post2 = { titulo: 'Otro post' };\n\nconsole.log(obtenerPrimerComentario(post1)); // '¡Genial!'\nconsole.log(obtenerPrimerComentario(post2)); // 'Sin comentarios'",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Combinando con nullish coalescing",
+      "content": "Optional chaining funciona perfectamente con nullish coalescing (??) para establecer valores por defecto cuando una propiedad es null o undefined.",
+      "code": "const usuario = {\n  nombre: 'Carlos',\n  perfil: {\n    bio: null,\n    avatar: undefined,\n    redes: {\n      twitter: '@carlos',\n      github: null\n    }\n  }\n};\n\n// Combinación perfecta\nconst bio = usuario.perfil?.bio ?? 'Sin biografía';\nconsole.log(bio); // 'Sin biografía'\n\nconst avatar = usuario.perfil?.avatar ?? '/img/default.png';\nconsole.log(avatar); // '/img/default.png'\n\nconst twitter = usuario.perfil?.redes?.twitter ?? 'No configurado';\nconsole.log(twitter); // '@carlos'\n\nconst github = usuario.perfil?.redes?.github ?? 'No configurado';\nconsole.log(github); // 'No configurado'\n\n// Diferencia con || (operador OR)\nconst valor = 0;\nconsole.log(valor || 'default'); // 'default' (0 es falsy)\nconsole.log(valor ?? 'default'); // 0 (0 no es null/undefined)",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Optional chaining (?.) es una herramienta indispensable para trabajar con datos anidados de forma segura. Combínalo con nullish coalescing (??) para establecer valores por defecto elegantes y evitar errores de acceso a propiedades.",
+  "faq": [
+    {
+      "question": "¿?. funciona con arrays?",
+      "answer": "Sí, puedes usar arr?.[0] para acceder a elementos de forma segura. Si arr es null/undefined, retorna undefined en lugar de lanzar error."
+    },
+    {
+      "question": "¿Cuál es la diferencia entre ?. y ||?",
+      "answer": "?. verifica si la parte izquierda es null/undefined antes de acceder. || retorna el valor derecho si la izquierda es falsy (incluyendo 0, '', false). ?? solo verifica null/undefined."
+    },
+    {
+      "question": "¿Puedo encadenar múltiples ?.?",
+      "answer": "Sí, puedes encadenar como a.b?.c?.d?.e. Si en cualquier punto la expresión es null/undefined, toda la cadena retorna undefined sin error."
+    }
+  ]
+}

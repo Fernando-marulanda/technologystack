@@ -1,0 +1,46 @@
+{
+  "id": "js-compression-streams",
+  "title": "Compression Streams en JavaScript",
+  "introduction": "Compression Streams API permite comprimir y descomprimir datos usando formatos estándar como gzip y deflate directamente en el navegador. Es ideal para optimizar transferencias de red y almacenamiento de datos.",
+  "sections": [
+    {
+      "title": "Comprimir datos con CompressionStream",
+      "content": "CompressionStream es un transform stream que toma datos de entrada (Uint8Array) y produce datos comprimidos. Soporta los algoritmos 'gzip' y 'deflate', que son los más utilizados en HTTP.",
+      "code": "async function comprimirDatos(texto) {\n  const encoder = new TextEncoder();\n  const datos = encoder.encode(texto);\n\n  // Crear stream de compresión gzip\n  const compresor = new CompressionStream('gzip');\n  const writer = compresor.writable.getWriter();\n  const reader = compresor.readable.getReader();\n\n  // Escribir datos\n  writer.write(datos);\n  writer.close();\n\n  // Leer datos comprimidos\n  const chunks = [];\n  while (true) {\n    const { done, value } = await reader.read();\n    if (done) break;\n    chunks.push(value);\n  }\n\n  // Combinar chunks en un solo ArrayBuffer\n  const totalBytes = chunks.reduce((acc, c) => acc + c.byteLength, 0);\n  const comprimido = new Uint8Array(totalBytes);\n  let offset = 0;\n  for (const chunk of chunks) {\n    comprimido.set(chunk, offset);\n    offset += chunk.byteLength;\n  }\n\n  return comprimido;\n}\n\n// Ejemplo de uso\nconst textoLargo = 'Esta es una cadena de texto que se repetirá muchas veces. '.repeat(1000);\nconsole.log(`Tamaño original: ${new TextEncoder().encode(textoLargo).byteLength} bytes`);\n\nconst comprimido = await comprimirDatos(textoLargo);\nconsole.log(`Tamaño comprimido: ${comprimido.byteLength} bytes`);\n\nconst ratio = ((1 - comprimido.byteLength / new TextEncoder().encode(textoLargo).byteLength) * 100).toFixed(1);\nconsole.log(`Compresión: ${ratio}%`);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Descomprimir datos con DecompressionStream",
+      "content": "DecompressionStream es el opuesto de CompressionStream: toma datos comprimidos y produce datos descomprimidos. Es esencial para procesar archivos comprimidos recibidos del servidor o almacenados localmente.",
+      "code": "async function descomprimirDatos(comprimido) {\n  const descompresor = new DecompressionStream('gzip');\n  const writer = descompresor.writable.getWriter();\n  const reader = descompresor.readable.getReader();\n\n  // Escribir datos comprimidos\n  writer.write(comprimido);\n  writer.close();\n\n  // Leer datos descomprimidos\n  const chunks = [];\n  while (true) {\n    const { done, value } = await reader.read();\n    if (done) break;\n    chunks.push(value);\n  }\n\n  // Combinar chunks\n  const totalBytes = chunks.reduce((acc, c) => acc + c.byteLength, 0);\n  const resultado = new Uint8Array(totalBytes);\n  let offset = 0;\n  for (const chunk of chunks) {\n    resultado.set(chunk, offset);\n    offset += chunk.byteLength;\n  }\n\n  return new TextDecoder().decode(resultado);\n}\n\n// Comprimir y descomprimir\ndatosOriginales = 'Texto de prueba para compresión y descompresión. '.repeat(500);\nconst comprimido = await comprimirDatos(datosOriginales);\nconst descomprimido = await descomprimirDatos(comprimido);\n\nconsole.log(datosOriginales === descomprimido); // true\nconsole.log(`Original: ${datosOriginales.length} caracteres`);\nconsole.log(`Comprimido: ${comprimido.byteLength} bytes`);\nconsole.log(`Descomprimido: ${descomprimido.length} caracteres`);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Comprimir archivos completos",
+      "content": "Puedes comprimir archivos completos usando la API de File y Blob para crear archivos comprimidos listos para descargar o almacenar. Esto es útil para backups, exportación de datos y optimización de descargas.",
+      "code": "async function comprimirArchivo(archivo) {\n  const buffer = await archivo.arrayBuffer();\n  const datos = new Uint8Array(buffer);\n\n  // Comprimir\n  const compresor = new CompressionStream('gzip');\n  const writer = compresor.writable.getWriter();\n  const reader = compresor.readable.getReader();\n\n  writer.write(datos);\n  writer.close();\n\n  const chunks = [];\n  while (true) {\n    const { done, value } = await reader.read();\n    if (done) break;\n    chunks.push(value);\n  }\n\n  // Crear blob comprimido\n  const blob = new Blob(chunks, { type: 'application/gzip' });\n\n  return {\n    blob,\n    nombreOriginal: archivo.name,\n    tamañoOriginal: archivo.size,\n    tamañoComprimido: blob.size,\n    ratio: ((1 - blob.size / archivo.size) * 100).toFixed(1) + '%'\n  };\n}\n\n// Descargar archivo comprimido\ndocument.getElementById('input-archivo').addEventListener('change', async (e) => {\n  const archivo = e.target.files[0];\n  if (!archivo) return;\n\n  console.log(`Comprimiendo ${archivo.name}...`);\n  const resultado = await comprimirArchivo(archivo);\n\n  console.log(`Original: ${resultado.tamañoOriginal} bytes`);\n  console.log(`Comprimido: ${resultado.tamañoComprimido} bytes`);\n  console.log(`Ratio: ${resultado.ratio}`);\n\n  // Crear enlace de descarga\n  const url = URL.createObjectURL(resultado.blob);\n  const a = document.createElement('a');\n  a.href = url;\n  a.download = `${resultado.nombreOriginal}.gz`;\n  a.click();\n  URL.revokeObjectURL(url);\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Pipeline de compresión con pipes",
+      "content": "Los streams se pueden encadenar usando el operador pipeThrough() para crear pipelines de procesamiento. Esto permite comprimir datos mientras se transforman, sin necesidad de buffers intermedios.",
+      "code": "async function* leerLineas(file) {\n  const reader = file.stream().getReader();\n  const decoder = new TextDecoder();\n  let buffer = '';\n\n  while (true) {\n    const { done, value } = await reader.read();\n    if (done) break;\n\n    buffer += decoder.decode(value, { stream: true });\n    const lineas = buffer.split('\\n');\n    buffer = lineas.pop();\n\n    for (const linea of lineas) {\n      yield linea;\n    }\n  }\n  if (buffer) yield buffer;\n}\n\n// Pipeline: leer → transformar → comprimir\nasync function procesarYComprimir(archivo) {\n  const chunks = [];\n  const decoder = new TextDecoder();\n  const encoder = new TextEncoder();\n\n  for await (const linea of leerLineas(archivo)) {\n    try {\n      const datos = JSON.parse(linea);\n      const transformado = {\n        ...datos,\n        procesado: true,\n        timestamp: Date.now()\n      };\n      chunks.push(encoder.encode(JSON.stringify(transformado) + '\\n'));\n    } catch (e) {\n      // Líneas no JSON, ignorar\n    }\n  }\n\n  // Combinar y comprimir\n  const totalBytes = chunks.reduce((acc, c) => acc + c.byteLength, 0);\n  const combinado = new Uint8Array(totalBytes);\n  let offset = 0;\n  for (const chunk of chunks) {\n    combinado.set(chunk, offset);\n    offset += chunk.byteLength;\n  }\n\n  // Comprimir con CompressionStream\n  const compresor = new CompressionStream('gzip');\n  const writer = compresor.writable.getWriter();\n  const reader = compresor.readable.getReader();\n\n  writer.write(combinado);\n  writer.close();\n\n  const comprimidoChunks = [];\n  while (true) {\n    const { done, value } = await reader.read();\n    if (done) break;\n    comprimidoChunks.push(value);\n  }\n\n  return new Blob(comprimidoChunks, { type: 'application/gzip' });\n}\n\n// Uso\ndocument.getElementById('archivo-jsonl').addEventListener('change', async (e) => {\n  const archivo = e.target.files[0];\n  console.log('Procesando y comprimiendo...');\n  const blob = await procesarYComprimir(archivo);\n  console.log(`Archivo comprimido: ${blob.size} bytes`);\n});",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Compression Streams API es una herramienta moderna para comprimir y descomprimir datos en el navegador. Soporta gzip y deflate, funciona con streams para procesamiento eficiente de grandes volúmenes de datos, y se integra perfectamente con la API de Blob y File para crear archivos comprimidos.",
+  "faq": [
+    {
+      "question": "¿Qué formatos de compresión soporta?",
+      "answer": "Compression Streams soporta 'gzip' (más común, con header de metadatos) y 'deflate' (compresión raw, más compacta pero sin metadatos). Para la mayoría de casos, gzip es la elección recomendada por su compatibilidad universal."
+    },
+    {
+      "question": "¿Compresión Streams funciona con datos grandes?",
+      "answer": "Sí. Streams procesan datos en chunks, por lo que no necesitas cargar todo en memoria. Puedes comprimir archivos de gigabytes usando stream() del objeto File y procesándolo por partes con pipeThrough()."
+    },
+    {
+      "question": "¿Cuánto reduce la compresión los datos?",
+      "answer": "Depende del tipo de datos. Texto JSON/HTML se comprime 70-90%. Imágenes ya comprimidas (JPEG, PNG) casi no se comprimen. Datos binarios aleatorios se comprimen poco. gzip es eficiente para datos con patrones repetitivos."
+    }
+  ]
+}

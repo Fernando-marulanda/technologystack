@@ -1,0 +1,42 @@
+{
+  "id": "query-optimization",
+  "title": "Optimización de consultas",
+  "introduction": "La optimización de consultas es crucial para mantener el rendimiento de bases de datos grandes. Involucra el uso estratégico de índices, la eliminación de prácticas ineficientes y la reestructuración de consultas para mejorar la velocidad de ejecución.",
+  "sections": [
+    {
+      "title": "Uso estratégico de índices",
+      "content": "Los índices aceleran las consultas al permitir búsquedas rápidas en lugar de escaneos completos de tabla. Se deben crear en columnas usadas frecuentemente en WHERE, JOIN y ORDER BY.",
+      "code": "CREATE INDEX idx_empleados_departamento ON empleados(departamento_id);\nCREATE INDEX idx_empleados_apellido ON empleados(apellido, nombre);\nCREATE INDEX idx_ventas_fecha_cliente ON ventas(fecha, cliente_id);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Evitar SELECT *",
+      "content": "Seleccionar solo las columnas necesarias reduce el consumo de memoria, el tráfico de red y permite al optimizador usar índices cubiertos.",
+      "code": "-- Ineficiente\nSELECT * FROM empleados WHERE departamento_id = 5;\n\n-- Eficiente\nSELECT id, nombre, apellido, salario FROM empleados WHERE departamento_id = 5;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Optimizar JOINs",
+      "content": "Los JOINs deben hacerse siempre sobre columnas indexadas y tipadas igual. Evitar UNION innecesarios y usar INNER JOIN cuando no se necesitan filas sin coincidencia.",
+      "code": "SELECT e.nombre, d.nombre AS departamento\nFROM empleados e\nINNER JOIN departamentos d ON e.departamento_id = d.id\nWHERE d.nombre = 'Ventas'\nORDER BY e.apellido\nLIMIT 100;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Optimizar subconsultas",
+      "content": "Las subconsultas correlacionadas pueden ser lentas. Se pueden reemplazar con JOINs, CTEs o funciones de ventana para mejorar el rendimiento.",
+      "code": "-- Subconsulta lenta\nSELECT * FROM empleados\nWHERE salario > (SELECT AVG(salario) FROM empleados WHERE departamento_id = 5);\n\n-- Versión optimizada con CTE\nWITH promedio_dept AS (\n    SELECT AVG(salario) AS promedio\n    FROM empleados WHERE departamento_id = 5\n)\nSELECT e.* FROM empleados e, promedio_dept p\nWHERE e.salario > p.promedio;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "La optimización de consultas es un proceso continuo que requiere análisis constante del rendimiento y ajuste de índices y estructura de consultas según las necesidades de la aplicación.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo crear un índice?",
+      "answer": "Crea índices en columnas usadas en WHERE, JOIN, ORDER BY y GROUP BY. Evita índices en columnas con pocos valores únicos o que se actualizan frecuentemente."
+    },
+    {
+      "question": "¿Por qué evitar SELECT *?",
+      "answer": "SELECT * carga columnas innecesarias, impide el uso de índices cubiertos y aumenta el tráfico de red y consumo de memoria del servidor."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "merge-branches",
+  "title": "Fusionar ramas",
+  "introduction": "Fusionar ramas es el proceso de integrar los cambios de una rama en otra. Este tutorial explica los diferentes tipos de merge que existen y cuándo utilizar cada uno.",
+  "sections": [
+    {
+      "title": "Fusión fast-forward",
+      "content": "Cuando la rama destino no tiene commits nuevos desde que se creó la rama origen, Git realiza una fusión fast-forward. Simplemente mueve el puntero de la rama destino hacia adelante.",
+      "code": "git switch main\ngit merge feature/LOGIN",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Fusión three-way merge",
+      "content": "Cuando ambas ramas tienen commits nuevos, Git realiza una fusión de tres vías. Crea un nuevo commit de merge que combina los cambios de ambas ramas.",
+      "code": "git switch main\ngit merge feature/DASHBOARD",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Fusión con --no-ff",
+      "content": "La flag --no-ff fuerza la creación de un commit de merge incluso cuando se podría hacer un fast-forward. Esto es útil para mantener un historial más claro.",
+      "code": "git merge --no-ff feature/PAGO",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Fusión con --squash",
+      "content": "La opción --squash aplana todos los commits de la rama origen en un solo commit antes de fusionar. Esto mantiene el historial limpio en la rama destino.",
+      "code": "git merge --squash feature/REPORTE\ngit commit -m \"Agregar funcionalidad de reporte\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Entendiste los diferentes tipos de fusión en Git. Usa fast-forward cuando sea posible, --no-ff para historial claro, y --squash para comprimir commits.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo usar --no-ff?",
+      "answer": "Es recomendable usar --no-ff cuando quieres que el historial muestre claramente qué commits pertenecen a cada rama fusionada."
+    },
+    {
+      "question": "¿Qué pasa si hay conflictos durante el merge?",
+      "answer": "Git detendrá la fusión y te pedirá que resuelvas los conflictos manualmente antes de continuar."
+    }
+  ]
+}

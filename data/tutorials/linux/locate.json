@@ -1,0 +1,43 @@
+{
+  "id": "locate",
+  "title": "Cómo usar locate",
+  "introduction": "locate es una alternativa rápida a find para buscar archivos por nombre en Linux. Utiliza una base de datos precompilada que permite búsquedas instantáneas. En este tutorial aprenderás a usar locate y mantener su base de datos actualizada.",
+  "sections": [
+    {
+      "title": "Instalar locate",
+      "content": "locate no siempre viene preinstalado en todas las distribuciones. Puedes instalarlo fácilmente desde los repositorios. En distribuciones modernas se usa plocate que es una versión más rápida.",
+      "code": "# Instalar locate en Debian/Ubuntu\nsudo apt install plocate\n\n# Alternativa con mlocate (versión clásica)\nsudo apt install mlocate\n\n# En CentOS/RHEL/Fedora\nsudo dnf install plocate\n\n# Verificar que está instalado\nwhich locate",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Actualizar la base de datos",
+      "content": "locate busca en una base de datos que se actualiza periódicamente. Para encontrar archivos recién creados necesitas actualizar la base de datos manualmente con updatedb antes de buscar.",
+      "code": "# Actualizar la base de datos de locate\nsudo updatedb\n\n# Verificar la fecha de la última actualización\nstat /var/lib/plocate/plocate.db\n\n# Actualización programada por cron\ncat /etc/cron.daily/plocate\n\n# Forzar actualización completa\nsudo updatedb -v",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Buscar archivos con locate",
+      "content": "locate es mucho más rápido que find para búsquedas por nombre ya que consulta una base de datos en lugar de recorrer el disco. Es ideal para búsquedas rápidas cuando conoces parte del nombre del archivo.",
+      "code": "# Buscar archivo por nombre\nlocate archivo.txt\n\n# Buscar ignorando mayúsculas/minúsculas\nlocate -i readme\n\n# Limitar resultados a 10\nlocate -l 10 *.conf\n\n# Buscar archivos que contengan una palabra\nlocate -i python\n\n# Contar resultados\nlocate -c nginx",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Filtros avanzados con locate",
+      "content": "locate ofrece filtros para limitar búsquedas por tamaño, fecha y otros criterios. Aunque no es tan flexible como find, cubre las necesidades más comunes de búsqueda rápida.",
+      "code": "# Buscar solo archivos regulares\nlocate -r \".*\\.pdf$\"\n\n# Buscar archivos creados en la última semana\nlocate -A -m 7 -e /home/carlos/\n\n# Buscar con expresiones regulares\nlocate -b \"^nginx\"\n\n# Buscar en un directorio específico\nlocate -r \".*logs.*\" | grep /var/",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Comparar locate vs find",
+      "content": "Tanto locate como find tienen sus ventajas. locate es ideal para búsquedas rápidas por nombre, mientras que find es más flexible y busca en tiempo real. Conoce cuándo usar cada uno.",
+      "code": "# locate: rápido pero depende de la base de datos\ntime locate nginx | head -20\n\n# find: más lento pero busca en tiempo real\ntime find / -name \"*nginx*\" 2>/dev/null | head -20\n\n# locate: no encuentra archivos nuevos sin actualizar\nsudo touch /tmp/archivo_nuevo.txt\nlocate archivo_nuevo.txt  # No lo encuentra\nsudo updatedb\nlocate archivo_nuevo.txt  # Ahora sí",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "locate es ideal para búsquedas rápidas por nombre cuando la base de datos está actualizada. Para búsquedas en tiempo real o por tamaño/fecha, usa find. Mantén updatedb ejecutándose regularmente.",
+  "faq": [
+    {"question": "¿Por qué locate no encuentra archivos nuevos?", "answer": "locate busca en una base de datos que se actualiza periódicamente. Los archivos creados después de la última actualización no aparecen. Ejecuta sudo updatedb para actualizar la base de datos."},
+    {"question": "¿Cuál es la diferencia entre mlocate y plocate?", "answer": "plocate es una versión más rápida y eficiente de mlocate. Usa una base de datos comprimida que consume menos espacio y permite búsquedas más rápidas. Se recomienda usar plocate."},
+    {"question": "¿Puedo usar locate para buscar dentro de archivos?", "answer": "No, locate solo busca nombres de archivos. Para buscar contenido dentro de archivos usa grep. Puedes combinar locate con grep: locate *.txt | xargs grep \"patrón\"."}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "gzip",
+  "title": "Cómo usar gzip",
+  "introduction": "gzip es una herramienta de compresión rápida y eficiente en Linux. En este tutorial aprenderás a comprimir y descomprimir archivos, ajustar niveles de compresión y usar herramientas auxiliares como zcat y zless.",
+  "sections": [
+    {
+      "title": "Comprimir archivos con gzip",
+      "content": "gzip comprime archivos individuales de forma rápida. Por defecto reemplaza el archivo original con uno comprimido con extensión .gz. Puedes ajustar el nivel de compresión del 1 (más rápido) al 9 (máxima compresión).",
+      "code": "# Comprimir archivo (reemplaza el original)\ngzip archivo.txt\n\n# Comprimir sin eliminar el original\ngzip -k archivo.txt\n\n# Comprimir con máxima compresión\ngzip -9 archivo.txt\n\n# Comprimir con máxima velocidad\ngzip -1 archivo.txt\n\n# Comprimir con verbose (mostrar progreso)\ngzip -v archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Descomprimir archivos",
+      "content": "gunzip es el comando para descomprimir archivos .gz. También puedes usar gzip -d. Si el archivo comprimido tiene extensión .gz se elimina automáticamente al descomprimir.",
+      "code": "# Descomprimir archivo\ngunzip archivo.txt.gz\n\n# Alternativa con gzip\ngzip -d archivo.txt.gz\n\n# Descomprimir sin eliminar el comprimido\ngzip -dk archivo.txt.gz\n\n# Descomprimir múltiples archivos\ngunzip *.gz\n\n# Descomprimir manteniendo el nombre original\ngzip -dc archivo.txt.gz > archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ver contenido sin descomprimir",
+      "content": "zcat, zless y zmore permiten ver el contenido de archivos comprimidos sin necesidad de descomprimirlos. Son útiles para inspeccionar archivos grandes comprimidos rápidamente.",
+      "code": "# Ver contenido completo de archivo comprimido\nzcat archivo.txt.gz\n\n# Ver contenido página por página\nzless archivo.txt.gz\n\n# Ver contenido con más detalles\nzmore archivo.txt.gz\n\n# Buscar en archivo comprimido sin descomprimir\nzcat archivo.log.gz | grep \"error\"\n\n# Contar líneas de archivo comprimido\nzcat archivo.txt.gz | wc -l",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Combinar gzip con pipes",
+      "content": "gzip funciona perfectamente con pipes de Linux para comprimir salidas de comandos. Esto es muy útil para comprimir logs, resultados de consultas y datos de forma eficiente.",
+      "code": "# Comprimir salida de un comando\nls -la | gzip > listing.txt.gz\n\n# Comprimir salida de find\nfind /var/log -name '*.log' | gzip > logs_list.txt.gz\n\n# Comprimir output de cat\ncat archivo_grande.txt | gzip > archivo_grande.txt.gz\n\n# Comprimir con tar en una tubería\ntar -cf - /home/carlos/ | gzip > backup.tar.gz\n\n# Comprimir con pipe inverso\ngzip -dc archivo.gz | grep \"patrón\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Verificar integridad y estadísticas",
+      "content": "Puedes verificar la integridad de archivos comprimidos y ver estadísticas de compresión para evaluar la eficiencia de la compresión.",
+      "code": "# Verificar integridad de archivo comprimido\ngzip -t archivo.txt.gz\n\n# Ver比率 de compresión\ngzip -l archivo.txt.gz\n\n# Salida esperada:\n# compressed        uncompressed  ratio\n#    12345              45678  72.9%\n\n# Verificar tamaño del archivo comprimido\nls -lh archivo.txt.gz\n\n# Comparar tamaños\ndu -sh archivo.txt\nls -lh archivo.txt.gz",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "gzip es ideal para comprimir archivos individuales de forma rápida. Usa zcat/zless para inspeccionar archivos comprimidos y combina con pipes para automatizar compresión en scripts.",
+  "faq": [
+    {"question": "¿gzip es mejor que zip para Linux?", "answer": "Para uso en Linux, gzip es mejor porque es más rápido, está integrado en el sistema y funciona perfectamente con pipes. Zip es mejor para compartir con usuarios de Windows que necesitan descomprimir archivos."},
+    {"question": "¿Cuál es la diferencia entre gzip y gunzip?", "answer": "gzip puede comprimir y descomprimir (con -d). gunzip es un alias de gzip -d, específicamente para descomprimir. Ambos hacen lo mismo en la práctica para descompresión."},
+    {"question": "¿Cómo comprimo un directorio con gzip?", "answer": "gzip solo comprime archivos individuales. Para comprimir un directorio primero combínalo con tar: tar -czf directorio.tar.gz directorio/. Esto crea un archivo tar.gz comprimido."}
+  ]
+}

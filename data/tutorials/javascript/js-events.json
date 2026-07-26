@@ -1,0 +1,46 @@
+{
+  "id": "js-events",
+  "title": "Eventos en JavaScript",
+  "introduction": "Los eventos son señales que ocurren en el navegador, como clics, pulsaciones de tecla o carga de la página. Escuchar y responder a estos eventos es fundamental para crear interfaces interactivas.",
+  "sections": [
+    {
+      "title": "Agregar event listeners",
+      "content": "addEventListener es la forma moderna de escuchar eventos. Permite agregar múltiples listeners al mismo elemento y ofrece más control que los atributos inline.",
+      "code": "const boton = document.querySelector('#mi-boton');\n\n// addEventListener - forma recomendada\nboton.addEventListener('click', function(event) {\n  console.log('Botón clicado!');\n  console.log('Posición:', event.clientX, event.clientY);\n});\n\n// Con arrow function\nboton.addEventListener('click', (e) => {\n  e.target.textContent = 'Clicado!';\n});\n\n// Opciones de escucha\nboton.addEventListener('click', handler, {\n  once: true,      // Se ejecuta solo una vez\n  passive: true,   // Mejora rendimiento en scroll/touch\n  capture: true    // Captura en fase de descenso\n});\n\n// Remover listener\nfunction handler(e) {\n  console.log('Manejador ejecutado');\n}\n\nboton.addEventListener('click', handler);\nboton.removeEventListener('click', handler);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Objeto event",
+      "content": "Cuando se dispara un evento, se crea un objeto event con información detallada sobre lo que ocurrió, como el elemento objetivo, la posición del mouse y la tecla presionada.",
+      "code": "const formulario = document.querySelector('#mi-formulario');\n\nformulario.addEventListener('submit', (event) => {\n  event.preventDefault(); // Prevenir envío del formulario\n  \n  const formData = new FormData(event.target);\n  const nombre = formData.get('nombre');\n  const email = formData.get('email');\n  \n  console.log('Nombre:', nombre);\n  console.log('Email:', email);\n  console.log('Elemento目标:', event.target);\n  console.log('Timestamp:', event.timeStamp);\n});\n\n// Evento de teclado\ndocument.addEventListener('keydown', (event) => {\n  console.log(`Tecla: ${event.key}`);\n  console.log(`Código: ${event.code}`);\n  console.log(`Ctrl: ${event.ctrlKey}`);\n  console.log(`Shift: ${event.shiftKey}`);\n  \n  // Atajo de teclado\n  if (event.ctrlKey && event.key === 's') {\n    event.preventDefault();\n    console.log('Guardar documento');\n  }\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Tipos de eventos comunes",
+      "content": "JavaScript maneja muchos tipos de eventos: clic, ratón, teclado, formulario, ventana y más. Conocer los más comunes te permite crear interfaces ricas.",
+      "code": "const elemento = document.querySelector('#elemento');\n\n// Mouse\nelemento.addEventListener('click', () => console.log('Clic'));\nelemento.addEventListener('dblclick', () => console.log('Doble clic'));\nelemento.addEventListener('mouseenter', () => console.log('Entró'));\nelemento.addEventListener('mouseleave', () => console.log('Salió'));\nelemento.addEventListener('mousemove', (e) => {\n  console.log(`Mouse: ${e.clientX}, ${e.clientY}`);\n});\n\n// Touch (dispositivos móviles)\nelemento.addEventListener('touchstart', (e) => {\n  console.log('Tocando pantalla');\n});\n\n// Scroll\nwindow.addEventListener('scroll', () => {\n  console.log(`Scroll Y: ${window.scrollY}`);\n});\n\n// Resize\nwindow.addEventListener('resize', () => {\n  console.log(`Ventana: ${window.innerWidth}x${window.innerHeight}`);\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Eventos de formulario",
+      "content": "Los formularios tienen eventos específicos como submit, input, change y focus. Son esenciales para validar y procesar datos antes de enviarlos al servidor.",
+      "code": "const input = document.querySelector('#campo-usuario');\nconst indicador = document.querySelector('#indicador');\n\n// Evento input - se dispara en cada pulsación\ninput.addEventListener('input', (event) => {\n  const valor = event.target.value;\n  indicador.textContent = `${valor.length}/20 caracteres`;\n  \n  if (valor.length > 20) {\n    indicador.style.color = 'red';\n  } else {\n    indicador.style.color = 'green';\n  }\n});\n\n// Evento change - se dispara al perder foco con cambio\ninput.addEventListener('change', (event) => {\n  console.log('Valor final:', event.target.value);\n});\n\n// Eventos de focus\ninput.addEventListener('focus', () => {\n  input.parentElement.classList.add('activo');\n});\n\ninput.addEventListener('blur', () => {\n  input.parentElement.classList.remove('activo');\n});",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Los eventos son la base de la interactividad en el navegador. Usa addEventListener para escuchar eventos, el objeto event para obtener información, y siempre recuerda usar preventDefault() cuando necesites prevenir el comportamiento por defecto.",
+  "faq": [
+    {
+      "question": "¿Qué es el bubbling y capturing?",
+      "answer": "El bubbling es cuando un evento se propaga desde el elemento objetivo hacia arriba (hasta document). El capturing va en la dirección opuesta (desde document hacia abajo). Por defecto, los eventos usan bubbling. Puedes usar capture:true en addEventListener para capturar en la fase de descenso."
+    },
+    {
+      "question": "¿Cuándo usar passive: true?",
+      "answer": "Úsalo en eventos de scroll, touchstart y touchmove para mejorar el rendimiento. Indica que el handler nunca llamará a preventDefault(), lo que permite al navegador optimizar el scroll antes de que se ejecute tu código."
+    },
+    {
+      "question": "¿Por qué debo usar preventDefault() en formularios?",
+      "answer": "Sin preventDefault(), el formulario recargará la página al enviarse. Usándolo, puedes procesar los datos con JavaScript (AJAX/Fetch) y actualizar la página sin recargar."
+    }
+  ]
+}

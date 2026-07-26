@@ -1,0 +1,52 @@
+{
+  "id": "js-symbol",
+  "title": "Symbols en JavaScript",
+  "introduction": "Symbol es un tipo de dato primitivo introducido en ES6 que crea identificadores únicos e inmutables. Los Symbols son ideales para crear propiedades privadas, implementar iteradores y extender objetos de terceros sin conflictos.",
+  "sections": [
+    {
+      "title": "Crear y usar Symbols",
+      "content": "Cada Symbol es único, incluso si tiene la misma descripción. Esto los hace perfectos para crear claves que nunca colisionarán con otras propiedades, incluso en objetos de bibliotecas externas.",
+      "code": "// Crear Symbols\nconst sym1 = Symbol();\nconst sym2 = Symbol('descripcion');\nconst sym3 = Symbol('descripcion');\n\nconsole.log(sym1 === sym2); // false\nconsole.log(sym2 === sym3); // false (¡cada Symbol es único!)\nconsole.log(typeof sym1); // 'symbol'\n\n// Usar como propiedad de objeto\nconst ID = Symbol('id');\nconst NOMBRE = Symbol('nombre');\n\nconst usuario = {\n  [ID]: 'usr_12345',\n  [NOMBRE]: 'María García',\n  email: 'maria@ejemplo.com' // propiedad normal\n};\n\nconsole.log(usuario[ID]); // 'usr_12345'\nconsole.log(usuario[NOMBRE]); // 'María García'\nconsole.log(usuario.email); // 'maria@ejemplo.com'\n\n// Symbol como propiedades \"privadas\"\nconst密码 = Symbol('password');\n\nconst cuenta = {\n  username: 'maria_dev',\n  [密码]: 'secreto123'\n};\n\nconsole.log(cuenta.username); // 'maria_dev'\nconsole.log(cuenta[密码]); // 'secreto123'\nconsole.log(Object.keys(cuenta)); // ['username'] (no incluye Symbol)",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Global Symbol Registry",
+      "content": "Los Symbols se pueden compartir globalmente usando Symbol.for() y Symbol.keyFor(). Esto crea Symbols reutilizables en diferentes partes de la aplicación o incluso entre diferentes iframes y módulos.",
+      "code": "// Symbol.for() - Symbol global reutilizable\nconst symGlobal1 = Symbol.for('mi_symbol');\nconst symGlobal2 = Symbol.for('mi_symbol');\n\nconsole.log(symGlobal1 === symGlobal2); // true (¡mismo Symbol!)\n\n// Symbol.keyFor() - Obtener clave de un Symbol global\nconst clave = Symbol.keyFor(symGlobal1);\nconsole.log(clave); // 'mi_symbol'\n\n// Buscar un Symbol global inexistente\nconst noExiste = Symbol.keyFor(Symbol('otro'));\nconsole.log(noExiste); // undefined\n\n// Ejemplo práctico: eventos globales de aplicación\nconst EVENTOS = {\n  USUARIO_CREADO: Symbol.for('evento:usuario_creado'),\n  USUARIO_ACTUALIZADO: Symbol.for('evento:usuario_actualizado'),\n  USUARIO_ELIMINADO: Symbol.for('evento:usuario_eliminar')\n};\n\n// En un módulo different\nclass EventBus {\n  constructor() {\n    this.listeners = new Map();\n  }\n\n  on(evento, callback) {\n    if (!this.listeners.has(evento)) {\n      this.listeners.set(evento, []);\n    }\n    this.listeners.get(evento).push(callback);\n  }\n\n  emit(evento, datos) {\n    const callbacks = this.listeners.get(evento) || [];\n    callbacks.forEach(cb => cb(datos));\n  }\n}\n\nconst bus = new EventBus();\n\nbus.on(EVENTOS.USUARIO_CREADO, (datos) => {\n  console.log('Usuario creado:', datos.nombre);\n});\n\n// Usando el mismo Symbol desde otro módulo\nconst bus2 = new EventBus();\nbus2.on(Symbol.for('evento:usuario_creado'), (datos) => {\n  console.log('Notificación:', datos.nombre);\n});\n\n// Emitir evento\nbus.emit(EVENTOS.USUARIO_CREADO, { nombre: 'Carlos', email: 'carlos@test.com' });",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Symbol.toPrimitive y Symbol.iterator",
+      "content": "Los well-known Symbols permiten personalizar el comportamiento de objetos. Symbol.toPrimitive define cómo un objeto se convierte en primitivo, e Symbol.iterator define el protocolo de iteración del objeto.",
+      "code": "// Symbol.toPrimitive - Conversión personalizada\nclass Dinero {\n  constructor(cantidad, moneda = 'EUR') {\n    this.cantidad = cantidad;\n    this.moneda = moneda;\n  }\n\n  [Symbol.toPrimitive](hint) {\n    switch (hint) {\n      case 'number':\n        return this.cantidad;\n      case 'string':\n        return `${this.cantidad} ${this.moneda}`;\n      case 'default':\n        return this.cantidad;\n      default:\n        return this.cantidad;\n    }\n  }\n}\n\nconst precio = new Dinero(99.99, 'EUR');\n\nconsole.log(+precio); // 99.99 (number)\nconsole.log(`${precio}`); // '99.99 EUR' (string)\nconsole.log(precio + 10); // 109.99 (default)\nconsole.log(precio > 50); // true\n\n// Symbol.iterator - Hacer objetos iterables\nclass Rango {\n  constructor(inicio, fin) {\n    this.inicio = inicio;\n    this.fin = fin;\n  }\n\n  [Symbol.iterator]() {\n    let actual = this.inicio;\n    const fin = this.fin;\n\n    return {\n      next() {\n        if (actual <= fin) {\n          return { value: actual++, done: false };\n        }\n        return { done: true };\n      }\n    };\n  }\n}\n\nconst rango = new Rango(1, 5);\n\n// Usar con for...of\nfor (const num of rango) {\n  console.log(num); // 1, 2, 3, 4, 5\n}\n\n// Desestructurar\nconst [primero, segundo, ...resto] = new Rango(10, 15);\nconsole.log(primero, segundo, resto); // 10 11 [12, 13, 14, 15]\n\n// Spread\nconst numeros = [...new Rango(1, 3)];\nconsole.log(numeros); // [1, 2, 3]",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Symbol.asyncIterator",
+      "content": "Symbol.asyncIterator permite crear objetos asíncronos iterables, que se pueden usar con for await...of. Es ideal para procesar secuencias de datos que llegan de forma asíncrona como páginas de una API o líneas de un archivo.",
+      "code": "// Symbol.asyncIterator - Iteración asíncrona\nclass PaginadorAPI {\n  constructor(baseUrl) {\n    this.baseUrl = baseUrl;\n  }\n\n  async *[Symbol.asyncIterator]() {\n    let pagina = 1;\n    let hayMas = true;\n\n    while (hayMas) {\n      try {\n        const respuesta = await fetch(`${this.baseUrl}?page=${pagina}`);\n        const datos = await respuesta.json();\n\n        if (datos.length === 0) {\n          hayMas = false;\n        } else {\n          for (const item of datos) {\n            yield item;\n          }\n          pagina++;\n        }\n      } catch (error) {\n        console.error(`Error en página ${pagina}:`, error);\n        hayMas = false;\n      }\n    }\n  }\n}\n\n// Usar con for await...of\nasync function procesarUsuarios() {\n  const paginador = new PaginadorAPI('https://api.ejemplo.com/usuarios');\n\n  for await (const usuario of paginador) {\n    console.log(`Procesando: ${usuario.nombre}`);\n    // Procesar cada usuario a medida que llega\n  }\n}\n\n// Generador asíncrono simple con Symbol.asyncIterator\nclass TemporizadorAsync {\n  constructor(segundos) {\n    this.segundos = segundos;\n  }\n\n  async *[Symbol.asyncIterator]() {\n    for (let i = this.segundos; i > 0; i--) {\n      yield { restantes: i, tiempo: Date.now() };\n      await new Promise(resolve => setTimeout(resolve, 1000));\n    }\n    yield { restantes: 0, tiempo: Date.now(), fin: true };\n  }\n}\n\nasync function contarRegresivo() {\n  const temporizador = new TemporizadorAsync(5);\n\n  for await (const { restantes, fin } of temporizador) {\n    if (fin) {\n      console.log('¡Tiempo!');\n    } else {\n      console.log(`${restantes}...`);\n    }\n  }\n}\n\ncontarRegresivo();",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Otros well-known Symbols",
+      "content": "JavaScript define varios Symbols conocidos que permiten personalizar comportamientos internos de objetos, como la representación en cadena de texto, la inclusión en regular expressions y el comportamiento al clonar.",
+      "code": "// Symbol.toStringTag - Personalizar toString()\nclass MiColeccion {\n  constructor() {\n    this.items = [];\n  }\n\n  get [Symbol.toStringTag]() {\n    return 'MiColeccion';\n  }\n\n  agregar(item) {\n    this.items.push(item);\n  }\n}\n\nconst coleccion = new MiColeccion();\ncoleccion.agregar('item1');\nconsole.log(Object.prototype.toString.call(coleccion));\n// '[object MiColeccion]'\n\n// Symbol.match - Personalizar RegExp.prototype.match()\nclass PatronURL {\n  constructor(dominio) {\n    this.dominio = dominio;\n  }\n\n  [Symbol.match](cadena) {\n    return cadena.includes(this.dominio);\n  }\n}\n\nconst esMiDominio = new PatronURL('ejemplo.com');\nconsole.log('https://ejemplo.com/api'.match(esMiDominio)); // true\nconsole.log('https://otro.com/api'.match(esMiDominio)); // false\n\n// Symbol.replace - Personalizar replace()\nclass Reemplazador {\n  constructor(original, reemplazo) {\n    this.original = original;\n    this.reemplazo = reemplazo;\n  }\n\n  [Symbol.replace](cadena) {\n    return cadena.split(this.original).join(this.reemplazo);\n  }\n}\n\nconst reemplazador = new Reemplazador('mundo', 'JavaScript');\nconsole.log('Hola mundo'.replace(reemplazador)); // 'Hola JavaScript'\n\n// Symbol.hasInstance - Personalizar instanceof\nclass Numerador {\n  static [Symbol.hasInstance](instancia) {\n    return typeof instancia === 'number';\n  }\n}\n\nconsole.log(42 instanceof Numerador); // true\nconsole.log('hello' instanceof Numerador); // false",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Los Symbols son una herramienta poderosa para la metaprogramación en JavaScript. Permiten crear propiedades únicas, personalizar comportamientos de objetos e implementar protocolos de iteración. Los well-known Symbols abren posibilidades avanzadas para frameworks y bibliotecas.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar Symbol en lugar de strings como claves?",
+      "answer": "Usa Symbols cuando necesitas propiedades que no colisionarán con otras, como propiedades 'privadas' o hooks de metaprogramación. Para claves de API pública, los strings son más legibles y compatibles. Los Symbols son ideales para implementar patrones como iteradores y validadores."
+    },
+    {
+      "question": "¿Los Symbols se pueden serializar con JSON?",
+      "answer": "No. JSON.stringify() ignora las propiedades con claves Symbol. Si necesitas serializar objetos con Symbols, implementa un método toJSON() personalizado o usa una estrategia de conversión manual."
+    },
+    {
+      "question": "¿Son los Symbols realmente privados?",
+      "answer": "No son privados como las clases privadas (#campo). Los Symbols se pueden acceder con Reflect.ownKeys() y.getOwnPropertySymbols(). Son más bien 'ocultos' que privados. Para privacidad real, usa campos privados de clases."
+    }
+  ]
+}

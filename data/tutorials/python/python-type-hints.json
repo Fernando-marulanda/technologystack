@@ -1,0 +1,52 @@
+{
+  "id": "python-type-hints",
+  "title": "Type hints",
+  "introduction": "Los type hints permiten anotar el tipo de los datos en Python. Mejoran la legibilidad, permiten detección de errores estática y habilitan herramientas como mypy. En este tutorial aprenderás a usar anotaciones de tipo efectivamente.",
+  "sections": [
+    {
+      "title": "Tipos básicos",
+      "content": "Python soporta anotaciones de tipo para variables, parámetros y valores de retorno. Esto ayuda a documentar el código y detectar errores antes de ejecutar.",
+      "code": "# Tipos basicos\ndef sumar(a: int, b: int) -> int:\n    return a + b\n\ndef saludar(nombre: str) -> str:\n    return f'Hola, {nombre}'\n\n# Variables tipadas\nedad: int = 25\nnombre: str = 'Ana'\naltura: float = 1.65\nactivo: bool = True\n\n# None como retorno\ndef log(mensaje: str) -> None:\n    print(mensaje)\n\n# Listas, tuplas, diccionarios\nnumeros: list[int] = [1, 2, 3]\ncoordenada: tuple[float, float] = (10.0, 20.0)\nedades: dict[str, int] = {'Ana': 25, 'Carlos': 30}",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Optional y Union",
+      "content": "Optional indica que un valor puede ser None. Union permite que una variable acepte multiples tipos. Son esenciales para codigo flexible.",
+      "code": "from typing import Optional\n\n# Optional: valor puede ser None\ndef buscar_usuario(id: int) -> Optional[dict]:\n    usuarios = {1: {'nombre': 'Ana'}, 2: {'nombre': 'Carlos'}}\n    return usuarios.get(id)\n\nresultado = buscar_usuario(1)\nif resultado is not None:\n    print(resultado['nombre'])\n\n# Union con pipe (Python 3.10+)\ndef duplicar(x: int | float) -> int | float:\n    return x * 2\n\nprint(duplicar(5))     # 10\nprint(duplicar(3.5))   # 7.0\n\n# Union desde typing (Python 3.9 y anteriores)\nfrom typing import Union\ndef procesar(valor: Union[str, int]) -> str:\n    return str(valor)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Callable y tipos complejos",
+      "content": "Callable permite anotar funciones como argumentos. Esto es util para callbacks, decoradores y funciones de orden superior.",
+      "code": "from typing import Callable, TypeVar\n\nT = TypeVar('T')\n\n# Funcion que recibe otra funcion\n\ndef aplicar(funcion: Callable[[int, int], int], a: int, b: int) -> int:\n    return funcion(a, b)\n\ndef sumar(a: int, b: int) -> int:\n    return a + b\n\ndef multiplicar(a: int, b: int) -> int:\n    return a * b\n\nprint(aplicar(sumar, 2, 3))        # 5\nprint(aplicar(multiplicar, 2, 3))  # 6\n\n# Callable sin argumentos\ndef ejecutar(callback: Callable[[], None]) -> None:\n    callback()\n\n# Callable con retorno\ndef crear_factorial(n: int) -> Callable[[int], int]:\n    def factorial(x: int) -> int:\n        resultado = 1\n        for i in range(2, x + 1):\n            resultado *= i\n        return resultado\n    return factorial\n\nfact = crear_factorial(10)\nprint(fact(5))  # 120",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "TypedDict y Literal",
+      "content": "TypedDict crea diccionarios con tipos especificos para cada clave. Literal restringe un valor a opciones especificas.",
+      "code": "from typing import TypedDict, Literal\n\n# TypedDict: diccionario tipado\nclass Usuario(TypedDict):\n    nombre: str\n    edad: int\n    email: str\n    activo: bool\n\nusuario: Usuario = {\n    'nombre': 'Ana',\n    'edad': 25,\n    'email': 'ana@email.com',\n    'activo': True\n}\n\n# Literal: valores fijos\n\ndef configurar_modo(modo: Literal['produccion', 'desarrollo', 'testing']) -> None:\n    print(f'Modo configurado: {modo}')\n\nconfigurar_modo('desarrollo')\n# configurar_modo('invalido')  # Error de tipo\n\n# TypedDict opcional\nfrom typing import Optional\nclass Producto(TypedDict, total=False):\n    nombre: str\n    precio: float\n    descripcion: Optional[str]\n\nprod: Producto = {'nombre': 'Laptop', 'precio': 999.99}",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "TypeAlias y Generic",
+      "content": "TypeAlias crea nombres alternativos para tipos complejos. Generic permite crear clases y funciones que trabajan con multiples tipos.",
+      "code": "from typing import TypeAlias, Generic, TypeVar\n\nT = TypeVar('T')\nK = TypeVar('K')\nV = TypeVar('V')\n\n# TypeAlias\nVector: TypeAlias = list[float]\nPunto3D: TypeAlias = tuple[float, float, float]\n\nvector: Vector = [1.0, 2.0, 3.0]\npunto: Punto3D = (1.0, 2.0, 3.0)\n\n# Generic: clase generica\nclass Pila(Generic[T]):\n    def __init__(self) -> None:\n        self._elementos: list[T] = []\n\n    def apilar(self, elemento: T) -> None:\n        self._elementos.append(elemento)\n\n    def desapilar(self) -> T:\n        return self._elementos.pop()\n\n    @property\n    def esta_vacia(self) -> bool:\n        return len(self._elementos) == 0\n\n# Uso con tipos especificos\npila_enteros: Pila[int] = Pila()\npila_enteros.apilar(1)\npila_enteros.apilar(2)\nprint(pila_enteros.desapilar())  # 2\n\npila_strings: Pila[str] = Pila()\npila_strings.apilar('hola')\nprint(pila_strings.desapilar())  # hola",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Los type hints mejoran significativamente la calidad del codigo Python. Ya sabes anotar tipos basicos, usar Optional, Union, TypedDict y Generic. Herramientas como mypy detectaran errores antes de ejecutar.",
+  "faq": [
+    {
+      "question": "Los type hints afectan el rendimiento?",
+      "answer": "No, los type hints se ignoran en tiempo de ejecucion. Son solo anotaciones que herramientas externas como mypy usan para analisis estatico."
+    },
+    {
+      "question": "Cuando debo usar type hints?",
+      "answer": "Siempre en codigo de produccion, especialmente en APIs publicas, bibliotecas y equipos grandes. Para scripts rapidos o prototipos, es opcional."
+    },
+    {
+      "question": "Como verifico mis type hints?",
+      "answer": "Usa mypy: pip install mypy && mypy tu_archivo.py. Tambien puedes configurarlo en tu editor (VS Code, PyCharm) para verificaciones en tiempo real."
+    }
+  ]
+}

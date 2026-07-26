@@ -1,0 +1,37 @@
+{
+  "id": "reset",
+  "title": "Git Reset",
+  "introduction": "Git Reset es una herramienta para deshacer cambios y reorganizar tu historial. Aprenderás a usar los modos --soft, --mixed y --hard para diferentes situaciones de reset.",
+  "sections": [
+    {
+      "title": "Reset --soft",
+      "content": "El reset --soft mueve HEAD pero mantiene los archivos modificados en el staging area. Ideal para rehacer el último commit sin perder los cambios.",
+      "code": "git reset --soft HEAD~1\n# Los cambios quedan en staging, listos para recommit\ngit commit -m \"feat: mensaje corregido\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Reset --mixed",
+      "content": "El reset --mixed es el comportamiento por defecto. Mueve HEAD y resetea el staging area, pero mantiene los cambios en el directorio de trabajo.",
+      "code": "git reset HEAD~1\n# Equivalente a:\ngit reset --mixed HEAD~1\n# Los cambios están en working directory, sin staging",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Reset --hard",
+      "content": "El reset --hard descarta todos los cambios, tanto en staging como en el directorio de trabajo. ¡Usa con precaución! Los cambios se pierden permanentemente.",
+      "code": "git reset --hard HEAD~1\n# ⚠️ Esto elimina todos los cambios del último commit\ngit status",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Reset a un Commit Específico",
+      "content": "En lugar de usar HEAD~1, puedes especificar el hash exacto al que quieres retroceder. Esto funciona con cualquier distancia del historial.",
+      "code": "git reset --soft abc1234\ngit reset --mixed abc1234\ngit reset --hard abc1234",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Git Reset es fundamental para corregir errores. Recuerda: --soft para commits, --mixed para staging, y --hard solo cuando estés seguro de que no necesitas los cambios.",
+  "faq": [
+    {"question": "¿Puedo recuperar cambios después de un reset --hard?", "answer": "Si el commit aún existe en el historial, puedes usar 'git reflog' para encontrarlo y 'git reset --hard <hash>' para recuperarlo."},
+    {"question": "¿Cuál es la diferencia entre reset y revert?", "answer": "Reset mueve HEAD hacia atrás, eliminando commits. Revert crea un nuevo commit que deshace los cambios, manteniendo el historial intacto."},
+    {"question": "¿Cómo deshago solo archivos del staging?", "answer": "Usa 'git reset HEAD <archivo>' para quitar un archivo del staging sin modificar el directorio de trabajo."}
+  ]
+}

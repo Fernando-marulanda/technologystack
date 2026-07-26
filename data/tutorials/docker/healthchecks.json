@@ -1,0 +1,36 @@
+{
+  "id": "healthchecks",
+  "title": "Healthchecks",
+  "introduction": "Los healthchecks permiten a Docker monitorear el estado de salud de tus contenedores. Si un contenedor falla el healthcheck, Docker puede reiniciarlo o marcarlo como no saludable. Son esenciales para la disponibilidad en producción.",
+  "sections": [
+    {
+      "title": "HEALTHCHECK en Dockerfile",
+      "content": "La instrucción HEALTHCHECK define un comando que Docker ejecutará periódicamente para verificar si el contenedor está funcionando correctamente. Puedes usar curl, wget o cualquier comando de verificación.",
+      "code": "FROM nginx:alpine\nHEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \\\n  CMD curl -f http://localhost/ || exit 1\nEXPOSE 80",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "Parámetros del healthcheck",
+      "content": "Cada parámetro controla un aspecto del healthcheck: interval define la frecuencia, timeout el tiempo máximo de espera, start-period el tiempo de gracia al inicio, y retries el número de intentos antes de marcar como unhealthy.",
+      "code": "HEALTHCHECK \\\n  --interval=30s      # Cada 30 segundos\n  --timeout=10s       # Tiempo máximo de respuesta\n  --start-period=60s  # Tiempo de inicio\n  --retries=3         # Intentos antes de fallar\n  CMD curl -f http://localhost:3000/health || exit 1",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "Healthcheck en Docker Compose",
+      "content": "Docker Compose soporta healthchecks para cada servicio. Esto permite que servicios como dependencias estén listos antes de que otros servicios arranquen con depends_on y condition: service_healthy.",
+      "code": "services:\n  db:\n    image: postgres:15\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n  app:\n    image: mi-app\n    depends_on:\n      db:\n        condition: service_healthy",
+      "codeLanguage": "yaml"
+    },
+    {
+      "title": "Verificar el estado de salud",
+      "content": "Puedes ver el estado de salud de tus contenedores con docker ps y docker inspect. El estado se muestra como healthy o unhealthy en la columna STATUS.",
+      "code": "docker ps\ndocker inspect --format='{{.State.Health.Status}}' mi-contenedor\ndocker inspect mi-contenedor | grep -A 10 Health",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los healthchecks son fundamentales para la resiliencia en producción. Configúralos en todos los servicios críticos para garantizar la disponibilidad.",
+  "faq": [
+    {"question": "¿Qué pasa si el healthcheck falla?", "answer": "Docker marca el contenedor como unhealthy. Si usas restart policy, puede reiniciarlo automáticamente."},
+    {"question": "¿Cómo deshabilito un healthcheck heredado?", "answer": "Usa HEALTHCHECK NONE en el Dockerfile para deshabilitar un healthcheck de una imagen base."}
+  ]
+}

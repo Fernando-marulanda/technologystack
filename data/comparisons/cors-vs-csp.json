@@ -1,0 +1,66 @@
+{
+  "id": "cors-vs-csp",
+  "title": "CORS vs CSP",
+  "category": "Security",
+  "summary": "CORS controla que dominios externos pueden acceder a tu API. CSP controla que recursos puede cargar tu pagina.",
+  "a": {
+    "name": "CORS",
+    "description": "Cross-Origin Resource Sharing - mecanismo que permite o restringe peticiones entre dominios diferentes.",
+    "advantages": [
+      "Control fino de acceso entre dominios",
+      "Soporta credenciales (cookies, auth headers)",
+      "Permite preflight requests para operaciones complejas",
+      "Estandar del navegador ampliamente soportado",
+      "Configurable por ruta y metodo HTTP"
+    ],
+    "disadvantages": [
+      "No protege contra ataques CSRF",
+      "Configuracion incorrecta puede abrir brechas de seguridad",
+      "Preflight requests agregan latencia",
+      "No controla que scripts se cargan en la pagina"
+    ]
+  },
+  "b": {
+    "name": "CSP",
+    "description": "Content Security Policy - directiva HTTP que controla que recursos puede cargar y ejecutar la pagina.",
+    "advantages": [
+      "Previene ataques XSS (Cross-Site Scripting)",
+      "Controla scripts, estilos, imagenes, fuentes, etc.",
+      "Reporte de violaciones para monitoreo",
+      "Puede bloquear inline scripts y eval()",
+      "Proteccion contra data injection y clickjacking"
+    ],
+    "disadvantages": [
+      "Configuracion compleja y propensa a errores",
+      "Puede romper funcionalidad existente si es muy estricta",
+      "No protege contra ataques entre dominios (usa CORS)",
+      "Requiere testing exhaustivo antes de activar en produccion"
+    ]
+  },
+  "items": [
+    {"aspect": "Proteccion", "a": "Acceso cross-origin a recursos", "b": "XSS, injection, clickjacking"},
+    {"aspect": "Headers", "a": "Access-Control-Allow-Origin", "b": "Content-Security-Policy"},
+    {"aspect": "Nivel", "a": "Peticiones HTTP entre dominios", "b": "Recursos que la pagina puede cargar"},
+    {"aspect": "Scripts", "a": "No controla", "b": "Controla cuales scripts ejecutar"},
+    {"aspect": "Complejidad", "a": "Media", "b": "Alta"},
+    {"aspect": "Modo", "a": "Solo en respuesta", "b": "Request y response"},
+    {"aspect": "Reporte", "a": "No nativo", "b": "report-uri / report-to"}
+  ],
+  "whenToUseA": "APIs que sirven a clientes en otros dominios,微servicios con multiples origenes, cuando necesitas compartir recursos entre dominios de forma segura.",
+  "whenToUseB": "Cualquier pagina web, especialmente si acepta input de usuarios, para prevenir XSS, para controlar que scripts y recursos se cargan, como capa adicional de defensa en profundidad.",
+  "examples": [
+    {"title": "CORS - Headers comunes", "code": "// Express.js\nconst cors = require('cors');\n\napp.use(cors({\n  origin: 'https://mi-app.com',\n  methods: ['GET', 'POST', 'PUT'],\n  credentials: true,\n  allowedHeaders: ['Content-Type', 'Authorization']\n}));\n\n// Headers HTTP\nAccess-Control-Allow-Origin: https://mi-app.com\nAccess-Control-Allow-Methods: GET, POST\nAccess-Control-Allow-Headers: Content-Type"},
+    {"title": "CSP - Politica basica", "code": "// Header HTTP\nContent-Security-Policy:\n  default-src 'self';\n  script-src 'self' https://cdn.example.com;\n  style-src 'self' 'unsafe-inline';\n  img-src 'self' data: https:;\n  font-src 'self' https://fonts.gstatic.com;\n  connect-src 'self' https://api.example.com;\n  report-uri /csp-report\n\n// Solo permite scripts de tu dominio y el CDN"}
+  ],
+  "faq": [
+    {"question": "CORS y CSP se usan juntos?", "answer": "Si, complementan se. CORS controla que dominios pueden acceder a tus recursos. CSP controla que recursos puede cargar tu pagina. Un ataque XSS (prevenido por CSP) podria usar CORS para exfiltrar datos."},
+    {"question": "CORS protege contra XSS?", "answer": "No directamente. CORS previene que scripts maliciosos en otros dominios accedan a tu API. Pero si un atacante inyecta un script en TU dominio, CORS no lo bloquea. Para XSS usa CSP."},
+    {"question": "Como activo CSP sin romper mi pagina?", "answer": "Empieza con Content-Security-Policy-Report-Only para monitorear violaciones sin bloquear. Despues de analizar los reportes, ajusta la politica y activa CSP real. Herramientas como CSP Evaluator ayudan a validar."}
+  ],
+  "tags": ["security", "headers", "web-security", "cors", "csp"],
+  "relatedGlossary": ["ssl-tls"],
+  "relatedTools": [],
+  "relatedTutorials": ["security-jwt"],
+  "relatedCheatsheets": [],
+  "relatedPlaygrounds": []
+}

@@ -1,0 +1,42 @@
+{
+  "id": "right-join",
+  "title": "RIGHT JOIN",
+  "introduction": "RIGHT JOIN retorna todas las filas de la tabla derecha y las filas coincidentes de la tabla izquierda. Aunque se usa menos que LEFT JOIN, es útil cuando necesitas todos los registros de la segunda tabla.",
+  "sections": [
+    {
+      "title": "Sintaxis básica de RIGHT JOIN",
+      "content": "RIGHT JOIN incluye todos los registros de la tabla derecha (la segunda especificada) y solo los registros de la tabla izquierda que cumplan la condición de unión.",
+      "code": "SELECT p.fecha, p.total, u.nombre, u.email\nFROM usuarios u\nRIGHT JOIN pedidos p ON u.id = p.usuario_id;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "RIGHT JOIN equivalente a LEFT JOIN",
+      "content": "RIGHT JOIN puede reescribirse como LEFT JOIN invirtiendo el orden de las tablas. Muchos desarrolladores prefieren usar solo LEFT JOIN por consistencia.",
+      "code": "-- Estas dos consultas son equivalentes:\nSELECT p.fecha, u.nombre\nFROM usuarios u\nRIGHT JOIN pedidos p ON u.id = p.usuario_id;\n\nSELECT p.fecha, u.nombre\nFROM pedidos p\nLEFT JOIN usuarios u ON u.id = p.usuario_id;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Encontrar pedidos sin usuario",
+      "content": "RIGHT JOIN es útil para encontrar registros en la tabla derecha que no tienen correspondencia en la tabla izquierda, como pedidos huérfanos sin usuario asignado.",
+      "code": "SELECT p.id, p.fecha, p.total, u.nombre\nFROM usuarios u\nRIGHT JOIN pedidos p ON u.id = p.usuario_id\nWHERE u.id IS NULL;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "FULL JOIN en MySQL",
+      "content": "MySQL no soporta FULL JOIN directamente, pero puedes simularlo combinando LEFT JOIN y RIGHT JOIN con UNION para obtener todos los registros de ambas tablas.",
+      "code": "SELECT u.nombre, p.fecha, p.total\nFROM usuarios u\nLEFT JOIN pedidos p ON u.id = p.usuario_id\nUNION\nSELECT u.nombre, p.fecha, p.total\nFROM usuarios u\nRIGHT JOIN pedidos p ON u.id = p.usuario_id;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "RIGHT JOIN funciona como el espejo de LEFT JOIN. Aunque muchos desarrolladores prefieren usar solo LEFT JOIN invirtiendo el orden, RIGHT JOIN puede hacer las consultas más legibles en ciertos contextos.",
+  "faq": [
+    {
+      "question": "¿Es mejor usar RIGHT JOIN o invertir con LEFT JOIN?",
+      "answer": "Depende del contexto. LEFT JOIN es más común y algunos lo consideran más legible, pero RIGHT JOIN puede hacer la consulta más natural cuando la tabla derecha es la principal."
+    },
+    {
+      "question": "¿Cómo simulo FULL JOIN en MySQL?",
+      "answer": "Combina LEFT JOIN y RIGHT JOIN usando UNION para obtener todos los registros de ambas tablas, incluyendo los que no tienen correspondencia en la otra."
+    }
+  ]
+}

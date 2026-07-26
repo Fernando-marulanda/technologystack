@@ -1,0 +1,52 @@
+{
+  "id": "html-validation",
+  "title": "Validación HTML",
+  "introduction": "HTML5 incluye validación integrada en los campos de formulario que permite verificar datos antes de enviarlos al servidor. Aprenderás a usar los atributos de validación nativos para mejorar la experiencia del usuario y reducir errores en la recogida de datos.",
+  "sections": [
+    {
+      "title": "Atributo required y tipos de input",
+      "content": "El atributo required marca un campo como obligatorio. Combinado con el tipo de input correcto, el navegador valida automáticamente el formato. Type email verifica el formato de correo, url verifica URLs válidas, y number acepta solo valores numéricos.",
+      "code": "<!-- Campo obligatorio -->\n<label for=\"nombre\">Nombre *:</label>\n<input type=\"text\" id=\"nombre\" name=\"nombre\" required>\n\n<!-- Email obligatorio con validación de formato -->\n<label for=\"email\">Email *:</label>\n<input type=\"email\" id=\"email\" name=\"email\" required>\n\n<!-- URL con validación automática -->\n<label for=\"web\">Sitio web:</label>\n<input type=\"url\" id=\"web\" name=\"website\"\n       placeholder=\"https://ejemplo.com\">\n\n<!-- Número obligatorio -->\n<label for=\"edad\">Edad:</label>\n<input type=\"number\" id=\"edad\" name=\"edad\"\n       required min=\"0\" max=\"150\">\n\n<!-- Campo con value por defecto -->\n<label for=\"pais\">País:</label>\n<input type=\"text\" id=\"pais\" name=\"pais\"\n       value=\"España\" required>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Validación con min, max y step",
+      "content": "Los atributos min y max establecen límites para campos numéricos y de fecha. El atributo step define el intervalo de incremento. Para campos de texto, minlength establece la longitud mínima de caracteres. Estos atributos proporcionan validación sin necesidad de JavaScript.",
+      "code": "<!-- Número con rango -->\n<label for=\"cantidad\">Cantidad (1-100):</label>\n<input type=\"number\" id=\"cantidad\" name=\"cantidad\"\n       min=\"1\" max=\"100\" step=\"1\" value=\"1\">\n\n<!-- Precio con decimales -->\n<label for=\"precio\">Precio (mínimo 0.50):</label>\n<input type=\"number\" id=\"precio\" name=\"precio\"\n       min=\"0.50\" max=\"9999.99\" step=\"0.01\">\n\n<!-- Texto con longitud mínima y máxima -->\n<label for=\"contrasena\">Contraseña (mínimo 8 caracteres):</label>\n<input type=\"password\" id=\"contrasena\" name=\"pass\"\n       minlength=\"8\" maxlength=\"50\" required>\n\n<!-- Textarea con límites -->\n<label for=\"comentario\">Comentario (10-500 caracteres):</label>\n<textarea id=\"comentario\" name=\"comentario\"\n          minlength=\"10\" maxlength=\"500\"\n          rows=\"4\" required></textarea>\n\n<!-- Fecha con restricciones -->\n<label for=\"fecha-evento\">Fecha del evento:</label>\n<input type=\"date\" id=\"fecha-evento\" name=\"fecha\"\n       min=\"2026-01-01\" max=\"2026-12-31\" required>\n\n<!-- Rango con step -->\n<label for=\"volumen\">Volumen (0-100, paso 5):</label>\n<input type=\"range\" id=\"volumen\" name=\"volumen\"\n       min=\"0\" max=\"100\" step=\"5\" value=\"50\">",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Validación con expresiones regulares (pattern)",
+      "content": "El atributo pattern acepta una expresión regular que el valor del campo debe cumplir. Es ideal para validar formatos específicos como teléfonos, códigos postales, NIF/NIE o cualquier patrón personalizado. El atributo title muestra como hint en el mensaje de error del navegador.",
+      "code": "<!-- Teléfono español -->\n<label for=\"tel\">Teléfono:</label>\n<input type=\"tel\" id=\"tel\" name=\"telefono\"\n       pattern=\"[+]?[0-9]{9,12}\"\n       title=\"Introduce un número de teléfono válido (9-12 dígitos)\"\n       placeholder=\"612345678\">\n\n<!-- Código postal español -->\n<label for=\"cp\">Código Postal:</label>\n<input type=\"text\" id=\"cp\" name=\"cp\"\n       pattern=\"[0-9]{5}\"\n       title=\"Código postal de 5 dígitos\"\n       placeholder=\"28001\">\n\n<!-- NIF/NIE español -->\n<label for=\"nif\">NIF/NIE:</label>\n<input type=\"text\" id=\"nif\" name=\"nif\"\n       pattern=\"[0-9]{8}[A-Z]|[XYZ][0-9]{7}[A-Z]\"\n       title=\"Formato: 12345678A o X1234567A\">\n\n<!-- Solo letras -->\n<label for=\"ciudad\">Solo letras y espacios:</label>\n<input type=\"text\" id=\"ciudad\" name=\"ciudad\"\n       pattern=\"[a-zA-ZáéíóúñÁÉÍÓÚÑ\\s]+\"\n       title=\"Solo se permiten letras y espacios\">\n\n<!-- Código alfanumérico -->\n<label for=\"codigo\">Código del producto:</label>\n<input type=\"text\" id=\"codigo\" name=\"codigo\"\n       pattern=\"[A-Z]{2}-[0-9]{4}\"\n       title=\"Formato: XX-0000 (2 letras mayúsculas, guión, 4 dígitos)\"\n       placeholder=\"AB-1234\">",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Placeholder, autofocus y autocomplete",
+      "content": "El placeholder muestra texto de ejemplo dentro del campo que desaparece al escribir. El autofocus enfoca automáticamente el campo al cargar la página. El atributo autocomplete controla si el navegador debe recordar y autocompletar valores previos del usuario.",
+      "code": "<!-- Placeholder como guía visual -->\n<input type=\"text\" name=\"busqueda\"\n       placeholder=\"¿Qué estás buscando?\"\n       aria-label=\"Buscar\">\n\n<!-- Autofocus para primer campo -->\n<label for=\"email\">Email:</label>\n<input type=\"email\" id=\"email\" name=\"email\"\n       autofocus required>\n\n<!-- Autocomplete para formularios -->\n<form action=\"/checkout\" method=\"POST\">\n  <input type=\"text\" name=\"nombre\" autocomplete=\"name\" required>\n  <input type=\"email\" name=\"email\" autocomplete=\"email\" required>\n  <input type=\"tel\" name=\"telefono\" autocomplete=\"tel\">\n  <input type=\"text\" name=\"direccion\" autocomplete=\"street-address\" required>\n  <input type=\"text\" name=\"ciudad\" autocomplete=\"address-level2\" required>\n  <input type=\"text\" name=\"cp\" autocomplete=\"postal-code\" required>\n  <input type=\"text\" name=\"tarjeta\" autocomplete=\"cc-number\"\n         maxlength=\"19\" required>\n  <input type=\"text\" name=\"caducidad\" autocomplete=\"cc-exp\" required>\n  <input type=\"text\" name=\"cvv\" autocomplete=\"cc-csc\" maxlength=\"4\" required>\n</form>\n\n<!-- Deshabilitar autocompletado para sensible info -->\n<input type=\"password\" name=\"password\"\n       autocomplete=\"new-password\"\n       required>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Validación personalizada con JavaScript",
+      "content": "Para validaciones más complejas que HTML no puede manejar solo, puedes usar la API de validación constraint de JavaScript. El método setCustomValidity permite establecer mensajes de error personalizados, y el evento invalid se dispara cuando la validación falla.",
+      "code": "<form id=\"formulario\">\n  <label for=\"usuario\">Nombre de usuario:</label>\n  <input type=\"text\" id=\"usuario\" name=\"usuario\"\n         required minlength=\"3\" maxlength=\"20\"\n         pattern=\"[a-zA-Z0-9_]+\"\n         aria-describedby=\"ayuda-usuario error-usuario\">\n  <small id=\"ayuda-usuario\">3-20 caracteres, solo letras, números y guión bajo</small>\n  <span id=\"error-usuario\" role=\"alert\"></span>\n\n  <label for=\"pass1\">Contraseña:</label>\n  <input type=\"password\" id=\"pass1\" name=\"pass1\"\n         required minlength=\"8\">\n\n  <label for=\"pass2\">Confirmar contraseña:</label>\n  <input type=\"password\" id=\"pass2\" name=\"pass2\"\n         required>\n\n  <button type=\"submit\">Registrarse</button>\n</form>\n\n<script>\nconst form = document.getElementById('formulario');\nconst pass1 = document.getElementById('pass1');\nconst pass2 = document.getElementById('pass2');\n\nform.addEventListener('submit', function(e) {\n  if (pass1.value !== pass2.value) {\n    e.preventDefault();\n    pass2.setCustomValidity('Las contraseñas no coinciden');\n  } else {\n    pass2.setCustomValidity('');\n  }\n});\n\npass2.addEventListener('input', function() {\n  if (pass1.value !== pass2.value) {\n    this.setCustomValidity('Las contraseñas no coinciden');\n  } else {\n    this.setCustomValidity('');\n  }\n});\n</script>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "La validación HTML5 nativa reduce la necesidad de JavaScript para validaciones simples. Usa los atributos de tipo, required, min/max, minlength/maxlength y pattern para cubrir la mayoría de casos. Para validaciones complejas, complementa con JavaScript usando la API Constraint Validation.",
+  "faq": [
+    {
+      "question": "¿Puedo desactivar la validación nativa del navegador?",
+      "answer": "Sí, agrega el atributo novalidate al elemento <form> para desactivar toda la validación HTML nativa. Esto es útil cuando manejas toda la validación con JavaScript o en el servidor."
+    },
+    {
+      "question": "¿La validación HTML es suficiente para seguridad?",
+      "answer": "No, la validación HTML solo es una primera línea en el cliente. Siempre debes validar también en el servidor, ya que un usuario malintencionado puede desactivar la validación del navegador."
+    },
+    {
+      "question": "¿Cómo muestro mensajes de error personalizados?",
+      "answer": "Puedes usar la API Constraint Validation con setCustomValidity() o mostrar/ocultar elementos de error manualmente con JavaScript cuando el campo no pase la validación."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "js-proxies",
+  "title": "Proxies en JavaScript",
+  "introduction": "Un Proxy intercepta y personaliza operaciones fundamentales en objetos: lectura, escritura, eliminación y más. Es la base de frameworks reactivos como Vue.js y permite crear validación, observación y comportamiento personalizado.",
+  "sections": [
+    {
+      "title": "Crear un Proxy básico",
+      "content": "Un Proxy se crea con new Proxy(objeto, manejador). El manejador define traps (trampas) que interceptan operaciones específicas del objeto.",
+      "code": "const usuario = {\n  nombre: 'Ana',\n  edad: 25\n};\n\n// Proxy con handler\nconst proxyUsuario = new Proxy(usuario, {\n  get(objeto, propiedad) {\n    console.log(`Leyendo propiedad: ${propiedad}`);\n    return objeto[propiedad];\n  },\n  set(objeto, propiedad, valor) {\n    console.log(`Escribiendo ${propiedad} = ${valor}`);\n    objeto[propiedad] = valor;\n    return true;\n  }\n});\n\n// Uso - las operaciones pasan por el proxy\nconsole.log(proxyUsuario.nombre); // 'Leyendo propiedad: nombre' → 'Ana'\nproxyUsuario.edad = 26;           // 'Escribiendo edad = 26'\nconsole.log(proxyUsuario.edad);   // 'Leyendo propiedad: edad' → 26\n\n// El proxy se comporta como el original\nconsole.log(proxyUsuario instanceof Object); // true",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Traps disponibles",
+      "content": "Proxy ofrece múltiples traps para interceptar diferentes operaciones: get, set, has, deleteProperty, apply y más. Cada trap permite personalizar un comportamiento diferente.",
+      "code": "const objeto = { a: 1, b: 2, c: 3 };\n\nconst proxyCompleto = new Proxy(objeto, {\n  // Intercepta lectura de propiedades\n  get(target, prop, receiver) {\n    if (!(prop in target)) {\n      return `Propiedad '${prop}' no existe`;\n    }\n    return Reflect.get(target, prop, receiver);\n  },\n  \n  // Intercepta escritura de propiedades\n  set(target, prop, value, receiver) {\n    if (typeof value === 'string' && value.length > 100) {\n      throw new Error('String demasiado largo');\n    }\n    return Reflect.set(target, prop, value, receiver);\n  },\n  \n  // Intercepta 'in' operator\n  has(target, prop) {\n    console.log(`Verificando si '${prop}' existe`);\n    return prop in target;\n  },\n  \n  // Intercepta delete\n  deleteProperty(target, prop) {\n    console.log(`Eliminando '${prop}'`);\n    delete target[prop];\n    return true;\n  },\n  \n  // Intercepta Object.keys()\n  ownKeys(target) {\n    console.log('Obteniendo claves');\n    return Object.keys(target);\n  }\n});\n\n// Uso\nconsole.log(proxyCompleto.x);        // \"Propiedad 'x' no existe\"\nconsole.log('a' in proxyCompleto);   // Verificando si 'a' existe\ndelete proxyCompleto.b;              // Eliminando 'b'\nconsole.log(Object.keys(proxyCompleto)); // Obteniendo claves",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Proxy para validación",
+      "content": "Los Proxies son ideales para validar datos automáticamente, asegurando que las propiedades cumplan con reglas específicas antes de ser asignadas.",
+      "code": "function crearObjetoValidado(esquema) {\n  return new Proxy({}, {\n    set(target, prop, value) {\n      const regla = esquema[prop];\n      \n      if (!regla) {\n        throw new Error(`Propiedad '${prop}' no permitida`);\n      }\n      \n      if (regla.tipo && typeof value !== regla.tipo) {\n        throw new TypeError(\n          `'${prop}' debe ser tipo ${regla.tipo}, recibió ${typeof value}`\n        );\n      }\n      \n      if (regla.min !== undefined && value < regla.min) {\n        throw new RangeError(`'${prop}' debe ser >= ${regla.min}`);\n      }\n      \n      if (regla.max !== undefined && value > regla.max) {\n        throw new RangeError(`'${prop}' debe ser <= ${regla.max}`);\n      }\n      \n      if (regla.validar && !regla.validar(value)) {\n        throw new Error(`'${prop}' no pasa la validación`);\n      }\n      \n      target[prop] = value;\n      return true;\n    }\n  });\n}\n\n// Uso\nconst usuario = crearObjetoValidado({\n  nombre: { tipo: 'string', min: 2, max: 50 },\n  edad: { tipo: 'number', min: 0, max: 150 },\n  email: {\n    tipo: 'string',\n    validar: (v) => /^[^@]+@[^@]+$/.test(v)\n  }\n});\n\nusuario.nombre = 'Ana';   // OK\nusuario.edad = 25;        // OK\nusuario.email = 'a@b.com'; // OK\n\ntry {\n  usuario.edad = -5;       // Error: 'edad' debe ser >= 0\n} catch (e) {\n  console.error(e.message);\n}\n\ntry {\n  usuario.email = 'invalido'; // Error: 'email' no pasa validación\n} catch (e) {\n  console.error(e.message);\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Proxy reactivo (como Vue.js)",
+      "content": "Los Proxies permiten crear sistemas reactivos donde los cambios en los datos automáticamente actualizan la interfaz. Es el corazón de Vue.js 3 y Zustand.",
+      "code": "function reactive(objeto, onUpdate) {\n  return new Proxy(objeto, {\n    get(target, prop, receiver) {\n      const valor = Reflect.get(target, prop, receiver);\n      \n      // Hacer reactivo objetos anidados\n      if (typeof valor === 'object' && valor !== null) {\n        return reactive(valor, onUpdate);\n      }\n      \n      return valor;\n    },\n    \n    set(target, prop, value, receiver) {\n      const oldValue = target[prop];\n      const resultado = Reflect.set(target, prop, value, receiver);\n      \n      if (oldValue !== value) {\n        onUpdate(prop, value, oldValue);\n      }\n      \n      return resultado;\n    }\n  });\n}\n\n// Estado reactivo\nconst estado = reactive({\n  contador: 0,\n  usuario: { nombre: 'Ana', preferences: { tema: 'claro' } }\n}, (prop, nuevo, viejo) => {\n  console.log(`Estado cambiado: ${prop}`);\n  console.log(`  Antes: ${viejo}`);\n  console.log(`  Después: ${nuevo}`);\n  actualizarUI();\n});\n\nfunction actualizarUI() {\n  document.querySelector('#contador').textContent = estado.contador;\n  document.querySelector('#usuario').textContent = estado.usuario.nombre;\n}\n\n// Eventos que actualizan el estado\ndocument.querySelector('#incrementar').addEventListener('click', () => {\n  estado.contador++; // Dispara actualización automática\n});",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Los Proxies son una herramienta poderosa para interceptar y personalizar operaciones de objetos. Son la base de sistemas reactivos, validación automática y comportamiento personalizado. Domina las trampas disponibles para crear APIs elegantes.",
+  "faq": [
+    {
+      "question": "¿Proxy vs defineProperty?",
+      "answer": "Proxy es más potente y puede interceptar más operaciones (has, deleteProperty, ownKeys). defineProperty solo intercepta get/set y es más limitado. Proxy es la forma moderna, defineProperty es legacy."
+    },
+    {
+      "question": "¿Los Proxies tienen impacto en rendimiento?",
+      "answer": "Sí, cada operación en un Proxy tiene overhead. Para objetos accedidos frecuentemente en bucles calientes, esto puede ser significativo. Para la mayoría de casos de uso normal, el impacto es despreciable."
+    },
+    {
+      "question": "¿Puedo crear un Proxy de un Proxy?",
+      "answer": "Sí, puedes anidar Proxies. Cada nivel intercepta operaciones. Esto es útil para sistemas de validación multicapa, pero puede dificultar la depuración si se complica demasiado."
+    }
+  ]
+}

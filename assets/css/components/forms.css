@@ -1,0 +1,103 @@
+/**
+ * components/forms.css
+ * Elementos de formulario, inputs, selects y textareas (Estilo Glass/Elevado).
+ */
+
+.form-group {
+  margin-bottom: var(--space-4);
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-2);
+  color: var(--color-text-main);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-label-hint {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-regular);
+}
+
+.form-control {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-family-mono); /* Por defecto mono para herramientas */
+  font-size: var(--font-size-md);
+  color: var(--color-text-main);
+  background-color: var(--color-bg-card); /* Elevado sobre el bg-base */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Modificadores */
+.form-control-sans {
+  font-family: var(--font-family-base);
+}
+
+/* Textareas (Evitar resize horizontal) */
+textarea.form-control {
+  resize: vertical;
+  min-height: 100px;
+  line-height: var(--line-height-relaxed);
+}
+
+/* Interacciones */
+.form-control:hover {
+  border-color: var(--color-text-muted);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+  background-color: var(--color-input-bg);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  border-color: var(--color-border);
+}
+
+/* Validaciones */
+.form-control.is-invalid {
+  border-color: var(--color-error);
+}
+.form-control.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.form-control.is-valid {
+  border-color: var(--color-success);
+}
+.form-control.is-valid:focus {
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+/* Input Wrapper para Iconos internos */
+.input-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon-wrapper .form-control {
+  padding-left: var(--space-10);
+}
+
+.input-icon-wrapper svg {
+  position: absolute;
+  left: var(--space-3);
+  width: 20px;
+  height: 20px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}

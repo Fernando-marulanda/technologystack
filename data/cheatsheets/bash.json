@@ -1,0 +1,2064 @@
+{
+  "bash-variables": {
+    "id": "bash-variables",
+    "title": "Variables",
+    "description": "Declara y usa variables en Bash.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "Las variables en Bash se asignan sin espacio alrededor del <code>=</code>. Se acceden con <code>$variable</code> o <code>${variable}</code>. Las variables locales no necesitan declaración previa; las exportadas se propagan a procesos hijos.",
+    "syntax": "VARIABLE=\"valor\"\necho $VARIABLE\n${VARIABLE:-\"default\"}",
+    "options": [
+      {
+        "flag": "VARIABLE=\"valor\"",
+        "description": "Asigna una variable (sin espacio alrededor del =)"
+      },
+      {
+        "flag": "export",
+        "description": "Exporta la variable a procesos hijos"
+      },
+      {
+        "flag": "readonly",
+        "description": "Hace la variable de solo lectura"
+      },
+      {
+        "flag": "${var:-default}",
+        "description": "Usa default si la variable es vacía o unset"
+      },
+      {
+        "flag": "${var:=default}",
+        "description": "Asigna default si es vacía o unset"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Asignación y acceso",
+        "cmd": "NOMBRE=\"Ana\"\necho \"Hola, $NOMBRE\"          # Hola, Ana\necho \"Hola, ${NOMBRE}!\"        # Hola, Ana!"
+      },
+      {
+        "desc": "Variable solo lectura",
+        "cmd": "readonly PI=3.14159\nPI=3  # bash: PI: readonly variable"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Valores por defecto",
+        "cmd": "echo \"${DIR:-/tmp}\"        # /tmp si DIR no está\necho \"${DIR:=/tmp}\"        # Asigna /tmp y lo muestra\necho \"${DIR:+definido}\"    # \"definido\" si DIR tiene valor"
+      }
+    ],
+    "commonErrors": [
+      {
+        "error": "espacio alrededor del =",
+        "solution": "VARIABLE = \"valor\" es un error. Usa VARIABLE=\"valor\" sin espacios."
+      },
+      {
+        "error": "Variable no definida",
+        "solution": "Usa ${var:-default} para evitar errores con variables no definidas."
+      }
+    ],
+    "bestPractices": [
+      "Siempre cita las variables: \"$var\" para evitar word splitting",
+      "Usa ${var} cuando necesites concatenar con texto",
+      "export para que las variables estén disponibles en scripts hijos"
+    ],
+    "relatedCommands": [
+      "js-variables",
+      "bash-conditionals",
+      "bash-functions"
+    ],
+    "resources": [
+      {
+        "title": "GNU Bash Manual - Variables",
+        "href": "https://www.gnu.org/software/bash/manual/html_node/Variables.html"
+      }
+    ],
+    "faq": [
+      {
+        "q": "¿$var o ${var}?",
+        "a": "$var funciona solo. ${var} es necesario cuando concatenas: ${var}_suffix. Usa ${var} siempre para consistencia."
+      }
+    ]
+  },
+  "bash-conditionals": {
+    "id": "bash-conditionals",
+    "title": "if/else",
+    "description": "Estructuras condicionales en Bash.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "Las condicionales en Bash usan <code>if/elif/else/fi</code>. La condición se evalúa con <code>[ ]</code> (test) o <code>[[ ]]</code> (mejorado). <code>[[ ]]</code> soporta regex y globbing.",
+    "syntax": "if [ condición ]; then\n    ...\nelif [ condición ]; then\n    ...\nelse\n    ...\nfi",
+    "options": [
+      {
+        "flag": "[ ]",
+        "description": "Test básico POSIX"
+      },
+      {
+        "flag": "[[ ]]",
+        "description": "Test mejorado Bash (soporta regex, globbing)"
+      },
+      {
+        "flag": "-f",
+        "description": "El archivo existe y es un archivo regular"
+      },
+      {
+        "flag": "-d",
+        "description": "El directorio existe"
+      },
+      {
+        "flag": "-z",
+        "description": "String vacío"
+      },
+      {
+        "flag": "-n",
+        "description": "String no vacío"
+      },
+      {
+        "flag": "-eq / -ne / -lt / -gt",
+        "description": "Comparaciones numéricas"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Comparación de strings",
+        "cmd": "NOMBRE=\"Ana\"\nif [ \"$NOMBRE\" = \"Ana\" ]; then\n    echo \"Hola Ana\"\nfi"
+      },
+      {
+        "desc": "Comparación numérica",
+        "cmd": "EDAD=20\nif [ \"$EDAD\" -ge 18 ]; then\n    echo \"Mayor de edad\"\nfi"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "[[ ]] con regex",
+        "cmd": "EMAIL=\"ana@mail.com\"\nif [[ \"$EMAIL\" =~ ^[a-zA-Z0-9]+@[a-zA-Z]+\\.[a-z]+$ ]]; then\n    echo \"Email válido\"\nfi"
+      }
+    ],
+    "commonErrors": [
+      {
+        "error": "[: missing ]",
+        "solution": "Falta el ] de cierre o hay espacios incorrectos en la condición."
+      },
+      {
+        "error": "Variable no citada",
+        "solution": "Siempre cita variables: [ \"$var\" = \"valor\" ] para evitar errores con espacios."
+      }
+    ],
+    "bestPractices": [
+      "Usa [[ ]] en Bash moderno para más seguridad",
+      "Siempre cita variables en condicionales",
+      "test -f, test -d son más legibles que -f, -d solos"
+    ],
+    "relatedCommands": [
+      "js-if-else",
+      "bash-case",
+      "bash-test"
+    ],
+    "resources": [
+      {
+        "title": "GNU Bash Manual - Conditionals",
+        "href": "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html"
+      }
+    ],
+    "faq": [
+      {
+        "q": "¿[ ] o [[ ]]?",
+        "a": "[[ ]] es mejor: no necesitas citar variables, soporta regex (=~), y tiene globbing. [ ] es POSIX."
+      }
+    ]
+  },
+  "bash-for": {
+    "id": "bash-for",
+    "title": "for loop",
+    "description": "Bucle for en Bash.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "El bucle <code>for</code> en Bash itera sobre una lista de elementos o un rango. Es fundamental para automatizar tareas repetitivas.",
+    "syntax": "for var in lista; do\n    ...\ndone\n\nfor ((i=0; i<10; i++)); do\n    ...\ndone",
+    "options": [
+      {
+        "flag": "for...in",
+        "description": "Itera sobre una lista de palabras"
+      },
+      {
+        "flag": "for (( ; ; ))",
+        "description": "Bucle C-style con contador (Bash)"
+      },
+      {
+        "flag": "seq",
+        "description": "Genera secuencias numéricas"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Iterar lista",
+        "cmd": "for fruta in manzana plátano naranja; do\n    echo \"$fruta\"\ndone"
+      },
+      {
+        "desc": "Iterar archivos",
+        "cmd": "for archivo in *.txt; do\n    echo \"$archivo\"\ndone"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Rango numérico",
+        "cmd": "for i in {1..10}; do\n    echo \"$i\"\ndone\n\nfor i in $(seq 1 2 20); do\n    echo \"$i\"  # 1, 3, 5, ..., 19\ndone"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "C-style for",
+        "cmd": "for ((i=0; i<10; i++)); do\n    echo \"$i\"\ndone"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "Glob no coincide",
+        "solution": "Si no hay archivos que coincidan, el patrón queda como literal. Verifica con shopt -s nullglob."
+      }
+    ],
+    "relatedCommands": [
+      "Usa for...in para iterar sobre listas y archivos",
+      "{1..100} genera rangos sin seq",
+      "C-style for es útil para contadores"
+    ],
+    "resources": [
+      {
+        "q": "¿for o while?",
+        "a": "for cuando conoces los elementos a iterar. while cuando la condición depende de la lógica interna."
+      }
+    ],
+    "faq": [
+      "bash-while",
+      "bash-functions",
+      "bash-arrays"
+    ]
+  },
+  "bash-while": {
+    "id": "bash-while",
+    "title": "while loop",
+    "description": "Bucle while en Bash.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "El bucle <code>while</code> ejecuta mientras la condición sea exitosa (código de retorno 0). <code>until</code> ejecuta hasta que la condición sea exitosa.",
+    "syntax": "while condición; do\n    ...\ndone\n\nuntil condición; do\n    ...\ndone",
+    "options": [
+      {
+        "flag": "while",
+        "description": "Ejecuta mientras la condición sea exitosa (0)"
+      },
+      {
+        "flag": "until",
+        "description": "Ejecuta hasta que la condición sea exitosa"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Contador",
+        "cmd": "i=1\nwhile [ \"$i\" -le 5 ]; do\n    echo \"$i\"\n    ((i++))\ndone"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Leer archivo línea por línea",
+        "cmd": "while IFS= read -r linea; do\n    echo \"$linea\"\ndone < archivo.txt"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Leer pipe",
+        "cmd": "comando | while read -r linea; do\n    echo \"Procesando: $linea\"\ndone"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "Bucle infinito",
+        "solution": "Verifica que la condición eventualmente falle. ((i++)) incrementa la variable."
+      }
+    ],
+    "relatedCommands": [
+      "until es el inverso de while",
+      "while read -r lee de stdin línea por línea",
+      "IFS= preserva espacios al inicio/final"
+    ],
+    "resources": [
+      {
+        "q": "¿while o until?",
+        "a": "while ejecuta mientras sea cierto. until ejecuta hasta que sea cierto. Usa el que haga el código más legible."
+      }
+    ],
+    "faq": [
+      "bash-for",
+      "bash-read",
+      "bash-functions"
+    ]
+  },
+  "bash-functions": {
+    "id": "bash-functions",
+    "title": "functions",
+    "description": "Define y usa funciones en Bash.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "Las funciones en Bash encapsulan código reutilizable. Se definen con <code>function nombre { }</code> o <code>nombre() { }</code>. Retornan valores con <code>return</code> (número) o <code>echo</code> (cadena).",
+    "syntax": "nombre() {\n    ...\n    return 0\n}\n\nfunction nombre {\n    ...\n}",
+    "options": [
+      {
+        "flag": "return",
+        "description": "Retorna un código de salida (0-255)"
+      },
+      {
+        "flag": "echo",
+        "description": "Retorna un valor como string (capturar con $())"
+      },
+      {
+        "flag": "local",
+        "description": "Declara una variable local a la función"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Función básica",
+        "cmd": "saludar() {\n    echo \"Hola, $1!\"\n}\nsaludar \"Ana\"  # Hola, Ana!"
+      },
+      {
+        "desc": "Retornar valor",
+        "cmd": "sumar() {\n    echo $(( $1 + $2 ))\n}\nresultado=$(sumar 3 5)\necho \"$resultado\"  # 8"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Variables locales",
+        "cmd": "mi_funcion() {\n    local var_local=\"soy local\"\n    echo \"$var_local\"\n}\nmi_funcion\n# var_local no existe fuera"
+      }
+    ],
+    "commonErrors": [
+      {
+        "error": "Variable global vs local",
+        "solution": "Usa local para variables dentro de funciones para evitar contaminar el scope global."
+      }
+    ],
+    "bestPractices": [
+      "Usa local para todas las variables dentro de funciones",
+      "Los argumentos se acceden con $1, $2, ... $@",
+      "return retorna código de salida, echo retorna valor"
+    ],
+    "relatedCommands": [
+      "bash-variables",
+      "bash-conditionals",
+      "bash-args-kwargs"
+    ],
+    "resources": [
+      {
+        "title": "GNU Bash Manual - Functions",
+        "href": "https://www.gnu.org/software/bash/manual/html_node/Functions.html"
+      }
+    ],
+    "faq": [
+      {
+        "q": "¿return o echo?",
+        "a": "return solo acepta números (0-255). echo retorna strings: resultado=$(funcion) captura la salida."
+      }
+    ]
+  },
+  "bash-arrays": {
+    "id": "bash-arrays",
+    "title": "Arrays",
+    "description": "Arrays indexados y asociativos en Bash.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "Bash soporta arrays indexados (numéricos) y asociativos (con claves). Los arrays son cero-based. No se soportan arrays multidimensionales nativamente.",
+    "syntax": "arr=(a b c)\necho ${arr[0]}\necho ${arr[@]}",
+    "options": [
+      {
+        "flag": "declare -A",
+        "description": "Crea un array asociativo"
+      },
+      {
+        "flag": "${arr[@]}",
+        "description": "Todos los elementos del array"
+      },
+      {
+        "flag": "${#arr[@]}",
+        "description": "Longitud del array"
+      },
+      {
+        "flag": "${arr[@]:0:2}",
+        "description": "Slice: desde posición 0, 2 elementos"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Array indexado",
+        "cmd": "frutas=(manzana plátano naranja)\necho \"${frutas[0]}\"    # manzana\necho \"${frutas[@]}\"    # manzana plátano naranja\necho \"${#frutas[@]}\"   # 3"
+      },
+      {
+        "desc": "Agregar elementos",
+        "cmd": "frutas+=(uva fresa)\necho \"${frutas[@]}\"  # manzana plátano naranja uva fresa"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Array asociativo",
+        "cmd": "declare -A persona\npersona[nombre]=\"Ana\"\npersona[edad]=\"25\"\necho \"${persona[nombre]}\"  # Ana"
+      }
+    ],
+    "commonErrors": [
+      {
+        "error": "Array sin declare -A",
+        "solution": "Los arrays asociativos requieren declare -A antes de usar."
+      }
+    ],
+    "bestPractices": [
+      "Arrays indexados: arr=(a b c). Asociativos: declare -A arr",
+      "${arr[@]} expande todos los elementos",
+      "Cuidado con arrays vacíos en word splitting"
+    ],
+    "relatedCommands": [
+      "bash-variables",
+      "bash-for",
+      "bash-functions"
+    ],
+    "resources": [
+      {
+        "title": "GNU Bash Manual - Arrays",
+        "href": "https://www.gnu.org/software/bash/manual/html_node/Arrays.html"
+      }
+    ],
+    "faq": [
+      {
+        "q": "¿Cómo verificar si un array está vacío?",
+        "a": "if [ ${#arr[@]} -eq 0 ]; then echo \"vacío\"; fi."
+      }
+    ]
+  },
+  "bash-strings": {
+    "id": "bash-strings",
+    "title": "String Operations",
+    "description": "Manipulación de cadenas en Bash.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "Bash ofrece operaciones de strings con parámetros de expansión: extraer subcadenas, reemplazar, obtener longitud, y transformar caso.",
+    "syntax": "${#string}           # Longitud\n${string:0:5}        # Subcadena\n${string/pattern/r}  # Reemplazo",
+    "options": [
+      {
+        "flag": "${#var}",
+        "description": "Longitud del string"
+      },
+      {
+        "flag": "${var:offset:length}",
+        "description": "Subcadena"
+      },
+      {
+        "flag": "${var/pattern/replacement}",
+        "description": "Reemplazo (primera ocurrencia)"
+      },
+      {
+        "flag": "${var//pattern/replacement}",
+        "description": "Reemplazo global"
+      },
+      {
+        "flag": "${var,,}",
+        "description": "Convertir a minúsculas (Bash 4+)"
+      },
+      {
+        "flag": "${var^^}",
+        "description": "Convertir a mayúsculas (Bash 4+)"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Longitud y subcadena",
+        "cmd": "TEXTO=\"Hola Mundo\"\necho \"${#TEXTO}\"         # 10\necho \"${TEXTO:0:4}\"      # Hola\necho \"${TEXTO:5}\"        # Mundo"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Reemplazo",
+        "cmd": "RUTA=\"/usr/local/bin/script.sh\"\necho \"${RUTA////_}\"     # _usr_local_bin_script.sh\necho \"${RUTA%.sh}\"       # /usr/local/bin/script (quita .sh)\necho \"${RUTA##*/}\"       # script.sh (solo nombre)"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Caso",
+        "cmd": "NOMBRE=\"hola\"\necho \"${NOMBRE^^}\"       # HOLA\necho \"${NOMBRE,,}\"       # hola"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "Syntax error near unexpected token",
+        "solution": "Verifica la sintaxis de las llaves: ${var:0:5} sin espacios extra."
+      }
+    ],
+    "relatedCommands": [
+      "Las operaciones de strings son nativas (sin externos)",
+      "${var//pattern/rep} es más rápido que sed para reemplazos simples",
+      "${var##*/} extrae el nombre de archivo de una ruta"
+    ],
+    "resources": [
+      {
+        "q": "¿Bash strings o sed?",
+        "a": "Bash nativo es más rápido para operaciones simples. sed es mejor para patrones complejos y procesamiento de archivos."
+      }
+    ],
+    "faq": [
+      "bash-variables",
+      "bash-cut-tr",
+      "bash-case"
+    ]
+  },
+  "bash-case": {
+    "id": "bash-case",
+    "title": "case Statement",
+    "description": "Sentencia case para selección múltiple.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "La sentencia <code>case</code> compara un valor contra múltiples patrones usando <code>|</code> para OR y <code>;;</code> para terminar cada caso. Más flexible que if/elif para matching de patrones.",
+    "syntax": "case \"$variable\" in\n    patrón1)\n        ...\n        ;;\n    patrón2)\n        ...\n        ;;\nesac",
+    "options": [
+      {
+        "flag": "patrón)",
+        "description": "Define un caso a evaluar"
+      },
+      {
+        "flag": ";;",
+        "description": "Termina un caso (como break en switch)"
+      },
+      {
+        "flag": "|",
+        "description": "Separador de patrones alternativos"
+      },
+      {
+        "flag": "*",
+        "description": "Caso por defecto (cualquier otra cosa)"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Uso básico",
+        "cmd": "FRUTA=\"manzana\"\ncase \"$FRUTA\" in\n    manzana) echo \"Roja\" ;;\n    plátano) echo \"Amarilla\" ;;\n    naranja) echo \"Naranja\" ;;\n    *) echo \"Desconocida\" ;;\nesac"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Múltiples patrones",
+        "cmd": "DIA=$(date +%u)\ncase \"$DIA\" in\n    1|2|3|4|5) echo \"Laborable\" ;;\n    6|7) echo \"Fin de semana\" ;;\nesac"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Wildcard patterns",
+        "cmd": "ARCHIVO=\"documento.pdf\"\ncase \"$ARCHIVO\" in\n    *.txt) echo \"Texto\" ;;\n    *.pdf) echo \"PDF\" ;;\n    *.jpg|*.png) echo \"Imagen\" ;;\n    *) echo \"Otro\" ;;\nesac"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "Olvidar ;;",
+        "solution": "Sin ;; el caso cae al siguiente. Útil para fall-through, pero cuidado con ello."
+      }
+    ],
+    "relatedCommands": [
+      "case es más legible que múltiples if/elif para patrones",
+      "* es el caso por defecto (al final)",
+      "case no necesita comillas en los patrones de globbing"
+    ],
+    "resources": [
+      {
+        "q": "¿case o if?",
+        "a": "case es mejor para comparar una variable contra múltiples valores/patrones. if es mejor para condiciones complejas."
+      }
+    ],
+    "faq": [
+      "bash-conditionals",
+      "bash-functions",
+      "bash-getopts"
+    ]
+  },
+  "bash-read": {
+    "id": "bash-read",
+    "title": "read Input",
+    "description": "Lee entrada del usuario.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "El comando <code>read</code> lee una línea de entrada estándar. Soporta prompt, timeout, password (sin eco), y separación en múltiples variables.",
+    "syntax": "read [-options] variable\nread -p \"Prompt: \" var\nread -s var",
+    "options": [
+      {
+        "flag": "-p",
+        "description": "Muestra un prompt antes de leer"
+      },
+      {
+        "flag": "-s",
+        "description": "Modo silencioso (sin eco, para contraseñas)"
+      },
+      {
+        "flag": "-n",
+        "description": "Lee solo N caracteres"
+      },
+      {
+        "flag": "-t",
+        "description": "Timeout en segundos"
+      },
+      {
+        "flag": "-r",
+        "description": "No interpreta backslashes"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Básico",
+        "cmd": "read -p \"Nombre: \" NOMBRE\necho \"Hola, $NOMBRE\""
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Contraseña",
+        "cmd": "read -s -p \"Contraseña: \" PASS\necho \"\"  # nueva línea después del input"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Múltiples variables",
+        "cmd": "read -p \"Nombre y edad: \" NOMBRE EDAD\necho \"$NOMBRE tiene $EDAD años\""
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "read sin -r interpreta backslashes",
+        "solution": "Usa read -r para leer paths de archivos y texto libre."
+      }
+    ],
+    "relatedCommands": [
+      "Siempre usa -r para leer paths",
+      "read -s para contraseñas",
+      "read con IFS separa por campos"
+    ],
+    "resources": [
+      {
+        "q": "¿Cómo leer líneas de un archivo?",
+        "a": "while IFS= read -r linea; do ... done < archivo.txt es la forma estándar."
+      }
+    ],
+    "faq": [
+      "bash-conditionals",
+      "bash-heredoc",
+      "bash-functions"
+    ]
+  },
+  "bash-heredoc": {
+    "id": "bash-heredoc",
+    "title": "Heredoc",
+    "description": "Multilínea y entrada de texto en Bash.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "Un heredoc (here document) permite pasar múltiples líneas de texto como stdin a un comando. Es ideal para crear archivos, SQL, y configuración.",
+    "syntax": "comando << EOF\ncontenido multilínea\nEOF",
+    "options": [
+      {
+        "flag": "<<",
+        "description": "Heredoc estándar (variable expansion)"
+      },
+      {
+        "flag": "<<-",
+        "description": "Heredoc con tabs ignorados al inicio"
+      },
+      {
+        "flag": "<<'",
+        "description": "Heredoc sin variable expansion (literal)"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Crear archivo",
+        "cmd": "cat > archivo.txt << EOF\nLínea 1\nLínea 2\nLínea 3\nEOF"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Sin expandir variables",
+        "cmd": "cat << 'EOF'\nLa variable $HOME no se expande\nEOF"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Con indentation",
+        "cmd": "funcion() {\n    cat <<- EOF\n    Este texto está indentado con tabs\n    EOF\n}"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "EOF no encontrado",
+        "solution": "El delimitador de cierre debe estar en una línea sola, sin espacios antes."
+      }
+    ],
+    "relatedCommands": [
+      "<<'EOF' evita la expansión de variables",
+      "<<- permite indentar con tabs el delimitador de cierre",
+      "Heredoc es ideal para configuraciones y archivos multilinea"
+    ],
+    "resources": [
+      {
+        "q": "¿<< o <<<?",
+        "a": "<<< (here string) pasa un string como stdin de una línea. <<EOF pasa múltiples líneas."
+      }
+    ],
+    "faq": [
+      "bash-strings",
+      "bash-functions",
+      "bash-read"
+    ]
+  },
+  "bash-pipes": {
+    "id": "bash-pipes",
+    "title": "Pipes",
+    "description": "Conecta la salida de un comando con la entrada de otro.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "Los pipes (<code>|</code>) conectan la salida estándar de un comando con la entrada estándar del siguiente. Son la base de la filosofía Unix: herramientas pequeñas encadenadas.",
+    "syntax": "comando1 | comando2 | comando3",
+    "options": [
+      {
+        "flag": "|",
+        "description": "Pipe: conecta stdout de un comando con stdin del siguiente"
+      },
+      {
+        "flag": "|&",
+        "description": "Pipe también stderr (Bash 4+)"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Básico",
+        "cmd": "ls -la | less\ncat archivo.txt | wc -l\nps aux | grep nginx | grep -v grep"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Múltiples pipes",
+        "cmd": "cat access.log | grep \"404\" | awk \"{print $7}\" | sort | uniq -c | sort -rn | head"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Pipe a variable",
+        "cmd": "CONTENIDO=$(cat archivo.txt | head -5)"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "Variables en pipes",
+        "solution": "Los pipes crean subshell. Las variables modificadas dentro del pipe se pierden fuera."
+      }
+    ],
+    "relatedCommands": [
+      "Los pipes crean subshell, las variables se pierden",
+      "tee permite ver y guardar la salida simultáneamente",
+      "|& pipea stdout y stderr"
+    ],
+    "resources": [
+      {
+        "q": "¿Cómo guardar salida y verla a la vez?",
+        "a": "comando | tee archivo.txt muestra en pantalla y guarda en archivo simultáneamente."
+      }
+    ],
+    "faq": [
+      "bash-redirections",
+      "bash-sort-uniq",
+      "bash-cut-tr"
+    ]
+  },
+  "bash-redirections": {
+    "id": "bash-redirections",
+    "title": "Redirections",
+    "description": "Redirige entrada y salida estándar.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "Las redirecciones controlan de dónde sale la información y hacia dónde va. <code>&gt;</code> redirige stdout, <code>&gt;&gt;</code> agrega, <code>&lt;</code> redirige stdin, <code>2&gt;</code> redirige stderr.",
+    "syntax": "comando > archivo\ncomando >> archivo\ncomando 2> error.log\ncomando > /dev/null 2>&1",
+    "options": [
+      {
+        "flag": ">",
+        "description": "Redirige stdout (sobrescribe)"
+      },
+      {
+        "flag": ">>",
+        "description": "Redirige stdout (agrega)"
+      },
+      {
+        "flag": "<",
+        "description": "Redirige stdin"
+      },
+      {
+        "flag": "2>",
+        "description": "Redirige stderr"
+      },
+      {
+        "flag": "&>",
+        "description": "Redirige stdout y stderr"
+      },
+      {
+        "flag": "/dev/null",
+        "description": "Dispositivo nulo (descarta salida)"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Redirigir salida",
+        "cmd": "ls > archivos.txt\necho \"agregando\" >> archivo.txt"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Redirigir errores",
+        "cmd": "comando 2> error.log\ncomando > salida.txt 2> error.txt\ncomando &> todo.log"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Suprimir salida",
+        "cmd": "comando > /dev/null 2>&1\n# O más corto:\ncomando &> /dev/null"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "Redirección en orden equivocado",
+        "solution": "El orden importa: 2>&1 redirige stderr a stdout actual. 1>file 2>stderr no es igual a 2>&1 1>file."
+      }
+    ],
+    "relatedCommands": [
+      "> sobrescribe, >> agrega. Úsalo con cuidado.",
+      "/dev/null descarta la salida (útil para scripts silenciosos)",
+      "2>&1 redirige stderr al mismo lugar que stdout"
+    ],
+    "resources": [
+      {
+        "q": "¿2>&1 o &>?",
+        "a": "&> es Bash-specific y más limpio. 2>&1 es POSIX y más portable."
+      }
+    ],
+    "faq": [
+      "bash-pipes",
+      "bash-exit-codes",
+      "bash-io-redirection"
+    ]
+  },
+  "bash-exit-codes": {
+    "id": "bash-exit-codes",
+    "title": "Exit Codes",
+    "description": "Códigos de retorno de comandos.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "Todo comando retorna un código de salida: 0 = éxito, no-0 = error. <code>$?</code> contiene el último código de retorno. <code>exit N</code> establece el código al terminar.",
+    "syntax": "comando\nret=$?\n\nif [ $ret -eq 0 ]; then\n    echo \"Éxito\"\nfi",
+    "options": [
+      {
+        "flag": "0",
+        "description": "Éxito (código estándar)"
+      },
+      {
+        "flag": "1-255",
+        "description": "Error (valores reservados por convención)"
+      },
+      {
+        "flag": "$?",
+        "description": "Código de retorno del último comando"
+      },
+      {
+        "flag": "exit N",
+        "description": "Termina con código N"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Verificar último comando",
+        "cmd": "grep \"pattern\" archivo.txt\nif [ $? -eq 0 ]; then\n    echo \"Encontrado\"\nelse\n    echo \"No encontrado\"\nfi"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Forma más corta",
+        "cmd": "if grep -q \"pattern\" archivo.txt; then\n    echo \"Encontrado\"\nfi"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Exit en scripts",
+        "cmd": "#!/bin/bash\nset -e  # Sale con error si cualquier comando falla\n\ncommand1 || { echo \"Error\"; exit 1; }\ncommand2"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "Código fuera de rango",
+        "solution": "Los códigos de salida son 0-255. Valores mayores se envuelven (N % 256)."
+      }
+    ],
+    "relatedCommands": [
+      "0 = éxito, cualquier otro = error",
+      "set -e hace que el script salga al primer error",
+      "|| ejecuta el siguiente comando si el primero falla"
+    ],
+    "resources": [
+      {
+        "q": "¿Cómo usar exit codes?",
+        "a": "if comando; then ... else ... fi verifica implícitamente el exit code 0."
+      }
+    ],
+    "faq": [
+      "bash-conditionals",
+      "bash-scripting-basics",
+      "bash-debugging"
+    ]
+  },
+  "bash-test": {
+    "id": "bash-test",
+    "title": "test / []",
+    "description": "Evalúa expresiones condicionales.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "<code>test</code>, <code>[ ]</code>, y <code>[[ ]]</code> evalúan expresiones y retornan código de éxito/error. Compara strings, números, y verifica atributos de archivos.",
+    "syntax": "test expression\n[ expression ]\n[[ expression ]]",
+    "options": [
+      {
+        "flag": "-f",
+        "description": "El archivo existe y es regular"
+      },
+      {
+        "flag": "-d",
+        "description": "El directorio existe"
+      },
+      {
+        "flag": "-e",
+        "description": "El path existe"
+      },
+      {
+        "flag": "-r",
+        "description": "El archivo es legible"
+      },
+      {
+        "flag": "-w",
+        "description": "El archivo es escribible"
+      },
+      {
+        "flag": "-x",
+        "description": "El archivo es ejecutable"
+      },
+      {
+        "flag": "-z",
+        "description": "String vacío"
+      },
+      {
+        "flag": "-n",
+        "description": "String no vacío"
+      },
+      {
+        "flag": "-eq / -ne / -lt / -gt / -le / -ge",
+        "description": "Comparaciones numéricas"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Verificar archivo",
+        "cmd": "if [ -f \"/etc/passwd\" ]; then\n    echo \"Archivo existe\"\nfi"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Verificar directorio",
+        "cmd": "if [ -d \"$HOME/bin\" ]; then\n    export PATH=\"$HOME/bin:$PATH\"\nfi"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Comparaciones",
+        "cmd": "[ \"$a\" = \"$b\" ]     # Strings iguales\n[ \"$a\" != \"$b\" ]    # Strings diferentes\n[ \"$a\" -eq \"$b\" ]   # Números iguales\n[ \"$a\" -gt \"$b\" ]   # a mayor que b"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "[ : missing ]",
+        "solution": "Falta el ] de cierre. Verifica espacios: [ \"$var\" = \"val\" ]."
+      }
+    ],
+    "relatedCommands": [
+      "[ ] es POSIX, [[ ]] es Bash (más seguro)",
+      "Siempre cita variables en [ ]",
+      "test es equivalente a [ ]"
+    ],
+    "resources": [
+      {
+        "q": "¿test o [ ]?",
+        "a": "Son exactamente equivalentes. [ ] es más común en scripts. [[ ]] es preferido en Bash moderno."
+      }
+    ],
+    "faq": [
+      "bash-conditionals",
+      "bash-if-else",
+      "bash-case"
+    ]
+  },
+  "bash-xargs": {
+    "id": "bash-xargs",
+    "title": "xargs",
+    "description": "Construye comandos desde la entrada estándar.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "<code>xargs</code> lee líneas de stdin y las convierte en argumentos de un comando. Esencial para encadenar comandos que no aceptan stdin directamente.",
+    "syntax": "comando | xargs [opciones] otro_comando",
+    "options": [
+      {
+        "flag": "-I {}",
+        "description": "Reemplaza {} con cada entrada"
+      },
+      {
+        "flag": "-n N",
+        "description": "Pasa N argumentos por invocación"
+      },
+      {
+        "flag": "-0",
+        "description": "Usa null byte como delimitador"
+      },
+      {
+        "flag": "-P N",
+        "description": "Ejecuta N procesos en paralelo"
+      },
+      {
+        "flag": "-t",
+        "description": "Muestra cada comando antes de ejecutar"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Básico",
+        "cmd": "ls *.txt | xargs rm\nfind . -name \"*.log\" | xargs rm -f"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Con placeholder",
+        "cmd": "ls *.jpg | xargs -I {} cp {} /backup/\n\nfind . -name \"*.bak\" | xargs -I {} mv {} /tmp/"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Paralelo",
+        "cmd": "find . -name \"*.gz\" | xargs -P 4 -I {} gunzip {}"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "Nombres con espacios",
+        "solution": "Usa -print0 con find y xargs -0 para manejar nombres con espacios y caracteres especiales."
+      }
+    ],
+    "relatedCommands": [
+      "Usa find -print0 | xargs -0 para nombres con espacios",
+      "-I {} es más explícito que la substitución implícita",
+      "xargs -P N ejecuta en paralelo"
+    ],
+    "resources": [
+      {
+        "q": "¿xargs o while read?",
+        "a": "xargs es más rápido (un solo proceso). while read es más flexible pero crea subshell por cada iteración."
+      }
+    ],
+    "faq": [
+      "bash-find-exec",
+      "bash-pipes",
+      "bash-cut-tr"
+    ]
+  },
+  "bash-find-exec": {
+    "id": "bash-find-exec",
+    "title": "find -exec",
+    "description": "Busca archivos y ejecuta comandos en ellos.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "<code>find -exec</code> ejecuta un comando en cada archivo encontrado. Es una alternativa a pipes con xargs. Soporta <code>{}</code> como placeholder y <code>\\;</code> como terminador.",
+    "syntax": "find ruta -name \"patrón\" -exec comando {} \\;",
+    "options": [
+      {
+        "flag": "-exec cmd {} \\;",
+        "description": "Ejecuta cmd en cada resultado"
+      },
+      {
+        "flag": "-exec cmd {} +",
+        "description": "Agrupa varios archivos en una invocación (más eficiente)"
+      },
+      {
+        "flag": "-name",
+        "description": "Busca por nombre (case-sensitive)"
+      },
+      {
+        "flag": "-type",
+        "description": "Busca por tipo (f=archivo, d=directorio)"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Básico",
+        "cmd": "find . -name \"*.txt\" -exec grep \"ERROR\" {} \\;"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Más eficiente con +",
+        "cmd": "find . -name \"*.log\" -exec cat {} +\n# Equivalente a: find . -name \"*.log\" | xargs cat"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Combinar con -print0",
+        "cmd": "find . -name \"*.tmp\" -print0 | xargs -0 rm -f"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "find vs xargs",
+        "solution": "-exec ejecuta un proceso por archivo (lento). find -print0 | xargs -0 agrupa (más rápido)."
+      }
+    ],
+    "relatedCommands": [
+      "{} es el placeholder para cada archivo encontrado",
+      "\\; termina la ejecución, + agrupa en una sola invocación",
+      "find -print0 | xargs -0 es más eficiente que -exec"
+    ],
+    "resources": [
+      {
+        "q": "¿find -exec o xargs?",
+        "a": "find -exec es más seguro para nombres raros. xargs es más rápido para muchos archivos."
+      }
+    ],
+    "faq": [
+      "bash-xargs",
+      "bash-sort-uniq",
+      "bash-cut-tr"
+    ]
+  },
+  "bash-sort-uniq": {
+    "id": "bash-sort-uniq",
+    "title": "sort / uniq",
+    "description": "Ordena y filtra duplicados.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "<code>sort</code> ordena líneas de texto. <code>uniq</code> elimina duplicados consecutivos (usualmente después de sort). Combinados son poderosos para análisis de datos.",
+    "syntax": "sort [opciones] archivo\nuniq [opciones] archivo",
+    "options": [
+      {
+        "flag": "sort -n",
+        "description": "Orden numérico"
+      },
+      {
+        "flag": "sort -r",
+        "description": "Orden inverso"
+      },
+      {
+        "flag": "sort -k",
+        "description": "Ordena por columna"
+      },
+      {
+        "flag": "sort -u",
+        "description": "Elimina duplicados (como sort | uniq)"
+      },
+      {
+        "flag": "uniq -c",
+        "description": "Cuenta ocurrencias"
+      },
+      {
+        "flag": "uniq -d",
+        "description": "Solo muestra duplicados"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Ordenar archivo",
+        "cmd": "sort archivo.txt\nsort -r archivo.txt  # Inverso\nsort -n numeros.txt  # Numérico"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Contar frecuencias",
+        "cmd": "sort archivo.txt | uniq -c | sort -rn"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Ordenar por columna",
+        "cmd": "sort -t: -k2 -n /etc/passwd  # Ordena por UID"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "uniq sin sort",
+        "solution": "uniq solo elimina duplicados consecutivos. Usa sort primero para agrupar todos los duplicados."
+      }
+    ],
+    "relatedCommands": [
+      "uniq solo funciona con duplicados consecutivos: sort | uniq primero",
+      "sort -u es equivalente a sort | uniq",
+      "sort -k especifica la columna para ordenar"
+    ],
+    "resources": [
+      {
+        "q": "¿sort -u o sort | uniq?",
+        "a": "sort -u es equivalente y más rápido que sort | uniq. uniq tiene más opciones: -c, -d, -i."
+      }
+    ],
+    "faq": [
+      "bash-cut-tr",
+      "bash-awk",
+      "bash-pipes"
+    ]
+  },
+  "bash-cut-tr": {
+    "id": "bash-cut-tr",
+    "title": "cut / tr",
+    "description": "Extrae y transforma campos/caracteres.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "<code>cut</code> extrae campos o caracteres de cada línea. <code>tr</code> traduce, elimina o comprime caracteres. Ambos son herramientas fundamentales de procesamiento de texto.",
+    "syntax": "cut -d DELIMITADOR -f CAMPO archivo\ntr SET1 SET2",
+    "options": [
+      {
+        "flag": "cut -d",
+        "description": "Delimitador de campo"
+      },
+      {
+        "flag": "cut -f",
+        "description": "Número de campo (1-indexed)"
+      },
+      {
+        "flag": "cut -c",
+        "description": "Extrae caracteres por posición"
+      },
+      {
+        "flag": "tr SET1 SET2",
+        "description": "Traduce caracteres de SET1 a SET2"
+      },
+      {
+        "flag": "tr -d SET",
+        "description": "Elimina caracteres del SET"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Extraer campo",
+        "cmd": "echo \"a:b:c\" | cut -d: -f2    # b\ncut -d, -f1,3 data.csv  # Campos 1 y 3"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Transformar",
+        "cmd": "echo \"Hola\" | tr a-z A-Z    # HOLA\necho \"hola mundo\" | tr \" \" \"\\n\"  # Una palabra por línea"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Eliminar caracteres",
+        "cmd": "echo \"h3ll0\" | tr -d \"0-9\"  # hll0\necho \"  Hola  \" | tr -s \" \"  # \" Hola \""
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "cut -d no acepta múltiples delimitadores",
+        "solution": "Usa awk para delimitadores múltiples o patrones complejos."
+      }
+    ],
+    "relatedCommands": [
+      "cut es rápido para campos delimitados",
+      "tr convierte mayúsculas/minúsculas y elimina caracteres",
+      "tr -s comprime caracteres repetidos"
+    ],
+    "resources": [
+      {
+        "q": "¿cut o awk?",
+        "a": "cut es más rápido para campos simples con un delimitador. awk es más potente para procesamiento condicional."
+      }
+    ],
+    "faq": [
+      "bash-sort-uniq",
+      "bash-awk",
+      "bash-pipes"
+    ]
+  },
+  "bash-tee": {
+    "id": "bash-tee",
+    "title": "tee",
+    "description": "Lee stdin y escribe en stdout y archivos simultáneamente.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "<code>tee</code> es como una T: lee de stdin y escribe tanto a stdout como a un archivo. Útil para ver resultados mientras se guardan.",
+    "syntax": "comando | tee archivo\ncomando | tee -a archivo",
+    "options": [
+      {
+        "flag": "-a",
+        "description": "Agrega al archivo en vez de sobrescribir"
+      },
+      {
+        "flag": "-i",
+        "description": "Ignora señales (interrupts)"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Ver y guardar",
+        "cmd": "ls -la | tee contenido.txt\necho \"log\" | tee -a logfile.txt"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Múltiples archivos",
+        "cmd": "comando | tee archivo1.txt archivo2.txt"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "En scripts",
+        "cmd": "echo \"Iniciando...\" | tee -a script.log\ncommand1 2>&1 | tee -a script.log\ncommand2 2>&1 | tee -a script.log"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "tee no reemplaza pipe",
+        "solution": "tee lee de stdin. Úsalo después de un pipe, no solo."
+      }
+    ],
+    "relatedCommands": [
+      "tee es como cat + redirect en un solo paso",
+      "tee -a agrega sin sobrescribir",
+      "Útil para logging en scripts"
+    ],
+    "resources": [
+      {
+        "q": "¿tee o redirect?",
+        "a": "Redirect (>) solo envía a archivo. tee envía a archivo Y stdout. Usa tee cuando necesitas ver la salida."
+      }
+    ],
+    "faq": [
+      "bash-pipes",
+      "bash-redirections",
+      "bash-tee"
+    ]
+  },
+  "bash-process-substitution": {
+    "id": "bash-process-substitution",
+    "title": "Process Substitution",
+    "description": "Trata la salida de un comando como un archivo.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "La sustitución de procesos (<code>&lt;()</code> y <code>&gt;()</code>) trata la salida/entrada de un comando como un archivo temporal. Ideal para comparar salidas de dos comandos.",
+    "syntax": "comando1 <(comando2)\ncomando >(archivo)",
+    "options": [
+      {
+        "flag": "<()",
+        "description": "Proceso como archivo de entrada (lee la salida)"
+      },
+      {
+        "flag": ">()",
+        "description": "Proceso como archivo de salida (escribe al proceso)"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Comparar salidas",
+        "cmd": "diff <(ls /dir1) <(ls /dir2)"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Múltiples entradas",
+        "cmd": "sort <(cat archivo1.txt) <(cat archivo2.txt)"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Redirigir a múltiples archivos",
+        "cmd": "echo \"hola\" | tee >(cat > archivo1.txt) >(cat > archivo2.txt)"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "No funciona en POSIX sh",
+        "solution": "Process substitution es Bash-specific. No funciona en sh o dash."
+      }
+    ],
+    "relatedCommands": [
+      "<(cmd) crea un FIFO/pipe temporal",
+      "Ideal para diff, sort, y otros comandos que aceptan múltiples archivos",
+      "No funciona en todos los shells, solo Bash/Zsh"
+    ],
+    "resources": [
+      {
+        "q": "¿<(cmd) o |?",
+        "a": "<(cmd) crea un \"archivo\" virtual que puedes pasar como argumento. | solo conecta stdin/stdout."
+      }
+    ],
+    "faq": [
+      "bash-pipes",
+      "bash-redirections",
+      "bash-command-substitution"
+    ]
+  },
+  "bash-command-substitution": {
+    "id": "bash-command-substitution",
+    "title": "Command Substitution",
+    "description": "Captura la salida de un comando en una variable.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "La sustitución de comandos captura la salida de un comando y la coloca en el contexto actual. Dos sintaxis: <code>$(comando)</code> (moderna) y <code>`comando`</code> (legacy).",
+    "syntax": "variable=$(comando)\necho \"Resultado: $(comando)\"",
+    "options": [
+      {
+        "flag": "$(comando)",
+        "description": "Sintaxis moderna y recomendada"
+      },
+      {
+        "flag": "`comando`",
+        "description": "Sintaxis legacy (backticks)"
+      },
+      {
+        "flag": "$(<archivo)",
+        "description": "Lee el contenido de un archivo"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Básico",
+        "cmd": "FECHA=$(date +%Y-%m-%d)\nARCHIVOS=$(ls | wc -l)\necho \"Fecha: $FECHA, Archivos: $ARCHIVOS\""
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "En línea",
+        "cmd": "echo \"Hoy es $(date +%A)\"\necho \"Hay $(wc -l < archivo.txt) líneas\""
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Con heredoc",
+        "cmd": "read -r -d '' MSG << EOF\n$(date)\n$(whoami)\nEOF"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "Olvidar $()",
+        "solution": "Sin $(), el comando se ejecuta pero su salida se descarta."
+      }
+    ],
+    "relatedCommands": [
+      "$(cmd) es preferido sobre `cmd` por legibilidad y anidamiento",
+      "$(cmd) permite anidar fácilmente: $(cmd1 $(cmd2))",
+      "$(<archivo) lee archivo sin usar cat"
+    ],
+    "resources": [
+      {
+        "q": "¿$(cmd) o `cmd`?",
+        "a": "$(cmd) es la forma moderna. Permite anidamiento y es más legible. `cmd` es legacy."
+      }
+    ],
+    "faq": [
+      "bash-variables",
+      "bash-heredoc",
+      "bash-pipes"
+    ]
+  },
+  "bash-trap": {
+    "id": "bash-trap",
+    "title": "trap (Signals)",
+    "description": "Captura señales del sistema en scripts.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "El comando <code>trap</code> captura señales del sistema (SIGINT, SIGTERM, EXIT, etc.) y ejecuta código de limpieza. Esencial para scripts robustos que deben liberar recursos.",
+    "syntax": "trap 'comando' SEÑAL\ntrap cleanup EXIT",
+    "options": [
+      {
+        "flag": "EXIT",
+        "description": "Se ejecuta al terminar el script"
+      },
+      {
+        "flag": "INT",
+        "description": "Ctrl+C (SIGINT)"
+      },
+      {
+        "flag": "TERM",
+        "description": "Señal de terminación (kill)"
+      },
+      {
+        "flag": "ERR",
+        "description": "Se ejecuta cuando un comando falla (con set -e)"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Cleanup al salir",
+        "cmd": "cleanup() {\n    rm -f \"$TEMP_FILE\"\n    echo \"Limpieza completada\"\n}\ntrap cleanup EXIT\n\nTEMP_FILE=$(mktemp)"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Ignorar Ctrl+C",
+        "cmd": "trap '' INT  # Ignora Ctrl+C\n# ... código crítico ...\ntrap - INT    # Restaura comportamiento normal"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Manejar errores",
+        "cmd": "set -e\ntrap 'echo \"Error en línea $LINENO\"; exit 1' ERR"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "Trap en subshells no hereda",
+        "solution": "Los traps no se propagan a subshells. Usa export BASH_ENV para scripts."
+      }
+    ],
+    "relatedCommands": [
+      "trap EXIT se ejecuta siempre (incluso con exit)",
+      "trap - SEÑAL restaura el comportamiento por defecto",
+      "cleanup() con trap EXIT es patrón estándar"
+    ],
+    "resources": [
+      {
+        "q": "¿trap EXIT o trap ERR?",
+        "a": "EXIT se ejecuta al terminar. ERR se ejecuta cuando falla un comando con set -e. Usa EXIT para limpieza."
+      }
+    ],
+    "faq": [
+      "bash-scripting-basics",
+      "bash-exit-codes",
+      "bash-background"
+    ]
+  },
+  "bash-background": {
+    "id": "bash-background",
+    "title": "Background Jobs",
+    "description": "Ejecuta procesos en segundo plano.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "Bash permite ejecutar procesos en segundo plano con <code>&</code>, pausar con <code>Ctrl+Z</code>, y gestionar con <code>jobs</code>, <code>fg</code>, <code>bg</code>, y <code>nohup</code>.",
+    "syntax": "comando &\nfg %N\nbg %N\nnohup comando &",
+    "options": [
+      {
+        "flag": "&",
+        "description": "Ejecuta en segundo plano"
+      },
+      {
+        "flag": "fg %N",
+        "description": "Trae al primer plano el job N"
+      },
+      {
+        "flag": "bg %N",
+        "description": "Continúa en segundo plano el job N"
+      },
+      {
+        "flag": "jobs",
+        "description": "Lista trabajos de fondo"
+      },
+      {
+        "flag": "nohup",
+        "description": "Ejecuta ignorando SIGHUP (sobrevive al cerrar terminal)"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Background básico",
+        "cmd": "long_process &\necho \"PID: $!\""
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "nohup para persistir",
+        "cmd": "nohup ./script.sh > output.log 2>&1 &"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Gestionar jobs",
+        "cmd": "jobs -l    # Lista con PID\nfg %1      # Trae job 1 al frente\nbg %1      # Job 1 en background"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "Job terminado al cerrar terminal",
+        "solution": "Usa nohup o disown para que el proceso sobreviva al cierre de la terminal."
+      }
+    ],
+    "relatedCommands": [
+      "nohup + & es la combinación estándar para procesos persistentes",
+      "disown quita un job de la tabla de jobs",
+      "Ctrl+Z pausa, luego bg para continuar en background"
+    ],
+    "resources": [
+      {
+        "q": "¿nohup o disown?",
+        "a": "nohup se usa antes de iniciar. disown se usa después de iniciar (agrega a jobs -l y lo desvincula)."
+      }
+    ],
+    "faq": [
+      "bash-trap",
+      "bash-exit-codes",
+      "bash-scripting-basics"
+    ]
+  },
+  "bash-alias": {
+    "id": "bash-alias",
+    "title": "Aliases",
+    "description": "Atajos de comandos.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "Los aliases crean atajos para comandos frecuentes. Se definen con <code>alias</code> y se guardan en <code>.bashrc</code> o <code>.bash_aliases</code>.",
+    "syntax": "alias nombre=\"comando\"\nalias\nunalias nombre",
+    "options": [
+      {
+        "flag": "alias",
+        "description": "Crea o lista aliases"
+      },
+      {
+        "flag": "unalias",
+        "description": "Elimina un alias"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Crear alias",
+        "cmd": "alias ll=\"ls -lah\"\nalias update=\"sudo apt update && sudo apt upgrade\"\nalias gs=\"git status\""
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Alias con funciones",
+        "cmd": "mkcd() {\n    mkdir -p \"$1\" && cd \"$1\"\n}\n# Guardar en .bashrc para persistencia"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Listar aliases",
+        "cmd": "alias  # Lista todos los aliases"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "Alias no persisten",
+        "solution": "Guarda los aliases en ~/.bashrc o ~/.bash_aliases para que persistan entre sesiones."
+      }
+    ],
+    "relatedCommands": [
+      "Los aliases no funcionan en scripts (solo en interactive shell)",
+      "Las funciones son más potentes que los aliases",
+      "alias ...=\"...\" requiere comillas"
+    ],
+    "resources": [
+      {
+        "q": "¿alias o función?",
+        "a": "Alias es para comandos simples. Función para lógica compleja: argumentos, condicionales, loops."
+      }
+    ],
+    "faq": [
+      "bash-history",
+      "bash-functions",
+      "bash-completion"
+    ]
+  },
+  "bash-history": {
+    "id": "bash-history",
+    "title": "History",
+    "description": "Gestiona el historial de comandos.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "Bash almacena el historial de comandos en <code>~/.bash_history</code>. Puedes buscar, repetir y manipular comandos anteriores.",
+    "syntax": "history\nctrl+r\n!!\n!n",
+    "options": [
+      {
+        "flag": "history",
+        "description": "Muestra el historial"
+      },
+      {
+        "flag": "!!",
+        "description": "Repite el último comando"
+      },
+      {
+        "flag": "!n",
+        "description": "Repite el comando N"
+      },
+      {
+        "flag": "!string",
+        "description": "Repite el último comando que empieza con string"
+      },
+      {
+        "flag": "ctrl+r",
+        "description": "Búsqueda inversa en el historial"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Ver historial",
+        "cmd": "history\nhistory | tail -20\nhistory | grep \"git\""
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Repetir comandos",
+        "cmd": "sudo !!          # Repite último con sudo\n!git             # Repite último comando que empieza con git\n!grep:p          # Repite último grep"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Búsqueda",
+        "cmd": "# Ctrl+R y escribe para buscar\n# Ctrl+R de nuevo para siguiente resultado\n# Ctrl+G para cancelar"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "Historial no persiste",
+        "solution": "Verifica HISTSIZE y HISTFILESIZE están configurados, y que ~/.bash_history sea escribible."
+      }
+    ],
+    "relatedCommands": [
+      "HISTSIZE controla cuántos comandos guardar en memoria",
+      "HISTCONTROL=ignoreboth ignora duplicados y espacios",
+      "ctrl+r es la forma más rápida de buscar en historial"
+    ],
+    "resources": [
+      {
+        "q": "¿Cómo buscar en historial?",
+        "a": "Ctrl+R para búsqueda inversa interactiva, o history | grep \"patrón\" para búsqueda de texto."
+      }
+    ],
+    "faq": [
+      "bash-alias",
+      "bash-scripting-basics",
+      "bash-completion"
+    ]
+  },
+  "bash-completion": {
+    "id": "bash-completion",
+    "title": "Tab Completion",
+    "description": "Autocompletado de comandos y rutas.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "El autocompletado con Tab completa comandos, rutas, y nombres de archivos automáticamente. Es una de las características más productivas de Bash.",
+    "syntax": "# Presiona Tab para autocompletar\n# Presiona Tab dos veces para ver opciones",
+    "options": [
+      {
+        "flag": "Tab",
+        "description": "Autocompleta comandos, rutas, y argumentos"
+      },
+      {
+        "flag": "Tab Tab",
+        "description": "Muestra todas las opciones disponibles"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Autocompletado básico",
+        "cmd": "# Escribe: ls /et<TAB>\n# Se completa a: ls /etc/\n\n# Escribe: cd Doc<TAB>\n# Se completa a: cd Documents/"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Autocompletado de comandos",
+        "cmd": "# Escribe: gi<TAB>\n# Se completa a: git (si hay un solo match)\n# Presiona Tab dos veces para ver: gimp git gnuplot"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Programable completion",
+        "cmd": "complete -W \"start stop restart\" myservice\n# myservice <TAB> muestra: start stop restart"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "Tab no funciona",
+        "solution": "Verifica que bash-completion esté instalado y cargado en .bashrc."
+      }
+    ],
+    "relatedCommands": [
+      "Doble Tab muestra todas las opciones",
+      "bash-completion agrega completado para comandos específicos",
+      "Puedes crear completado personalizado con complete -F"
+    ],
+    "resources": [
+      {
+        "q": "¿Cómo agregar completado personalizado?",
+        "a": "complete -F _funcion mi_comando, donde _funcion genera las opciones."
+      }
+    ],
+    "faq": [
+      "bash-alias",
+      "bash-history",
+      "bash-variables"
+    ]
+  },
+  "bash-debugging": {
+    "id": "bash-debugging",
+    "title": "Debugging (set -x)",
+    "description": "Depura scripts con traza de ejecución.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "Bash ofrece herramientas para depurar: <code>set -x</code> muestra cada comando antes de ejecutarlo, <code>set -e</code> sale al primer error, y <code>set -u</code> error en variables no definidas.",
+    "syntax": "set -x  # Activa traza\nset -e  # Sale al primer error\nset -u  # Error en variables undefinidas\nset -o pipefail",
+    "options": [
+      {
+        "flag": "set -x",
+        "description": "Imprime cada comando antes de ejecutarlo (traza)"
+      },
+      {
+        "flag": "set -e",
+        "description": "Sale del script si cualquier comando falla"
+      },
+      {
+        "flag": "set -u",
+        "description": "Error si se usa una variable no definida"
+      },
+      {
+        "flag": "set -o pipefail",
+        "description": "Fall pipe si algún comando falla"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Trazas",
+        "cmd": "#!/bin/bash\nset -x\necho \"Inicio\"\nls /noexiste 2>/dev/null\necho \"Fin\""
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Modo estricto",
+        "cmd": "#!/bin/bash\nset -euo pipefail\n\n# El script sale si:\n# - Un comando falla (-e)\n# - Se usa variable no definida (-u)\n# - Un pipe falla (pipefail)"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Debugging condicional",
+        "cmd": "DEBUG=1\n[ \"$DEBUG\" -eq 1 ] && set -x\n# O: DEBUG=${DEBUG:-0}\n[ \"$DEBUG\" -eq 1 ] && echo \"Debug mode\""
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "set -e y comandos condicionales",
+        "solution": "comando || true evita que set -e salga por un comando esperado a fallar."
+      }
+    ],
+    "relatedCommands": [
+      "set -euo pipefail es el estándar para scripts robustos",
+      "PS4=\"+ \" hace el tracing más legible",
+      "set -x antes de un problema, set +x después"
+    ],
+    "resources": [
+      {
+        "q": "¿set -e o trap?",
+        "a": "set -e sale al primer error. trap ERR ejecuta código. Combínalos para máxima robustez."
+      }
+    ],
+    "faq": [
+      "bash-exit-codes",
+      "bash-trap",
+      "bash-scripting-basics"
+    ]
+  },
+  "bash-scripting-basics": {
+    "id": "bash-scripting-basics",
+    "title": "Scripting Basics",
+    "description": "Fundamentos de scripts Bash.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "Un script Bash es una secuencia de comandos guardada en un archivo ejecutable. La línea <code>#!/bin/bash</code> (shebang) indica que se ejecuta con Bash.",
+    "syntax": "#!/bin/bash\nset -euo pipefail\n\n# Tu script aquí",
+    "options": [
+      {
+        "flag": "#!/bin/bash",
+        "description": "Shebang: indica el intérprete"
+      },
+      {
+        "flag": "set -euo pipefail",
+        "description": "Modo estricto para scripts robustos"
+      },
+      {
+        "flag": "chmod +x",
+        "description": "Hace el archivo ejecutable"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Script básico",
+        "cmd": "#!/bin/bash\necho \"Hola, $1!\"\n# Ejecutar: ./script.sh Ana"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Con verificación de argumentos",
+        "cmd": "#!/bin/bash\nif [ $# -eq 0 ]; then\n    echo \"Uso: $0 <nombre>\"\n    exit 1\nfi\necho \"Hola, $1!\""
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Con manejo de errores",
+        "cmd": "#!/bin/bash\nset -euo pipefail\n\nlog() { echo \"[$(date +'%Y-%m-%d %H:%M:%S')] $*\"; }\n\nlog \"Iniciando...\"\n# ... código ...\nlog \"Completado\""
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "Script no ejecutable",
+        "solution": "chmod +x script.sh y verifica que el shebang sea correcto."
+      }
+    ],
+    "relatedCommands": [
+      "Siempre empieza con #!/bin/bash y set -euo pipefail",
+      "Usa \"$@\" para pasar todos los argumentos",
+      "Guarda funciones comunes en un archivo fuente"
+    ],
+    "resources": [
+      {
+        "q": "¿Cómo recibir argumentos?",
+        "a": "$1 primer argumento, $@ todos, $# cantidad, $0 nombre del script."
+      }
+    ],
+    "faq": [
+      "bash-exit-codes",
+      "bash-debugging",
+      "bash-functions"
+    ]
+  },
+  "bash-getopts": {
+    "id": "bash-getopts",
+    "title": "getopts",
+    "description": "Parsea argumentos de línea de comandos.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "<code>getopts</code> procesa argumentos de línea de comandos estilo Unix (con <code>-</code>). Es la forma estándar de Bash para parsing de opciones.",
+    "syntax": "while getopts \"o:vh\" opt; do\n    case $opt in\n        o) OUTPUT=\"$OPTARG\" ;;\n        v) VERBOSE=1 ;;\n        h) usage ;;\n    esac\ndone",
+    "options": [
+      {
+        "flag": "getopts string",
+        "description": "Define las opciones válidas (ej: \"o:vh\" = o con valor, v, h)"
+      },
+      {
+        "flag": "OPTARG",
+        "description": "Contiene el argumento de la opción actual"
+      },
+      {
+        "flag": "OPTIND",
+        "description": "Índice de la siguiente opción a procesar"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Parseo básico",
+        "cmd": "#!/bin/bash\nOUTPUT=\"\"\nVERBOSE=0\n\nwhile getopts \"o:vh\" opt; do\n    case $opt in\n        o) OUTPUT=\"$OPTARG\" ;;\n        v) VERBOSE=1 ;;\n        h) echo \"Uso: $0 [-o archivo] [-v] [-h]\"; exit 0 ;;\n        ?) exit 1 ;;\n    esac\ndone\n\necho \"Output: $OUTPUT, Verbose: $VERBOSE\""
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Opciones obligatorias",
+        "cmd": "# : al inicio suprime mensajes de error\ncase \"$opt\" in\n    o) [ -z \"$OPTARG\" ] && { echo \"Falta argumento -o\"; exit 1; } ;;\nesac"
+      }
+    ],
+    "commonErrors": [
+      {
+        "error": "getopts vs getopt",
+        "solution": "getopts es builtin de Bash (recomendado). getopt es externo y más potente pero menos portátil."
+      }
+    ],
+    "bestPractices": [
+      "getopts es POSIX, getopt es más potente pero externo",
+      "OPTARG contiene el argumento de las opciones con :",
+      "Las opciones que empiezan con : no generan mensajes de error"
+    ],
+    "relatedCommands": [
+      "bash-case",
+      "bash-variables",
+      "bash-functions"
+    ],
+    "resources": [
+      {
+        "title": "GNU Bash Manual - getopts",
+        "href": "https://www.gnu.org/software/bash/manual/html_node/Parameter-Expansion.html"
+      }
+    ],
+    "faq": [
+      {
+        "q": "¿getopts o manual?",
+        "a": "getopts para opciones -x estándar. Manual ($1, $2, shift) para argumentos posicionales complejos."
+      }
+    ]
+  },
+  "bash-cron": {
+    "id": "bash-cron",
+    "title": "Cron Jobs",
+    "description": "Programa tareas recurrentes con cron.",
+    "category": "Bash",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>",
+    "introduction": "<code>cron</code> es el demonio de planificación de tareas de Unix. Las tareas se definen en <code>crontab</code> con expresiones de tiempo: minuto, hora, día, mes, día de semana.",
+    "syntax": "# Editar crontab:\ncrontab -e\n\n# Formato:\n# min hora dia mes dia_semana comando\n\n* * * * * /ruta/comando",
+    "options": [
+      {
+        "flag": "* * * * *",
+        "description": "Cada minuto"
+      },
+      {
+        "flag": "0 * * * *",
+        "description": "Cada hora (minuto 0)"
+      },
+      {
+        "flag": "0 0 * * *",
+        "description": "Una vez al día (medianoche)"
+      },
+      {
+        "flag": "0 0 * * 0",
+        "description": "Una vez por semana (domingo)"
+      },
+      {
+        "flag": "@reboot",
+        "description": "Al iniciar el sistema"
+      },
+      {
+        "flag": "crontab -e",
+        "description": "Edita el crontab del usuario"
+      },
+      {
+        "flag": "crontab -l",
+        "description": "Lista las tareas programadas"
+      }
+    ],
+    "basicExamples": [
+      {
+        "desc": "Básico",
+        "cmd": "# Editar crontab\ncrontab -e\n\n# Ejemplo: backup diario a las 3am\n0 3 * * * /home/user/backup.sh\n\n# Cada 5 minutos\n*/5 * * * * /usr/bin/check-health.sh"
+      }
+    ],
+    "advancedExamples": [
+      {
+        "desc": "Variables de entorno",
+        "cmd": "# En crontab\nMAILTO=user@email.com\nPATH=/usr/local/bin:/usr/bin:/bin\n\n0 3 * * * /scripts/backup.sh"
+      }
+    ],
+    "commonErrors": [
+      {
+        "desc": "Redirección de salida",
+        "cmd": "0 3 * * * /scripts/backup.sh >> /var/log/backup.log 2>&1"
+      }
+    ],
+    "bestPractices": [
+      {
+        "error": "Cron no ejecuta",
+        "solution": "Verifica permisos del script, rutas absolutas, y variables de entorno."
+      },
+      {
+        "error": "No hay variables de entorno",
+        "solution": "cron tiene un entorno mínimo. Define PATH y variables al inicio del crontab."
+      }
+    ],
+    "relatedCommands": [
+      "Usa rutas absolutas en crontab",
+      "Redirige stdout y stderr a un archivo de log",
+      "cron no tiene variable de entorno completa: define PATH manualmente"
+    ],
+    "resources": [
+      {
+        "q": "¿Cron o systemd timers?",
+        "a": "cron es más simple y tradicional. systemd timers ofrecen más control, logging con journalctl, y dependencias."
+      }
+    ],
+    "faq": [
+      "bash-background",
+      "bash-scripting-basics",
+      "bash-exit-codes"
+    ]
+  }
+}

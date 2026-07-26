@@ -1,0 +1,46 @@
+{
+  "id": "bash-basics",
+  "title": "Bash básico",
+  "introduction": "Los fundamentos de Bash son esenciales para trabajar eficientemente en la línea de comandos. En este tutorial aprenderás los comandos básicos y la sintaxis fundamental de Bash.",
+  "sections": [
+    {
+      "title": "Tu primer script Bash",
+      "content": "Un script Bash es simplemente una serie de comandos guardados en un archivo. Para crear tu primer script, sigue estos pasos.",
+      "code": "#!/bin/bash\n# mi_primer_script.sh\n\necho \"¡Hola, Mundo!\"\necho \"La fecha actual es: $(date)\"\necho \"Tu directorio actual es: $(pwd)\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ejecutar scripts",
+      "content": "Para ejecutar un script Bash, primero debes darle permisos de ejecución y luego ejecutarlo.",
+      "code": "# Hacer el script ejecutable\nchmod +x mi_primer_script.sh\n\n# Ejecutar el script\n./mi_primer_script.sh\n\n# O ejecutar sin permisos de ejecución\nbash mi_primer_script.sh",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Navegación básica en el sistema de archivos",
+      "content": "Estos comandos te permiten moverte por el sistema de archivos y manipular archivos y directorios.",
+      "code": "# Listar archivos\nls -la\n\n# Cambiar directorio\ncd /home/usuario\n\n# Crear directorio\nmkdir mi_directorio\n\n# Crear archivo\ntouch archivo.txt\n\n# Copiar archivos\ncp archivo.txt backup.txt\n\n# Mover archivos\nmv archivo.txt /tmp/\n\n# Eliminar archivos\nrm archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Permisos de archivos",
+      "content": "Los permisos determinan quién puede leer, escribir y ejecutar archivos. Entender los permisos es fundamental para la seguridad.",
+      "code": "# Ver permisos\nls -la archivo.txt\n# Ejemplo: -rw-r--r-- 1 usuario grupo 1234 1 ene 15 10:00 archivo.txt\n\n# Cambiar permisos con chmod\ncchmod 755 script.sh    # rwxr-xr-x (ejecutable)\ncchmod 644 archivo.txt  # rw-r--r-- (lectura/escritura)\ncchmod 600 secreto.txt  # rw------- (solo propietario)\n\n# Cambiar propietario\nsudo chown usuario:grupo archivo.txt",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Ya conoces los conceptos básicos de Bash, incluyendo la creación de scripts, navegación del sistema de archivos y gestión de permisos. Estas bases te permitirán abordar temas más avanzados.",
+  "faq": [
+    {
+      "question": "¿Qué es la línea shebang (#!)?",
+      "answer": "La línea shebang (#!) al inicio de un script indica al sistema qué intérprete usar para ejecutar el archivo. Por ejemplo, #!/bin/bash le dice al sistema que use Bash para ejecutar el script."
+    },
+    {
+      "question": "¿Cuál es la diferencia entre chmod 755 y chmod 777?",
+      "answer": "chmod 755 da permisos de ejecución al propietario y permisos de lectura/ejecución a grupo y otros. chmod 777 da permisos completos de lectura, escritura y ejecución a todos, lo cual es un riesgo de seguridad."
+    },
+    {
+      "question": "¿Cómo puedo ver el contenido de un archivo sin abrirlo?",
+      "answer": "Puedes usar el comando 'cat' para mostrar el contenido completo, 'less' para navegar por el archivo, o 'head'/'tail' para ver las primeras o últimas líneas respectivamente."
+    }
+  ]
+}

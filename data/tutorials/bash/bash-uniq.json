@@ -1,0 +1,40 @@
+{
+  "id": "bash-uniq",
+  "title": "Uniq",
+  "introduction": "El comando uniq elimina o identifica líneas duplicadas adyacentes. En este tutorial aprenderás a usar uniq para filtrar duplicados y contar frecuencias de líneas.",
+  "sections": [
+    {
+      "title": "Uso básico de uniq",
+      "content": "Uniq elimina líneas duplicadas adyacentes de la entrada.",
+      "code": "#!/bin/bash\n\n# Crear archivo con duplicados\ncat << 'EOF' > duplicados.txt\nmanzana\nplátano\nmanzana\nnaranja\nplátano\nuva\nmanzana\nEOF\n\n# Eliminar duplicados adyacentes\nuniq duplicados.txt\n\n# Nota: uniq solo elimina duplicados ADYACENTES\n# Si los duplicados no están juntos, primero usa sort",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar todos los duplicados",
+      "content": "Para eliminar todos los duplicados (no solo adyacentes), combina sort con uniq.",
+      "code": "#!/bin/bash\n\n# Eliminar todos los duplicados\ncat duplicados.txt | sort | uniq\n\n# Eliminar duplicados y mostrar conteo\nuniq -c duplicados.txt\n\n# Eliminar duplicados y ordenar por frecuencia\ncat duplicados.txt | sort | uniq -c | sort -rn\n\n# Solo mostrar líneas que aparecen una vez\nuniq -u duplicados.txt\n\n# Solo mostrar líneas duplicadas\nuniq -d duplicados.txt\n\n# Ejemplo práctico: contar palabras\necho \"uno dos uno tres dos uno\" | tr ' ' '\\n' | sort | uniq -c | sort -rn",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Opciones avanzadas de uniq",
+      "content": "Uniq ofrece opciones para comparar líneas de formas específicas.",
+      "code": "#!/bin/bash\n\n# Ignorar los primeros N campos\nuniq -f 1 archivo.txt\n\n# Ignorar los primeros N caracteres\nuniq -s 3 archivo.txt\n\n# Ignorar mayúsculas/minúsculas\nuniq -i archivo.txt\n\n# Comparar solo primeros N caracteres\nuniq -w 5 archivo.txt\n\n# Ejemplo práctico: analizar logs\necho -e \"ERROR 10:30\\nINFO 10:31\\nERROR 10:32\\nINFO 10:33\\nERROR 10:34\" | awk '{print $1}' | sort | uniq -c | sort -rn\n\n# Contar líneas únicas de un archivo\nwc -l < archivo.txt\nsort archivo.txt | uniq | wc -l",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Uniq es una herramienta esencial para eliminar duplicados y contar frecuencias. Combinado con sort, es poderoso para análisis de datos y procesamiento de logs.",
+  "faq": [
+    {
+      "question": "¿Por qué uniq solo elimina duplicados adyacentes?",
+      "answer": "Uniq fue diseñado para ser eficiente y procesar datos en flujos. Para eliminar todos los duplicados, primero ordena los datos con sort para que los duplicados queden juntos."
+    },
+    {
+      "question": "¿Cómo cuento frecuencias de palabras en un archivo?",
+      "answer": "Usa: cat archivo.txt | tr ' ' '\\n' | sort | uniq -c | sort -rn. Esto tr → uniq → sort por frecuencia."
+    },
+    {
+      "question": "¿Puedo usar uniq para comparar archivos?",
+      "answer": "Sí, uniq -d muestra líneas repetidas entre archivos ordenados. También puedes usar diff o comm para comparaciones más detalladas."
+    }
+  ]
+}

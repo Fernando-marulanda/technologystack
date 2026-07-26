@@ -1,0 +1,46 @@
+{
+  "id": "js-scope",
+  "title": "Ámbito (Scope) en JavaScript",
+  "introduction": "El ámbito (scope) determina dónde están accesibles las variables en tu código. Entender el scope es crucial para evitar errores y escribir código limpio y predecible.",
+  "sections": [
+    {
+      "title": "Ámbito global",
+      "content": "Las variables declaradas fuera de cualquier función o bloque tienen ámbito global. Esto significa que son accesibles desde cualquier parte del código, lo cual puede causar conflictos.",
+      "code": "// Variable global\nlet nombreGlobal = 'Sistema';\n\nfunction mostrarNombre() {\n  console.log(nombreGlobal); // Accesible\n}\n\nmostrarNombre();\nconsole.log(nombreGlobal); // Accesible globalmente\n\n// En navegador, las variables globales se añaden a 'window'\n// var globalVar = 'test';\n// console.log(window.globalVar);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Ámbito de función",
+      "content": "Las variables declaradas dentro de una función tienen ámbito de función. Solo son accesibles dentro de esa función y no pueden ser vistas desde fuera.",
+      "code": "function procesarDatos() {\n  let datosInternos = [1, 2, 3, 4, 5];\n  let suma = datosInternos.reduce((a, b) => a + b, 0);\n  \n  console.log('Suma:', suma); // Correcto\n  return suma;\n}\n\nprocesarDatos();\n// console.log(datosInternos); // Error: datosInternos is not defined\n// console.log(suma); // Error: suma is not defined",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Ámbito de bloque",
+      "content": "Las variables declaradas con let y const tienen ámbito de bloque. Un bloque es cualquier código entre llaves { }, como un if, un bucle o simplemente llaves sueltas.",
+      "code": "if (true) {\n  let mensaje = 'Dentro del bloque';\n  const constante = 42;\n  var variable = 'Dentro también';\n}\n\n// console.log(mensaje);   // Error: mensaje is not defined\n// console.log(constante); // Error: constante is not defined\nconsole.log(variable);    // 'Dentro también' (var escapa del bloque)\n\n// Ejemplo práctico con bucle\nfor (let i = 0; i < 3; i++) {\n  setTimeout(() => {\n    console.log(`Iteración: ${i}`); // 0, 1, 2 correctamente\n  }, 100);\n}\n\nfor (var j = 0; j < 3; j++) {\n  setTimeout(() => {\n    console.log(`Con var: ${j}`); // 3, 3, 3 (problema clásico)\n  }, 100);\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Cadena de ámbitos (Scope Chain)",
+      "content": "JavaScript busca variables en la cadena de ámbitos: primero en el ámbito local, luego en el ámbito externo, y así hasta llegar al ámbito global. Esto permite el uso de variables de ámbitos superiores.",
+      "code": "let global = 'Global';\n\nfunction exterior() {\n  let externa = 'Externa';\n  \n  function interior() {\n    let interna = 'Interna';\n    \n    console.log(interna);    // Del ámbito interior\n    console.log(externa);    // Del ámbito exterior (scope chain)\n    console.log(global);     // Del ámbito global (scope chain)\n  }\n  \n  interior();\n  // console.log(interna); // Error: interna no es accesible aquí\n}\n\nexterior();",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Entender el scope te permite controlar la visibilidad de tus variables. Usa let y const para mantener las variables en el ámbito más pequeño posible, evitando efectos colaterales y bugs difíciles de encontrar.",
+  "faq": [
+    {
+      "question": "¿Por qué var puede causar problemas?",
+      "answer": "var tiene ámbito de función en lugar de bloque, lo que puede causar que variables 'se escapen' de bucles y condicionales. Usando let y const, las variables permanecen dentro del bloque donde fueron declaradas."
+    },
+    {
+      "question": "¿Qué es el hoisting y cómo afecta al scope?",
+      "answer": "El hoisting mueve las declaraciones al inicio de su ámbito. Con var, la declaración y el valor se mueven. Con let/const, solo la declaración se mueve (zona temporal), pero no se puede usar antes de su línea de declaración."
+    },
+    {
+      "question": "¿Puedo declarar variables con el mismo nombre en ámbitos diferentes?",
+      "answer": "Sí, se llama 'shadowing'. Una variable en un ámbito interno puede 'tapar' a una variable del ámbito externo con el mismo nombre. Es válido pero puede causar confusión."
+    }
+  ]
+}

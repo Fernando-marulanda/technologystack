@@ -1,0 +1,46 @@
+{
+  "id": "js-arraybuffer",
+  "title": "ArrayBuffer en JavaScript",
+  "introduction": "ArrayBuffer es un objeto que representa un buffer de memoria binaria de tamaño fijo. Es la base de todos los Typed Arrays y DataView, y es fundamental para trabajar con datos de bajo nivel en JavaScript, como archivos, redes y gráficos.",
+  "sections": [
+    {
+      "title": "Crear y manipular ArrayBuffer",
+      "content": "ArrayBuffer crea un bloque de memoria contigua de bytes. No se puede acceder directamente a los bytes; necesitas Typed Arrays o DataView para leer y escribir datos. El tamaño se establece al crear el buffer y no se puede cambiar.",
+      "code": "// Crear ArrayBuffer de diferentes tamaños\nconst bufferPequeño = new ArrayBuffer(4); // 4 bytes\nconst bufferMediano = new ArrayBuffer(1024); // 1 KB\nconst bufferGrande = new ArrayBuffer(1024 * 1024); // 1 MB\n\nconsole.log(bufferPequeño.byteLength); // 4\nconsole.log(bufferMediano.byteLength); // 1024\n\n// Crear vista para leer/escribir\nconst vista = new Uint8Array(bufferPequeño);\n\n// Escribir datos\nvista[0] = 0x48; // 'H' en ASCII\nvista[1] = 0x6F; // 'o'\nvista[2] = 0x6C; // 'l'\nvista[3] = 0x61; // 'a'\n\n// Leer como string\nconst decoder = new TextDecoder();\nconsole.log(decoder.decode(bufferPequeño)); // 'Hola'\n\n// Crear desde array existente\nconst datos = new Uint8Array([72, 111, 108, 97, 32, 77, 117, 110, 100, 111]);\nconst bufferDesdeDatos = datos.buffer;\nconsole.log(new TextDecoder().decode(bufferDesdeDatos)); // 'Hola Mundo'\n\n// Slice (copiar parcialmente)\nconst copiaParcial = bufferDesdeDatos.slice(0, 4);\nconsole.log(new TextDecoder().decode(copiaParcial)); // 'Hola'\n\n// Transferir (mover propiedad sin copiar)\nconst bufferOriginal = new ArrayBuffer(1024);\nconst vistaOriginal = new Uint8Array(bufferOriginal);\nvistaOriginal[0] = 42;\n\nconst bufferTransferido = bufferOriginal.transfer(); // bufferOriginal queda vacío\nconst vistaTransferida = new Uint8Array(bufferTransferido);\nconsole.log(vistaTransferida[0]); // 42",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "ArrayBuffer con archivos (File API)",
+      "content": "ArrayBuffer se usa comúnmente para leer archivos como buffers binarios. La API de FileReader permite cargar archivos completos en ArrayBuffer para procesarlos sin depender de servidores externos.",
+      "code": "<!-- Lectura de archivos como ArrayBuffer -->\n<input type=\"file\" id=\"archivo\" accept=\"*/*\">\n<div id=\"info-archivo\"></div>\n<div id=\"contenido\"></div>\n\n<script>\ndocument.getElementById('archivo').addEventListener('change', async (e) => {\n  const archivo = e.target.files[0];\n  if (!archivo) return;\n\n  // Información del archivo\n  document.getElementById('info-archivo').innerHTML = `\n    <p><strong>Nombre:</strong> ${archivo.name}</p>\n    <p><strong>Tamaño:</strong> ${archivo.size} bytes (${(archivo.size / 1024).toFixed(2)} KB)</p>\n    <p><strong>Tipo:</strong> ${archivo.type || 'desconocido'}</p>\n    <p><strong>Última modificación:</strong> ${new Date(archivo.lastModified).toLocaleString()}</p>\n  `;\n\n  // Leer como ArrayBuffer\n  const buffer = await archivo.arrayBuffer();\n\n  // Interpretar según el tipo\n  const vista = new Uint8Array(buffer);\n\n  // Verificar firma del archivo (magic bytes)\n  const firma = [...vista.slice(0, 8)]\n    .map(b => b.toString(16).padStart(2, '0'))\n    .join(' ');\n\n  let tipoDetectado = 'Desconocido';\n  if (vista[0] === 0x89 && vista[1] === 0x50) tipoDetectado = 'PNG';\n  else if (vista[0] === 0xFF && vista[1] === 0xD8) tipoDetectado = 'JPEG';\n  else if (vista[0] === 0x25 && vista[1] === 0x50) tipoDetectado = 'PDF';\n  else if (vista[0] === 0x50 && vista[1] === 0x4B) tipoDetectado = 'ZIP/DOCX';\n\n  document.getElementById('contenido').innerHTML = `\n    <p><strong>Firma hexadecimal:</strong> ${firma}</p>\n    <p><strong>Tipo detectado:</strong> ${tipoDetectado}</p>\n    <p><strong>Primeros 20 bytes:</strong> ${[...vista.slice(0, 20)].join(', ')}</p>\n  `;\n});\n</script>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Compartir ArrayBuffer entre Web Workers",
+      "content": "ArrayBuffer se puede transferir entre Web Workers de forma eficiente usando transfer(), que mueve la propiedad del buffer sin copiar datos. Esto es ideal para procesamiento paralelo de datos binarios.",
+      "code": "// worker-procesador.js\nself.onmessage = async (evento) => {\n  const { tipo, buffer } = evento.data;\n\n  if (tipo === 'procesar_imagen') {\n    // Recibir ArrayBuffer como vista Uint8ClampedArray\n    const pixels = new Uint8ClampedArray(buffer);\n\n    // Procesar: convertir a escala de grises\n    for (let i = 0; i < pixels.length; i += 4) {\n      const promedio = (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3;\n      pixels[i] = promedio;\n      pixels[i + 1] = promedio;\n      pixels[i + 2] = promedio;\n    }\n\n    // Enviar de vuelta con transfer\n    self.postMessage(\n      { tipo: 'imagen_procesada', buffer: pixels.buffer },\n      [pixels.buffer] // Transferir propiedad\n    );\n  }\n};",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Construcción de protocolos binarios",
+      "content": "ArrayBuffer es ideal para crear protocolos de comunicación binarios eficientes, como los usados en WebSockets de bajo nivel, WebRTC y juegos en tiempo real. Un protocolo binario es más compacto y rápido que JSON.",
+      "code": "// Protocolo binario simple para mensajería\nclass ProtocoloBinario {\n  // Formo del mensaje:\n  // [tipo: uint8][longitud: uint16][datos: uint8[]]\n\n  static crearMensaje(tipo, datos) {\n    const encoder = new TextEncoder();\n    const datosBytes = encoder.encode(JSON.stringify(datos));\n    const longitud = datosBytes.length;\n\n    // Tamaño total: 1 (tipo) + 2 (longitud) + datos\n    const buffer = new ArrayBuffer(3 + longitud);\n    const vista = new DataView(buffer);\n\n    // Escribir tipo (1 byte)\n    vista.setUint8(0, tipo);\n    // Escribir longitud (2 bytes, big-endian)\n    vista.setUint16(1, longitud, false);\n    // Escribir datos\n    const datosArray = new Uint8Array(buffer, 3);\n    datosArray.set(datosBytes);\n\n    return buffer;\n  }\n\n  static parsearMensaje(buffer) {\n    const vista = new DataView(buffer);\n    const tipo = vista.getUint8(0);\n    const longitud = vista.getUint16(1, false);\n    const datosBytes = new Uint8Array(buffer, 3, longitud);\n\n    const decoder = new TextDecoder();\n    const datos = JSON.parse(decoder.decode(datosBytes));\n\n    return { tipo, datos };\n  }\n}\n\n// Constantes de tipo de mensaje\nconst TIPOS = {\n  TEXTO: 1,\n  IMAGEN: 2,\n  PING: 3,\n  PONG: 4\n};\n\n// Crear y parsear mensaje\nconst mensaje = ProtocoloBinario.crearMensaje(\n  TIPOS.TEXTO,\n  { remitente: 'Carlos', contenido: '¡Hola!' }\n);\n\nconsole.log(`Tamaño del mensaje: ${mensaje.byteLength} bytes`);\n\nconst parseado = ProtocoloBinario.parsearMensaje(mensaje);\nconsole.log(parseado);\n// { tipo: 1, datos: { remitente: 'Carlos', contenido: '¡Hola!' } }\n\n// Comparación de tamaño con JSON\nconst jsonStr = JSON.stringify({ tipo: TIPOS.TEXTO, datos: { remitente: 'Carlos', contenido: '¡Hola!' } });\nconsole.log(`JSON: ${jsonStr.length} caracteres`);\nconsole.log(`Binario: ${mensaje.byteLength} bytes`);",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "ArrayBuffer es la base del procesamiento de datos binarios en JavaScript. Desde leer archivos locales hasta construir protocolos de comunicación eficientes, ArrayBuffer proporciona la memoria compartida que necesitan Typed Arrays y DataView. Es esencial para aplicaciones multimedia, juegos y comunicaciones de alto rendimiento.",
+  "faq": [
+    {
+      "question": "¿ArrayBuffer tiene un tamaño máximo?",
+      "answer": "El tamaño máximo depende del navegador y del sistema. En general, los navegadores modernos soportan ArrayBuffer de hasta 2GB en sistemas de 64 bits. En sistemas de 32 bits, el límite puede ser menor. Para buffers grandes, considera usar múltiples ArrayBuffer."
+    },
+    {
+      "question": "¿Qué es transfer() y cuándo usarlo?",
+      "answer": "transfer() mueve la propiedad de un ArrayBuffer de un contexto a otro sin copiar datos. Es útil al enviar buffers a Web Workers. Después de transferir, el ArrayBuffer original queda vacío (byteLength = 0). Úsalo cuando el buffer ya no se usará en el contexto original."
+    },
+    {
+      "question": "¿Cómo sé si ArrayBuffer es compatible con structuredClone()?",
+      "answer": "structuredClone() es soportado por todos los navegadores modernos (Chrome 98+, Firefox 94+, Safari 15.4+). Si necesitas compatibilidad más amplia, usa postMessage() con transfer() que tiene mejor soporte legacy."
+    }
+  ]
+}

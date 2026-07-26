@@ -1,0 +1,42 @@
+{
+  "id": "git-flow",
+  "title": "Git Flow básico",
+  "introduction": "Git Flow es una estrategia de ramas que define un flujo de trabajo estructurado para el desarrollo de software. Establece ramas específicas para features, releases y hotfixes que mantienen el proyecto organizado.",
+  "sections": [
+    {
+      "title": "Las ramas principales en Git Flow",
+      "content": "Git Flow utiliza dos ramas perpetuas: main (producción) y develop (desarrollo). main siempre refleja el estado de producción y develop integra todas las features completadas.",
+      "code": "git switch -c develop\ngit push -u origin develop",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear ramas de feature",
+      "content": "Cada nueva funcionalidad se desarrolla en una rama feature separada que se crea desde develop. Cuando está lista, se fusiona de vuelta a develop.",
+      "code": "git switch -c feature/sistema-de-pagos develop\ngit push -u origin feature/sistema-de-pagos",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear ramas de release",
+      "content": "Cuando develop tiene suficientes features para una nueva versión, se crea una rama de release. Aquí se prepara la versión final con ajustes y correcciones menores.",
+      "code": "git switch -c release/1.2.0 develop\ngit tag -a v1.2.0 -m \"Versión 1.2.0\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Crear ramas de hotfix",
+      "content": "Los hotfixes corrigen errores críticos en producción. Se crean desde main y se fusionan tanto en main como en develop para mantener la corrección en ambas ramas.",
+      "code": "git switch -c hotfix/corregir-error-pago main\ngit merge --no-ff hotfix/corregir-error-pago main\ngit merge --no-ff hotfix/corregir-error-pago develop",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Git Flow proporciona una estructura clara para el ciclo de vida del desarrollo. Es ideal para proyectos con ciclos de release definidos y múltiples versiones en producción.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo usar Git Flow?",
+      "answer": "Es ideal para proyectos con releases programados y múltiples versiones en producción. Para proyectos con despliegue continuo, puede ser demasiado pesado."
+    },
+    {
+      "question": "¿Existe una herramienta que automatice Git Flow?",
+      "answer": "Sí, la herramienta 'git-flow' automatiza la creación y fusión de ramas según la convención."
+    }
+  ]
+}

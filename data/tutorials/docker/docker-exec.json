@@ -1,0 +1,36 @@
+{
+  "id": "docker-exec",
+  "title": "Docker Exec",
+  "introduction": "Docker Exec te permite ejecutar comandos dentro de un contenedor en ejecución. Es una herramienta esencial para depurar, inspeccionar el estado interno y realizar tareas de mantenimiento sin detener el contenedor.",
+  "sections": [
+    {
+      "title": "Abrir una shell interactiva",
+      "content": "El flag -it abre una terminal interactiva dentro del contenedor. Esto te permite ejecutar comandos como si estuvieras dentro del sistema operativo del contenedor.",
+      "code": "docker exec -it mi-contenedor sh\ndocker exec -it mi-contenedor bash\ndocker exec -it mi-contenedor /bin/sh",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ejecutar comandos puntuales",
+      "content": "No necesitas abrir una shell para ejecutar un comando específico. Docker exec ejecuta el comando y muestra la salida sin abrir una sesión interactiva.",
+      "code": "docker exec mi-contenedor cat /etc/os-release\ndocker exec mi-contenedor ls -la /app\ndocker exec mi-contenedor whoami",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "docker run vs docker exec",
+      "content": "docker run crea un nuevo contenedor, mientras que docker exec ejecuta un comando en un contenedor existente. Ambos son útiles en diferentes situaciones.",
+      "code": "# Nuevo contenedor temporal\ndocker run -it --rm node:18-alpine sh\n\n# Ejecutar en contenedor existente\ndocker exec -it mi-contenedor node --version",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar usuario y variables",
+      "content": "Puedes especificar el usuario, directorio de trabajo y variables de entorno al ejecutar comandos con docker exec para mayor control sobre el contexto de ejecución.",
+      "code": "docker exec -u root -w /app mi-contenedor ls -la\ndocker exec -e NODE_ENV=test mi-contenedor npm test\ndocker exec -u 1000:1000 mi-contenedor whoami",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Docker exec es una herramienta indispensable para el día a día con Docker. Úsala para depurar problemas, verificar configuraciones y realizar tareas de mantenimiento.",
+  "faq": [
+    {"question": "¿Por qué no funciona bash en algunos contenedores?", "answer": "Algunas imágenes minimalistas como Alpine no incluyen bash. Usa sh como alternativa."},
+    {"question": "¿Es seguro usar docker exec en producción?", "answer": "Docker exec es seguro para depuración, pero evita usarlo en producción. Prefiere configurar logs y monitoreo adecuados."}
+  ]
+}

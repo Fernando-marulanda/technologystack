@@ -1,0 +1,42 @@
+{
+  "id": "hostname",
+  "title": "Cómo cambiar hostname",
+  "introduction": "El hostname es el nombre que identifica a un servidor en la red. Cambiarlo es necesario para personalizar la identidad del sistema. En este tutorial aprenderás varias formas de modificarlo.",
+  "sections": [
+    {
+      "title": "Ver el hostname actual",
+      "content": "Puedes consultar el hostname actual con el comando hostname o hostnamectl.",
+      "code": "hostname\nhostnamectl",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Cambiar hostname con hostnamectl",
+      "content": "hostnamectl es la herramienta recomendada en sistemas con systemd para cambiar el hostname de forma persistente.",
+      "code": "sudo hostnamectl set-hostname mi-servidor",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Editar /etc/hostname",
+      "content": "En distribuciones sin systemd, puedes cambiar el hostname editando directamente el archivo /etc/hostname.",
+      "code": "sudo nano /etc/hostname",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Actualizar /etc/hosts",
+      "content": "Después de cambiar el hostname, actualiza /etc/hosts para que el sistema resuelva correctamente su propio nombre.",
+      "code": "sudo nano /etc/hosts\n# Cambia la línea: 127.0.1.1  hostname_anterior\n# Por: 127.0.1.1  mi-servidor",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Hostname transitorio vs estático",
+      "content": "El hostname estático es el persistente tras reinicios. El transitorio es temporal y puede ser diferente. hostnamectl muestra ambos.",
+      "code": "hostnamectl set-hostname --static mi-servidor\nhostnamectl set-hostname --transient mi-servidor-temp",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Cambiar el hostname es un proceso sencillo pero importante para la identificación del servidor. Siempre actualiza /etc/hosts después del cambio.",
+  "faq": [
+    {"question": "¿El cambio de hostname requiere reinicio?", "answer": "No, el cambio con hostnamectl es inmediato. Solo afecta a sesiones nuevas."},
+    {"question": "¿Puedo usar espacios en el hostname?", "answer": "No, el hostname no debe contener espacios. Usa guiones o guiones bajos."}
+  ]
+}

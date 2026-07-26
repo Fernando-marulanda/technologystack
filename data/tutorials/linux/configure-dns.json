@@ -1,0 +1,42 @@
+{
+  "id": "configure-dns",
+  "title": "Cómo configurar DNS",
+  "introduction": "El DNS es el sistema que traduce nombres de dominio a direcciones IP. Configurar servidores DNS correctos es esencial para la conectividad y velocidad de navegación.",
+  "sections": [
+    {
+      "title": "Ver la configuración actual",
+      "content": "El archivo /etc/resolv.conf contiene los servidores DNS que usa el sistema. Puedes consultarlo directamente.",
+      "code": "cat /etc/resolv.conf",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar DNS con systemd-resolved",
+      "content": "En distribuciones modernas, systemd-resolved gestiona la resolución DNS. Puedes configurarlo con resolvectl.",
+      "code": "resolvectl status\nresolvectl dns eth0 8.8.8.8 8.8.4.4",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Consultar registros DNS",
+      "content": "dig es una herramienta avanzada para consultar registros DNS y diagnosticar problemas de resolución.",
+      "code": "dig google.com\ndig google.com MX\ndig +short example.com",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usar nslookup",
+      "content": "nslookup es una herramienta más simple para consultar registros DNS. Es ideal para verificaciones rápidas.",
+      "code": "nslookup google.com\nnslookup -type=MX example.com",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Editar resolv.conf manualmente",
+      "content": "En sistemas sin systemd-resolved, edita /etc/resolv.conf para cambiar los servidores DNS del sistema.",
+      "code": "sudo nano /etc/resolv.conf\n# nameserver 8.8.8.8\n# nameserver 8.8.4.4\n# nameserver 1.1.1.1",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Un buen servidor DNS mejora la velocidad y seguridad de la resolución. Usa DNS públicos confiables como Google (8.8.8.8) o Cloudflare (1.1.1.1).",
+  "faq": [
+    {"question": "¿Cuál es el mejor DNS público?", "answer": "Google DNS (8.8.8.8), Cloudflare (1.1.1.1) y OpenDNS (208.67.222.222) son los más rápidos y confiables."},
+    {"question": "¿Por qué se restablece /etc/resolv.conf?", "answer": "Algunos gestores de red como NetworkManager o systemd-resolved administran este archivo automáticamente. Configura DNS a través de ellos."}
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "security-https",
+  "title": "Configuración HTTPS",
+  "introduction": "HTTPS cifra la comunicación entre el navegador y el servidor, evitando que terceros intercepten datos. Es obligatorio para cualquier sitio web moderno. Aprende a configurar HTTPS correctamente.",
+  "sections": [
+    {
+      "title": "Instalación de certificado con Let's Encrypt",
+      "content": "Let's Encrypt proporciona certificados SSL/TLS gratuitos. Certbot automatiza la instalación y renovación.",
+      "code": "# Instalar certbot en Ubuntu/Debian\nsudo apt update\nsudo apt install certbot python3-certbot-nginx\n\n# Obtener certificado para el dominio\nsudo certbot --nginx -d ejemplo.com -d www.ejemplo.com\n\n# Modo standalone (sin servidor web)\nsudo certbot certonly --standalone -d ejemplo.com\n\n# Verificar certificado\nsudo certbot certificates\n\n# Renovar certificados (certbot configura cron automáticamente)\nsudo certbot renew --dry-run\n\n# Verificar renovación automática\nsudo systemctl status certbot.timer",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configuración de Nginx con HTTPS",
+      "content": "Configura Nginx para servir contenido solo por HTTPS con headers de seguridad adicionales.",
+      "code": "# Configuración HTTPS segura en Nginx\nsudo tee /etc/nginx/sites-available/ejemplo.com << 'EOF'\nserver {\n    listen 80;\n    server_name ejemplo.com www.ejemplo.com;\n    # Redirigir todo a HTTPS\n    return 301 https://$server_name$request_uri;\n}\n\nserver {\n    listen 443 ssl http2;\n    server_name ejemplo.com www.ejemplo.com;\n\n    # Certificados SSL\n    ssl_certificate /etc/letsencrypt/live/ejemplo.com/fullchain.pem;\n    ssl_certificate_key /etc/letsencrypt/live/ejemplo.com/privkey.pem;\n\n    # Configuración SSL segura\n    ssl_protocols TLSv1.2 TLSv1.3;\n    ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384;\n    ssl_prefer_server_ciphers off;\n\n    # HSTS\n    add_header Strict-Transport-Security \"max-age=63072000; includeSubDomains; preload\" always;\n\n    # Headers de seguridad\n    add_header X-Frame-Options \"DENY\" always;\n    add_header X-Content-Type-Options \"nosniff\" always;\n    add_header X-XSS-Protection \"1; mode=block\" always;\n    add_header Referrer-Policy \"strict-origin-when-cross-origin\" always;\n\n    # OCSP Stapling\n    ssl_stapling on;\n    ssl_stapling_verify on;\n    ssl_trusted_certificate /etc/letsencrypt/live/ejemplo.com/chain.pem;\n    resolver 8.8.8.8 8.8.4.4 valid=300s;\n    resolver_timeout 5s;\n\n    location / {\n        proxy_pass http://localhost:3000;\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n}\nEOF\n\n# Activar sitio\nsudo ln -s /etc/nginx/sites-available/ejemplo.com /etc/nginx/sites-enabled/\nsudo nginx -t && sudo systemctl reload nginx",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configuración de Apache con HTTPS",
+      "content": "Configura Apache con HTTPS habilitado y headers de seguridad.",
+      "code": "# Habilitar módulos SSL y headers\nsudo a2enmod ssl\nsudo a2enmod headers\nsudo a2enmod rewrite\n\n# Configuración HTTPS en Apache\nsudo tee /etc/apache2/sites-available/ejemplo-ssl.conf << 'EOF'\n<VirtualHost *:443>\n    ServerName ejemplo.com\n    ServerAlias www.ejemplo.com\n    DocumentRoot /var/www/ejemplo\n\n    SSLEngine on\n    SSLCertificateFile /etc/letsencrypt/live/ejemplo.com/fullchain.pem\n    SSLCertificateKeyFile /etc/letsencrypt/live/ejemplo.com/privkey.pem\n\n    # Protocolos seguros\n    SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1\n    SSLCipherSuite ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256\n    SSLHonorCipherOrder on\n\n    # Headers de seguridad\n    Header always set Strict-Transport-Security \"max-age=63072000; includeSubDomains; preload\"\n    Header always set X-Frame-Options \"DENY\"\n    Header always set X-Content-Type-Options \"nosniff\"\n    Header always set X-XSS-Protection \"1; mode=block\"\n\n    # OCSP Stapling\n    SSLUseStapling On\n    SSLStaplingCache \"shmcb:logs/stapling-cache(150000)\"\n\n    <Directory /var/www/ejemplo>\n        AllowOverride All\n        Require all granted\n    </Directory>\n</VirtualHost>\nEOF\n\n# Redirigir HTTP a HTTPS\nsudo tee /etc/apache2/sites-available/ejemplo-redireccion.conf << 'EOF'\n<VirtualHost *:80>\n    ServerName ejemplo.com\n    ServerAlias www.ejemplo.com\n    Redirect permanent / https://ejemplo.com/\n</VirtualHost>\nEOF\n\n# Activar sitios\nsudo a2ensite ejemplo-ssl.conf ejemplo-redireccion.conf\nsudo systemctl reload apache2",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Verificación de configuración HTTPS",
+      "content": "Verifica que tu configuración HTTPS sea correcta y esté optimizada para seguridad.",
+      "code": "# Verificar certificado SSL con openssl\nopenssl s_client -connect ejemplo.com:443 -servername ejemplo.com\n\n# Verificar que HTTP redirige a HTTPS\ncurl -I http://ejemplo.com\n# Debería mostrar: HTTP/1.1 301 Moved Permanently con Location: https://ejemplo.com/\n\n# Verificar headers de seguridad\ncurl -I https://ejemplo.com\n# Debería incluir: strict-transport-security, x-frame-options, etc.\n\n# Verificar protocolos soportados\nnmap --script ssl-enum-ciphers -p 443 ejemplo.com\n\n# Verificar vulnerabilidades SSL\ntestssl.sh https://ejemplo.com\n\n# Verificar HSTS\n# https://hstspreload.org/ - Subir dominio para preloading\n\necho \"Verificación completada. Revisa los resultados arriba.\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "HTTPS es obligatorio para proteger la privacidad e integridad de datos. Usa Let's Encrypt para certificados gratuitos, configura TLS 1.2+ y habilita HSTS. Verifica la configuración regularmente.",
+  "faq": [
+    {
+      "question": "¿HTTP debe redirigir a HTTPS?",
+      "answer": "Sí, siempre. Configura una redirección 301 permanente en el puerto 80 para forzar HTTPS en todas las peticiones."
+    },
+    {
+      "question": "¿Qué es HSTS y debo habilitarlo?",
+      "answer": "HSTS (HTTP Strict Transport Security) le dice al navegador que solo use HTTPS. Debes habilitarlo con max-age alto (1 año mínimo) y considerar HSTS preload."
+    },
+    {
+      "question": "¿Cuánto cuesta un certificado SSL?",
+      "answer": "Let's Encrypt ofrece certificados gratuitos. Para certificados wildcard o con garantía, los certificados comerciales cuestan desde $10/año."
+    }
+  ]
+}

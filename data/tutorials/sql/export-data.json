@@ -1,0 +1,42 @@
+{
+  "id": "export-data",
+  "title": "Exportar datos",
+  "introduction": "Exportar datos de MySQL es esencial para respaldos, migraciones y análisis externos. MySQL ofrece múltiples métodos como INTO OUTFILE, mysqldump y herramientas de línea de comandos para diferentes necesidades.",
+  "sections": [
+    {
+      "title": "SELECT INTO OUTFILE",
+      "content": "SELECT INTO OUTFILE exporta el resultado de una consulta directamente a un archivo CSV o TXT en el servidor MySQL.",
+      "code": "SELECT *\nINTO OUTFILE '/ruta/export/empleados.csv'\nFIELDS TERMINATED BY ','\nENCLOSED BY '\"'\nLINES TERMINATED BY '\\n'\nFROM empleados\nWHERE departamento_id = 5;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "mysqldump para exportar tablas",
+      "content": "mysqldump es una herramienta de línea de comandos para exportar bases de datos completas o tablas específicas en formato SQL.",
+      "code": "mysqldump -u usuario -p mi_base_de_datos empleados > empleados_backup.sql\n\nmysqldump -u usuario -p mi_base_de_datos empleados productos > tablas_backup.sql",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Exportar solo estructura",
+      "content": "Se puede exportar únicamente la estructura de tablas sin datos usando la opción --no-data de mysqldump.",
+      "code": "mysqldump -u usuario -p --no-data mi_base_de_datos > estructura.sql\n\nmysqldump -u usuario -p --no-create-info mi_base_de_datos > solo_datos.sql",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Exportar con condiciones",
+      "content": "mysqldump permite exportar datos con filtros usando --where o consultas personalizadas para exportar solo los datos necesarios.",
+      "code": "mysqldump -u usuario -p mi_base_de_datos empleados --where=\"departamento_id=5\" > empleados_ventas.sql\n\nmysqldump -u usuario -p --quick --lock-tables=false mi_base_de_datos > backup_completo.sql",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Elegir el método de exportación adecuado depende de si necesitas datos en formato CSV, respaldo completo SQL o extracción parcial de tablas específicas.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar SELECT INTO OUTFILE vs mysqldump?",
+      "answer": "SELECT INTO OUTFILE es ideal para exportar datos en formato CSV para análisis externo. mysqldump se usa para respaldos completos de bases de datos en formato SQL."
+    },
+    {
+      "question": "¿Puedo exportar datos de forma programática?",
+      "answer": "Sí, tanto LOAD DATA INFILE como mysqldump pueden ejecutarse desde scripts automatizados, cron jobs o aplicaciones para exportaciones programadas."
+    }
+  ]
+}

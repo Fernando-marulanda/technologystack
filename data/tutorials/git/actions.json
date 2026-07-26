@@ -1,0 +1,37 @@
+{
+  "id": "actions",
+  "title": "GitHub Actions básico",
+  "introduction": "GitHub Actions es la plataforma de CI/CD integrada en GitHub. Aprenderás a crear workflows, definir jobs, steps y triggers para automatizar tus flujos de trabajo de desarrollo.",
+  "sections": [
+    {
+      "title": "Estructura de un Workflow",
+      "content": "Un workflow se define en un archivo YAML dentro de .github/workflows/. Contiene jobs, steps y la configuración de triggers que activan la ejecución.",
+      "code": "mkdir -p .github/workflows\ncat > .github/workflows/ci.yml << 'EOF'\nname: CI\non: [push, pull_request]\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: Instalar dependencias\n        run: npm install\n      - name: Ejecutar tests\n        run: npm test\nEOF",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Triggers Comunes",
+      "content": "Los triggers determinan cuándo se ejecuta un workflow. Puedes activarlo con push, pull requests, horarios programados o eventos manuales.",
+      "code": "cat > .github/workflows/scheduled.yml << 'EOF'\nname: Build Semanal\non:\n  schedule:\n    - cron: '0 8 * * 1'\n  workflow_dispatch:\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo \"Ejecución programada\"\nEOF",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usar Variables de Entorno y Secrets",
+      "content": "Los secrets almacenan datos sensibles como tokens y contraseñas. Las variables de entorno se usan para configurar el comportamiento del workflow.",
+      "code": "cat > .github/workflows/deploy.yml << 'EOF'\nname: Deploy\non: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    env:\n      NODE_ENV: production\n    steps:\n      - uses: actions/checkout@v4\n      - name: Desplegar\n        run: echo \"Desplegando...\"\n        env:\n          API_KEY: ${{ secrets.API_KEY }}\nEOF",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Matriz de Builds",
+      "content": "Las matrices permiten ejecutar el mismo job con diferentes configuraciones, como múltiples versiones de Node.js o diferentes sistemas operativos.",
+      "code": "cat > .github/workflows/matrix.yml << 'EOF'\nname: Test Matrix\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        node-version: [18, 20, 22]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node-version }}\n      - run: npm install && npm test\nEOF",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "GitHub Actions automatiza tareas repetitivas como testing, build y despliegue. Comienza con workflows simples y ve complejándolos según las necesidades de tu proyecto.",
+  "faq": [
+    {"question": "¿Cuántos minutos de ejecución tengo?", "answer": "Los repositorios públicos tienen minutos ilimitados. Los repositorios privados tienen 2,000 minutos mensuales en el plan gratuito."},
+    {"question": "¿Puedo reutilizar workflows de otros repositorios?", "answer": "Sí, usa 'uses: owner/repo/.github/workflows/file.yml@main' para reutilizar workflows compartidos."},
+    {"question": "¿Cómo cancelo un workflow en ejecución?", "answer": "Usa 'gh run cancel <run-id>' o 'gh run list' para ver los workflows activos y cancelarlos."}
+  ]
+}

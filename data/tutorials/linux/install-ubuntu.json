@@ -1,0 +1,43 @@
+{
+  "id": "install-ubuntu",
+  "title": "Cómo instalar Ubuntu",
+  "introduction": "Ubuntu es una de las distribuciones Linux más populares y fáciles de usar. En este tutorial aprenderás a instalar Ubuntu tanto en modo servidor como de escritorio, creando un USB booteable y configurando particiones correctamente.",
+  "sections": [
+    {
+      "title": "Crear USB booteable",
+      "content": "Antes de instalar Ubuntu necesitas crear un USB booteable con la imagen ISO. Puedes usar herramientas como Rufus en Windows o dd en Linux para grabar la imagen en un USB de al menos 4 GB.",
+      "code": "sudo dd if=ubuntu-22.04-desktop-amd64.iso of=/dev/sdb bs=4M status=progress && sync",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar particiones",
+      "content": "Durante la instalación puedes elegir entre instalar Ubuntu junto a otro sistema (dual boot) o usar todo el disco. Para un dual boot, reduce la partición existente y crea una nueva para Ubuntu. Se recomienda al menos 25 GB para la partición raíz.",
+      "code": "# Particiones recomendadas para Ubuntu\n# /dev/sda1  -  512 MB  -  /boot/efi  (FAT32)\n# /dev/sda2  -  50 GB   -  /          (ext4)\n# /dev/sda3  -  4 GB    -  swap       (swap)",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Instalar Ubuntu Server",
+      "content": "Ubuntu Server se instala completamente desde la línea de comandos. El instalador te guiará paso a paso para configurar el idioma, teclado, red, almacenamiento y usuario. Es ideal para servidores y entornos de producción.",
+      "code": "# Después de la instalación, actualiza el sistema\nsudo apt update && sudo apt upgrade -y\n\n# Instala utilidades básicas\nsudo apt install -y curl wget git vim",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Instalar Ubuntu Desktop",
+      "content": "Ubuntu Desktop incluye entorno gráfico GNOME por defecto. Durante la instalación puedes elegir instalar codecs multimedia, controladores propietarios y software de terceros para una mejor experiencia de uso.",
+      "code": "# Verificar la versión instalada\nlsb_release -a\n\n# Verificar el entorno de escritorio\necho $XDG_CURRENT_DESKTOP",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configuración post-instalación",
+      "content": "Después de instalar Ubuntu es recomendable configurar el firewall, instalar controladores adicionales y habilitar actualizaciones automáticas para mantener el sistema seguro y actualizado.",
+      "code": "# Habilitar el firewall\nsudo ufw enable\nsudo ufw status verbose\n\n# Habilitar actualizaciones automáticas\nsudo apt install -y unattended-upgrades\nsudo dpkg-reconfigure -plow unattended-upgrades",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Ubuntu es una excelente opción tanto para principiantes como para usuarios avanzados. Con la instalación correcta y la configuración post-instalación tendrás un sistema estable y seguro listo para usar.",
+  "faq": [
+    {"question": "¿Cuánto espacio mínimo necesita Ubuntu?", "answer": "Ubuntu Desktop requiere al menos 25 GB de disco, aunque se recomienda 50 GB o más para comodidad. Ubuntu Server necesita aproximadamente 2 GB para una instalación mínima."},
+    {"question": "¿Puedo instalar Ubuntu junto a Windows?", "answer": "Sí, Ubuntu soporta dual boot con Windows. Durante la instalación selecciona 'Instalar junto a Windows' y el instalador se encargará de configurar el gestor de arranque GRUB."},
+    {"question": "¿Qué versión de Ubuntu debo instalar?", "answer": "Para uso general se recomienda la última LTS (Long Term Support) que ofrece 5 años de soporte. La versión más reciente LTS es ideal para estabilidad y seguridad."}
+  ]
+}

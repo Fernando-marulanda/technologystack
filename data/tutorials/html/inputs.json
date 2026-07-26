@@ -1,0 +1,52 @@
+{
+  "id": "inputs",
+  "title": "Inputs",
+  "introduction": "Los campos de entrada son los elementos interactivos fundamentales de cualquier formulario HTML5. Cada tipo de input está diseñado para un propósito específico, facilitando la recogida de datos y mejorando la experiencia del usuario con validación integrada del navegador.",
+  "sections": [
+    {
+      "title": "Inputs de texto",
+      "content": "El input de tipo text acepta cualquier texto sin formato. El tipo password oculta los caracteres escritos. El tipo email valida automáticamente el formato de correo. Cada tipo ofrece validación nativa del navegador y experiencias de autocompletado específicas para cada dispositivo.",
+      "code": "<!-- Texto simple -->\n<label for=\"nombre\">Nombre:</label>\n<input type=\"text\" id=\"nombre\" name=\"nombre\"\n       placeholder=\"Escribe tu nombre\"\n       maxlength=\"50\"\n       autocomplete=\"name\">\n\n<!-- Contraseña -->\n<label for=\"pass\">Contraseña:</label>\n<input type=\"password\" id=\"pass\" name=\"pass\"\n       minlength=\"8\"\n       autocomplete=\"new-password\">\n\n<!-- Email con validación automática -->\n<label for=\"email\">Email:</label>\n<input type=\"email\" id=\"email\" name=\"email\"\n       placeholder=\"usuario@ejemplo.com\"\n       autocomplete=\"email\"\n       required>\n\n<!-- Buscada -->\n<label for=\"busqueda\">Buscar:</label>\n<input type=\"search\" id=\"busqueda\" name=\"q\"\n       placeholder=\"¿Qué buscas?\"\n       autocomplete=\"off\">\n\n<!-- URL -->\n<label for=\"sitio-web\">Sitio web:</label>\n<input type=\"url\" id=\"sitio-web\" name=\"website\"\n       placeholder=\"https://ejemplo.com\">\n\n<!-- Teléfono -->\n<label for=\"tel\">Teléfono:</label>\n<input type=\"tel\" id=\"tel\" name=\"telefono\"\n       pattern=\"[+]?[0-9]{9,12}\"\n       placeholder=\"612 345 678\">\n\n<!-- Área de texto -->\n<label for=\"bio\">Biografía:</label>\n<textarea id=\"bio\" name=\"biografia\"\n          rows=\"4\" cols=\"50\"\n          maxlength=\"500\"\n          placeholder=\"Cuéntanos sobre ti...\"></textarea>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Inputs numéricos y de fecha",
+      "content": "Los inputs numéricos permiten ingresar números con controles incrementales. El tipo date ofrece un selector de fecha nativo del navegador, eliminando la necesidad de librerías externas. El tipo range muestra un control deslizante para seleccionar valores dentro de un rango.",
+      "code": "<!-- Número -->\n<label for=\"cantidad\">Cantidad:</label>\n<input type=\"number\" id=\"cantidad\" name=\"cantidad\"\n       min=\"1\" max=\"100\" value=\"1\" step=\"1\">\n\n<!-- Teléfono numérico -->\n<label for=\"precio\">Precio:</label>\n<input type=\"number\" id=\"precio\" name=\"precio\"\n       min=\"0\" max=\"9999\" step=\"0.01\"\n       placeholder=\"0.00\">\n\n<!-- Fecha -->\n<label for=\"fecha-nac\">Fecha de nacimiento:</label>\n<input type=\"date\" id=\"fecha-nac\" name=\"nacimiento\"\n       min=\"1900-01-01\" max=\"2026-12-31\">\n\n<!-- Fecha y hora -->\n<label for=\"cita\">Fecha y hora de cita:</label>\n<input type=\"datetime-local\" id=\"cita\" name=\"cita\"\n       min=\"2026-01-01T08:00\" max=\"2026-12-31T20:00\">\n\n<!-- Mes -->\n<label for=\"mes\">Mes de facturación:</label>\n<input type=\"month\" id=\"mes\" name=\"mes\">\n\n<!-- Semana -->\n<label for=\"semana\">Semana del proyecto:</label>\n<input type=\"week\" id=\"semana\" name=\"semana\">\n\n<!-- Rango deslizante -->\n<label for=\"volumen\">Volumen: <output id=\"volumen-valor\">50</output>%</label>\n<input type=\"range\" id=\"volumen\" name=\"volumen\"\n       min=\"0\" max=\"100\" value=\"50\">\n\n<!-- Color -->\n<label for=\"color\">Color favorito:</label>\n<input type=\"color\" id=\"color\" name=\"color\" value=\"#3498db\">",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Checkbox y Radio buttons",
+      "content": "Los checkboxes permiten seleccionar múltiples opciones de una lista. Los radio buttons permiten seleccionar solo una opción de un grupo, identificándose por el mismo atributo name. Ambos son esenciales para formularios con opciones predefinidas.",
+      "code": "<!-- Checkboxes: selección múltiple -->\n<fieldset>\n  <legend>Intereses (selecciona varios):</legend>\n\n  <label>\n    <input type=\"checkbox\" name=\"intereses\" value=\"html\"> HTML\n  </label>\n  <label>\n    <input type=\"checkbox\" name=\"intereses\" value=\"css\"> CSS\n  </label>\n  <label>\n    <input type=\"checkbox\" name=\"intereses\" value=\"js\"> JavaScript\n  </label>\n  <label>\n    <input type=\"checkbox\" name=\"intereses\" value=\"react\"> React\n  </label>\n</fieldset>\n\n<!-- Radio buttons: selección única -->\n<fieldset>\n  <legend>Nivel de experiencia:</legend>\n\n  <label>\n    <input type=\"radio\" name=\"nivel\" value=\"principiante\"> Principiante\n  </label>\n  <label>\n    <input type=\"radio\" name=\"nivel\" value=\"intermedio\"> Intermedio\n  </label>\n  <label>\n    <input type=\"radio\" name=\"nivel\" value=\"avanzado\"> Avanzado\n  </label>\n  <label>\n    <input type=\"radio\" name=\"nivel\" value=\"experto\" checked> Experto\n  </label>\n</fieldset>\n\n<!-- Checkbox de aceptación -->\n<label>\n  <input type=\"checkbox\" name=\"acepto\" required>\n  Acepto los <a href=\"/terminos\">términos y condiciones</a>\n</label>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Inputs de archivo y ocultos",
+      "content": "El input type='file' permite al usuario seleccionar archivos de su sistema. El atributo accept filtra los tipos de archivos mostrados. El tipo hidden envía datos ocultos que el usuario no ve pero que se envían con el formulario, útil para tokens de seguridad e identificadores.",
+      "code": "<!-- Subida de archivo único -->\n<label for=\"avatar\">Foto de perfil:</label>\n<input type=\"file\" id=\"avatar\" name=\"avatar\"\n       accept=\"image/jpeg,image/png,image/webp\"\n       required>\n\n<!-- Subida de múltiples archivos -->\n<label for=\"documentos\">Documentos:</label>\n<input type=\"file\" id=\"documentos\" name=\"documentos\"\n       multiple\n       accept=\".pdf,.doc,.docx,.txt\">\n\n<!-- Subida de imagen con preview -->\n<label for=\"galeria\">Subir imágenes a la galería:</label>\n<input type=\"file\" id=\"galeria\" name=\"galeria[]\"\n       multiple\n       accept=\"image/*\">\n\n<!-- Campo oculto (no visible al usuario) -->\n<input type=\"hidden\" name=\"token_csrf\" value=\"abc123xyz789\">\n<input type=\"hidden\" name=\"formulario_id\" value=\"contacto_v2\">\n\n<!-- Botón de color personalizado -->\n<label for=\"color-tema\">Color del tema:</label>\n<input type=\"color\" id=\"color-tema\" name=\"color_tema\"\n       value=\"#007bff\">\n\n<!-- Datalist: input con sugerencias -->\n<label for=\"pais\">País:</label>\n<input type=\"text\" id=\"pais\" name=\"pais\"\n       list=\"lista-paises\" placeholder=\"Escribe o selecciona\">\n<datalist id=\"lista-paises\">\n  <option value=\"España\">\n  <option value=\"México\">\n  <option value=\"Argentina\">\n  <option value=\"Colombia\">\n  <option value=\"Chile\">\n</datalist>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Output, progress y meter",
+      "content": "Los elementos output, progress y meter muestran resultados calculados del formulario. Output muestra el resultado de un cálculo, progress indica progreso de una tarea, y meter representa un valor escalar dentro de un rango conocido. Todos son útiles para feedback visual al usuario.",
+      "code": "<!-- Output: resultado de cálculo -->\n<form oninput=\"resultado.value = parseInt(a.value) + parseInt(b.value)\">\n  <input type=\"number\" id=\"a\" value=\"0\"> +\n  <input type=\"number\" id=\"b\" value=\"0\"> =\n  <output name=\"resultado\" for=\"a b\">0</output>\n</form>\n\n<!-- Progress: barra de progreso -->\n<label for=\"progreso\">Progreso de la tarea:</label>\n<progress id=\"progreso\" value=\"70\" max=\"100\">70%</progress>\n<span>70% completado</span>\n\n<!-- Meter: valor escalar -->\n<label for=\"temperatura\">Temperatura actual:</label>\n<meter id=\"temperatura\" min=\"-20\" max=\"45\" low=\"0\" high=\"35\" optimum=\"22\"\n       value=\"25\">25°C</meter>\n\n<label for=\"bateria\">Nivel de batería:</label>\n<meter id=\"bateria\" min=\"0\" max=\"100\" low=\"20\" high=\"80\" optimum=\"90\"\n       value=\"45\">45%</meter>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "HTML5 ofrece una gran variedad de tipos de input que simplifican la recolección de datos y mejoran la experiencia del usuario. Usa el tipo correcto para cada dato, aprovecha la validación nativa y siempre asocia cada input con un label accesible.",
+  "faq": [
+    {
+      "question": "¿Qué tipo de input debo usar para una contraseña?",
+      "answer": "Usa type='password' que oculta los caracteres. Para mayor seguridad, también puedes agregar autocomplete='new-password' para formularios de registro o autocomplete='current-password' para login."
+    },
+    {
+      "question": "¿Cómo permito que el usuario suba varios archivos?",
+      "answer": "Agrega el atributo multiple al input type='file'. El usuario podrá seleccionar múltiples archivos manteniendo presionado Ctrl (o Cmd en Mac) al seleccionar."
+    },
+    {
+      "question": "¿Qué es un datalist y cuándo usarlo?",
+      "answer": "Un datalist ofrece sugerencias de autocompletado para un input de texto, pero no restringe al usuario a solo esas opciones. Es una alternativa más flexible a un select."
+    }
+  ]
+}

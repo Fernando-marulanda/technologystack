@@ -1,0 +1,46 @@
+{
+  "id": "security-defense-in-depth",
+  "title": "Defensa en profundidad",
+  "introduction": "La defensa en profundidad usa múltiples capas de seguridad para proteger recursos. Si una capa falla, las demás continúan protegiendo. Aprende a implementar este enfoque estratégico.",
+  "sections": [
+    {
+      "title": "Capas de defensa",
+      "content": "Implementa múltiples capas: perímetro, red, host, aplicación y datos. Cada capa tiene sus propios controles.",
+      "code": "# Diagrama de capas de defensa\ncat << 'EOF'\n\n=== DEFENSA EN PROFUNDIDAD ===\n\nCapa 1: PERÍMETRO\n├── Firewall de perímetro\n├── DDoS protection (Cloudflare/AWS Shield)\n├── VPN para acceso remoto\n└── WAF (Web Application Firewall)\n\nCapa 2: RED\n├── Firewall interno\n├── Segmentación de red (VLANs)\n├── IDS/IPS (Snort/Suricata)\n├── Zero Trust Network\n└── Monitorización de tráfico\n\nCapa 3: HOST\n├── Hardening de SO\n├── Antivirus/EDR\n├── Host-based firewall\n├── CIS Benchmarks\n└── Monitoreo de integridad\n\nCapa 4: APLICACIÓN\n├── Autenticación robusta (MFA)\n├── Autorización (RBAC)\n├── Validación de input\n├── Cifrado de datos\n└── Logging de seguridad\n\nCapa 5: DATOS\n├── Cifrado en reposo (AES-256)\n├── Cifrado en tránsito (TLS 1.3)\n├── Backup cifrado\n├── Data Loss Prevention (DLP)\n└── Tokenización\nEOF",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Implementación de segmentación de red",
+      "content": "Segmenta tu red para limitar el movimiento lateral de atacantes.",
+      "code": "# Configurar VLANs con Linux\ncat << 'SCRIPT' > /usr/local/bin/configurar-vlans.sh\n#!/bin/bash\n\n# Crear VLANs\nip link add link eth0 name eth0.10 type vlan id 10  # Web\nip link add link eth0 name eth0.20 type vlan id 20  # App\nip link add link eth0 name eth0.30 type vlan id 30  # DB\nip link add link eth0 name eth0.40 type vlan id 40  # Management\n\n# Configurar IPs\nip addr add 10.0.10.1/24 dev eth0.10\nip addr add 10.0.20.1/24 dev eth0.20\nip addr add 10.0.30.1/24 dev eth0.30\nip addr add 10.0.40.1/24 dev eth0.40\n\n# Activar interfaces\nip link set eth0.10 up\nip link set eth0.20 up\nip link set eth0.30 up\nip link set eth0.40 up\n\n# Reglas de firewall entre VLANs\n# Permitir Web -> App\niptables -A FORWARD -i eth0.10 -o eth0.20 -j ACCEPT\niptables -A FORWARD -i eth0.20 -o eth0.10 -j ACCEPT\n\n# Permitir App -> DB\niptables -A FORWARD -i eth0.20 -o eth0.30 -p tcp --dport 5432 -j ACCEPT\niptables -A FORWARD -i eth0.30 -o eth0.20 -m state --state ESTABLISHED -j ACCEPT\n\n# Bloquear DB -> Web (no directo)\niptables -A FORWARD -i eth0.30 -o eth0.10 -j DROP\n\n# Management puede acceder a todo\niptables -A FORWARD -i eth0.40 -j ACCEPT\n\necho \"VLANs configuradas\"\nSCRIPT\n\nsudo chmod +x /usr/local/bin/configurar-vlans.sh",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Monitorización multi-capa",
+      "content": "Implementa monitoreo en cada capa de defensa para detectar amenazas en cualquier punto.",
+      "code": "#!/bin/bash\n# Monitorización multi-capa de defensa\n\necho \"=== Monitorización Multi-Capa ===\"\necho \"Fecha: $(date)\"\necho \"\"\n\n# Capa 1: Perímetro\necho \"[Capa 1] Perímetro:\"\necho \"  Firewall: $(sudo iptables -L -n | grep -c DROP) reglas activas\"\necho \"  WAF: $(curl -s -o /dev/null -w '%{http_code}' http://localhost/modsec-status)\"\necho \"\"\n\n# Capa 2: Red\necho \"[Capa 2] Red:\"\necho \"  Conexiones activas: $(ss -tuln | wc -l)\"\necho \"  Intentos bloqueados: $(sudo iptables -L -n | grep -c DROP)\"\necho \"\"\n\n# Capa 3: Host\necho \"[Capa 3] Host:\"\necho \"  Procesos: $(ps aux | wc -l)\"\necho \"  Load average: $(uptime | awk -F'load average:' '{print $2}')\"\necho \"  Disco: $(df -h / | tail -1 | awk '{print $5}') usado\"\necho \"\"\n\n# Capa 4: Aplicación\necho \"[Capa 4] Aplicación:\"\necho \"  Logins fallidos: $(grep -c 'Failed' /var/log/auth.log 2>/dev/null || echo 0)\"\necho \"  Errores app: $(grep -c 'ERROR' /var/log/app.log 2>/dev/null || echo 0)\"\necho \"\"\n\n# Capa 5: Datos\necho \"[Capa 5] Datos:\"\necho \"  Backup último: $(ls -t /backups/*.tar.gz 2>/dev/null | head -1)\"\necho \"  Integridad: $(sudo aide --check 2>/dev/null | tail -1)\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Respuesta coordinada multi-capa",
+      "content": "Coordina la respuesta a incidentes a través de todas las capas de defensa.",
+      "code": "#!/bin/bash\n# Respuesta coordinada a incidentes\n\n INCIDENTE=$1\n\necho \"=== Respuesta Coordinada - Incidente: $INCIDENTE ===\"\necho \"Inicio: $(date)\"\n\n# FASE 1: Detección (todas las capas)\necho \"[Fase 1] Detección:\"\necho \"  - Revisar logs de firewall\"\necho \"  - Verificar alertas IDS/IPS\"\necho \"  - Analizar logs de aplicación\"\necho \"  - Revisar métricas de host\"\necho \"\"\n\n# FASE 2: Contención (capa por capa)\necho \"[Fase 2] Contención:\"\necho \"  Capa Perímetro: Bloquear IPs maliciosas\"\nsudo iptables -A INPUT -s $IP_MALICIOSA -j DROP 2>/dev/null\n\necho \"  Capa Red: Aislar segmento afectado\"\n# vlan_isolate.sh\n\necho \"  Capa Host: Contener proceso\"\n# sudo kill -STOP $PID\n\necho \"  Capa App: Bloquear usuario\"\n# sudo passwd -l $USUARIO\n\necho \"  Capa Datos: Cifrar datos expuestos\"\necho \"\"\n\n# FASE 3: Erradicación\necho \"[Fase 3] Erradicación:\"\necho \"  - Eliminar malware\"\necho \"  - Parchear vulnerabilidad\"\necho \"  - Cambiar credenciales comprometidas\"\necho \"\"\n\n# FASE 4: Recuperación\necho \"[Fase 4] Recuperación:\"\necho \"  - Restaurar desde backup\"\necho \"  - Verificar integridad\"\necho \"  - Monitorear comportamiento\"\n\necho \"\\nRespuesta completada: $(date)\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "La defensa en profundidad es el enfoque más efectivo contra amenazas. Implementa múltiples capas de protección y coordina la respuesta a incidentes en todas las capas.",
+  "faq": [
+    {
+      "question": "¿Cuántas capas de defensa necesito?",
+      "answer": "Mínimo 3-5 capas significativas. Más capas = más protección, pero también más complejidad. Equilibra seguridad con mantenibilidad."
+    },
+    {
+      "question": "¿La defensa en profundidad es costosa?",
+      "answer": "No necesariamente. Muchas capas son gratuitas: configuración segura, permisos restrictivos, monitoreo de logs. El costo aumenta con herramientas comerciales."
+    },
+    {
+      "question": "¿Cómo pruebo mis capas de defensa?",
+      "answer": "Haz pentesting que simule ataques a través de múltiples capas. Prueba que si una falla, las demás contienen el ataque."
+    }
+  ]
+}

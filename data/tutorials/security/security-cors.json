@@ -1,0 +1,46 @@
+{
+  "id": "security-cors",
+  "title": "CORS",
+  "introduction": "CORS (Cross-Origin Resource Sharing) controla cómo las aplicaciones acceden a recursos de diferentes dominios. Una configuración incorrecta puede exponer tu API a ataques. Aprende a configurar CORS de forma segura en JavaScript.",
+  "sections": [
+    {
+      "title": "Configuración básica de CORS",
+      "content": "CORS define qué dominios pueden acceder a tu API. Configura los orígenes permitidos explícitamente, nunca uses asteriscos en producción.",
+      "code": "const express = require('express');\nconst cors = require('cors');\nconst app = express();\n\n// Configuración segura de CORS\nconst corsOptions = {\n  origin: function (origin, callback) {\n    const dominiosPermitidos = [\n      'https://app.ejemplo.com',\n      'https://admin.ejemplo.com',\n      'https://localhost:3000' // Solo para desarrollo\n    ];\n    \n    // Permitir requests sin origin (Postman, apps móviles)\n    if (!origin) return callback(null, true);\n    \n    if (dominiosPermitidos.includes(origin)) {\n      callback(null, true);\n    } else {\n      callback(new Error('No permitido por CORS'));\n    }\n  },\n  methods: ['GET', 'POST', 'PUT', 'DELETE'],\n  allowedHeaders: ['Content-Type', 'Authorization'],\n  credentials: true,\n  maxAge: 86400 // 24 horas\n};\n\napp.use(cors(corsOptions));\napp.use(express.json());\n\napp.get('/api/datos', (req, res) => {\n  res.json({ mensaje: 'CORS configurado correctamente' });\n});\n\napp.listen(3000);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "CORS para APIs con autenticación",
+      "content": "Las APIs con autenticación requieren configuraciones CORS adicionales para permitir credenciales de forma segura.",
+      "code": "const express = require('express');\nconst app = express();\n\n// Configuración CORS manual (sin dependencia)\napp.use((req, res, next) => {\n  const origen = req.headers.origin;\n  const dominiosPermitidos = ['https://app.ejemplo.com'];\n  \n  if (dominiosPermitidos.includes(origen)) {\n    res.setHeader('Access-Control-Allow-Origin', origen);\n    res.setHeader('Access-Control-Allow-Credentials', 'true');\n    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');\n    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-CSRF-Token');\n    res.setHeader('Access-Control-Max-Age', '86400');\n    res.setHeader('Access-Control-Expose-Headers', 'X-Total-Count');\n  }\n  \n  // Manejar preflight\n  if (req.method === 'OPTIONS') {\n    return res.sendStatus(204);\n  }\n  \n  next();\n});\n\napp.use(express.json());\n\n// Endpoint con autenticación\napp.get('/api/perfil', (req, res) => {\n  if (!req.headers.authorization) {\n    return res.status(401).json({ error: 'Token requerido' });\n  }\n  res.json({ perfil: 'datos del usuario', origen: req.headers.origin });\n});\n\napp.listen(3001);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Validación de origin personalizada",
+      "content": "Implementa validación avanzada de orígenes con patrones, subdominios y excepciones.",
+      "code": "class GestorCORS {\n  constructor() {\n    this.dominiosPermitidos = [];\n    this.subdominiosPermitidos = [];\n    this.patronesPermitidos = [];\n  }\n  \n  permitirDominio(dominio) {\n    this.dominiosPermitidos.push(dominio);\n  }\n  \n  permitirSubdominio(dominio) {\n    this.subdominiosPermitidos.push(dominio);\n  }\n  \n  permitirPatron(regex) {\n    this.patronesPermitidos.push(new RegExp(regex));\n  }\n  \n  esPermitido(origin) {\n    if (!origin) return true; // Permitir requests sin origin\n    \n    // Dominio exacto\n    if (this.dominiosPermitidos.includes(origin)) {\n      return true;\n    }\n    \n    // Subdominios\n    try {\n      const url = new URL(origin);\n      for (const dominio of this.subdominiosPermitidos) {\n        if (url.hostname.endsWith('.' + dominio) || url.hostname === dominio) {\n          return true;\n        }\n      }\n    } catch (e) {}\n    \n    // Patrones regex\n    for (const patron of this.patronesPermitidos) {\n      if (patron.test(origin)) {\n        return true;\n      }\n    }\n    \n    return false;\n  }\n}\n\n// Uso\nconst gestor = new GestorCORS();\ngestor.permitirDominio('https://app.ejemplo.com');\ngestor.permitirSubdominio('ejemplo.com');\ngestor.permitirPatron('^https://.*\\.ejemplo\\.com$');\n\nconsole.log(gestor.esPermitido('https://app.ejemplo.com'));     // true\nconsole.log(gestor.esPermitido('https://api.ejemplo.com'));     // true\nconsole.log(gestor.esPermitido('https://malicious.com'));        // false",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Headers de seguridad con CORS",
+      "content": "Combina CORS con headers de seguridad adicionales para proteger contra ataques comunes.",
+      "code": "const express = require('express');\nconst app = express();\n\n// Headers de seguridad completos\napp.use((req, res, next) => {\n  // CORS\n  res.setHeader('Access-Control-Allow-Origin', 'https://app.ejemplo.com');\n  \n  // Prevenir clickjacking\n  res.setHeader('X-Frame-Options', 'DENY');\n  \n  // Prevenir MIME sniffing\n  res.setHeader('X-Content-Type-Options', 'nosniff');\n  \n  // Habilitar XSS filter (navegadores antiguos)\n  res.setHeader('X-XSS-Protection', '1; mode=block');\n  \n  // Política de referrer\n  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');\n  \n  // Política de permisos\n  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');\n  \n  next();\n});\n\n// Content Security Policy\napp.use((req, res, next) => {\n  res.setHeader(\n    'Content-Security-Policy',\n    \"default-src 'self'; \" +\n    \"script-src 'self' 'unsafe-inline'; \" +\n    \"style-src 'self' 'unsafe-inline'; \" +\n    \"img-src 'self' data: https:; \" +\n    \"font-src 'self'; \" +\n    \"connect-src 'self' https://api.ejemplo.com; \" +\n    \"frame-ancestors 'none';\"\n  );\n  next();\n});\n\napp.get('/api/seguro', (req, res) => {\n  res.json({ mensaje: 'Headers de seguridad aplicados' });\n});\n\napp.listen(3002);",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "CORS es una barrera de seguridad esencial. Nunca uses asteriscos en producción, valida orígenes específicamente y combina con headers de seguridad adicionales. Testea tu configuración regularmente.",
+  "faq": [
+    {
+      "question": "¿Puedo usar '*' como origin en desarrollo?",
+      "answer": "Solo en entornos de desarrollo local sin acceso a internet. En producción, siempre especifica los dominios exactos permitidos."
+    },
+    {
+      "question": "¿Por qué no funciona mi petición con credenciales?",
+      "answer": "Cuando usas credentials: true, Access-Control-Allow-Origin no puede ser '*'. Debes especificar el dominio exacto y configurar Access-Control-Allow-Credentials: true."
+    },
+    {
+      "question": "¿CORS protege contra CSRF?",
+      "answer": "CORS no protege contra CSRF. Los formularios HTML y las peticiones simples no están bloqueadas por CORS. Usa tokens CSRF para protección completa."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "rest-vs-graphql",
+  "title": "REST vs GraphQL",
+  "category": "Programming",
+  "summary": "REST usa multiples endpoints con estructura fija. GraphQL usa un solo endpoint con queries flexibles.",
+  "a": {
+    "name": "REST",
+    "description": "Representational State Transfer - arquitectura basada en recursos HTTP con endpoints predefinidos.",
+    "advantages": [
+      "Simple y estandarizado (GET, POST, PUT, DELETE)",
+      "Cacheable nativamente via HTTP",
+      "Amplio soporte en herramientas y frameworks",
+      "Stateless y escalable",
+      "Documentacion estandar via OpenAPI/Swagger"
+    ],
+    "disadvantages": [
+      "Over-fetching: devuelve mas datos de los necesarios",
+      "Under-fetching: puede requerir multiples requests (N+1)",
+      "Endpoints rigidos - cada cliente necesita diferente",
+      "Versioning complejo (v1, v2, v3...)",
+      "Hard de mantener con modelos de datos complejos"
+    ]
+  },
+  "b": {
+    "name": "GraphQL",
+    "description": "Lenguaje de consulta para APIs creado por Facebook que permite al cliente especificar exactamente que datos necesita.",
+    "advantages": [
+      "El cliente pide exactamente lo que necesita (no over/under-fetching)",
+      "Un solo endpoint para todas las operaciones",
+      "Schema fuertemente tipado con introspeccion",
+      "Versioning innecesario (evolucionas el schema)",
+      "Ideal para multiples clientes con necesidades diferentes"
+    ],
+    "disadvantages": [
+      "Mas complejo de implementar y cachear",
+      "Curva de aprendizaje mayor",
+      "Riesgo de queries complejas que sobrecargan el servidor",
+      "No usa HTTP caching nativo",
+      "Dependencias de herramientas como Apollo o Relay"
+    ]
+  },
+  "items": [
+    {"aspect": "Endpoints", "a": "Multiples (/users, /posts)", "b": "Uno solo (/graphql)"},
+    {"aspect": "Datos", "a": "Estructura fija por endpoint", "b": "Cliente define la estructura"},
+    {"aspect": "Versioning", "a": "v1, v2, v3...", "b": "Sin versioning (schema evoluciona)"},
+    {"aspect": "Caching", "a": "HTTP cache nativo", "b": "Requiere cache por capa (Apollo)"},
+    {"aspect": "Tipado", "a": "Optional (OpenAPI)", "b": "Fuertemente tipado (schema)"},
+    {"aspect": "Complexidad", "a": "Baja", "b": "Media-Alta"},
+    {"aspect": "Over-fetching", "a": "Comun", "b": "Eliminado"}
+  ],
+  "whenToUseA": "APIs simples con pocos recursos, cuando necesitas caching HTTP, microservicios con endpoints claros, equipos pequeños, integraciones con sistemas legacy.",
+  "whenToUseB": "Aplicaciones con multiples clientes (web, movil, IoT), modelos de datos complejos y relacionados, cuando quieres eliminar over/under-fetching, dashboards que necesitan datos flexibles.",
+  "examples": [
+    {"title": "REST - Multiples requests", "code": "// Obtener usuario y sus posts\nconst user = await fetch('/api/users/1');\nconst posts = await fetch('/api/users/1/posts');\nconst comments = await fetch('/api/posts/1/comments');\n\n// 3 requests, posibles datos innecesarios"},
+    {"title": "GraphQL - Un solo request", "code": "query {\n  user(id: 1) {\n    name\n    email\n    posts(limit: 5) {\n      title\n      comments {\n        text\n        author { name }\n      }\n    }\n  }\n}\n// 1 request, exactamente lo que necesitas"}
+  ],
+  "faq": [
+    {"question": "GraphQL reemplazara a REST?", "answer": "No necesariamente. REST sigue siendo ideal para APIs simples. GraphQL brilla en escenarios complejos con multiples clientes. Muchas organizaciones usan ambos: REST para endpoints simples y GraphQL para consultas complejas."},
+    {"question": "GraphQL es mas rapido que REST?", "answer": "Depende. GraphQL puede ser mas rapido porque evita over-fetching, pero un query mal diseñado puede ser mas lento que multiples requests REST. La velocidad depende de la implementacion."},
+    {"question": "Como manejo la autenticacion en GraphQL?", "answer": "Usa los mismos mecanismos que REST: JWT tokens en headers, OAuth2, etc. La autenticacion se maneja en el servidor (resolver level) y la autorizacion en el schema."}
+  ],
+  "tags": ["api", "web-services", "architecture", "rest", "graphql"],
+  "relatedGlossary": ["rest", "graphql", "api"],
+  "relatedTools": [],
+  "relatedTutorials": [],
+  "relatedCheatsheets": [],
+  "relatedPlaygrounds": []
+}

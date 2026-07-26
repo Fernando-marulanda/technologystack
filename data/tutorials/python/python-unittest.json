@@ -1,0 +1,52 @@
+{
+  "id": "python-unittest",
+  "title": "Unittest",
+  "introduction": "unittest es el framework de testing integrado en la biblioteca estándar de Python. Ofrece clases de test, assertions yfixtures. En este tutorial aprenderás a usarlo y compararlo con pytest.",
+  "sections": [
+    {
+      "title": "Crear tests con unittest",
+      "content": "unittest usa clases que heredan de TestCase. Cada método que empieza con 'test_' es un test que se ejecuta automáticamente.",
+      "code": "import unittest\n\n# Funciones a testear\ndef sumar(a, b):\n    return a + b\n\ndef es_par(numero):\n    return numero % 2 == 0\n\n# Clase de test\nclass TestMatematicas(unittest.TestCase):\n\n    def test_sumar_positivos(self):\n        self.assertEqual(sumar(2, 3), 5)\n\n    def test_sumar_negativos(self):\n        self.assertEqual(sumar(-1, -1), -2)\n\n    def test_sumar_cero(self):\n        self.assertEqual(sumar(0, 0), 0)\n\n    def test_es_par(self):\n        self.assertTrue(es_par(4))\n        self.assertFalse(es_par(3))\n\nif __name__ == '__main__':\n    unittest.main()",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Assertions disponibles",
+      "content": "unittest ofrece muchas assertions para diferentes tipos de validación. Conoce las más comunes para escribir tests efectivos.",
+      "code": "import unittest\n\nclass TestAssertions(unittest.TestCase):\n\n    def test_assertiones_basicas(self):\n        # Igualdad\n        self.assertEqual(2 + 2, 4)\n        self.assertNotEqual(2 + 2, 5)\n\n        # Booleanos\n        self.assertTrue(True)\n        self.assertFalse(False)\n\n        # None\n        self.assertIsNone(None)\n        self.assertIsNotNone('valor')\n\n        # Identidad\n        self.assertIs(True, True)\n        self.assertIsNot(True, False)\n\n    def test_assertiones_colecciones(self):\n        # Contiene\n        self.assertIn(3, [1, 2, 3])\n        self.assertNotIn(4, [1, 2, 3])\n\n        # Listas\n        self.assertListEqual([1, 2, 3], [1, 2, 3])\n\n    def test_assertiones_numeros(self):\n        # Aproximado\n        self.assertAlmostEqual(3.14, 3.141, places=2)\n\n        # Mayor/menor\n        self.assertGreater(5, 3)\n        self.assertLess(3, 5)\n        self.assertGreaterEqual(5, 5)\n        self.assertLessEqual(5, 5)\n\n    def test_assertiones_strings(self):\n        self.assertIn('Python', 'Python es genial')\n        self.assertTrue('hola'.startswith('ho'))",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "setUp y tearDown",
+      "content": "setUp y tearDown se ejecutan antes y después de cada test. Son útiles para preparar y limpiar el entorno de testing.",
+      "code": "import unittest\n\nclass TestBaseDatos(unittest.TestCase):\n\n    def setUp(self):\n        \"\"\"Se ejecuta antes de cada test.\"\"\"\n        self.db = {\n            'usuarios': [\n                {'id': 1, 'nombre': 'Ana', 'activo': True},\n                {'id': 2, 'nombre': 'Carlos', 'activo': False}\n            ],\n            'contador': 0\n        }\n\n    def tearDown(self):\n        \"\"\"Se ejecuta después de cada test.\"\"\"\n        self.db.clear()\n\n    def test_buscar_usuario(self):\n        usuario = next(u for u in self.db['usuarios'] if u['id'] == 1)\n        self.assertEqual(usuario['nombre'], 'Ana')\n\n    def test_agregar_usuario(self):\n        self.db['usuarios'].append({'id': 3, 'nombre': 'Laura', 'activo': True})\n        self.assertEqual(len(self.db['usuarios']), 3)\n\n    def test_eliminar_usuario(self):\n        self.db['usuarios'] = [u for u in self.db['usuarios'] if u['id'] != 1]\n        self.assertEqual(len(self.db['usuarios']), 1)\n\n    # setUpClass y tearDownClass se ejecutan una vez por clase\n    @classmethod\n    def setUpClass(cls):\n        print('Configurando clase de tests...')\n\n    @classmethod\n    def tearDownClass(cls):\n        print('Limpiando clase de tests...')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Manejo de excepciones",
+      "content": "unittest permite probar que se lanzan excepciones específicas y validar que el código maneja errores correctamente.",
+      "code": "import unittest\n\ndef dividir(a, b):\n    if b == 0:\n        raise ValueError('No se puede dividir por cero')\n    if not isinstance(a, (int, float)):\n        raise TypeError('El dividendo debe ser numérico')\n    return a / b\n\nclass TestExcepciones(unittest.TestCase):\n\n    def test_dividir_por_cero(self):\n        with self.assertRaises(ValueError) as contexto:\n            dividir(10, 0)\n        self.assertEqual(str(contexto.exception), 'No se puede dividir por cero')\n\n    def test_tipo_incorrecto(self):\n        with self.assertRaises(TypeError):\n            dividir('a', 2)\n\n    def test_dividir_normal(self):\n        resultado = dividir(10, 2)\n        self.assertEqual(resultado, 5.0)\n\n    # assertWarns para warnings\n    def test_advertencia(self):\n        with self.assertWarns(DeprecationWarning):\n            import warnings\n            warnings.warn('Función obsoleta', DeprecationWarning)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Organizar y ejecutar tests",
+      "content": "unittest ofrece múltiples formas de organizar y ejecutar tests, incluyendo test suites y ejecución por comando.",
+      "code": "import unittest\n\nclass TestSuite1(unittest.TestCase):\n    def test_a(self):\n        self.assertTrue(True)\n\nclass TestSuite2(unittest.TestCase):\n    def test_b(self):\n        self.assertTrue(True)\n\n# Crear suite manual\ndef suite():\n    suite = unittest.TestSuite()\n    suite.addTest(TestSuite1('test_a'))\n    suite.addTest(TestSuite2('test_b'))\n    return suite\n\n# Ejecutar suite\nif __name__ == '__main__':\n    # Opción 1: ejecutar todos\n    unittest.main()\n\n    # Opción 2: ejecutar suite específica\n    # runner = unittest.TextTestRunner(verbosity=2)\n    # runner.run(suite())\n\n# Comandos útiles:\n# python -m unittest archivo.py\n# python -m unittest archivo.TestClase\n# python -m unittest archivo.TestClase.test_metodo\n# python -m unittest discover -s tests\n# python -m unittest -v  (verbose)",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "unittest es el framework de testing oficial de Python. Aunque pytest es más popular hoy en día, unittest sigue siendo relevante y lo encontrarás en muchos proyectos existentes.",
+  "faq": [
+    {
+      "question": "¿unittest vs pytest?",
+      "answer": "pytest es más conciso, flexible y tiene mejor ecosistema de plugins. unittest es parte de la estándar y no requiere instalación. Para nuevos proyectos, se recomienda pytest."
+    },
+    {
+      "question": "¿Puedo usar unittest con pytest?",
+      "answer": "Sí, pytest puede ejecutar tests escritos con unittest. Puedes migrar gradualmente de unittest a pytest sin reescribir todos los tests."
+    },
+    {
+      "question": "¿Cómo pruebo código asíncrono?",
+      "answer": "unittest tiene AsyncTestCase para código async. También puedes usar pytest-asyncio que ofrece mejor soporte para código asíncrono con pytest."
+    }
+  ]
+}

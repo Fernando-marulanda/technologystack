@@ -1,0 +1,52 @@
+{
+  "id": "css-basics",
+  "title": "CSS básico",
+  "introduction": "CSS (Cascading Style Sheets) es el lenguaje que controla la presentación visual de las páginas web. En este tutorial aprenderás los fundamentos esenciales para empezar a estilizar tus sitios web de forma efectiva.",
+  "sections": [
+    {
+      "title": "Cómo vincular CSS a HTML",
+      "content": "Existen tres formas de aplicar CSS a un documento HTML: internamente con la etiqueta <style>, externamente con un archivo .css, o inline con el atributo style. La forma recomendada es usar archivos externos para mantener la separación entre estructura y presentación.",
+      "code": "<!-- Enlace a archivo externo -->\n<link rel=\"stylesheet\" href=\"estilos.css\">\n\n<!-- CSS interno en el <head> -->\n<style>\n  body {\n    font-family: Arial, sans-serif;\n    margin: 0;\n    padding: 20px;\n  }\n</style>\n\n<!-- CSS inline (no recomendado) -->\n<p style=\"color: blue; font-size: 18px;\">Texto azul grande</p>",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Selectores y propiedades básicas",
+      "content": "Los selectores determinan qué elementos HTML se verán afectados por las reglas CSS. El selector de elemento es el más básico, pero también puedes usar selectores de clase (.) e id (#) para aplicar estilos más específicos.",
+      "code": "/* Selector de elemento */\nbody {\n  background-color: #f5f5f5;\n  color: #333;\n}\n\nh1 {\n  color: #2c3e50;\n  font-size: 2.5rem;\n  margin-bottom: 1rem;\n}\n\n/* Selector de clase */\n.card {\n  background: white;\n  border-radius: 8px;\n  padding: 1.5rem;\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);\n}\n\n/* Selector de id */\n#header-principal {\n  background-color: #3498db;\n  color: white;\n  padding: 1rem 2rem;\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Unidades de medida",
+      "content": "CSS ofrece varias unidades de medida. Las unidades absolutas (px, pt) tienen un tamaño fijo, mientras que las relativas (em, rem, %, vw, vh) se adaptan al contexto. Usa unidades relativas para crear diseños más flexibles y accesibles.",
+      "code": ".titulo-principal {\n  font-size: 2rem;         /* relativo al font-size del padre */\n  line-height: 1.5;        /* sin unidad = relativo al font-size propio */\n  margin-bottom: 20px;     /* unidad absoluta */\n}\n\n.contenedor-ancho {\n  width: 80%;              /* porcentaje del padre */\n  max-width: 1200px;       /* ancho máximo */\n  padding: 2em;            /* relativo al font-size propio */\n}\n\n.hero-banner {\n  height: 100vh;           /* 100% del viewport height */\n  width: 100vw;            /* 100% del viewport width */\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "La cascada y especificidad",
+      "content": "La 'C' en CSS significa 'Cascada'. Cuando múltiples reglas aplican al mismo elemento, el navegador usa la especificidad y el orden de declaración para decidir cuál prevalece. Inline > ID > Clase > Elemento. La palabra clave !important fuerza una regla pero debe usarse con moderación.",
+      "code": "/* Especificidad baja - selector de elemento */\np {\n  color: black;\n}\n\n/* Especificidad media - selector de clase */\n.texto-importante {\n  color: orange;\n}\n\n/* Especificidad alta - selector de id */\n#alerta {\n  color: red;\n}\n\n/* !important sobreescribe todo (usar con cuidado) */\np.urgencte {\n  color: magenta !important;\n}\n\n/* Herencia: los hijos heredan propiedades del padre */\n.contenedor {\n  font-family: 'Georgia', serif;\n  font-size: 16px;\n  line-height: 1.6;\n  color: #444;\n}\n\n/* Todos los hijos heredan font-family y color */\n.contenedor h2 {\n  font-size: 1.8rem;\n  margin-top: 1.5rem;\n}\n\n.contenedor p {\n  margin-bottom: 1rem;\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Box model: border, margin y padding",
+      "content": "Cada elemento en CSS es una caja rectangular formada por contenido, padding (relleno), border (borde) y margin (margen). Entender el modelo de caja es fundamental para controlar el espaciado y diseño de tus elementos.",
+      "code": ".caja-ejemplo {\n  /* Contenido */\n  width: 300px;\n  height: 200px;\n\n  /* Relleno interior */\n  padding: 20px 30px;\n\n  /* Borde */\n  border: 2px solid #333;\n  border-radius: 10px;\n\n  /* Margen exterior */\n  margin: 15px auto;\n\n  /* Box-sizing: incluye padding y border en el ancho total */\n  box-sizing: border-box;\n  background-color: #ecf0f1;\n}\n\n/* Aplicar box-sizing globalmente */\n*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n/* Abreviaciones útiles */\n.abreviado {\n  margin: 10px 20px;           /* arriba/abajo  izquierda/derecha */\n  padding: 10px 15px 20px 25px; /* arriba derecha abajo izquierda */\n  border: 1px solid #ccc;      /* ancho estilo color */\n}",
+      "codeLanguage": "css"
+    }
+  ],
+  "conclusion": "Con estos fundamentos de CSS ya tienes las bases para empezar a estilizar páginas web. Recuerda practicar con cada concepto y explorar cómo se combinan para crear diseños atractivos y funcionales.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre rem y em?",
+      "answer": "rem se basa en el font-size del elemento raíz (html), mientras que em se basa en el font-size del elemento padre. rem es más predecible porque siempre se calcula desde el mismo punto de referencia."
+    },
+    {
+      "question": "¿Por qué se recomienda usar archivos CSS externos?",
+      "answer": "Los archivos externos permiten reutilizar estilos en múltiples páginas, mejoran el rendimiento porque se cachean en el navegador y facilitan el mantenimiento al separar la estructura (HTML) de la presentación (CSS)."
+    },
+    {
+      "question": "¿Cuándo debo usar !important?",
+      "answer": "Rara vez. !important debería usarse solo como último recurso, por ejemplo, para sobreescribir estilos de una librería externa que no puedes modificar. En general, un mejor uso de la especificidad evita la necesidad de !important."
+    }
+  ]
+}

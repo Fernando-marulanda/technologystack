@@ -1,0 +1,36 @@
+{
+  "id": "docker-beginner",
+  "title": "Docker desde Cero: Tu Primer Contenedor",
+  "introduction": "Docker te permite empaquetar aplicaciones con todas sus dependencias en contenedores portables. En este tutorial aprenderas los conceptos basicos y crearas tu primer contenedor.",
+  "sections": [
+    {
+      "title": "Que es Docker?",
+      "content": "Docker es una plataforma de containerizacion. Un contenedor es una unidad estandarizada de software que empaleta el codigo y todas sus dependencias para que la aplicacion funcione rapida y de forma consistente en cualquier entorno.",
+      "code": "docker --version",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Tu primer contenedor",
+      "content": "Ejecuta un contenedor Hello World para verificar que Docker funciona correctamente.",
+      "code": "docker run hello-world",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "El Dockerfile",
+      "content": "Un Dockerfile es un archivo de texto con instrucciones para construir una imagen Docker.",
+      "code": "FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm install\nCOPY . .\nEXPOSE 3000\nCMD [\"node\", \"index.js\"]",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "Construir y ejecutar",
+      "content": "Construye una imagen desde tu Dockerfile y ejecutala como contenedor.",
+      "code": "docker build -t mi-app .\ndocker run -p 3000:3000 mi-app",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Ya tienes los fundamentos de Docker. Practica creando contenedores para diferentes aplicaciones.",
+  "faq": [
+    {"question": "Docker es lo mismo que una VM?", "answer": "No. Los contenedores son mas ligeros porque comparten el kernel del host."},
+    {"question": "Necesito Linux para usar Docker?", "answer": "No. Docker Desktop funciona en Windows y Mac tambien."}
+  ]
+}

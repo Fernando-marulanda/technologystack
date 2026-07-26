@@ -1,0 +1,46 @@
+{
+  "id": "security-tls",
+  "title": "Configuración TLS",
+  "introduction": "TLS (Transport Layer Security) es el protocolo que protege las comunicaciones en red. Configurar TLS correctamente es esencial para la seguridad. Aprende a configurar versiones y cifrados seguros.",
+  "sections": [
+    {
+      "title": "Configuración de protocolos TLS",
+      "content": "Deshabilita versiones antiguas de SSL/TLS que son vulnerables. Usa solo TLS 1.2 y 1.3.",
+      "code": "# Verificar versiones TLS soportadas por el servidor\nopenssl s_client -connect ejemplo.com:443 -tls1_2\nopenssl s_client -connect ejemplo.com:443 -tls1_3\n\n# Probar que TLS 1.0 y 1.1 estén deshabilitados\nopenssl s_client -connect ejemplo.com:443 -tls1  # Debería fallar\nopenssl s_client -connect ejemplo.com:443 -tls1_1  # Debería fallar\n\n# Configuración segura en OpenSSL (para compilar)\n# En /etc/ssl/openssl.cnf:\n[system_default_sect]\nMinProtocol = TLSv1.2\nMaxProtocol = TLSv1.3\n\n# Verificar configuración actual\ngrep -i 'protocol' /etc/nginx/nginx.conf 2>/dev/null\ngrep -i 'ssl_protocol' /etc/apache2/sites-enabled/* 2>/dev/null",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configuración de cifrados TLS",
+      "content": "Selecciona solo cifrados fuertes y modernos. Elige ECDHE para Perfect Forward Secrecy.",
+      "code": "# Lista de cifrados recomendados para TLS 1.2\nCIFRADOS_RECOMENDADOS='ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384'\n\n# Cifrados DEBILITADOS (NO usar)\nCIFRADOS_DEBILES='DES-CBC3-SHA:RC4-SHA:EDH-RSA-DES-CBC3-SHA'\n\n# Configurar en Nginx\nsudo tee /etc/nginx/conf.d/ssl-params.conf << 'EOF'\n# Protocolos seguros\nssl_protocols TLSv1.2 TLSv1.3;\n\n# Cifrados fuertes\nssl_ciphers 'ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384';\nssl_prefer_server_ciphers on;\n\n# Curvas ellipticas\nssl_ecdh_curves X25519:P-256:P-384;\n\n# Session tickets (opcional, para PFS)\nssl_session_timeout 1d;\nssl_session_cache shared:SSL:50m;\nssl_session_tickets off;\n\n# OCSP Stapling\nssl_stapling on;\nssl_stapling_verify on;\nresolver 1.1.1.1 8.8.8.8 valid=300s;\nresolver_timeout 5s;\nEOF\n\n# Verificar configuración\ngrep ssl /etc/nginx/conf.d/ssl-params.conf",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Generación de parámetros DH",
+      "content": "Genera parámetros Diffie-Hellman fuertes para mejorar la seguridad de las conexiones TLS.",
+      "code": "# Generar parámetros DH de 4096 bits (toma varios minutos)\nsudo openssl dhparam -out /etc/ssl/dhparam.pem 4096\n\n# Verificar parámetros generados\nopenssl dhparam -in /etc/ssl/dhparam.pem -text -noout\n\n# Usar en Nginx\nsudo tee /etc/nginx/conf.d/dhparam.conf << 'EOF'\nssl_dhparam /etc/ssl/dhparam.pem;\nEOF\n\n# Verificar que el archivo existe y tiene permisos correctos\nls -la /etc/ssl/dhparam.pem\n# Debe ser legible solo por root\nsudo chmod 600 /etc/ssl/dhparam.pem\n\n# Recargar Nginx\nsudo nginx -t && sudo systemctl reload nginx\n\necho \"Parámetros DH configurados correctamente\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Auditoría de configuración TLS",
+      "content": "Realiza auditorías completas de la configuración TLS para detectar debilidades.",
+      "code": "# Instalar testssl.sh\nsudo apt install testssl.sh\n\n# Auditoría completa\ntestssl.sh https://ejemplo.com\n\n# Verificar solo protocolos\ntestssl.sh --protocols https://ejemplo.com\n\n# Verificar solo cifrados\ntestssl.sh --ciphers https://ejemplo.com\n\n# Verificar vulnerabilidades\ntestssl.sh --vulnerabilities https://ejemplo.com\n\n# Usar sslyze para auditoría\npip install sslyze\npython -m sslyze --regular ejemplo.com\n\n# Verificar certificado\ncertbot certificates\n\n# Verificar cadena de certificados\nopenssl s_client -connect ejemplo.com:443 -servername ejemplo.com 2>/dev/null | openssl x509 -noout -dates -subject\n\necho \"Auditoría completada. Revisa los resultados arriba.\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "TLS debe configurarse con protocolos modernos (1.2/1.3), cifrados fuertes con PFS y parámetros DH generados. Audita la configuración regularmente con herramientas especializadas.",
+  "faq": [
+    {
+      "question": "¿TLS 1.3 es mejor que TLS 1.2?",
+      "answer": "Sí. TLS 1.3 es más rápido (menos idas y venidas), más seguro (elimina cifrados débiles) y más simple. Usa TLS 1.3 cuando sea posible, con TLS 1.2 como respaldo."
+    },
+    {
+      "question": "¿Qué es Perfect Forward Secrecy (PFS)?",
+      "answer": "PFS asegura que si la clave privada del servidor se compromete, las comunicaciones pasadas no se puedan descifrar. Se logra con intercambios de claves ECDHE."
+    },
+    {
+      "question": "¿Debo deshabilitar SSLv3 completamente?",
+      "answer": "Sí. SSLv3 tiene vulnerabilidades crónicas (POODLE, BEAST). Nunca lo uses. TLS 1.2+ es el estándar mínimo aceptable."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "python-decorators",
+  "title": "Decoradores en Python",
+  "introduction": "Los decoradores permiten modificar el comportamiento de funciones sin cambiar su código. Son una herramienta poderosa para añadir funcionalidad横切 como logging, caching y timing. En este tutorial aprenderás a crear y usar decoradores.",
+  "sections": [
+    {
+      "title": "Decorador básico",
+      "content": "Un decorador es una función que toma otra función, añade alguna funcionalidad y retorna una función modificada. Se usa con el símbolo @ antes de la definición de la función.",
+      "code": "def mi_decorador(funcion):\n    def wrapper(*args, **kwargs):\n        print('--- Antes de ejecutar la función ---')\n        resultado = funcion(*args, **kwargs)\n        print('--- Después de ejecutar la función ---')\n        return resultado\n    return wrapper\n\n@mi_decorador\ndef saludar(nombre):\n    print(f'Hola, {nombre}!')\n    return f'Saludo enviado a {nombre}'\n\n# Llamar a la función decorada\nresultado = saludar('Ana')\nprint(resultado)\n# Salida:\n# --- Antes de ejecutar la función ---\n# Hola, Ana!\n# --- Después de ejecutar la función ---\n# Saludo enviado a Ana",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Decoradores con parámetros",
+      "content": "Para crear decoradores que aceptan parámetros, necesitas una función extra que retorne el decorador. Esto crea un patrón de tres niveles de funciones.",
+      "code": "def repetir(n_veces):\n    \"\"\"Decorador que repite una función n veces.\"\"\"\n    def decorador(funcion):\n        def wrapper(*args, **kwargs):\n            resultado = None\n            for _ in range(n_veces):\n                resultado = funcion(*args, **kwargs)\n            return resultado\n        return wrapper\n    return decorador\n\n@repetir(3)\ndef decir_hola():\n    print('¡Hola!')\n\ndecir_hola()\n# Salida:\n# ¡Hola!\n# ¡Hola!\n# ¡Hola!",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Decoradores útiles: timing y cache",
+      "content": "Los decoradores más comunes en producción son para medir tiempo de ejecución, cachear resultados y manejar errores. Python incluye algunos decoradores útiles.",
+      "code": "import time\nfrom functools import wraps\n\ndef medir_tiempo(funcion):\n    \"\"\"Mide el tiempo de ejecución de una función.\"\"\"\n    @wraps(funcion)  # Preserva metadata de la función\n    def wrapper(*args, **kwargs):\n        inicio = time.time()\n        resultado = funcion(*args, **kwargs)\n        fin = time.time()\n        print(f'{funcion.__name__} ejecutada en {fin - inicio:.4f}s')\n        return resultado\n    return wrapper\n\n@medir_tiempo\ndef fibonacci_lento(n):\n    \"\"\"Calcula Fibonacci de forma ineficiente.\"\"\"\n    if n < 2:\n        return n\n    return fibonacci_lento(n - 1) + fibonacci_lento(n - 2)\n\n# Usar lru_cache para optimizar\nfrom functools import lru_cache\n\n@lru_cache(maxsize=128)\n@medir_tiempo\ndef fibonacci_rapido(n):\n    if n < 2:\n        return n\n    return fibonacci_rapido(n - 1) + fibonacci_rapido(n - 2)\n\nprint(f'Fibonacci(30): {fibonacci_rapido(30)}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Decorador de clase",
+      "content": "Los decoradores de clase se aplican a clases completas. Son útiles para registrar clases, añadir funcionalidad o modificar el comportamiento de la clase.",
+      "code": "def registrar_clase(funcion_clase):\n    \"\"\"Registra cada clase creada.\"\"\"\n    print(f'Registrando clase: {funcion_clase.__name__}')\n    return funcion_clase\n\n@registrar_clase\nclass Animal:\n    def __init__(self, nombre):\n        self.nombre = nombre\n\n@registrar_clase\nclass Perro(Animal):\n    def ladrar(self):\n        return f'{self.nombre} dice guau'\n\n# Decorador que añade un método\ndef agregar_to_string(clase):\n    def __str__(self):\n        attrs = ', '.join(f'{k}={v}' for k, v in self.__dict__.items())\n        return f'{clase.__name__}({attrs})'\n    clase.__str__ = __str__\n    return clase\n\n@agregar_to_string\nclass Persona:\n    def __init__(self, nombre, edad):\n        self.nombre = nombre\n        self.edad = edad\n\np = Persona('Ana', 25)\nprint(p)  # Persona(nombre=Ana, edad=25)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Decoradores de la biblioteca estándar",
+      "content": "Python incluye decoradores útiles como @property, @classmethod, @staticmethod y @functools.wraps que se usan frecuentemente en el desarrollo diario.",
+      "code": "from functools import wraps\n\ndef solo_si_autenticado(funcion):\n    \"\"\"Decorador que verifica autenticación.\"\"\"\n    @wraps(funcion)\n    def wrapper(usuario, *args, **kwargs):\n        if not usuario.get('autenticado'):\n            print('Error: Usuario no autenticado')\n            return None\n        return funcion(usuario, *args, **kwargs)\n    return wrapper\n\n@solo_si_autenticado\ndef ver_perfil(usuario):\n    return f'Perfil de {usuario[\"nombre\"]}'\n\n# Probar con diferentes usuarios\nusuario1 = {'nombre': 'Ana', 'autenticado': True}\nusuario2 = {'nombre': 'Carlos', 'autenticado': False}\n\nprint(ver_perfil(usuario1))  # Perfil de Ana\nprint(ver_perfil(usuario2))  # Error: Usuario no autenticado\n\n# Verificar que @wraps preserva metadata\nprint(f'Nombre: {ver_perfil.__name__}')  # ver_perfil\nprint(f'Docstring: {ver_perfil.__doc__}')  # Decorador que verifica...",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Los decoradores son una herramienta poderosa para añadir funcionalidad横切 de forma limpia. Ya sabes crear decoradores básicos, con parámetros y usar los built-in de Python.",
+  "faq": [
+    {
+      "question": "¿Por qué se usa functools.wraps?",
+      "answer": "Sin @wraps, la función wrapper pierde el nombre, docstring y metadata de la función original. @wraps copia estos atributos, manteniendo la función decorada identica a la original."
+    },
+    {
+      "question": "¿Puedo apilar múltiples decoradores?",
+      "answer": "Sí, se evalúan de arriba a abajo pero se ejecutan de abajo a arriba. @decorador1 @decorador2 equivale a decorador1(decorador2(funcion))."
+    },
+    {
+      "question": "¿Los decoradores afectan el rendimiento?",
+      "answer": "El impacto es mínimo en la mayoría de casos. La llamada adicional de función es despreciable comparada con la utilidad que aportan. En código crítico, mide antes de optimizar."
+    }
+  ]
+}

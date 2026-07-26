@@ -1,0 +1,42 @@
+{
+  "id": "docker-nginx",
+  "title": "Ejecutar Nginx en Docker",
+  "introduction": "Nginx es un servidor web de alto rendimiento que funciona como servidor HTTP inverso, proxy y balanceador de carga. Ejecutar Nginx en Docker te permite configurar servidores web flexibles y escalables, ideal para servir contenido estático, configurar reverse proxy y manejar tráfico de alta demanda.",
+  "sections": [
+    {
+      "title": "Ejecutar Nginx básico",
+      "content": "La imagen oficial de Nginx es ligera y viene preconfigurada para servir contenido estático. Puedes ejecutarla directamente y acceder al servidor web en el puerto 80. Es ideal para servir archivos HTML, CSS y JavaScript.",
+      "code": "# Ejecutar Nginx\ndocker run --name mi_nginx -p 80:80 -d nginx\n\n# Verificar funcionamiento\ncurl http://localhost\n\n# Ver logs\ndocker logs mi_nginx\n\n# Ejecutar con directorio personalizado\ndocker run --name mi_nginx \\\n  -p 80:80 \\\n  -v ./html:/usr/share/nginx/html:ro \\\n  -d nginx\n\n# Acceder al contenedor\ndocker exec -it mi_nginx bash",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configuración personalizada",
+      "content": "Nginx se configura a través del archivo nginx.conf. Puedes montar tu propia configuración para personalizar el comportamiento del servidor. Esto es esencial para configuraciones de producción con proxys reversos, certificados SSL y reglas de enrutamiento.",
+      "code": "# Crear configuración personalizada\n# server {\n#     listen 80;\n#     server_name localhost;\n#     location / {\n#         root /usr/share/nginx/html;\n#         index index.html;\n#     }\n# }\n\n# Ejecutar con configuración personalizada\ndocker run --name mi_nginx \\\n  -p 80:80 \\\n  -v ./nginx.conf:/etc/nginx/nginx.conf:ro \\\n  -d nginx\n\n# Verificar configuración\ndocker exec mi_nginx nginx -t\n\n# Recargar configuración sin reiniciar\ndocker exec mi_nginx nginx -s reload",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Nginx como reverse proxy",
+      "content": "Nginx es excelente como proxy inverso, distribuyendo tráfico entre múltiples servicios backend. Esto es fundamental para arquitecturas de microservicios donde necesitas un punto de entrada único que redirija a diferentes servicios.",
+      "code": "# Configuración de reverse proxy\n# upstream backend {\n#     server app1:3000;\n#     server app2:3000;\n# }\n# server {\n#     listen 80;\n#     location / {\n#         proxy_pass http://backend;\n#         proxy_set_header Host $host;\n#         proxy_set_header X-Real-IP $remote_addr;\n#     }\n# }\n\n# Docker Compose para reverse proxy\nversion: '3.8'\nservices:\n  nginx:\n    image: nginx\n    ports:\n      - \"80:80\"\n    volumes:\n      - ./nginx.conf:/etc/nginx/nginx.conf:ro\n    depends_on:\n      - app1\n      - app2\n\n  app1:\n    image: node:alpine\n    command: node server.js\n\n  app2:\n    image: node:alpine\n    command: node server.js",
+      "codeLanguage": "yaml"
+    },
+    {
+      "title": "Nginx con SSL/TLS",
+      "content": "Para producción, es fundamental configurar SSL/TLS en Nginx para proteger las conexiones. Puedes montar certificados y configurar HTTPS. Docker facilita la gestión de certificados y la configuración de redirecciones HTTP a HTTPS.",
+      "code": "# Montar certificados SSL\ndocker run --name mi_nginx_ssl \\\n  -p 443:443 \\\n  -p 80:80 \\\n  -v ./certs:/etc/nginx/certs:ro \\\n  -v ./nginx-ssl.conf:/etc/nginx/nginx.conf:ro \\\n  -d nginx\n\n# Configuración SSL básica\n# server {\n#     listen 443 ssl;\n#     ssl_certificate /etc/nginx/certs/cert.pem;\n#     ssl_certificate_key /etc/nginx/certs/key.pem;\n#     location / {\n#         proxy_pass http://backend;\n#     }\n# }\n\n# Verificar certificado\ndocker exec mi_nginx_ssl nginx -t\n\n# Probar conexión SSL\ncurl -k https://localhost",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Nginx en Docker es una solución versátil y de alto rendimiento para servir contenido web, configurar proxy reverso y manejar tráfico. Siempre usa configuraciones personalizadas para producción, implementa SSL/TLS para seguridad, y utiliza Docker Compose para orquestar múltiples servicios.",
+  "faq": [
+    {
+      "question": "¿Cómo configuro Nginx para servir archivos estáticos?",
+      "answer": "Monta tu directorio de archivos estáticos en /usr/share/nginx/html usando -v. Nginx servirá automáticamente index.html. Para configuraciones más complejas, usa un archivo nginx.conf personalizado."
+    },
+    {
+      "question": "¿Cómo cambio la configuración de Nginx sin reiniciar el contenedor?",
+      "answer": "Modifica el archivo nginx.conf en el host (ya que está montado) y ejecuta: docker exec mi_nginx nginx -s reload. Esto recarga la configuración sin interrumpir las conexiones activas."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "cut",
+  "title": "cut",
+  "introduction": "cut extrae secciones específicas de cada línea de un archivo, ya sea por delimitador, posición de caracteres o bytes. Es una herramienta ligera y rápida para extracción de datos.",
+  "sections": [
+    {
+      "title": "Extraer por delimitador",
+      "content": "Usa -d para especificar el delimitador y -f para seleccionar los campos (columnas) que deseas extraer.",
+      "code": "echo \" Carlos:30:Ingeniero\" | cut -d: -f1\ncut -d: -f1 /etc/passwd\n cut -d',' -f1,3 datos.csv",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Extraer por caracteres",
+      "content": "Con -c puedes extraer por posición de caracteres, útil para datos de ancho fijo.",
+      "code": "echo \"ABCDEFGHIJ\" | cut -c1-3\necho \"ABCDEFGHIJ\" | cut -c5-\n cut -c1-10 archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Extraer por bytes",
+      "content": "La opción -b extrae por posición de bytes. Útil cuando working con archivos que contienen bytes especiales.",
+      "code": "echo \"Hola Mundo\" | cut -b1-4\ncut -b1-5 archivo_binario.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Excluir campos con --complement",
+      "content": "En lugar de seleccionar campos, puedes excluir los que no necesitas usando --complement.",
+      "code": "cut -d: -f2 --complement /etc/passwd\n cut -d',' -f2 --complement datos.csv",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Combinación con otros comandos",
+      "content": "cut es ideal en pipes para extraer columnas de la salida de otros comandos.",
+      "code": "ps aux | awk '{print $1, $2, $11}' | cut -d' ' -f1-3\nls -la | cut -c1-10,44-\nwho | cut -d' ' -f1",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "cut es rápido y sencillo para extracción de datos. Usa -d y -f para delimitadores, -c para caracteres, y combínalo con pipes para procesar datos.",
+  "faq": [
+    {"question": "¿cut o awk para extraer columnas?", "answer": "cut es más rápido para extracciones simples. awk es más potente cuando necesitas filtrar o transformar los datos extraídos."},
+    {"question": "¿Cómo manejar múltiples delimitadores?", "answer": "cut solo soporta un delimitador. Para múltiples delimitadores, usa awk o sed primero para unificarlos."}
+  ]
+}

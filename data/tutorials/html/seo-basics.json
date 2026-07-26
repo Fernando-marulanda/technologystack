@@ -1,0 +1,52 @@
+{
+  "id": "seo-basics",
+  "title": "SEO básico",
+  "introduction": "El SEO (Search Engine Optimization) es el conjunto de técnicas para mejorar la visibilidad de tu sitio web en los motores de búsqueda. Aprenderás los fundamentos de SEO on-page implementados directamente con HTML, desde la estructura del contenido hasta los datos estructurados.",
+  "sections": [
+    {
+      "title": "Estructura de encabezados para SEO",
+      "content": "Los motores de búsqueda dan mucho peso a los encabezados para entender la estructura y jerarquía del contenido. Un h1 único por página que contenga las palabras clave principales, seguido de h2, h3 en orden jerárquico, ayuda a los crawlers a indexar correctamente tu contenido.",
+      "code": "<!-- Estructura jerárquica correcta -->\n<h1>Guía Completa de CSS Flexbox en 2026</h1>\n\n<h2>¿Qué es CSS Flexbox?</h2>\n<p>CSS Flexible Box Layout es un modelo de layout...</p>\n\n<h2>Propiedades del contenedor flex</h2>\n\n<h3>display: flex</h3>\n<p>Para activar Flexbox en un contenedor...</p>\n\n<h3>flex-direction</h3>\n<p>Define la dirección de los elementos flex...</p>\n\n<h2>Propiedades de los elementos hijos</h2>\n\n<h3>flex-grow</h3>\n<p>Controla cómo crece un elemento...</p>\n\n<h3>flex-shrink</h3>\n<p>Controla cómo se reduce un elemento...</p>\n\n<h2>Ejemplos prácticos</h2>\n<p>A continuación veremos ejemplos reales...</p>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Etiquetas semánticas y contenido",
+      "content": "El HTML semántico ayuda a los motores de búsqueda a entender qué parte del contenido es importante. Las etiquetas article, section, header y main indican la estructura del contenido. Los enlaces internos entre páginas relacionadas mejoran la crawlabilidad y distribuyen autoridad.",
+      "code": "<main>\n  <article>\n    <header>\n      <h1>Introducción a JavaScript Moderno</h1>\n      <time datetime=\"2026-07-24\">24 de julio de 2026</time>\n      <p>Por <a href=\"/autores/ana-garcia\" rel=\"author\">Ana García</a></p>\n    </header>\n\n    <section>\n      <h2>Vari modernes: let y const</h2>\n      <p>En JavaScript moderno se recomienda usar let y const...</p>\n      <a href=\"/javascript/arrows\">Ver también: Funciones flecha</a>\n    </section>\n\n    <section>\n      <h2>Programación asíncrona</h2>\n      <p>Async/await ha transformado la forma de escribir código asíncrono...</p>\n      <a href=\"/javascript/promises\">Tutorial anterior: Promesas</a>\n    </section>\n\n    <footer>\n      <p>Etiquetas: <a href=\"/etiquetas/javascript\">JavaScript</a>,\n         <a href=\"/etiquetas/programacion\">Programación</a></p>\n    </footer>\n  </article>\n</main>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Imágenes y atributo alt",
+      "content": "El atributo alt en las imágenes es crucial tanto para accesibilidad como para SEO. Describe el contenido de la imagen con precisión, incluyendo palabras clave relevantes de forma natural. Los motores de búsqueda indexan las imágenes basándose en su alt text, y las imágenes con buen alt aparecen en Google Images.",
+      "code": "<!-- Alt descriptivo con palabras clave naturales -->\n<img src=\"flexbox-ejemplo.png\"\n     alt=\"Ejemplo de layout CSS Flexbox con tres columnas en un contenedor responsive\">\n\n<!-- Imágenes decorativas: alt vacío -->\n<img src=\"decoration-line.svg\" alt=\"\" role=\"presentation\">\n\n<!-- Imágenes complejas con descripción detallada -->\n<img src=\"grafico-ventas.png\"\n     alt=\"Gráfico de barras mostrando incremento de ventas del 45% en el primer trimestre de 2026\">\n\n<!-- figure con caption para contexto SEO adicional -->\n<figure>\n  <img src=\"diagrama-arquitectura.png\"\n       alt=\"Diagrama de arquitectura de microservicios con API Gateway\">\n  <figcaption>Figura 1: Arquitectura de microservicios recomendada para aplicaciones escalables</figcaption>\n</figure>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Schema.org y datos estructurados",
+      "content": "Los datos estructurados con Schema.org usan vocabulario estandarizado para ayudar a los motores de búsqueda a entender el contexto del contenido. Se implementan con JSON-LD dentro de un script. Permiten mostrar rich snippets en los resultados de búsqueda como estrellas, precios, fechas y más.",
+      "code": "<!-- Datos estructurados JSON-LD para un artículo -->\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"Guía Completa de CSS Flexbox\",\n  \"description\": \"Aprende CSS Flexbox desde cero con ejemplos prácticos.\",\n  \"image\": \"https://ejemplo.com/images/flexbox-guide.jpg\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"Ana García\",\n    \"url\": \"https://ejemplo.com/autores/ana-garcia\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Mi Blog de Tecnología\",\n    \"logo\": {\n      \"@type\": \"ImageObject\",\n      \"url\": \"https://ejemplo.com/logo.png\"\n    }\n  },\n  \"datePublished\": \"2026-07-24\",\n  \"dateModified\": \"2026-07-24\"\n}\n</script>\n\n<!-- Datos estructurados para FAQ -->\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [{\n    \"@type\": \"Question\",\n    \"name\": \"¿Qué es Flexbox?\",\n    \"acceptedAnswer\": {\n      \"@type\": \"Answer\",\n      \"text\": \"Flexbox es un sistema de layout CSS bidimensional.\"\n    }\n  }]\n}\n</script>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Optimización de enlaces y rendimiento",
+      "content": "Los enlaces internos ayudan a los motores de búsqueda a descubrir y ranquear tu contenido. El atributo rel='nofollow' indica que no se debe transferir autoridad al enlace. La precarga de recursos críticos mejora el rendimiento, que es un factor de posicionamiento importante.",
+      "code": "<!-- Enlaces internos con texto descriptivo -->\n<p>Lee nuestra <a href=\"/tutorial/css-flexbox\">guía completa de CSS Flexbox</a> para dominar el layout moderno.</p>\n\n<!-- Enlace externo nofollow -->\n<p>Fuente: <a href=\"https://web.dev\" rel=\"nofollow noopener\" target=\"_blank\">web.dev</a></p>\n\n<!-- Precarga de recursos críticos -->\n<link rel=\"preload\" href=\"css/critical.css\" as=\"style\">\n<link rel=\"preload\" href=\"fonts/inter.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n<link rel=\"preload\" href=\"images/hero.webp\" as=\"image\">\n\n<!-- Preconexión a dominios externos -->\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://cdn.ejemplo.com\" crossorigin>\n\n<!-- DNS prefetch -->\n<link rel=\"dns-prefetch\" href=\"https://analytics.ejemplo.com\">\n\n<!-- Canonical URL para evitar contenido duplicado -->\n<link rel=\"canonical\" href=\"https://ejemplo.com/tutorial-html-basico\">\n\n<!-- Hreflang para internacionalización -->\n<link rel=\"alternate\" hreflang=\"es\" href=\"https://ejemplo.com/es/tutorial\">\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://ejemplo.com/en/tutorial\">\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://ejemplo.com/tutorial\">",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "El SEO básico se implementa directamente en el HTML: estructura semántica de encabezados, meta etiquetas correctas, alt text descriptivo, datos estructurados y enlaces internos efectivos. Combinado con contenido de calidad, estas técnicas mejoran significativamente tu posicionamiento en buscadores.",
+  "faq": [
+    {
+      "question": "¿Cuánto afecta el SEO on-page al posicionamiento?",
+      "answer": "El SEO on-page es la base de todo posicionamiento. Sin una estructura correcta, meta datos apropiados y contenido semántico, las técnicas off-page tendrán mucho menos efecto. Es el primer paso indispensable."
+    },
+    {
+      "question": "¿Los datos estructurados mejoran el ranking directamente?",
+      "answer": "No mejoran el ranking directamente, pero permiten mostrar rich snippets (estrellas, precios, FAQ expandibles) que aumentan el CTR (tasa de clics), lo que indirectamente puede mejorar el posicionamiento."
+    },
+    {
+      "question": "¿Qué es canonical y cuándo usarlo?",
+      "answer": "Canonical indica a los motores de búsqueda cuál es la URL preferida cuando existen múltiples URLs con contenido similar o duplicado. Úsalo cuando el mismo contenido esté disponible en diferentes URLs."
+    }
+  ]
+}

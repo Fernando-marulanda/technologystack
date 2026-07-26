@@ -1,0 +1,52 @@
+{
+  "id": "python-threading",
+  "title": "Threading",
+  "introduction": "El módulo threading permite ejecutar múltiples hilos de ejecución en paralelo. Es útil para tareas de E/S como lectura de archivos o peticiones de red. En este tutorial aprenderás a crear y gestionar hilos en Python.",
+  "sections": [
+    {
+      "title": "Crear hilos",
+      "content": "Puedes crear hilos heredando de Thread o pasando una función target. El método start() inicia el hilo y join() espera a que termine.",
+      "code": "import threading\nimport time\n\n# Función que ejecutará el hilo\ndef saludar(nombre, veces):\n    for i in range(veces):\n        print(f'Hola {nombre} ({i + 1}/{veces})')\n        time.sleep(0.1)\n\n# Crear y ejecutar hilos\nhilo1 = threading.Thread(target=saludar, args=('Ana', 3))\nhilo2 = threading.Thread(target=saludar, args=('Carlos', 3))\n\nhilo1.start()\nhilo2.start()\n\n# Esperar a que terminen\nhilo1.join()\nhilo2.join()\n\nprint('Ambos hilos completados')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Hilo con clase",
+      "content": "Para tareas más complejas, puedes crear clases que hereden de Thread. Esto permite mantener estado y definir lógica de inicio y limpieza.",
+      "code": "import threading\nimport time\n\nclass Descargador(threading.Thread):\n    def __init__(self, nombre, url, delay):\n        super().__init__(name=nombre)\n        self.url = url\n        self.delay = delay\n        self.exito = False\n        self.datos = None\n\n    def run(self):\n        print(f'Iniciando descarga: {self.url}')\n        time.sleep(self.delay)  # Simular descarga\n        self.datos = f'Datos de {self.url}'\n        self.exito = True\n        print(f'Completado: {self.url}')\n\n# Crear múltiples descargadores\ndescargas = [\n    Descargador('API1', 'https://api1.com', 2),\n    Descargador('API2', 'https://api2.com', 1),\n    Descargador('API3', 'https://api3.com', 3),\n]\n\nfor d in descargas:\n    d.start()\n\nfor d in descargas:\n    d.join()\n    print(f'{d.name}: {\"éxito\" if d.exito else \"fallo\"}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Concurrencia con ThreadPoolExecutor",
+      "content": "ThreadPoolExecutor gestiona un grupo de hilos automáticamente. Es la forma más práctica de ejecutar múltiples tareas en paralelo sin crear hilos manualmente.",
+      "code": "from concurrent.futures import ThreadPoolExecutor, as_completed\nimport time\n\n\ndef tarea_lenta(numero):\n    time.sleep(1)\n    return numero ** 2\n\n# Ejecutar tareas en paralelo\nwith ThreadPoolExecutor(max_workers=3) as executor:\n    # Enviar todas las tareas\n    futuros = [executor.submit(tarea_lenta, i) for i in range(5)]\n\n    # Procesar resultados cuando estén listos\n    for futuro in as_completed(futuros):\n        resultado = futuro.result()\n        print(f'Resultado: {resultado}')\n\n# Usar map para procesar en orden\nwith ThreadPoolExecutor(max_workers=3) as executor:\n    resultados = list(executor.map(tarea_lenta, range(5)))\n    print(f'Resultados ordenados: {resultados}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Sincronización con Lock",
+      "content": "Cuando múltiples hilos acceden a datos compartidos, necesitas bloqueos (Lock) para evitar condiciones de carrera. Esto garantiza que solo un hilo acceda a la vez.",
+      "code": "import threading\nimport time\n\n# Variable compartida\ncontador = 0\nlock = threading.Lock()\n\ndef incrementar_seguro(nombre, veces):\n    global contador\n    for _ in range(veces):\n        with lock:  # Bloqueo adquirido automáticamente\n            valor_actual = contador\n            time.sleep(0.001)  # Simular procesamiento\n            contador = valor_actual + 1\n    print(f'{nombre} completado')\n\n# Crear múltiples hilos\nhilos = []\nfor i in range(5):\n    hilo = threading.Thread(\n        target=incrementar_seguro,\n        args=(f'Hilo-{i}', 100)\n    )\n    hilos.append(hilo)\n    hilo.start()\n\nfor hilo in hilos:\n    hilo.join()\n\nprint(f'Contador final: {contador}')  # 500 siempre",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Eventos y Colas",
+      "content": "threading ofrece Event para comunicación entre hilos y Queue para transferencia segura de datos entre productores y consumidores.",
+      "code": "import threading\nimport queue\nimport time\n\n# Evento: señal entre hilos\nevento_listo = threading.Event()\n\ndef esperar_senal():\n    print('Esperando señal...')\n    evento_listo.wait()  # Bloquea hasta que se active\n    print('¡Señal recibida!')\n\ndef enviar_senal():\n    time.sleep(2)\n    print('Enviando señal...')\n    evento_listo.set()  # Activa el evento\n\nhilo1 = threading.Thread(target=esperar_senal)\nhilo2 = threading.Thread(target=enviar_senal)\n\nhilo1.start()\nhilo2.start()\nhilo1.join()\nhilo2.join()\n\n# Cola: productor-consumidor\nmi_cola = queue.Queue()\n\ndef productor():\n    for i in range(5):\n        mi_cola.put(f'Producto {i}')\n        time.sleep(0.1)\n    mi_cola.put(None)  # Señal de fin\n\ndef consumidor():\n    while True:\n        item = mi_cola.get()\n        if item is None:\n            break\n        print(f'Procesando: {item}')\n\nproductor_thread = threading.Thread(target=productor)\nconsumidor_thread = threading.Thread(target=consumidor)\n\nproductor_thread.start()\nconsumidor_thread.start()\nproductor_thread.join()\nconsumidor_thread.join()",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Threading es útil para tareas de E/S en Python. Ya sabes crear hilos, usar ThreadPoolExecutor y sincronizar acceso a datos compartidos. Recuerda que el GIL limita el paralelismo en tareas CPU-bound.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar threading vs multiprocessing?",
+      "answer": "Usa threading para tareas de E/S (red, archivos, bases de datos). Usa multiprocessing para tareas CPU-bound (cálculos matemáticos, procesamiento de imágenes). El GIL de Python limita threading en tareas CPU."
+    },
+    {
+      "question": "¿Qué es el GIL?",
+      "answer": "GIL (Global Interpreter Lock) es un mutex que permite ejecutar solo un hilo de Python a la vez en el intérprete. Esto simplifica la gestión de memoria pero limita el paralelismo en tareas CPU-bound."
+    },
+    {
+      "question": "¿Cómo evito condiciones de carrera?",
+      "answer": "Usa threading.Lock() o threading.RLock() para proteger datos compartidos. También puedes usar queue.Queue para comunicación segura entre hilos sin compartir memoria directamente."
+    }
+  ]
+}

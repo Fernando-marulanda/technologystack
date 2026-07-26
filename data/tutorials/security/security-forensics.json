@@ -1,0 +1,46 @@
+{
+  "id": "security-forensics",
+  "title": "Forense digital",
+  "introduction": "La forense digital investiga incidentes de seguridad preservando evidencia legal. Aprende técnicas de análisis de evidencia digital, adquisición de discos y análisis de memoria.",
+  "sections": [
+    {
+      "title": "Adquisición forense de disco",
+      "content": "Crea imágenes bit a bit de discos para análisis posterior sin alterar la evidencia original.",
+      "code": "#!/bin/bash\n# Adquisición forense de disco con dd\n# IMPORTANTE: Ejecutar desde Live USB/CD para no alterar evidencia\n\nORIGEN=\"/dev/sda\"\nDESTINO=\"/evidencia/caso-001/disk_image.dd\"\nHASH_DESTINO=\"/evidencia/caso-001/hash_original.txt\"\n\necho \"=== Adquisición Forense de Disco ===\"\necho \"Origen: $ORIGEN\"\necho \"Destino: $DESTINO\"\necho \"Inicio: $(date)\"\n\n# Verificar que origen existe\nif [ ! -b \"$ORIGEN\" ]; then\n    echo \"ERROR: Dispositivo $ORIGEN no encontrado\"\n    exit 1\nfi\n\n# Calcular hash del dispositivo origen (prueba de integridad)\nsha256sum \"$ORIGEN\" > \"$HASH_DESTINO\"\n\n# Crear imagen bit a bit\ndd if=\"$ORIGEN\" of=\"$DESTINO\" bs=4M status=progress conv=noerror,sync 2>&1 | tee /tmp/dd_progress.txt\n\n# Calcular hash de la imagen creada\nsha256sum \"$DESTINO\" >> \"$HASH_DESTINO\"\n\n# Verificar que hashes coinciden (parcialmente, por limitaciones de dd)\nORIG_HASH=$(head -1 \"$HASH_DESTINO\" | awk '{print $1}')\nDEST_HASH=$(tail -1 \"$HASH_DESTINO\" | awk '{print $1}')\n\necho \"\\nHash origen: $ORIG_HASH\"\necho \"Hash imagen: $DEST_HASH\"\necho \"Fin: $(date)\"\necho \"Evidencia guardada en: $DESTINO\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Análisis de evidencia con autopsy",
+      "content": "Autopsy es una herramienta forense open source para analizar imágenes de disco y extraer evidencia.",
+      "code": "# Instalar Autopsy en Linux\nsudo apt install autopsy\n\n# Ejecutar Autopsy\nautopsy &\n# Acceder a http://localhost:9999/autopsy\n\n# Análisis con The Sleuth Kit (CLI)\n# Montar imagen de disco\nsudo mkdir -p /mnt/evidencia\nsudo losetup /dev/loop0 imagen.dd\nsudo mount -o ro /dev/loop0 /mnt/evidencia\n\n# Listar archivos\nts -la /mnt/evidencia/\n\n# Buscar archivos eliminados\nfls -r -d /mnt/evidencia/\n\n# Recuperar archivo específico\nicat /mnt/evidencia 12345 > /evidencia/recuperado.txt\n\n# Análisis de metadatos\nmactime -b body.txt -d\n\n# Buscar strings de interés\nstrings imagen.dd | grep -i \"password\\|contraseña\\|secret\" > strings_interes.txt\n\n# Desmontar\ndd umount /mnt/evidencia\nsudo losetup -d /dev/loop0",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Análisis de memoria RAM",
+      "content": "Captura y analiza el volcado de memoria para encontrar contraseñas, conexiones y procesos activos.",
+      "code": "#!/bin/bash\n# Captura de memoria RAM con LiME\n# NOTA: Requiere módulo de kernel compilado\n\n# Compilar LiME\ncd /tmp\ngit clone https://github.com/504ensicsLabs/LiME.git\ncd LiME/src/\nmake\n\n# Capturar memoria\necho \"Capturando memoria...\"\nsudo insmod lime.ko \"path=/evidencia/memdump.lime format=lime\"\n\n# Análisis con Volatility\npip install volatility\n\n# Identificar perfil del OS\nvolatility -f /evidencia/memdump.lime imageinfo\n\n# Listar procesos\nvolatility -f /evidencia/memdump.lime --profile=LinuxProfile pslist\n\n# Listar conexiones de red\nvolatility -f /evidencia/memdump.lime --profile=LinuxProfile netscan\n\n# Buscar contraseñas en memoria\nvolatility -f /evidencia/memdump.lime --profile=LinuxProfile hashdump\n\n# Extraer archivos de memoria\nvolatility -f /evidencia/memdump.lime --profile=LinuxProfile filescan\nvolatility -f /evidencia/memdump.lime --profile=LinuxProfile dumpfiles -D /evidencia/archivos/\n\necho \"Análisis de memoria completado\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Análisis de logs forenses",
+      "content": "Analiza logs de sistema y aplicación para reconstruir la línea temporal de un incidente.",
+      "code": "#!/bin/bash\n# Análisis forense de logs\n\nLOGS=\"/evidencia/caso-001/logs\"\nmkdir -p \"$LOGS\"\n\n# Copiar logs preservando metadatos\nfind /var/log -type f -exec cp --parents {} \"$LOGS\"/ \\;\n\n# Línea temporal de eventos\necho \"=== Línea Temporal de Eventos ===\"\necho \"\"\n\n# Eventos de auth\necho \"[Autenticación]\"\ngrep -h 'Failed\\|Accepted\\|Invalid' /var/log/auth.log* 2>/dev/null | \\\n    awk '{print $1, $2, $3, $9, $11}' | sort | uniq -c | sort -rn | head -20\n\n# Eventos de sistema\necho \"\\n[Sistema]\"\njournalctl --since \"24 hours ago\" --no-pager | grep -i \"error\\|critical\\|warning\" | tail -20\n\n# Eventos de aplicación web\necho \"\\n[Web]\"\nawk '{print $1, $4, $7, $9}' /var/log/nginx/access.log 2>/dev/null | \\\n    grep -E '4[0-9]{2}|5[0-9]{2}' | sort | uniq -c | sort -rn | head -10\n\n# Buscar IPs sospechosas\necho \"\\n[IPs con múltiples fallos]\"\ngrep 'Failed password' /var/log/auth.log | \\\n    awk '{print $(NF-3)}' | sort | uniq -c | sort -rn | head -10\n\n# Exportar análisis\necho \"Análisis guardado en: $LOGS/analysis.txt\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "La forense digital requiere preservación cuidadosa de evidencia. Usa herramientas como dd, Autopsy y Volatility. Siempre trabaja con copias, nunca con la evidencia original.",
+  "faq": [
+    {
+      "question": "¿Puedo analizar evidencia en el servidor original?",
+      "answer": "No. Siempre crea una imagen y trabaja con la copia. Analizar en el original altera evidencia y puede invalidar la cadena de custodia."
+    },
+    {
+      "question": "¿Qué es la cadena de custodia?",
+      "answer": "Es el registro de quién manipuló la evidencia, cuándo y cómo. Es esencial para que la evidencia sea válida legalmente."
+    },
+    {
+      "question": "¿Necesito certificación forense?",
+      "answer": "Para investigación legal, sí (GIAC, EnCE). Para respuesta interna a incidentes, no es obligatoria pero es recomendable."
+    }
+  ]
+}

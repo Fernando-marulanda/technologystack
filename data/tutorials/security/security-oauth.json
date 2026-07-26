@@ -1,0 +1,46 @@
+{
+  "id": "security-oauth",
+  "title": "OAuth 2.0",
+  "introduction": "OAuth 2.0 es el estándar para autorización delegada. Permite a los usuarios dar acceso a terceros sin compartir sus contraseñas. Aprende a implementar el flujo Authorization Code en JavaScript.",
+  "sections": [
+    {
+      "title": "Configuración del servidor OAuth",
+      "content": "Configura un servidor OAuth 2.0 que permita a las aplicaciones cliente obtener tokens de acceso de forma segura.",
+      "code": "const express = require('express');\nconst crypto = require('crypto');\nconst jwt = require('jsonwebtoken');\nconst app = express();\napp.use(express.json());\n\n// Base de datos simulada\nconst clientes = [\n  { clientId: 'app-web-123', clientSecret: 'sec-456', redirectUris: ['http://localhost:3000/callback'] }\n];\nconst usuarios = [{ id: 1, email: 'admin@ejemplo.com', password: 'hash_seguro' }];\nconst codigosAuth = new Map();\nconst tokens = new Map();\n\nconst JWT_SECRET = 'oauth-jwt-secret-ultra-seguro';\n\n// Paso 1: Autorización - usuario aprueba acceso\napp.get('/oauth/authorize', (req, res) => {\n  const { response_type, client_id, redirect_uri, scope, state } = req.query;\n  \n  if (response_type !== 'code') {\n    return res.status(400).json({ error: 'response_type debe ser code' });\n  }\n  \n  const cliente = clientes.find(c => c.clientId === client_id);\n  if (!cliente) {\n    return res.status(400).json({ error: 'Cliente inválido' });\n  }\n  \n  if (!cliente.redirectUris.includes(redirect_uri)) {\n    return res.status(400).json({ error: 'redirect_uri no registrado' });\n  }\n  \n  // Generar código de autorización\n  const codigo = crypto.randomBytes(32).toString('hex');\n  codigosAuth.set(codigo, {\n    clientId: client_id,\n    userId: 1,\n    scope: scope || 'read',\n    expira: Date.now() + 600000 // 10 minutos\n  });\n  \n  // Redirigir con código\n  res.redirect(`${redirect_uri}?code=${codigo}&state=${state}`);\n});\n\nconsole.log('Servidor OAuth configurado');",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Intercambio de código por token",
+      "content": "El cliente envía el código de autorización al servidor para obtener un token de acceso. Este intercambio ocurre del lado del servidor.",
+      "code": "// Paso 2: Intercambio de código por token\napp.post('/oauth/token', async (req, res) => {\n  const { grant_type, code, client_id, client_secret, redirect_uri } = req.body;\n  \n  if (grant_type !== 'authorization_code') {\n    return res.status(400).json({ error: 'grant_type inválido' });\n  }\n  \n  // Verificar código\n  const datosCodigo = codigosAuth.get(code);\n  if (!datosCodigo) {\n    return res.status(400).json({ error: 'Código inválido' });\n  }\n  \n  if (Date.now() > datosCodigo.expira) {\n    codigosAuth.delete(code);\n    return res.status(400).json({ error: 'Código expirado' });\n  }\n  \n  if (datosCodigo.clientId !== client_id) {\n    return res.status(400).json({ error: 'Cliente no coincide' });\n  }\n  \n  // Verificar cliente\n  const cliente = clientes.find(c => c.clientId === client_id && c.clientSecret === client_secret);\n  if (!cliente) {\n    return res.status(401).json({ error: 'Credenciales de cliente inválidas' });\n  }\n  \n  // Elimificar código (uso único)\n  codigosAuth.delete(code);\n  \n  // Generar tokens\n  const accessToken = jwt.sign(\n    { sub: datosCodigo.userId, scope: datosCodigo.scope, tipo: 'access' },\n    JWT_SECRET,\n    { expiresIn: '1h' }\n  );\n  \n  const refreshToken = crypto.randomBytes(64).toString('hex');\n  tokens.set(refreshToken, { userId: datosCodigo.userId, clientId: client_id });\n  \n  res.json({\n    access_token: accessToken,\n    refresh_token: refreshToken,\n    token_type: 'Bearer',\n    expires_in: 3600\n  });\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Renovación de tokens",
+      "content": "El refresh token permite obtener nuevos access tokens sin que el usuario vuelva a autorizar. Mantén los refresh tokens seguros.",
+      "code": "// Renovación con refresh token\napp.post('/oauth/refresh', (req, res) => {\n  const { refresh_token, client_id, client_secret } = req.body;\n  \n  const datosToken = tokens.get(refresh_token);\n  if (!datosToken) {\n    return res.status(401).json({ error: 'Refresh token inválido' });\n  }\n  \n  if (datosToken.clientId !== client_id) {\n    return res.status(401).json({ error: 'Cliente no coincide' });\n  }\n  \n  // Verificar cliente\n  const cliente = clientes.find(c => c.clientId === client_id && c.clientSecret === client_secret);\n  if (!cliente) {\n    return res.status(401).json({ error: 'Credenciales inválidas' });\n  }\n  \n  // Invalidar refresh token antiguo (rotación de tokens)\n  tokens.delete(refresh_token);\n  \n  // Generar nuevos tokens\n  const nuevoAccessToken = jwt.sign(\n    { sub: datosToken.userId, scope: 'read', tipo: 'access' },\n    JWT_SECRET,\n    { expiresIn: '1h' }\n  );\n  \n  const nuevoRefreshToken = crypto.randomBytes(64).toString('hex');\n  tokens.set(nuevoRefreshToken, { userId: datosToken.userId, clientId: client_id });\n  \n  res.json({\n    access_token: nuevoAccessToken,\n    refresh_token: nuevoRefreshToken,\n    token_type: 'Bearer',\n    expires_in: 3600\n  });\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Recurso protegido con token",
+      "content": "Valida el token de acceso antes de servir recursos protegidos. El servidor de recursos verifica el token con el servidor de autorización.",
+      "code": "// Middleware para validar token de acceso\nfunction verificarTokenOAuth(req, res, next) {\n  const authHeader = req.headers.authorization;\n  \n  if (!authHeader || !authHeader.startsWith('Bearer ')) {\n    return res.status(401).json({ error: 'Token requerido' });\n  }\n  \n  const token = authHeader.split(' ')[1];\n  \n  try {\n    const decodificado = jwt.verify(token, JWT_SECRET);\n    if (decodificado.tipo !== 'access') {\n      return res.status(401).json({ error: 'Tipo de token inválido' });\n    }\n    req.usuario = decodificado;\n    next();\n  } catch (error) {\n    return res.status(401).json({ error: 'Token inválido o expirado' });\n  }\n}\n\n// Recurso protegido\napp.get('/api/datos-usuario', verificarTokenOAuth, (req, res) => {\n  const permisos = req.usuario.scope.split(' ');\n  \n  res.json({\n    userId: req.usuario.sub,\n    datos: ['dato1', 'dato2', 'dato3'],\n    permisos: permisos,\n    mensaje: 'Acceso autorizado via OAuth 2.0'\n  });\n});\n\n// Revocar token\napp.post('/oauth/revoke', (req, res) => {\n  const { refresh_token } = req.body;\n  tokens.delete(refresh_token);\n  res.json({ mensaje: 'Token revocado exitosamente' });\n});\n\nconsole.log('Endpoints OAuth configurados');",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "OAuth 2.0 delega la autenticación de forma segura. Usa siempre el flujo Authorization Code con PKCE para aplicaciones web. Nunca compartas client secrets del lado del cliente.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre OAuth y OpenID Connect?",
+      "answer": "OAuth 2.0 es para autorización (qué puede hacer el usuario). OpenID Connect agrega autenticación (quién es el usuario) sobre OAuth, añadiendo un token de ID con información del usuario."
+    },
+    {
+      "question": "¿Debo usar PKCE con OAuth?",
+      "answer": "Sí, siempre para aplicaciones web y móviles. PKCE protege contra ataques de interceptación del código de autorización. Es obligatorio en OAuth 2.1."
+    },
+    {
+      "question": "¿Cómo manejo la revocación de tokens?",
+      "answer": "Implementa un endpoint de revocación (RFC 7009) y mantiene una lista negra de tokens revocados. Los refresh tokens deben rotarse en cada uso."
+    }
+  ]
+}

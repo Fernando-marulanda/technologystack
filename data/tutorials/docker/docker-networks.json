@@ -1,0 +1,36 @@
+{
+  "id": "docker-networks",
+  "title": "Redes Docker",
+  "introduction": "Las redes Docker permiten la comunicación entre contenedores y con el mundo exterior. En este tutorial aprenderás los tipos de redes disponibles, cómo crear redes personalizadas y cómo aislar contenedores según tus necesidades.",
+  "sections": [
+    {
+      "title": "Red bridge (por defecto)",
+      "content": "La red bridge es la red por defecto de Docker. Los contenedores en la misma red bridge pueden comunicarse entre sí usando los nombres de servicio como nombres de host.",
+      "code": "docker network create mi-red\ndocker run -d --name web --network mi-red nginx\ndocker run -d --name app --network mi-red node:18-alpine",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Red host",
+      "content": "La red host comparte la pila de red del host directamente con el contenedor. No hay aislamiento de red, lo que puede ser útil para aplicaciones que necesitan alto rendimiento de red.",
+      "code": "docker run -d --network host --name app nginx\n\n# El contenedor usa los puertos directamente del host\ncurl http://localhost:80",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Red none",
+      "content": "La red none desactiva completamente la red del contenedor. Útil para contenedores que no necesitan conectividad de red por razones de seguridad.",
+      "code": "docker run -d --network none --name aislado alpine sleep 3600\ndocker network inspect none",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Redes personalizadas y DNS",
+      "content": "Las redes personalizadas proporcionan aislamiento y resolución DNS automática entre contenedores. Cada contenedor es accesible por su nombre de servicio.",
+      "code": "docker network create --driver bridge --subnet 172.20.0.0/16 mi-red\ndocker network connect mi-red contenedor_existente\ndocker network disconnect mi-red contenedor_existente",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Las redes Docker son fundamentales para la comunicación entre contenedores. Usa redes personalizadas para un mejor aislamiento y resolución DNS automática.",
+  "faq": [
+    {"question": "¿Cuándo usar red host vs bridge?", "answer": "Bridge es la opción por defecto y recomendada. Host solo es útil cuando necesitas máximo rendimiento de red y puedes sacrificar el aislamiento."},
+    {"question": "¿Cómo comunico dos contenedores en redes diferentes?", "answer": "Conecta un contenedor a múltiples redes con docker network connect, o únelos a la misma red personalizada."}
+  ]
+}

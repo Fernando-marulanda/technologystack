@@ -1,0 +1,37 @@
+{
+  "id": "archive",
+  "title": "Git Archive",
+  "introduction": "Git Archive permite exportar snapshots de tu repositorio en archivos comprimidos. Aprenderás a crear archivos tar y zip de ramas específicas sin incluir la carpeta .git.",
+  "sections": [
+    {
+      "title": "Exportar como Tar",
+      "content": "El comando git archive crea un archivo tar con el contenido del repositorio en un commit o rama específica. No incluye la carpeta .git ni archivos no rastreados.",
+      "code": "git archive --format=tar HEAD -o snapshot.tar\ntar -tf snapshot.tar",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Exportar como Zip",
+      "content": "Puedes generar archivos zip directamente, que son más convenientes para sistemas Windows y distribución general.",
+      "code": "git archive --format=zip HEAD -o snapshot.zip\nunzip -l snapshot.zip",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Exportar una Rama o Tag Específica",
+      "content": "Puedes especificar cualquier commit, rama o tag como fuente del archive. Esto es útil para crear releases de versiones específicas.",
+      "code": "git archive --format=zip v1.0.0 -o release-v1.0.0.zip\ngit archive --format=tar feature -o feature-export.tar",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Exportar una Subcarpeta",
+      "content": "Puedes exportar solo una parte del repositorio especificando una prefijo o directorio. Ideal para extraer módulos específicos.",
+      "code": "git archive HEAD src/ -o src-only.zip\ngit archive HEAD --prefix=mis-proyecto/ -o proyecto-completo.tar",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Git archive es una forma limpia de exportar snapshots sin archivos innecesarios. Úsalo para crear distribuciones, backups o enviar código a personas sin acceso a Git.",
+  "faq": [
+    {"question": "¿Git archive incluye archivos .gitignore?", "answer": "No, git archive solo incluye archivos rastreados por Git. Los archivos en .gitignore no se incluyen."},
+    {"question": "¿Cómo incluyo archivos no rastreados?", "answer": "Git archive no puede incluir archivos no rastreados. Primero haz 'git add' a los archivos que quieras incluir."},
+    {"question": "¿Puedo crear un archive de un rango de commits?", "answer": "No directamente. Puedes crear un archive del commit final del rango usando 'git archive <commit-final>'."}
+  ]
+}

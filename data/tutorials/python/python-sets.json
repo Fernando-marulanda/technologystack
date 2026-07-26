@@ -1,0 +1,52 @@
+{
+  "id": "python-sets",
+  "title": "Conjuntos en Python",
+  "introduction": "Los conjuntos (sets) son colecciones no ordenadas de elementos únicos. Son ideales para eliminar duplicados y realizar operaciones matemáticas como unión, intersección y diferencia.",
+  "sections": [
+    {
+      "title": "Crear conjuntos",
+      "content": "Los conjuntos se definen con llaves {} o con set(). Para crear un conjunto vacío, debes usar set(), ya que {} crea un diccionario vacío.",
+      "code": "# Crear conjuntos\nnumeros = {1, 2, 3, 4, 5}\nfrutas = set(['manzana', 'banana', 'naranja'])\nvacio = set()  # ¡No {} que es diccionario!\n\n# Eliminar duplicados automaticamente\nlista_con_duplicados = [1, 2, 2, 3, 3, 3, 4, 4, 4, 4]\nsin_duplicados = set(lista_con_duplicados)\nprint(f'Original: {lista_con_duplicados}')\nprint(f'Sin duplicados: {sin_duplicados}')\n\n# Verificar existencia (muy rápido)\nprint(3 in numeros)   # True\nprint(6 in numeros)   # False",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Operaciones de conjuntos",
+      "content": "Python soporta todas las operaciones matemáticas de conjuntos: unión, intersección, diferencia y diferencia simétrica.",
+      "code": "programadores = {'Ana', 'Carlos', 'María', 'Pedro'}\ndiseñadores = {'Luis', 'Ana', 'Elena'}\n\n# Unión (todos los elementos)\ntodos = programadores | diseñadores\nprint(f'Unión: {todos}')\n\n# Intersección (elementos comunes)\nambos = programadores & diseñadores\nprint(f'Intersección: {ambos}')  # {'Ana'}\n\n# Diferencia (en A pero no en B)\nsolo_prog = programadores - diseñadores\nprint(f'Solo programadores: {solo_prog}')\n\n# Diferencia simétrica (en A o B pero no ambos)\nsolo_uno = programadores ^ diseñadores\nprint(f'Solo en uno: {solo_uno}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Métodos de modificación",
+      "content": "Los conjuntos permiten agregar y eliminar elementos. Para conjuntos inmutables que pueden contener otros conjuntos, usa frozenset.",
+      "code": "# Modificar conjuntos\ntags = {'python', 'web', 'api'}\n\ntags.add('flask')\nprint(f'Después de add: {tags}')\n\ntags.update(['django', 'rest'])\nprint(f'Después de update: {tags}')\n\ntags.discard('web')  # No error si no existe\nprint(f'Después de discard: {tags}')\n\n# frozenset para conjuntos inmutables\nconjunto_fijo = frozenset([1, 2, 3])\nprint(conjunto_fijo)\n# conjunto_fijo.add(4)  # AttributeError\n\n# Usar frozenset como clave de diccionario\npermisos = {\n    frozenset(['leer']): 'visitante',\n    frozenset(['leer', 'escribir']): 'editor',\n    frozenset(['leer', 'escribir', 'admin']): 'admin'\n}",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Comprensión de conjuntos",
+      "content": "Al igual que con listas y diccionarios, puedes crear conjuntos usando comprensiones para transformar datos de forma concisa.",
+      "code": "# Comprensión de conjuntos\npares = {x for x in range(10) if x % 2 == 0}\nprint(f'Pares: {pares}')  # {0, 2, 4, 6, 8}\n\n# Obtener caracteres únicos de un texto\ntexto = 'programming is fun'\nleeras_unicas = {c for c in texto if c.isalpha()}\nprint(f'Letras únicas: {leeras_unicas}')\n\n# Generar conjuntos matemáticos\nmultiplos_3 = {x for x in range(1, 20) if x % 3 == 0}\nmultiplos_5 = {x for x in range(1, 20) if x % 5 == 0}\n\n# Números que son múltiplos de 3 o 5\nmultiplos_3_o_5 = multiplos_3 | multiplos_5\nprint(f'Múltiplos de 3 o 5: {sorted(multiplos_3_o_5)}')\n\n# Números múltiplos de 3 y 5 (15)\nsolo_ambos = multiplos_3 & multiplos_5\nprint(f'Múltiplos de 3 y 5: {solo_ambos}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Usos prácticos de conjuntos",
+      "content": "Los conjuntos son ideales para verificar membresía, eliminar duplicados y comparar colecciones. Son mucho más rápidos que las listas para búsquedas.",
+      "code": "# Verificar si un conjunto es subconjunto de otro\nprerequisitos = {'matemáticas', 'física'}\ncursos_tomados = {'matemáticas', 'física', 'química', 'biología'}\n\nprint(prerequisitos.issubset(cursos_tomados))   # True\nprint(cursos_tomados.issuperset(prerequisitos)) # True\n\n# Encontrar diferencias entre listas\nlista1 = [1, 2, 3, 4, 5]\nlista2 = [3, 4, 5, 6, 7]\n\nsolo_en_1 = set(lista1) - set(lista2)\nsolo_en_2 = set(lista2) - set(lista1)\ncomunes = set(lista1) & set(lista2)\n\nprint(f'Solo en lista 1: {solo_en_1}')\nprint(f'Solo en lista 2: {solo_en_2}')\nprint(f'Comunes: {comunes}')\n\n# Validar datos únicos\nemails_registrados = {'ana@email.com', 'carlos@email.com'}\nnuevo_email = 'maria@email.com'\n\nif nuevo_email not in emails_registrados:\n    emails_registrados.add(nuevo_email)\n    print(f'Email {nuevo_email} registrado')\nelse:\n    print('El email ya está registrado')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Los conjuntos son herramientas poderosas para trabajar con colecciones de elementos únicos. Ya sabes crear conjuntos, realizar operaciones matemáticas y usarlos para resolver problemas comunes como eliminar duplicados.",
+  "faq": [
+    {
+      "question": "¿Por qué {} crea un diccionario y no un conjunto?",
+      "answer": "Es una ambigüedad del lenguaje. Python usa {} para diccionarios porque necesitan {} para la sintaxis de pares clave-valor. Para crear un conjunto vacío, usa set()."
+    },
+    {
+      "question": "¿Los conjuntos mantienen el orden?",
+      "answer": "No, los conjuntos no mantienen el orden de inserción. Si necesitas mantener el orden con elementos únicos, usa dict.fromkeys() o una lista con verificación manual."
+    },
+    {
+      "question": "¿Qué elementos pueden estar en un conjunto?",
+      "answer": "Los elementos deben ser inmutables (hashable): strings, números, tuplas, frozensets. No pueden contener listas, diccionarios u otros conjuntos mutables."
+    }
+  ]
+}

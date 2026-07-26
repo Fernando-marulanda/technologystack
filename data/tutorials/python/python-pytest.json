@@ -1,0 +1,52 @@
+{
+  "id": "python-pytest",
+  "title": "Pytest",
+  "introduction": "Pytest es el framework de testing más popular para Python. Ofrece una sintaxis simple, fixtures poderosas y plugins extensibles. En este tutorial aprenderás a escribir tests efectivos con pytest.",
+  "sections": [
+    {
+      "title": "Escribir tests básicos",
+      "content": "Los tests en pytest son funciones que empiezan con 'test_'. No necesitas clases ni decoradores especiales. Pytest detecta automáticamente los tests.",
+      "code": "import pytest\n\n# Funciones a testear\ndef sumar(a, b):\n    return a + b\n\ndef dividir(a, b):\n    if b == 0:\n        raise ValueError('No se puede dividir por cero')\n    return a / b\n\n# Tests básicos\ndef test_sumar():\n    assert sumar(2, 3) == 5\n    assert sumar(-1, 1) == 0\n    assert sumar(0, 0) == 0\n\ndef test_dividir():\n    assert dividir(10, 2) == 5.0\n    assert dividir(7, 2) == 3.5\n\ndef test_dividir_por_cero():\n    with pytest.raises(ValueError):\n        dividir(10, 0)\n\n# Ejecutar: pytest archivo.py -v",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Fixtures",
+      "content": "Las fixtures son funciones que preparan el entorno de testing. Se comparten entre tests y se gestionan automáticamente con yield.",
+      "code": "import pytest\n\n# Fixture simple\n@pytest.fixture\ndef usuario():\n    return {\n        'nombre': 'Ana',\n        'email': 'ana@email.com',\n        'activo': True\n    }\n\n# Fixture con setup y teardown\n@pytest.fixture\ndef base_datos():\n    # Setup\n    db = {'usuarios': [], 'productos': []}\n    yield db\n    # Teardown\n    db.clear()\n    print('Base de datos limpiada')\n\n# Fixture de scope de sesión\n@pytest.fixture(scope='session')\ndef servidor():\n    print('Iniciando servidor...')\n    yield {'host': 'localhost', 'port': 8000}\n    print('Deteniendo servidor...')\n\n# Usar fixtures\ndef test_usuario_activo(usuario):\n    assert usuario['activo'] is True\n\ndef test_agregar_usuario(base_datos):\n    base_datos['usuarios'].append({'nombre': 'Carlos'})\n    assert len(base_datos['usuarios']) == 1\n\ndef test_agregar_varios(base_datos):\n    base_datos['usuarios'].extend([\n        {'nombre': 'Pedro'},\n        {'nombre': 'Laura'}\n    ])\n    assert len(base_datos['usuarios']) == 2",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Parametrize y markers",
+      "content": "parametrize permite ejecutar el mismo test con múltiples datos. Los markers etiquetan tests para ejecutar subconjuntos específicos.",
+      "code": "import pytest\n\n# parametrize: múltiples entradas\ndef cuadrado(x):\n    return x * x\n\n@pytest.mark.parametrize('entrada,esperado', [\n    (2, 4),\n    (3, 9),\n    (-5, 25),\n    (0, 0),\n    (1, 1)\n])\ndef test_cuadrado(entrada, esperado):\n    assert cuadrado(entrada) == esperado\n\n# parametrize múltiples argumentos\ndef sumar(a, b):\n    return a + b\n\n@pytest.mark.parametrize('a,b,esperado', [\n    (1, 2, 3),\n    (0, 0, 0),\n    (-1, 1, 0),\n    (100, 200, 300)\n])\ndef test_sumar_parametrizado(a, b, esperado):\n    assert sumar(a, b) == esperado\n\n# Markers personalizados\n@pytest.mark.lento\ndef test_lento():\n    import time\n    time.sleep(2)\n    print('Test lento completado')\n\n@pytest.mark.rapido\ndef test_rapido():\n    assert True\n\n# Ejecutar:\n# pytest -m rapido\n# pytest -m 'not lento'\n# pytest -v",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Mock y patches",
+      "content": "unittest.mock permite simular dependencias externas como APIs, bases de datos o servicios. Esto aísla tus tests del mundo exterior.",
+      "code": "from unittest.mock import Mock, patch, MagicMock\nimport requests\n\n# Mock simple\nmock_respuesta = Mock()\nmock_respuesta.status_code = 200\nmock_respuesta.json.return_value = {'nombre': 'Ana', 'edad': 25}\n\n# Función que depende de API externa\ndef obtener_usuario(usuario_id):\n    respuesta = requests.get(f'https://api.ejemplo.com/usuarios/{usuario_id}')\n    if respuesta.status_code == 200:\n        return respuesta.json()\n    return None\n\n# Test con mock\n@patch('requests.get')\ndef test_obtener_usuario(mock_get):\n    mock_get.return_value = mock_respuesta\n\n    usuario = obtener_usuario(1)\n\n    assert usuario['nombre'] == 'Ana'\n    mock_get.assert_called_once_with('https://api.ejemplo.com/usuarios/1')\n\n# Mock de clase\ndef test_mock_clase():\n    mock_db = MagicMock()\n    mock_db.conectar.return_value = True\n    mock_db.ejecutar.return_value = [{'id': 1}]\n\n    assert mock_db.conectar() is True\n    mock_db.ejecutar.assert_called()",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Organización y configuración",
+      "content": "Pytest se configura con pytest.ini o pyproject.toml. Puedes organizar tests en carpetas y usar fixtures compartidos con conftest.py.",
+      "code": "# pyproject.toml\n# [tool.pytest.ini_options]\n# testpaths = [\"tests\"]\n# python_files = \"test_*.py\"\n# python_functions = \"test_*\"\n# addopts = \"-v --tb=short\"\n\n# Estructura de tests:\n# tests/\n#     conftest.py  (fixtures compartidos)\n#     test_api.py\n#     test_models.py\n#     unit/\n#         test_utils.py\n#     integration/\n#         test_db.py\n\n# conftest.py (fixtures compartidas)\nimport pytest\n\n@pytest.fixture\ndef cliente_app():\n    from fastapi.testclient import TestClient\n    from mi_app import app\n    return TestClient(app)\n\n@pytest.fixture\ndef datos_prueba():\n    return {\n        'usuario': {'nombre': 'Test', 'email': 'test@email.com'},\n        'producto': {'nombre': 'Widget', 'precio': 9.99}\n    }\n\n# Ejecutar tests:\n# pytest                    # Todos\n# pytest tests/test_api.py  # Archivo específico\n# pytest -k 'usuario'      # Por nombre\n# pytest --cov=src         # Con cobertura\n# pytest -x                # Parar en primer error",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Pytest es esencial para escribir código confiable. Ya sabes crear tests, usar fixtures, parametrizar, hacer mock y organizar tu suite de tests. La testing automatizada mejora la calidad del software.",
+  "faq": [
+    {
+      "question": "¿Cuántos tests debo escribir?",
+      "answer": "Escribe tests para código crítico, edge cases y bugs. No busques 100% de cobertura ciegamente. Prioriza tests que validen comportamiento importante del sistema."
+    },
+    {
+      "question": "¿pytest vs unittest?",
+      "answer": "pytest es más simple, potente y flexible. unittest es parte de la biblioteca estándar pero más verboso. La mayoría de proyectos modernos usan pytest."
+    },
+    {
+      "question": "¿Cómo ejecuto tests específicos?",
+      "answer": "Usa pytest -k 'nombre_del_test' para tests por nombre, pytest tests/archivo.py para un archivo, o pytest -m marker para tests marcados."
+    }
+  ]
+}

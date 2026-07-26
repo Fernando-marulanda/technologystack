@@ -1,0 +1,42 @@
+{
+  "id": "sort",
+  "title": "sort",
+  "introduction": "sort ordena líneas de texto según diferentes criterios: alfabético, numérico, por campo y más. Es esencial para procesar datos y combinarlo con uniq para análisis.",
+  "sections": [
+    {
+      "title": "Ordenamiento alfabético",
+      "content": "Por defecto, sort ordena las líneas alfabéticamente. -r invierte el orden.",
+      "code": "sort archivo.txt\nsort -r archivo.txt\n# Ordenar y mostrar en pantalla:\nls | sort",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ordenamiento numérico",
+      "content": "Sin -n, sort ordena lexicográficamente (10 viene antes de 2). Usa -n para ordenamiento numérico correcto.",
+      "code": "sort -n numeros.txt\nsort -rn numeros.txt  # Numérico inverso\ndu -sh /var/* | sort -rh | head -10",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ordenar por campo",
+      "content": "Con -k puedes especificar qué campo usar para ordenar. -t define el delimitador de campo.",
+      "code": "sort -t: -k3 /etc/passwd          # Ordenar por UID\nsort -t',' -k2 -n datos.csv       # Ordenar por segunda columna\nsort -k2,2 -k3,3n archivo.txt    # Ordenar por campo 2, luego 3 numérico",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar duplicados con -u",
+      "content": "La opción -u elimina líneas duplicadas después de ordenar, similar a uniq pero integrado.",
+      "code": "sort -u archivo.txt\n# Lo mismo que:\nsort archivo.txt | uniq\n# Ordenar y eliminar duplicados numéricos:\nsort -un numeros.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Ordenar archivos y salida",
+      "content": "sort puede ordenar archivos directamente o recibir datos por pipe. -o permite escribir el resultado en un archivo.",
+      "code": "sort -o ordenado.txt archivo.txt\n# Ordenar salida de comando:\nhistory | awk '{print $2}' | sort | uniq -c | sort -rn\n# Meses del año:\nsort -M meses.txt",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "sort es fundamental para organizar datos. Usa -n para números, -k para campos específicos, -r para invertir y -u para eliminar duplicados.",
+  "faq": [
+    {"question": "¿Por qué sort ordena 10 antes que 2?", "answer": "Por defecto sort usa orden lexicográfico. Usa -n para ordenamiento numérico correcto."},
+    {"question": "¿Cómo ordenar ignore mayúsculas?", "answer": "Usa -f para ignorar diferencias entre mayúsculas y minúsculas: sort -f archivo.txt"}
+  ]
+}

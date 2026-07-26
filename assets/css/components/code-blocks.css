@@ -1,0 +1,71 @@
+/**
+ * components/code-blocks.css
+ * Estilos premium para bloques de código y Cheat Sheets
+ */
+
+.cheatsheet-section {
+  margin-bottom: var(--space-8);
+}
+
+.cheatsheet-section h3 {
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-main);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-2);
+}
+
+.code-block-wrapper {
+  background: var(--color-code-bg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+  display: flex;
+  flex-direction: column;
+}
+
+.code-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-border-glass);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.code-block-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.code-block-btn-copy {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.code-block-btn-copy:hover {
+  background: var(--color-border-glass);
+  color: var(--color-text-main);
+}
+
+.code-block-pre {
+  margin: 0;
+  padding: var(--space-4);
+  overflow-x: auto;
+}
+
+.code-block-code {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-main);
+}

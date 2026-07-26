@@ -1,0 +1,42 @@
+{
+  "id": "bash-conditionals",
+  "title": "Condicionales en Bash",
+  "introduction": "Los condicionales permiten ejecutar código según se cumplan ciertas condiciones. Aprenderás a usar if/elif/else, test, doble corchetes y case en Bash.",
+  "sections": [
+    {
+      "title": "Estructura if/else básica",
+      "content": "La estructura if evalúa una condición y ejecuta el bloque correspondiente. else proporciona una alternativa cuando la condición es falsa.",
+      "code": "EDAD=18\nif [ $EDAD -ge 18 ]; then\n  echo \"Eres mayor de edad\"\nelse\n  echo \"Eres menor de edad\"\nfi",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Múltiples condiciones con elif",
+      "content": "elif permite encadenar múltiples condiciones en una sola estructura if, evitando anidamientos innecesarios.",
+      "code": "NOTA=85\nif [ $NOTA -ge 90 ]; then\n  echo \"Sobresaliente\"\nelif [ $NOTA -ge 70 ]; then\n  echo \"Bien\"\nelif [ $NOTA -ge 50 ]; then\n  echo \"Aprobado\"\nelse\n  echo \"Reprobado\"\nfi",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Operadores en [ ] y [[ ]]",
+      "content": "[ ] es el comando test tradicional. [[ ]] es más potente: soporta expresiones regulares, wildcards y no requiere comillas para variables.",
+      "code": "# Comparaciones numéricas:\n[ $a -eq $b ]   # igual\n[ $a -ne $b ]   # diferente\n[ $a -gt $b ]   # mayor que\n[ $a -lt $b ]   # menor que\n[ $a -ge $b ]   # mayor o igual\n\n# Strings:\n[[ \"$a\" == \"$b\" ]]   # igual\n[[ \"$a\" != \"$b\" ]]   # diferente\n[[ -z \"$a\" ]]         # cadena vacía\n[[ -n \"$a\" ]]         # cadena no vacía\n\n# Archivos:\n[ -f archivo ]   # existe y es archivo\n[ -d directorio ] # existe y es directorio\n[ -r archivo ]    # es legible\n[ -w archivo ]    # es escribible\n[ -x archivo ]    # es ejecutable",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Expresiones con && y ||",
+      "content": "Puedes combinar condiciones con && (AND) y || (OR) sin usar if, para comandos simples.",
+      "code": "# Solo si el directorio existe:\n[ -d /tmp ] && echo \"Existe\"\n# Si no existe, crearlo:\n[ -d /tmp ] || mkdir /tmp\n# Combinar:\n[ -f archivo ] && [ -w archivo ] && echo \"Puedo escribir el archivo\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Patrones con case",
+      "content": "case es ideal para seleccionar entre múltiples valores basados en patrones, como alternativa a múltiples if/elif.",
+      "code": "FRUTA=\"manzana\"\ncase \"$FRUTA\" in\n  manzana|pera)\n    echo \"Fruta de pepita\"\n    ;;\n  fresa|frambuesa)\n    echo \"Fruta del bosque\"\n    ;;\n  *)\n    echo \"Fruta desconocida\"\n    ;;\nesac",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los condicionales son esenciales para la lógica en scripts. Usa [[ ]] para comparaciones de strings, case para múltiples patrones y [ ] para compatibilidad con sh.",
+  "faq": [
+    {"question": "¿Cuándo usar [ ] vs [[ ]]?", "answer": "[ ] es POSIX y funciona en todos los shells. [[ ]] es Bash/Zsh y soporta regex, wildcards y maneja mejor las comillas. Usa [[ ]] en Bash."},
+    {"question": "¿Qué hace -z y -n?", "answer": "-z verifica si una cadena tiene longitud cero (vacía). -n verifica si tiene contenido (no vacía)."}
+  ]
+}

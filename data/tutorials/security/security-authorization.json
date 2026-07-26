@@ -1,0 +1,46 @@
+{
+  "id": "security-authorization",
+  "title": "Autorización y permisos",
+  "introduction": "La autorización determina qué puede hacer un usuario autenticado. Implementa controles de acceso basados en roles y permisos para proteger recursos. Este tutorial cubre RBAC y principios de mínimo privilegio.",
+  "sections": [
+    {
+      "title": "Sistema de roles y permisos",
+      "content": "Implementa un sistema de control de acceso basado en roles (RBAC) donde cada usuario tiene un rol que determina sus permisos.",
+      "code": "from enum import Enum\nfrom typing import List, Dict\n\nclass Permiso(Enum):\n    LEER = 'leer'\n    ESCRIBIR = 'escribir'\n    ELIMINAR = 'eliminar'\n    ADMINISTRAR = 'administrar'\n\nROLES_PERMISOS = {\n    'lector': [Permiso.LEER],\n    'editor': [Permiso.LEER, Permiso.ESCRIBIR],\n    'administrador': [Permiso.LEER, Permiso.ESCRIBIR, Permiso.ELIMINAR, Permiso.ADMINISTRAR]\n}\n\nclass GestorAutorizacion:\n    def __init__(self, roles_permisos: Dict[str, List[Permiso]]):\n        self.roles_permisos = roles_permisos\n    \n    def tiene_permiso(self, usuario: Dict, permiso: Permiso) -> bool:\n        rol = usuario.get('rol', 'lector')\n        permisos_rol = self.roles_permisos.get(rol, [])\n        return permiso in permisos_rol\n    \n    def verificar_permiso(self, usuario: Dict, permiso: Permiso) -> None:\n        if not self.tiene_permiso(usuario, permiso):\n            raise PermissionError(\n                f'Usuario {usuario[\"nombre\"]} no tiene permiso: {permiso.value}'\n            )\n\n# Uso\ngestor = GestorAutorizacion(ROLES_PERMISOS)\nusuario_admin = {'nombre': 'Carlos', 'rol': 'administrador'}\nusuario_normal = {'nombre': 'Ana', 'rol': 'editor'}\n\nprint(gestor.tiene_permiso(usuario_admin, Permiso.ELIMINAR))  # True\nprint(gestor.tiene_permiso(usuario_normal, Permiso.ELIMINAR))  # False",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Decorator de autorización",
+      "content": "Usa decorators para aplicar controles de acceso de forma limpia y reutilizable en funciones y endpoints.",
+      "code": "from functools import wraps\nfrom typing import List\n\ndef requiere_permisos(*permisos_requeridos):\n    \"\"\"Decorator que verifica permisos del usuario\"\"\"\n    def decorator(func):\n        @wraps(func)\n        def wrapper(usuario, *args, **kwargs):\n            permisos_usuario = set(usuario.get('permisos', []))\n            permisos_necesarios = set(permisos_requeridos)\n            \n            if not permisos_necesarios.issubset(permisos_usuario):\n                faltantes = permisos_necesarios - permisos_usuario\n                raise PermissionError(\n                    f'Faltan permisos: {[p.value for p in faltantes]}'\n                )\n            return func(usuario, *args, **kwargs)\n        return wrapper\n    return decorator\n\n# Ejemplo de uso\ndef eliminar_documento(usuario, doc_id):\n    print(f'Eliminando documento {doc_id}')\n\n# Aplicar decorador\ndoc_eliminar = requiere_permisos(Permiso.LEER, Permiso.ELIMINAR)(eliminar_documento)\n\n# Funcionar con permisos adecuados\ntry:\n    doc_eliminar({'nombre': 'Admin', 'permisos': [Permiso.LEER, Permiso.ESCRIBIR, Permiso.ELIMINAR]}, 'doc123')\nexcept PermissionError as e:\n    print(f'Error: {e}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Control de acceso a nivel de datos",
+      "content": "Verifica que los usuarios solo accedan a los datos que les pertenecen o que tienen autorización explícita para ver.",
+      "code": "from dataclasses import dataclass\nfrom typing import Optional\n\n@dataclass\nclass Documento:\n    id: str\n    titulo: str\n    contenido: str\n    propietario_id: int\n    es_publico: bool = False\n\nclass ControlAcceso:\n    def __init__(self):\n        self.documentos: dict = {}\n    \n    def agregar_documento(self, doc: Documento):\n        self.documentos[doc.id] = doc\n    \n    def puede_acceder(self, usuario_id: int, doc_id: str, es_admin: bool = False) -> bool:\n        doc = self.documentos.get(doc_id)\n        if not doc:\n            return False\n        # Admin puede acceder a todo\n        if es_admin:\n            return True\n        # Documentos públicos\n        if doc.es_publico:\n            return True\n        # Solo el propietario puede acceder\n        return doc.propietario_id == usuario_id\n    \n    def obtener_documento(self, usuario_id: int, doc_id: str, es_admin: bool = False) -> Optional[Documento]:\n        if not self.puede_acceder(usuario_id, doc_id, es_admin):\n            raise PermissionError('Acceso denegado al documento')\n        return self.documentos[doc_id]\n\n# Ejemplo\nca = ControlAcceso()\nca.agregar_documento(Documento('doc1', 'Privado', 'Contenido', propietario_id=1))\nca.agregar_documento(Documento('doc2', 'Público', 'Info', propietario_id=2, es_publico=True))\n\ntry:\n    doc = ca.obtener_documento(1, 'doc1')\n    print(f'Acceso correcto: {doc.titulo}')\n    doc = ca.obtener_documento(1, 'doc2')\n    print(f'Acceso a público: {doc.titulo}')\nexcept PermissionError as e:\n    print(e)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Auditoría de accesos",
+      "content": "Registra todos los intentos de acceso para detectar comportamientos sospechosos y cumplir con auditorías de seguridad.",
+      "code": "from datetime import datetime\nfrom typing import List, Dict\nimport json\n\nclass AuditoriaAccesos:\n    def __init__(self):\n        self.logs: List[Dict] = []\n    \n    def registrar_acceso(self, usuario_id: int, accion: str, recurso: str, \n                         resultado: str, ip: str = 'local'):\n        registro = {\n            'timestamp': datetime.now().isoformat(),\n            'usuario_id': usuario_id,\n            'accion': accion,\n            'recurso': recurso,\n            'resultado': resultado,\n            'ip': ip\n        }\n        self.logs.append(registro)\n        \n        # Alerta si hay muchos fallos\n        fallos_recientes = sum(\n            1 for log in self.logs[-100:]\n            if log['usuario_id'] == usuario_id and log['resultado'] == 'denegado'\n        )\n        if fallos_recientes > 5:\n            print(f'ALERTA: Usuario {usuario_id} tiene {fallos_recientes} fallos recientes')\n    \n    def buscar_sospechosos(self, umbral_fallos: int = 10) -> List[int]:\n        from collections import Counter\n        fallos = Counter(\n            log['usuario_id'] for log in self.logs\n            if log['resultado'] == 'denegado'\n        )\n        return [uid for uid, count in fallos.items() if count >= umbral_fallos]\n\n# Uso\nauditoria = AuditoriaAccesos()\nauditoria.registrar_acceso(1, 'leer', 'doc1', 'permitido', '192.168.1.1')\nauditoria.registrar_acceso(2, 'eliminar', 'doc1', 'denegado', '192.168.1.2')\nprint(f'Sospechosos: {auditoria.buscar_sospechosos()}')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "La autorización efectiva usa RBAC, decorators de verificación y control a nivel de datos. Registra todos los accesos para auditoría y detección de amenazas. Aplica el principio de mínimo privilegio siempre.",
+  "faq": [
+    {
+      "question": "¿RBAC o ABAC, cuál es mejor?",
+      "answer": "RBAC es más simple y adecuado para la mayoría de aplicaciones. ABAC (basado en atributos) es más flexible pero complejo. Usa RBAC como base y ABAC cuando necesites reglas dinámicas."
+    },
+    {
+      "question": "¿Cómo manejar permisos en aplicaciones multi-tenant?",
+      "answer": "Agrega un nivel de tenant al RBAC. Cada permiso debe incluir el tenant_id para asegurar que los usuarios solo accedan a datos de su organización."
+    },
+    {
+      "question": "¿Debo verificar permisos en el cliente y servidor?",
+      "answer": "Siempre en el servidor. La verificación en el cliente es solo para UX (ocultar botones). El servidor es la única autoridad de control de acceso."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "sed",
+  "title": "sed",
+  "introduction": "sed (stream editor) es un editor de texto flujo que permite transformar datos mediante substitución, eliminación e inserción. Es ideal para procesar archivos de forma automática.",
+  "sections": [
+    {
+      "title": "Sustitución básica con s",
+      "content": "El comando s sustituye la primera ocurrencia de un patrón. Con g sustituye todas las ocurrencias en la línea.",
+      "code": "echo \"Hola mundo\" | sed 's/mundo/Linux/'\necho \"aabbcc\" | sed 's/b/x/g'\nsed 's/antiguo/nuevo/g' archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Edición in-place con -i",
+      "content": "La opción -i modifica el archivo directamente. Siempre haz backup antes de usarla en archivos importantes.",
+      "code": "sed -i 's/localhost/192.168.1.100/g' config.conf\nsed -i.bak 's/debug/info/g' settings.py\nsed -i '/^#/d' archivo.conf  # Eliminar comentarios",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar líneas con d",
+      "content": "El comando d elimina líneas que coincidan con un patrón o número de línea.",
+      "code": "sed '3d' archivo.txt           # Eliminar línea 3\nsed '2,5d' archivo.txt         # Eliminar líneas 2-5\nsed '/^$/d' archivo.txt        # Eliminar líneas vacías\nsed '/^#/d' config.conf        # Eliminar comentarios",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Insertar y agregar líneas",
+      "content": "i inserta antes de la línea, a después. Usa \n para múltiples líneas.",
+      "code": "sed '3i\\Nueva línea insertada' archivo.txt\nsed '3a\\Línea agregada después de la 3' archivo.txt\necho \"nuevo_contenido\" | sed '1i\\# Configuración' config.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Rangos de direcciones",
+      "content": "Puedes aplicar comandos solo a rangos específicos de líneas usando números o patrones.",
+      "code": "sed '1,5s/old/new/g' archivo.txt\nsed '/BEGIN/,/END/s/foo/bar/g' archivo.txt\nsed '1d' archivo.txt           # Eliminar primera línea\nsed '$d' archivo.txt           # Eliminar última línea",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "sed es extremadamente potente para transformar texto. Domina s/// para sustituciones, d para eliminar y los rangos de líneas para operaciones selectivas.",
+  "faq": [
+    {"question": "¿Cómo usar variables en sed?", "answer": "Usa comillas dobles para que bash expanda las variables: sed \"s/$VIEJO/$NUEVO/g\" archivo.txt"},
+    {"question": "¿Sed modifica el archivo original?", "answer": "Sin -i solo imprime la salida modificada. Con -i modifica el archivo directamente. Usa -i.bak para crear backup automático."}
+  ]
+}

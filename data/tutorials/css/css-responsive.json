@@ -1,0 +1,46 @@
+{
+  "id": "css-responsive",
+  "title": "Diseño responsive",
+  "introduction": "El diseño responsive permite que tu sitio web se adapte a diferentes tamaños de pantalla, desde móviles hasta monitores grandes. Es una práctica esencial en el desarrollo web moderno.",
+  "sections": [
+    {
+      "title": "Viewport meta tag",
+      "content": "El meta viewport en el HTML es el primer paso para un diseño responsive. Sin él, los navegadores móviles renderizan la página como si fuera de escritorio, haciendo que todo se vea pequeño. Siempre incluye esta etiqueta en el <head>.",
+      "code": "<!-- En el HTML, siempre incluir -->\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n<!-- CSS: enfoque mobile-first */\n/* Estilos base para móvil */\n.contenedor {\n  width: 100%;\n  padding: 0 1rem;\n  margin: 0 auto;\n}\n\n/* Tablet */\n@media (min-width: 768px) {\n  .contenedor {\n    max-width: 720px;\n    padding: 0 2rem;\n  }\n}\n\n/* Desktop */\n@media (min-width: 1024px) {\n  .contenedor {\n    max-width: 960px;\n  }\n}\n\n/* Desktop grande */\n@media (min-width: 1200px) {\n  .contenedor {\n    max-width: 1140px;\n  }\n}\n\n/* Unidades flexibles */\n.titulo-principal {\n  font-size: clamp(1.5rem, 4vw, 3rem);  /* mínimo, preferido, máximo */\n}\n\n.imagen-responsive {\n  width: 100%;\n  height: auto;  /* mantiene la proporción */\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Patrones de layout responsivo",
+      "content": "Existen varios patrones comunes para layouts responsivos: el patrón más simple usa un contenedor flexible, mientras que patrones más avanzados incluyen sidebar colapsable y grid responsivo. La clave es empezar móvil y escalar hacia arriba.",
+      "code": "/* Patrón: columna única → multi columna */\n.grid-responsivo {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 1.5rem;\n  padding: 1rem;\n}\n\n@media (min-width: 600px) {\n  .grid-responsivo {\n    grid-template-columns: repeat(2, 1fr);\n  }\n}\n\n@media (min-width: 900px) {\n  .grid-responsivo {\n    grid-template-columns: repeat(3, 1fr);\n  }\n}\n\n/* Patrón: sidebar que se oculta en móvil */\n.layout-app {\n  display: grid;\n  grid-template-columns: 1fr;\n  min-height: 100vh;\n}\n\n@media (min-width: 768px) {\n  .layout-app {\n    grid-template-columns: 250px 1fr;\n  }\n}\n\n.sidebar {\n  display: none;\n  background: #2c3e50;\n  color: white;\n  padding: 1rem;\n}\n\n@media (min-width: 768px) {\n  .sidebar {\n    display: block;\n  }\n}\n\n/* Patrón: contenedor con max-width */\n.contenedor-fluido {\n  width: min(90%, 1200px);  /* 90% o 1200px, el menor */\n  margin-inline: auto;\n  padding-inline: 1rem;\n}\n\n/* Patrón: textos escalables */\n.texto-fluido {\n  font-size: clamp(0.875rem, 1.5vw + 0.5rem, 1.125rem);\n  line-height: 1.6;\n}\n\n/* Patrón: imagen con aspect ratio */\n.imagen-banner {\n  width: 100%;\n  aspect-ratio: 21 / 9;\n  object-fit: cover;\n  border-radius: 8px;\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Imágenes y media responsive",
+      "content": "Las imágenes son uno de los mayores desafíos en diseño responsive. Necesitan adaptarse al espacio disponible sin distorsionarse. HTML ofrece etiquetas picture y source para servir diferentes versiones según el dispositivo.",
+      "code": "/* Imagen básica responsive */\n.imagen-responsive {\n  max-width: 100%;\n  height: auto;\n  display: block;\n}\n\n/* Imagen con object-fit */\n.avatar {\n  width: 80px;\n  height: 80px;\n  border-radius: 50%;\n  object-fit: cover;  /* recorta sin distorsionar */\n}\n\n/* Contenedor de imagen con ratio */\n.contenedor-imagen {\n  position: relative;\n  width: 100%;\n  padding-top: 56.25%;  /* 16:9 */\n  overflow: hidden;\n  border-radius: 8px;\n}\n\n.contenedor-imagen img {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}\n\n/* Video responsive */\n.video-responsive {\n  position: relative;\n  width: 100%;\n  padding-bottom: 56.25%;\n  height: 0;\n  overflow: hidden;\n}\n\n.video-responsive iframe {\n  position: absolute;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  border: 0;\n}\n\n/* Imágenes con srcset en HTML */\n/*\n<img srcset=\"imagen-320w.jpg 320w,\n             imagen-640w.jpg 640w,\n             imagen-1280w.jpg 1280w\"\n     sizes=\"(max-width: 600px) 100vw,\n            (max-width: 1024px) 50vw,\n            33vw\"\n     src=\"imagen-640w.jpg\"\n     alt=\"Descripción\">\n*/\n\n/* Picture element para arte direction */\n/*\n<picture>\n  <source media=\"(min-width: 1024px)\" srcset=\"desktop.jpg\">\n  <source media=\"(min-width: 600px)\" srcset=\"tablet.jpg\">\n  <img src=\"mobile.jpg\" alt=\"Responsive\">\n</picture>\n*/\n\n/* Iconos que se escalan */\n.icono {\n  width: 1.5rem;\n  height: 1.5rem;\n  flex-shrink: 0;\n}\n\n@media (min-width: 768px) {\n  .icono {\n    width: 2rem;\n    height: 2rem;\n  }\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Touch targets y espaciado móvil",
+      "content": "En dispositivos táctiles, los elementos interactivos deben tener un tamaño mínimo de 44x44px para ser cómodos de usar. El espaciado y los patrones de diseño deben considerar la experiencia táctil.",
+      "code": "/* Botones con tamaño mínimo táctil */\n.boton-touch {\n  min-height: 44px;\n  min-width: 44px;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  font-size: 1rem;\n  cursor: pointer;\n  background: #3498db;\n  color: white;\n}\n\n/* Enlaces en lista con área táctil amplia */\n.lista-enlaces a {\n  display: block;\n  padding: 14px 16px;\n  min-height: 44px;\n  color: #333;\n  text-decoration: none;\n  border-bottom: 1px solid #eee;\n}\n\n/* Menú móvil a pantalla completa */\n@media (max-width: 767px) {\n  .menu-movil {\n    position: fixed;\n    top: 0;\n    left: 0;\n    right: 0;\n    bottom: 0;\n    background: white;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    gap: 1.5rem;\n    z-index: 1000;\n  }\n\n  .menu-movil a {\n    font-size: 1.5rem;\n    padding: 16px 32px;\n    min-height: 50px;\n    display: flex;\n    align-items: center;\n  }\n}\n\n/* Formularios en móvil */\n@media (max-width: 767px) {\n  .campo-formulario {\n    width: 100%;\n    padding: 14px 16px;\n    font-size: 16px;  /* evita zoom automático en iOS */\n    border: 1px solid #ccc;\n    border-radius: 8px;\n  }\n\n  .campo-formulario + .campo-formulario {\n    margin-top: 12px;\n  }\n}\n\n/* Evitar zoom en inputs en iOS */\ninput[type=\"text\"],\ninput[type=\"email\"],\ninput[type=\"password\"] {\n  font-size: 16px;\n}\n\n/* Scroll horizontal en tablas */\n.tabla-responsive {\n  width: 100%;\n  overflow-x: auto;\n  -webkit-overflow-scrolling: touch;\n}\n\n.tabla-responsive table {\n  min-width: 600px;\n  width: 100%;\n}",
+      "codeLanguage": "css"
+    }
+  ],
+  "conclusion": "El diseño responsive es indispensable para el web moderno. Comienza con un enfoque mobile-first, usa unidades relativas, y prueba tu sitio en múltiples dispositivos. Las herramientas como clamp(), min() y grid auto-fit simplifican enormemente el proceso.",
+  "faq": [
+    {
+      "question": "¿Por qué se recomienda el enfoque mobile-first?",
+      "answer": "El enfoque mobile-first (usar min-width en lugar de max-width) resulta en CSS más limpio y eficiente. Los estilos base son los del móvil (más simple), y se añaden complejidades progresivamente. También obliga a priorizar el contenido más importante."
+    },
+    {
+      "question": "¿Qué es clamp() y por qué es útil?",
+      "answer": "clamp(mínimo, preferido, máximo) devuelve un valor que nunca baja del mínimo ni sube del máximo, pero escala fluidamente entre ellos. Es perfecto para tipografía responsiva sin necesidad de múltiples media queries."
+    },
+    {
+      "question": "¿Cómo pruebo mi diseño en diferentes dispositivos?",
+      "answer": "Usa las DevTools del navegador (F12) que incluyen un modo de diseño responsivo. También puedes usar servicios como BrowserStack o simplemente redimensionar la ventana del navegador. Nada reemplaza probar en dispositivos reales."
+    }
+  ]
+}

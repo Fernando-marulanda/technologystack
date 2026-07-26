@@ -1,0 +1,42 @@
+{
+  "id": "docker-nodejs",
+  "title": "Docker con Node.js: Desarrollo de Aplicaciones",
+  "introduction": "Node.js es un entorno de ejecución JavaScript del lado del servidor que permite construir aplicaciones escalables. Docker proporciona imágenes oficiales de Node.js ligeras y optimizadas, facilitando el desarrollo, testing y despliegue de aplicaciones Node.js con diferentes tamaños de imagen según el entorno.",
+  "sections": [
+    {
+      "title": "Imágenes de Node.js",
+      "content": "Node.js ofrece múltiples tamaños de imagen: full (completa), alpine (ligera) y slim (reducida). Para producción, usa alpine o slim para reducir el tamaño de la imagen y mejorar la seguridad. Cada versión de Node.js tiene su propia imagen oficial.",
+      "code": "# Ejecutar Node.js directamente\ndocker run -it node:20-alpine node -e \"console.log('Hola Docker')\"\n\n# Ejecutar script\ndocker run -it -v $(pwd):/app -w /app node:20-alpine node index.js\n\n# Verificar versión\ndocker run --rm node:20-alpine node --version\n\n# Ejecutar npm commands\ndocker run --rm -v $(pwd):/app -w /app node:20-alpine npm --version",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Instalación de dependencias",
+      "content": "Para instalar dependencias de un proyecto Node.js, monta el directorio del proyecto y ejecuta npm install. Es importante copiar package.json primero para aprovechar la caché de Docker y no reinstalar dependencias innecesariamente.",
+      "code": "# Instalar dependencias\ndocker run --rm \\\n  -v $(pwd):/app \\\n  -w /app \\\n  node:20-alpine npm install\n\n# Instalar dependencias de producción\ndocker run --rm \\\n  -v $(pwd):/app \\\n  -w /app \\\n  node:20-alpine npm install --only=production\n\n# Ejecutar script de package.json\ndocker run --rm \\\n  -v $(pwd):/app \\\n  -w /app \\\n  node:20-alpine npm run build\n\n# Verificar dependencias instaladas\ndocker run --rm \\\n  -v $(pwd):/app \\\n  -w /app \\\n  node:20-alpine ls node_modules",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Dockerfile para Node.js",
+      "content": "Un Dockerfile optimizado para Node.js copia primero package.json para aprovechar la caché de Docker, luego instala dependencias y finalmente copia el código fuente. Esto reduce los tiempos de build significativamente.",
+      "code": "# Dockerfile optimizado para Node.js\nFROM node:20-alpine\n\nWORKDIR /app\n\n# Copiar package.json primero para caché\nCOPY package*.json ./\n\n# Instalar dependencias\nRUN npm ci --only=production\n\n# Copiar código fuente\nCOPY . .\n\n# Exponer puerto\nEXPOSE 3000\n\n# Comando de inicio\nCMD [\"node\", \"index.js\"]",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "Desarrollo vs Producción",
+      "content": "En desarrollo, usa volúmenes para hot-reload y dependencias de desarrollo. En producción, crea una imagen mínima sin dependencias de desarrollo. Docker multi-stage builds son ideales para separar estos entornos.",
+      "code": "# Docker Compose para desarrollo\nversion: '3.8'\nservices:\n  app:\n    build: .\n    ports:\n      - \"3000:3000\"\n    volumes:\n      - ./src:/app/src\n      - /app/node_modules\n    command: npm run dev\n    environment:\n      - NODE_ENV=development\n\n# Multi-stage build para producción\nFROM node:20-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM node:20-alpine AS production\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --only=production\nCOPY --from=builder /app/dist ./dist\nEXPOSE 3000\nCMD [\"node\", \"dist/index.js\"]",
+      "codeLanguage": "yaml"
+    }
+  ],
+  "conclusion": "Docker con Node.js proporciona un entorno de desarrollo moderno y eficiente. Usa imágenes Alpine para producción, multi-stage builds para optimizar, y volúmenes para desarrollo con hot-reload. Siempre separa dependencias de desarrollo y producción para imágenes más ligeras y seguras.",
+  "faq": [
+    {
+      "question": "¿Por qué usar node:alpine en lugar de node:latest?",
+      "answer": "Las imágenes Alpine son significativamente más pequeñas (alrededor de 50MB vs 1GB), lo que reduce tiempos de build, uso de bandwidth y superficie de ataque. Son ideales para producción."
+    },
+    {
+      "question": "¿Cómo ejecuto Node.js en desarrollo con hot-reload?",
+      "answer": "Usa Docker Compose con volúmenes montados y un comando como nodemon o ts-node-dev. Ejemplo: command: npx nodemon src/index.js. Los cambios en el código se reflejarán automáticamente."
+    }
+  ]
+}

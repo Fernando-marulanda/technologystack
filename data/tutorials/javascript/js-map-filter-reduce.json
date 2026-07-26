@@ -1,0 +1,46 @@
+{
+  "id": "js-map-filter-reduce",
+  "title": "Map, Filter y Reduce",
+  "introduction": "Map, filter y reduce son los métodos funcionales más poderosos de JavaScript. Transforman arreglos de forma declarativa, sin modificar el original, y se pueden encadenar para pipelines de datos elegantes.",
+  "sections": [
+    {
+      "title": "Map - Transformar elementos",
+      "content": "map crea un nuevo array aplicando una función a cada elemento del original. No modifica el array original y retorna uno del mismo tamaño con los valores transformados.",
+      "code": "const numeros = [1, 2, 3, 4, 5];\n\n// Duplicar cada número\nconst duplicados = numeros.map(n => n * 2);\nconsole.log(duplicados); // [2, 4, 6, 8, 10]\n\n// Transformar objetos\nconst usuarios = [\n  { nombre: 'Ana', edad: 25, activo: true },\n  { nombre: 'Luis', edad: 30, activo: false },\n  { nombre: 'María', edad: 28, activo: true }\n];\n\nconst nombres = usuarios.map(u => u.nombre);\nconsole.log(nombres); // ['Ana', 'Luis', 'María']\n\nconst resumen = usuarios.map(u => ({\n  nombre: u.nombre,\n  esMayor: u.edad >= 18\n}));\nconsole.log(resumen);\n\n// Con índice\nconst conIndice = numeros.map((n, i) => `${i + 1}: ${n}`);\nconsole.log(conIndice); // ['1: 1', '2: 2', '3: 3', '4: 4', '5: 5']",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Filter - Seleccionar elementos",
+      "content": "filter crea un nuevo array con solo los elementos que pasan una prueba (callback retorna true). Es ideal para extraer subconjuntos de datos.",
+      "code": "const edades = [15, 22, 17, 30, 12, 25, 19];\n\n// Mayores de 18\nconst adultos = edades.filter(e => e >= 18);\nconsole.log(adultos); // [22, 30, 25, 19]\n\n// Filtrar por múltiples condiciones\nconst productos = [\n  { nombre: 'Laptop', precio: 999, stock: 5 },\n  { nombre: 'Mouse', precio: 25, stock: 0 },\n  { nombre: 'Teclado', precio: 75, stock: 10 },\n  { nombre: 'Monitor', precio: 350, stock: 0 },\n  { nombre: 'Webcam', precio: 80, stock: 3 }\n];\n\nconst disponibles = productos.filter(p => p.stock > 0);\nconsole.log(disponibles);\n\nconst economicos = productos.filter(p => p.precio < 100 && p.stock > 0);\nconsole.log(economicos);\n\n// Eliminar duplicados\nconst conDuplicados = [1, 2, 2, 3, 3, 3, 4];\nconst sinDuplicados = conDuplicados.filter((n, i) => \n  conDuplicados.indexOf(n) === i\n);\nconsole.log(sinDuplicados); // [1, 2, 3, 4]",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Reduce - Acumular valores",
+      "content": "reduce ejecuta una función reductora sobre cada elemento, acumulando un solo resultado final. Es extremadamente versátil y puede implementar map y filter.",
+      "code": "const notas = [85, 92, 78, 95, 88];\n\n// Sumar todos\nconst suma = notas.reduce((acum, nota) => acum + nota, 0);\nconsole.log(`Suma: ${suma}`); // 438\n\n// Promedio\nconst promedio = suma / notas.length;\nconsole.log(`Promedio: ${promedio}`); // 87.6\n\n// Encontrar el máximo\nconst maximo = notas.reduce((max, nota) => \n  nota > max ? nota : max, notas[0]\n);\nconsole.log(`Máximo: ${maximo}`); // 95\n\n// Agrupar elementos\nconst ventas = [\n  { producto: 'Laptop', categoria: 'Electrónica', monto: 999 },\n  { producto: 'Mouse', categoria: 'Electrónica', monto: 25 },\n  { producto: 'Silla', categoria: 'Muebles', monto: 200 },\n  { producto: 'Escritorio', categoria: 'Muebles', monto: 350 }\n];\n\nconst porCategoria = ventas.reduce((agrupado, venta) => {\n  const cat = venta.categoria;\n  agrupado[cat] = agrupado[cat] || [];\n  agrupado[cat].push(venta);\n  return agrupado;\n}, {});\n\nconsole.log(porCategoria);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Encadenamiento y composición",
+      "content": "La verdadera potencia está en combinar map, filter y reduce para crear pipelines de procesamiento de datos limpios y legibles.",
+      "code": "const pedidos = [\n  { id: 1, producto: 'Laptop', cantidad: 2, precio: 999, estado: 'completado' },\n  { id: 2, producto: 'Mouse', cantidad: 10, precio: 25, estado: 'completado' },\n  { id: 3, producto: 'Teclado', cantidad: 5, precio: 75, estado: 'pendiente' },\n  { id: 4, producto: 'Monitor', cantidad: 3, precio: 350, estado: 'completado' },\n  { id: 5, producto: 'Webcam', cantidad: 8, precio: 80, estado: 'cancelado' }\n];\n\n// Pipeline: ingresos de pedidos completados\nconst ingresos = pedidos\n  .filter(p => p.estado === 'completado')\n  .map(p => ({\n    ...p,\n    total: p.cantidad * p.precio\n  }))\n  .reduce((sum, p) => sum + p.total, 0);\n\nconsole.log(`Ingresos totales: ${ingresos}`); // 5420\n\n// Pipeline: resumen de producto más vendido\nconst productoMasVendido = pedidos\n  .filter(p => p.estado === 'completado')\n  .sort((a, b) => (b.cantidad * b.precio) - (a.cantidad * a.precio))[0];\n\nconsole.log(`Más vendido: ${productoMasVendido.producto}`);",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "map, filter y reduce son herramientas fundamentales para el procesamiento funcional de datos.map transforma, filter selecciona, y reduce acumula. Al encadenarlos, creas pipelines de datos elegantes y mantenibles.",
+  "faq": [
+    {
+      "question": "¿map es mejor que un bucle for?",
+      "answer": "map es más declarativo y legible para transformar arrays. Un for es más flexible (puedes saltar elementos, modificar el array original). Usa map cuando transformas un array en otro, y for cuando necesitas más control."
+    },
+    {
+      "question": "¿Puedo usar async/await con map, filter, reduce?",
+      "answer": "Sí, pero ten cuidado. map con async retorna un array de Promesas, no de resultados. Usa Promise.all para resolver: const resultados = await Promise.all(arr.map(async x => await proceso(x)))."
+    },
+    {
+      "question": "¿Qué es un reducer en Redux?",
+      "answer": "Un reducer es una función pura que toma el estado actual y una acción, y retorna un nuevo estado. Es el mismo concepto que el callback de reduce: (estado, acción) => nuevoEstado."
+    }
+  ]
+}

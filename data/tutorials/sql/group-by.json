@@ -1,0 +1,42 @@
+{
+  "id": "group-by",
+  "title": "GROUP BY",
+  "introduction": "GROUP BY agrupa filas que tienen valores iguales en columnas especificadas, lo que permite realizar cálculos resumidos sobre cada grupo. Es fundamental para análisis de datos.",
+  "sections": [
+    {
+      "title": "Funciones de agregación básicas",
+      "content": "Las funciones de agregación calculan un valor resumido a partir de múltiples filas: COUNT cuenta registros, SUM suma valores, AVG calcula promedio, MAX y MIN obtienen valores extremos.",
+      "code": "SELECT COUNT(*) AS TotalUsuarios FROM usuarios;\nSELECT SUM(precio) AS PrecioTotal FROM productos;\nSELECT AVG(precio) AS PrecioPromedio FROM productos;\nSELECT MAX(precio) AS PrecioMaximo, MIN(precio) AS PrecioMinimo FROM productos;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "GROUP BY con COUNT",
+      "content": "GROUP BY combinedo con COUNT permite contar cuántos registros hay por cada grupo, como el número de usuarios por estado o productos por categoría.",
+      "code": "SELECT estado, COUNT(*) AS Total\nFROM usuarios\nGROUP BY estado;\n\nSELECT categoria, COUNT(*) AS TotalProductos\nFROM productos\nGROUP BY categoria;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "GROUP BY con funciones de agregación",
+      "content": "Puedes usar varias funciones de agregación simultáneamente para obtener múltiples estadísticas de cada grupo, como promedio, suma y cantidad.",
+      "code": "SELECT categoria,\n       COUNT(*) AS Cantidad,\n       AVG(precio) AS PrecioPromedio,\n       SUM(stock) AS StockTotal,\n       MAX(precio) AS PrecioMaximo\nFROM productos\nGROUP BY categoria;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "GROUP BY con múltiples columnas",
+      "content": "Puedes agrupar por varias columnas para crear grupos más específicos. Esto genera combinaciones únicas de valores para las columnas especificadas.",
+      "code": "SELECT categoria, estado, COUNT(*) AS Total\nFROM productos\nGROUP BY categoria, estado;\n\nSELECT YEAR(fecha_registro) AS Ano,\n       MONTH(fecha_registro) AS Mes,\n       COUNT(*) AS NuevosUsuarios\nFROM usuarios\nGROUP BY YEAR(fecha_registro), MONTH(fecha_registro);",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "GROUP BY es esencial para análisis de datos y generación de reportes. Te permite obtener estadísticas agregadas organizadas por categorías o grupos específicos.",
+  "faq": [
+    {
+      "question": "¿Qué columnas puedo usar en SELECT con GROUP BY?",
+      "answer": "Solo columnas que estén en la cláusula GROUP BY o que estén dentro de funciones de agregación como COUNT, SUM, AVG, etc."
+    },
+    {
+      "question": "¿GROUP BY elimina duplicados?",
+      "answer": "GROUP BY no elimina duplicados propiamente dicho; agrupa filas con valores iguales y aplica funciones de agregación sobre cada grupo."
+    }
+  ]
+}

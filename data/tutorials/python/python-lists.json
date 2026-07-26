@@ -1,0 +1,52 @@
+{
+  "id": "python-lists",
+  "title": "Listas en Python",
+  "introduction": "Las listas son la estructura de datos más versátil en Python. Permiten almacenar colecciones ordenadas de elementos que pueden modificarse. En este tutorial aprenderás a crear, manipular y usar listas de forma eficiente.",
+  "sections": [
+    {
+      "title": "Crear y acceder a listas",
+      "content": "Las listas se definen con corchetes [] y pueden contener cualquier tipo de dato. Cada elemento tiene un índice que comienza en 0.",
+      "code": "# Crear listas\nfrutas = ['manzana', 'banana', 'naranja']\nnumeros = [1, 2, 3, 4, 5]\nmixta = [1, 'hola', 3.14, True, None]\n\n# Acceder por índice\nprint(frutas[0])    # manzana\nprint(frutas[-1])   # naranja (último)\nprint(frutas[-2])   # banana (penúltimo)\n\n# Slicing (rebanadas)\nprint(numeros[1:4])    # [2, 3, 4]\nprint(numeros[:3])     # [1, 2, 3]\nprint(numeros[::2])    # [1, 3, 5] (cada 2)\nprint(numeros[::-1])   # [5, 4, 3, 2, 1] (invertir)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Modificar listas",
+      "content": "Las listas son mutables: puedes agregar, eliminar y cambiar elementos. Python ofrece muchos métodos para manipular listas.",
+      "code": "animales = ['perro', 'gato', 'pez']\n\n# Agregar elementos\nanimales.append('pájaro')         # Al final\nanimales.insert(1, 'conejo')      # En posición 1\nanimales.extend(['tortuga', 'rata'])  # Múltiples\n\nprint(animales)\n# ['perro', 'conejo', 'gato', 'pez', 'pájaro', 'tortuga', 'rata']\n\n# Eliminar elementos\nanimales.remove('gato')   # Por valor\neliminado = animales.pop()  # Último y retorna\nanimales.pop(0)           # Por índice\n\n# Modificar\nanimales[0] = 'PERRO'  # Reemplazar\n\nprint(f'Lista final: {animales}')\nprint(f'Eliminado: {eliminado}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Operaciones con listas",
+      "content": "Python soporta operaciones como concatenación, repetición, ordenamiento y búsqueda en listas. Estas operaciones son fundamentales para trabajar con colecciones de datos.",
+      "code": "# Concatenación y repetición\nlista1 = [1, 2, 3]\nlista2 = [4, 5, 6]\nconcatenada = lista1 + lista2\nrepetida = [0] * 5\n\nprint(f'Concatenada: {concatenada}')\nprint(f'Repetida: {repetida}')\n\n# Ordenar\nnumeros = [3, 1, 4, 1, 5, 9, 2, 6]\nnumeros.sort()\nprint(f'Ordenada: {numeros}')  # [1, 1, 2, 3, 4, 5, 6, 9]\n\nnumeros.sort(reverse=True)\nprint(f'Descendente: {numeros}')\n\n# Búsqueda\nprint(f'Índice de 5: {numeros.index(5)}')\nprint(f'Contiene 9: {9 in numeros}')\nprint(f'Conteo de 1: {numeros.count(1)}')\n\n# Longitud\nprint(f'Longitud: {len(numeros)}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Desempaquetado de listas",
+      "content": "El desempaquetado (unpacking) permite asignar elementos de una lista a variables individuales de forma elegante.",
+      "code": "# Desempaquetado básico\ncolores = ['rojo', 'verde', 'azul']\nprimero, segundo, tercero = colores\nprint(f'Primero: {primero}, Segundo: {segundo}')\n\n# Desempaquetado con asterisco\ncalificaciones = [85, 90, 78, 92, 88]\nprimero, *medios, ultimo = calificaciones\nprint(f'Primero: {primero}')\nprint(f'Medios: {medios}')\nprint(f'Último: {ultimo}')\n\n# Intercambiar valores\na, b = 10, 20\na, b = b, a\nprint(f'a={a}, b={b}')  # a=20, b=10\n\n# Función que retorna múltiples valores\ndef estadisticas(lista):\n    return min(lista), max(lista), sum(lista)/len(lista)\n\nminimo, maximo, promedio = estadisticas([10, 20, 30])\nprint(f'Min: {minimo}, Max: {maximo}, Prom: {promedio}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Copias de listas",
+      "content": "Copiar listas correctamente es crucial para evitar errores comunes. Asignar con = no crea una copia, sino una referencia al mismo objeto.",
+      "code": "# ¡ERROR común! Referencia, no copia\noriginal = [1, 2, 3]\nreferencia = original  # ¡Misma lista!\nreferencia.append(4)\nprint(f'Original: {original}')  # [1, 2, 3, 4] ¡Modificada!\n\n# Copia superficial\noriginal = [1, 2, 3]\ncopia = original.copy()\ncopia.append(4)\nprint(f'Original: {original}')  # [1, 2, 3] Intacta\n\n# También puedes usar slicing\ncopia2 = original[:]\n\n# Copia profunda (para listas anidadas)\nimport copy\nanidada = [[1, 2], [3, 4]]\ncopia_profunda = copy.deepcopy(anidada)\ncopia_profunda[0][0] = 99\nprint(f'Original: {anidada}')       # [[1, 2], [3, 4]]\nprint(f'Copia: {copia_profunda}')   # [[99, 2], [3, 4]]",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Las listas son fundamentales en Python. Ya sabes crearlas, manipularlas, ordenarlas y copiarlas correctamente. Domina estas operaciones y estarás listo para trabajar con cualquier tipo de dato en colecciones.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar lista vs tuple?",
+      "answer": "Usa listas cuando necesites modificar los elementos (agregar, eliminar, cambiar). Usa tuplas para datos que no deben cambiar, como coordenadas o registros de bases de datos."
+    },
+    {
+      "question": "¿Por qué mi lista se modifica cuando no quería?",
+      "answer": "Probablemente creaste una referencia en lugar de una copia. Usa .copy() o [:] para crear una copia independiente. Para listas anidadas, usa copy.deepcopy()."
+    },
+    {
+      "question": "¿Cómo verifico si un elemento está en una lista?",
+      "answer": "Usa el operador 'in': if elemento in lista. Es eficiente para listas pequeñas. Para búsquedas frecuentes, convierte a set para búsquedas O(1)."
+    }
+  ]
+}

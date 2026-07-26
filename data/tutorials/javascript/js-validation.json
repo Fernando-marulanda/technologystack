@@ -1,0 +1,46 @@
+{
+  "id": "js-validation",
+  "title": "Validación de formularios",
+  "introduction": "La validación de formularios asegura que los datos ingresados por el usuario sean correctos antes de enviarlos al servidor. JavaScript permite validar en tiempo real, mostrar errores específicos y mejorar la experiencia del usuario.",
+  "sections": [
+    {
+      "title": "Validación básica con HTML5",
+      "content": "HTML5 ofrece atributos de validación nativos como required, type, pattern, minLength y maxLength. JavaScript complementa estas validaciones con lógica personalizada.",
+      "code": "<form id=\"formulario\">\n  <input type=\"text\" id=\"nombre\" required minlength=\"2\" maxlength=\"50\">\n  <input type=\"email\" id=\"email\" required>\n  <input type=\"tel\" id=\"telefono\" pattern=\"[0-9]{9}\">\n  <input type=\"number\" id=\"edad\" min=\"18\" max=\"120\" required>\n  <input type=\"password\" id=\"password\" minlength=\"8\" required>\n  <button type=\"submit\">Enviar</button>\n</form>\n\n<script>\nconst form = document.getElementById('formulario');\n\n// Validación al enviar\nform.addEventListener('submit', (event) => {\n  event.preventDefault();\n  \n  if (form.checkValidity()) {\n    console.log('Formulario válido');\n    // Enviar datos...\n  } else {\n    // Mostrar errores\n    form.reportValidity();\n  }\n});\n\n// Estilos de error\nconst style = document.createElement('style');\nstyle.textContent = `\n  input:invalid {\n    border-color: #e74c3c;\n    background-color: #fdf0ef;\n  }\n  input:valid {\n    border-color: #2ecc71;\n  }\n  .error-mensaje {\n    color: #e74c3c;\n    font-size: 12px;\n    margin-top: 4px;\n  }\n`;\ndocument.head.appendChild(style);\n</script>",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Validación en tiempo real",
+      "content": "Validar mientras el usuario escribe proporciona feedback inmediato y mejora la experiencia. Usa el evento input para validar en cada pulsación.",
+      "code": "function configurarValidacionReal(campo, regla, mensajeError) {\n  const errorEl = document.createElement('div');\n  errorEl.className = 'error-mensaje';\n  campo.parentElement.appendChild(errorEl);\n  \n  function validar() {\n    const valor = campo.value.trim();\n    const esValido = regla(valor);\n    \n    campo.classList.toggle('valido', esValido);\n    campo.classList.toggle('invalido', !esValido && valor.length > 0);\n    errorEl.textContent = (!esValido && valor.length > 0) ? mensajeError : '';\n    \n    return esValido;\n  }\n  \n  campo.addEventListener('input', validar);\n  campo.addEventListener('blur', validar);\n  \n  return { validar };\n}\n\n// Reglas de validación\nconst reglas = {\n  nombre: {\n    test: (v) => v.length >= 2 && /^[a-zA-ZáéíóúñÁÉÍÓÚÑ\\s]+$/.test(v),\n    error: 'Nombre: mínimo 2 caracteres, solo letras'\n  },\n  email: {\n    test: (v) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v),\n    error: 'Email no válido'\n  },\n  telefono: {\n    test: (v) => /^\\d{9}$/.test(v),\n    error: 'Teléfono: 9 dígitos'\n  },\n  password: {\n    test: (v) => v.length >= 8 && /[A-Z]/.test(v) && /\\d/.test(v),\n    error: 'Mín. 8 caracteres, 1 mayúscula, 1 número'\n  }\n};\n\n// Aplicar validación\nObject.entries(reglas).forEach(([campo, regla]) => {\n  const input = document.getElementById(campo);\n  if (input) configurarValidacionReal(input, regla.test, regla.error);\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Clase Validador reutilizable",
+      "content": "Una clase Validador encapsula toda la lógica de validación, permitiendo reutilizar reglas y crear formularios complejos con validación personalizada.",
+      "code": "class ValidadorFormulario {\n  constructor(formulario) {\n    this.formulario = formulario;\n    this.reglas = {};\n    this.errores = {};\n  }\n  \n  agregarRegla(campo, nombreRegla, funcion, mensaje) {\n    if (!this.reglas[campo]) this.reglas[campo] = [];\n    this.reglas[campo].push({ nombre: nombreRegla, funcion, mensaje });\n    return this;\n  }\n  \n  validar() {\n    this.errores = {};\n    let esValido = true;\n    \n    Object.entries(this.reglas).forEach(([campo, reglas]) => {\n      const input = this.formulario.querySelector(`[name=\"${campo}\"]`);\n      const valor = input?.value.trim() || '';\n      \n      for (const regla of reglas) {\n        if (!regla.funcion(valor, this.formulario)) {\n          this.errores[campo] = regla.mensaje;\n          esValido = false;\n          this.mostrarError(campo, regla.mensaje);\n          break;\n        } else {\n          this.limpiarError(campo);\n        }\n      }\n    });\n    \n    return esValido;\n  }\n  \n  mostrarError(campo, mensaje) {\n    const input = this.formulario.querySelector(`[name=\"${campo}\"]`);\n    let errorEl = input?.nextElementSibling;\n    \n    if (!errorEl?.classList.contains('error-mensaje')) {\n      errorEl = document.createElement('div');\n      errorEl.className = 'error-mensaje';\n      input?.parentElement.appendChild(errorEl);\n    }\n    \n    errorEl.textContent = mensaje;\n    input?.classList.add('invalido');\n  }\n  \n  limpiarError(campo) {\n    const input = this.formulario.querySelector(`[name=\"${campo}\"]`);\n    const errorEl = input?.nextElementSibling;\n    if (errorEl?.classList.contains('error-mensaje')) {\n      errorEl.textContent = '';\n    }\n    input?.classList.remove('invalido');\n    input?.classList.add('valido');\n  }\n}\n\n// Uso\nconst form = document.querySelector('#formulario');\nconst validador = new ValidadorFormulario(form);\n\nvalidador\n  .agregarRegla('email', 'requerido', v => v.length > 0, 'Email requerido')\n  .agregarRegla('email', 'formato', v => /^[^@]+@[^@]+\\.[^@]+$/.test(v), 'Email inválido')\n  .agregarRegla('password', 'minimo', v => v.length >= 8, 'Mínimo 8 caracteres')\n  .agregarRegla('password', 'complejo', v => /[A-Z]/.test(v) && /\\d/.test(v), 'Debe tener mayúscula y número');",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Validación asíncrona",
+      "content": "Algunas validaciones requieren consultar el servidor, como verificar si un email o usuario ya está registrado. Esto se hace de forma asíncrona sin bloquear la UI.",
+      "code": "class ValidadorAsync extends ValidadorFormulario {\n  constructor(formulario) {\n    super(formulario);\n    this.cache = new Map();\n  }\n  \n  async validarCampoAsync(campo) {\n    const input = this.formulario.querySelector(`[name=\"${campo}\"]`);\n    const valor = input?.value.trim();\n    \n    // Mostrar estado de carga\n    input?.classList.add('validando');\n    \n    for (const regla of (this.reglas[campo] || [])) {\n      if (regla.async) {\n        const resultado = await regla.funcion(valor);\n        if (!resultado) {\n          this.mostrarError(campo, regla.mensaje);\n          input?.classList.remove('validando');\n          return false;\n        }\n      }\n    }\n    \n    this.limpiarError(campo);\n    input?.classList.remove('validando');\n    return true;\n  }\n}\n\n// Validación de email existente\nasync function emailExiste(email) {\n  const respuesta = await fetch(`/api/verificar-email?email=${email}`);\n  const { existe } = await respuesta.json();\n  return !existe;\n}\n\n// Uso\nconst validador = new ValidadorAsync(form);\n\nvalidador.agregarRegla('email', 'existe', async (email) => {\n  if (!email) return true;\n  return await emailExiste(email);\n}, 'Este email ya está registrado');\n\n// Debounce para no sobrecargar el servidor\nlet timeout;\nconst emailInput = document.querySelector('[name=\"email\"]');\nemailInput?.addEventListener('input', () => {\n  clearTimeout(timeout);\n  timeout = setTimeout(() => {\n    validador.validarCampoAsync('email');\n  }, 500);\n});",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "La validación de formularios es esencial para la integridad de datos y la experiencia del usuario. Combina validación HTML5 nativa con JavaScript para validaciones personalizadas, feedback en tiempo real y validaciones asíncronas.",
+  "faq": [
+    {
+      "question": "¿Validar solo en el frontend es suficiente?",
+      "answer": "No, siempre valida también en el servidor. La validación del frontend mejora la experiencia pero puede ser saltada. El servidor es la última línea de defensa contra datos inválidos y maliciosos."
+    },
+    {
+      "question": "¿Cómo manejar errores de validación del servidor?",
+      "answer": "Cuando el servidor retorne errores de validación, muéstralos junto a los campos correspondientes. Usa el mismo sistema de errores que la validación del frontend para consistencia."
+    },
+    {
+      "question": "¿Qué es debounce en validación?",
+      "answer": "Debounce retrasa la ejecución de una función hasta que el usuario deje de escribir un tiempo determinado. Evita hacer peticiones al servidor en cada pulsación de tecla, mejorando el rendimiento."
+    }
+  ]
+}

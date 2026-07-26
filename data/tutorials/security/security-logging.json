@@ -1,0 +1,46 @@
+{
+  "id": "security-logging",
+  "title": "Logging de seguridad",
+  "introduction": "El logging de seguridad es crucial para detectar incidentes, cumplir normativas y realizar auditorías. Aprende a implementar logging seguro y estructurado en Python.",
+  "sections": [
+    {
+      "title": "Configuración de logging seguro",
+      "content": "Implementa un sistema de logging que registre eventos de seguridad sin exponer información sensible.",
+      "code": "import logging\nimport json\nfrom datetime import datetime\nfrom typing import Any, Dict\n\nclass SecurityFilter(logging.Filter):\n    \"\"\"Filtro que sanitiza información sensible de los logs\"\"\"\n    \n    PATRONES_SENSIBLES = [\n        (r'\\b\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}\\b', '[TARJETA_CENSURADA]'),\n        (r'\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b', '[EMAIL_CENSURADO]'),\n        (r'password[\"\\']?\\s*[:=]\\s*[\"\\']?[^\"\\'\\s]+', 'password=[CENSURADO]'),\n        (r'Bearer\\s+[A-Za-z0-9\\-._~+/]+=*', 'Bearer [CENSURADO]'),\n    ]\n    \n    def filter(self, record: logging.LogRecord) -> bool:\n        import re\n        mensaje = str(record.getMessage())\n        for patron, reemplazo in self.PATRONES_SENSIBLES:\n            mensaje = re.sub(patron, reemplazo, mensaje, flags=re.IGNORECASE)\n        record.msg = mensaje\n        record.args = ()\n        return True\n\n# Configurar logger seguro\nlogger = logging.getLogger('seguridad')\nlogger.addFilter(SecurityFilter())\n\nhandler = logging.FileHandler('seguridad.log')\nformatter = logging.Formatter(\n    '%(asctime)s - %(name)s - %(levelname)s - %(funcName)s:%(lineno)d - %(message)s'\n)\nhandler.setFormatter(formatter)\nlogger.addHandler(handler)\nlogger.setLevel(logging.INFO)\n\n# Ejemplo de uso\nlogger.info('Login exitoso para usuario admin desde IP 192.168.1.1')\nlogger.warning('Intento de acceso no autorizado a /admin')\nlogger.error('Error de autenticación: password incorrecto')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Logging estructurado en JSON",
+      "content": "Usa formato JSON para los logs以便于 análise automatizada con herramientas como ELK Stack o Splunk.",
+      "code": "import logging\nimport json\nfrom datetime import datetime\nfrom typing import Optional\n\nclass JSONFormatter(logging.Formatter):\n    \"\"\"Formatter que genera logs en formato JSON\"\"\"\n    \n    def format(self, record: logging.LogRecord) -> str:\n        log_data = {\n            'timestamp': datetime.utcnow().isoformat() + 'Z',\n            'level': record.levelname,\n            'logger': record.name,\n            'message': record.getMessage(),\n            'module': record.module,\n            'function': record.funcName,\n            'line': record.lineno,\n            'thread': record.thread,\n        }\n        \n        # Agregar campos extras\n        if hasattr(record, 'extra_data'):\n            log_data.update(record.extra_data)\n        \n        # Agregar exception si existe\n        if record.exc_info:\n            log_data['exception'] = {\n                'type': record.exc_info[0].__name__,\n                'message': str(record.exc_info[1]),\n                'traceback': self.formatException(record.exc_info)\n            }\n        \n        return json.dumps(log_data, ensure_ascii=False)\n\n# Configurar logger JSON\nlogger_json = logging.getLogger('seguridad_json')\nhandler_json = logging.StreamHandler()\nhandler_json.setFormatter(JSONFormatter())\nlogger_json.addHandler(handler_json)\nlogger_json.setLevel(logging.INFO)\n\n# Ejemplo con datos estructurados\ndef log_evento_seguridad(tipo: str, usuario: str, ip: str, \n                         recurso: str, resultado: str):\n    logger_json.info(\n        f'Evento de seguridad: {tipo}',\n        extra={\n            'extra_data': {\n                'event_type': tipo,\n                'user': usuario,\n                'source_ip': ip,\n                'resource': recurso,\n                'result': resultado,\n                'severity': 'high' if resultado == 'denied' else 'medium'\n            }\n        }\n    )\n\n# Ejemplo de uso\nlog_evento_seguridad('LOGIN_FAILED', 'admin', '192.168.1.100', '/dashboard', 'denied')\nlog_evento_seguridad('FILE_ACCESS', 'user1', '10.0.0.1', '/api/data', 'allowed')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Auditoría de accesos",
+      "content": "Registra todos los accesos a recursos sensibles para cumplir con auditorías y detectar comportamientos anómalos.",
+      "code": "from dataclasses import dataclass, asdict\nfrom datetime import datetime\nfrom typing import List, Dict\nimport json\nimport hashlib\n\n@dataclass\nclass EventoAuditoria:\n    timestamp: str\n    usuario_id: str\n    accion: str\n    recurso: str\n    resultado: str\n    ip_origen: str\n    user_agent: str\n    hash_integridad: str = ''\n    \n    def __post_init__(self):\n        if not self.hash_integridad:\n            self._calcular_hash()\n    \n    def _calcular_hash(self):\n        datos = f\"{self.timestamp}{self.usuario_id}{self.accion}{self.recurso}{self.resultado}\"\n        self.hash_integridad = hashlib.sha256(datos.encode()).hexdigest()[:16]\n\nclass AuditoriaSeguridad:\n    def __init__(self, archivo_log: str = 'auditoria.jsonl'):\n        self.archivo = archivo_log\n        self.eventos: List[Dict] = []\n    \n    def registrar(self, usuario_id: str, accion: str, recurso: str,\n                  resultado: str, ip: str = 'local', user_agent: str = ''):\n        evento = EventoAuditoria(\n            timestamp=datetime.now().isoformat(),\n            usuario_id=usuario_id,\n            accion=accion,\n            recurso=recurso,\n            resultado=resultado,\n            ip_origen=ip,\n            user_agent=user_agent\n        )\n        self.eventos.append(asdict(evento))\n        \n        # Guardar en archivo (append)\n        with open(self.archivo, 'a') as f:\n            f.write(json.dumps(asdict(evento), ensure_ascii=False) + '\\n')\n        \n        # Alerta si hay muchos fallos\n        self._verificar_anomalias(usuario_id)\n    \n    def _verificar_anomalias(self, usuario_id: str):\n        ahora = datetime.now()\n        fallos_recientes = sum(\n            1 for e in self.eventos\n            if e['usuario_id'] == usuario_id and e['resultado'] == 'denied'\n        )\n        if fallos_recientes > 10:\n            print(f\"ALERTA: Usuario {usuario_id} tiene {fallos_recientes} fallos recientes\")\n\n# Ejemplo de uso\nauditoria = AuditoriaSeguridad()\nauditoria.registrar('admin', 'DELETE', '/api/users/123', 'denied', '192.168.1.1')\nauditoria.registrar('admin', 'READ', '/api/reports', 'allowed', '192.168.1.1')\nprint(f'Eventos registrados: {len(auditoria.eventos)}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Rotación y retención de logs",
+      "content": "Gestiona el ciclo de vida de los logs para evitar consumo excesivo de disco y cumplir con retención mínima.",
+      "code": "import logging\nfrom logging.handlers import RotatingFileHandler, TimedRotatingFileHandler\nimport os\n\n# Rotación por tamaño (10MB, mantener 5 backups)\nrotating_handler = RotatingFileHandler(\n    'seguridad.log',\n    maxBytes=10*1024*1024,  # 10 MB\n    backupCount=5,\n    encoding='utf-8'\n)\n\n# Rotación diaria, mantener 30 días\ntimed_handler = TimedRotatingFileHandler(\n    'seguridad_diario.log',\n    when='midnight',\n    interval=1,\n    backupCount=30,\n    encoding='utf-8'\n)\n\n# Script de limpieza de logs antiguos\ndef limpiar_logs_antiguos(directorio: str, dias_retencion: int = 90):\n    import glob\n    from datetime import datetime, timedelta\n    \n    fecha_limite = datetime.now() - timedelta(days=dias_retencion)\n    archivos_eliminados = 0\n    \n    for archivo in glob.glob(f'{directorio}/*.log*'):\n        if os.path.getmtime(archivo) < fecha_limite.timestamp():\n            os.remove(archivo)\n            archivos_eliminados += 1\n            print(f'Eliminado: {archivo}')\n    \n    return archivos_eliminados\n\n# Configurar logging con rotación\nlogger = logging.getLogger('seguridad')\nlogger.addHandler(rotating_handler)\nlogger.addHandler(timed_handler)\n\n# Ejemplo\nlogger.info('Sistema de logging con rotación configurado')\neliminados = limpiar_logs_antiguos('/var/log/seguridad')\nprint(f'Archivos eliminados: {eliminados}')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "El logging de seguridad debe ser estructurado, seguro y con retención adecuada. Usa formato JSON para análisis automatizado, sanitiza información sensible y rota logs regularmente.",
+  "faq": [
+    {
+      "question": "¿Cuánto tiempo debo conservar logs de seguridad?",
+      "answer": "Depende de la normativa: PCI DSS requiere 1 año, GDPR recomienda lo mínimo necesario. Generalmente 90 días activos y 1 año en archivo."
+    },
+    {
+      "question": "¿Los logs deben incluir datos de usuarios?",
+      "answer": "Sí, pero sanitizados. Incluye ID de usuario, acción y resultado, pero nunca contraseñas, números de tarjeta o datos personales completos."
+    },
+    {
+      "question": "¿Cómo protejo los logs contra manipulación?",
+      "answer": "Usa append-only, envía logs a un servidor central (SIEM), calcula hashes de integridad y restringe permisos de escritura."
+    }
+  ]
+}

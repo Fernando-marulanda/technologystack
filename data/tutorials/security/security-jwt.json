@@ -1,0 +1,46 @@
+{
+  "id": "security-jwt",
+  "title": "JSON Web Tokens",
+  "introduction": "JWT es un estándar para transmitir información de forma segura entre partes. Cada token contiene un payload firmado que no puede ser alterado. Aprende a crear, verificar y gestionar JWT de forma segura.",
+  "sections": [
+    {
+      "title": "Creación y verificación de JWT",
+      "content": "Un JWT consta de header, payload y firma. Usa algoritmos HMAC o RSA según el caso de uso. Nunca almacenes datos sensibles en el payload.",
+      "code": "const jwt = require('jsonwebtoken');\n\nconst SECRET = 'jwt-secret-ultra-seguro-cambiar-en-produccion';\nconst PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqh...tu_clave_publica...\n-----END PUBLIC KEY-----`;\n\n// Crear JWT con HMAC (recomendado para APIs internas)\nconst payload = {\n  sub: 'user-123',\n  nombre: 'Carlos García',\n  rol: 'admin',\n  iat: Math.floor(Date.now() / 1000)\n};\n\nconst token = jwt.sign(payload, SECRET, {\n  expiresIn: '2h',\n  issuer: 'mi-app',\n  audience: 'mi-api'\n});\n\nconsole.log('Token generado:');\nconsole.log(token);\n\n// Verificar token\ntry {\n  const verificado = jwt.verify(token, SECRET, {\n    issuer: 'mi-app',\n    audience: 'mi-api'\n  });\n  console.log('\\nToken verificado:', verificado);\n} catch (error) {\n  console.error('Error de verificación:', error.message);\n}\n\n// Decodificar sin verificar (solo para debugging)\nconst decodificado = jwt.decode(token, { complete: true });\nconsole.log('\\nHeader:', decodificado.header);\nconsole.log('Payload:', decodificado.payload);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "JWT con RSA (asimétrico)",
+      "content": "Para servicios donde múltiples servidores verifican tokens, usa RSA. El servidor firma con la clave privada, los demás verifican con la pública.",
+      "code": "const crypto = require('crypto');\nconst jwt = require('jsonwebtoken');\n\n// Generar par de claves RSA\nconst { privateKey, publicKey } = crypto.generateKeyPairSync('rsa', {\n  modulusLength: 2048,\n  publicKeyEncoding: { type: 'spki', format: 'pem' },\n  privateKeyEncoding: { type: 'pkcs8', format: 'pem' }\n});\n\n// Servidor de autenticación: firma con clave privada\nconst tokenRSA = jwt.sign(\n  { sub: 'user-456', rol: 'editor' },\n  privateKey,\n  { algorithm: 'RS256', expiresIn: '1h' }\n);\n\nconsole.log('Token RSA:', tokenRSA);\n\n// Servidor de recursos: verifica con clave pública\ntry {\n  const verificado = jwt.verify(tokenRSA, publicKey, {\n    algorithms: ['RS256']\n  });\n  console.log('Token RSA verificado:', verificado);\n} catch (error) {\n  console.error('Error:', error.message);\n}\n\n// IMPORTANTE: Siempre especifica el algoritmo en verify\n// para prevenir ataques de confusión de algoritmo",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Gestión de expiración y refresh",
+      "content": "Los JWT deben tener tiempos de expiración cortos. Usa refresh tokens para renovarlos sin volver a autenticar al usuario.",
+      "code": "const jwt = require('jsonwebtoken');\nconst crypto = require('crypto');\n\nconst SECRET = 'jwt-secret-seguro';\nconst refreshTokens = new Map();\n\nfunction generarTokens(usuario) {\n  // Access token: expiración corta (15 minutos)\n  const accessToken = jwt.sign(\n    { sub: usuario.id, rol: usuario.rol, tipo: 'access' },\n    SECRET,\n    { expiresIn: '15m' }\n  );\n  \n  // Refresh token: expiración larga (7 días)\n  const refreshToken = crypto.randomBytes(64).toString('hex');\n  refreshTokens.set(refreshToken, {\n    userId: usuario.id,\n    expira: Date.now() + 7 * 24 * 60 * 60 * 1000\n  });\n  \n  return { accessToken, refreshToken };\n}\n\nfunction renovarAccessToken(refreshToken) {\n  const datos = refreshTokens.get(refreshToken);\n  \n  if (!datos) throw new Error('Refresh token inválido');\n  if (Date.now() > datos.expira) {\n    refreshTokens.delete(refreshToken);\n    throw new Error('Refresh token expirado');\n  }\n  \n  // Rotar refresh token\n  refreshTokens.delete(refreshToken);\n  \n  return generarTokens({ id: datos.userId, rol: 'user' });\n}\n\n// Ejemplo de uso\nconst usuario = { id: 'u-789', rol: 'admin' };\nconst tokens = generarTokens(usuario);\nconsole.log('Access token:', tokens.accessToken);\nconsole.log('Refresh token:', tokens.refreshToken.substring(0, 20) + '...');\n\n// Renovar\nconst nuevosTokens = renovarAccessToken(tokens.refreshToken);\nconsole.log('Nuevo access token:', nuevosTokens.accessToken.substring(0, 50) + '...');",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Lista negra de tokens",
+      "content": "Para cerrar sesión antes de la expiración, mantén una lista negra de tokens. Verifica esta lista en cada petición.",
+      "code": "const jwt = require('jsonwebtoken');\n\n// En producción, usa Redis para la lista negra\nconst listaNegra = new Set();\n\nfunction agregarANegra(token) {\n  try {\n    const decodificado = jwt.decode(token);\n    const expiraEn = decodificado.exp * 1000 - Date.now();\n    \n    if (expiraEn > 0) {\n      listaNegra.add(token);\n      // Auto-eliminar cuando expire\n      setTimeout(() => listaNegra.delete(token), expiraEn);\n      console.log('Token agregado a lista negra');\n    }\n  } catch (error) {\n    console.error('Error al agregar a lista negra:', error.message);\n  }\n}\n\nfunction estaEnNegra(token) {\n  return listaNegra.has(token);\n}\n\n// Middleware de verificación mejorado\nfunction middlewareAuth(req, res, next) {\n  const authHeader = req.headers.authorization;\n  if (!authHeader || !authHeader.startsWith('Bearer ')) {\n    return res.status(401).json({ error: 'Token requerido' });\n  }\n  \n  const token = authHeader.split(' ')[1];\n  \n  // Verificar lista negra\n  if (estaEnNegra(token)) {\n    return res.status(401).json({ error: 'Token revocado' });\n  }\n  \n  try {\n    const verificado = jwt.verify(token, SECRET);\n    req.usuario = verificado;\n    next();\n  } catch (error) {\n    return res.status(401).json({ error: 'Token inválido' });\n  }\n}\n\n// Ejemplo de cierre de sesión\nconst tokenPrueba = jwt.sign({ sub: 'user1' }, 'secret', { expiresIn: '1h' });\nconsole.log('Token activo, en negra:', estaEnNegra(tokenPrueba));\nagregarANegra(tokenPrueba);\nconsole.log('Token en negra:', estaEnNegra(tokenPrueba));",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Los JWT son ideales para autenticación stateless. Usa tiempos cortos de expiración, algoritmos seguros y refresh tokens. Nunca almacenes secretos en el payload y siempre verifica el algoritmo.",
+  "faq": [
+    {
+      "question": "¿Qué datos puedo guardar en un JWT?",
+      "answer": "Solo información no sensible: ID de usuario, roles, permisos. Nunca contraseñas, datos personales sensibles o secretos. El payload es codificable (no cifrado)."
+    },
+    {
+      "question": "¿HMAC o RSA para JWT?",
+      "answer": "HMAC (HS256) es más rápido y adecuado para un solo servidor. RSA (RS256) es mejor cuando múltiples servicios necesitan verificar tokens sin compartir el secreto de firma."
+    },
+    {
+      "question": "¿Cómo invalido un JWT antes de que expire?",
+      "answer": "Usa una lista negra (blacklist) en Redis o base de datos. Agrega el token a la lista al cerrar sesión y verifica en cada petición. Es la solución estándar para invalidación temprana."
+    }
+  ]
+}

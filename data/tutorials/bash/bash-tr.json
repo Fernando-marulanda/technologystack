@@ -1,0 +1,40 @@
+{
+  "id": "bash-tr",
+  "title": "Tr",
+  "introduction": "El comando tr (translate) traduce o elimina caracteres de la entrada estándar. En este tutorial aprenderás a usar tr para transformar texto de formas diversas.",
+  "sections": [
+    {
+      "title": "Traducir caracteres",
+      "content": "Tr reemplaza caracteres uno a uno en la entrada.",
+      "code": "#!/bin/bash\n\n# Reemplazar caracteres\necho \"Hola Mundo\" | tr 'a-z' 'A-Z'\necho \"Hola Mundo\" | tr '[:lower:]' '[:upper:]'\n\n# Reemplazar caracteres específicos\necho \"hola mundo\" | tr 'ho' 'HE'\n\n# Reemplazar múltiples caracteres\necho \"abc123\" | tr 'a-c' 'X-Z'\n\n# Reemplazar espacios por guiones\necho \"Hola Mundo Cruel\" | tr ' ' '-'",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar caracteres",
+      "content": "Tr puede eliminar caracteres específicos de la entrada.",
+      "code": "#!/bin/bash\n\n# Eliminar caracteres\necho \"Hola Mundo\" | tr -d 'o'\n\n# Eliminar dígitos\necho \"abc123def456\" | tr -d '0-9'\n\n# Eliminar espacios\necho \"Hola  Mundo  Cruel\" | tr -d ' '\n\n# Eliminar caracteres no alfanuméricos\necho \"hola-mundo_123\" | tr -cd '[:alnum:]'\n\n# Comprimir múltiples caracteres a uno\necho \"Hola    Mundo    Cruel\" | tr -s ' '",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Opciones avanzadas de tr",
+      "content": "Tr ofrece opciones para manejar rangos de caracteres y secuencias especiales.",
+      "code": "#!/bin/bash\n\n# Usar rangos\necho \"abcd\" | tr 'a-d' 'w-z'\n\n# Eliminar saltos de línea\necho -e \"linea1\\nlinea2\\nlinea3\" | tr -d '\\n'\n\n# Agregar saltos de línea después de cada carácter\necho \"abc\" | tr -c '\\n' 'a' | tr 'a' '\\na'\n\n# Ejemplo práctico: limpiar texto\necho \"  Hola   Mundo  \" | tr -s ' ' | tr -d ' '\n\n# Convertir caracteres de Windows a Unix\necho \"linea1\\r\\nlinea2\" | tr -d '\\r'\n\n# Reemplazar caracteres especiales\necho \"archivo;nombre;con;puntos\" | tr ';' '\\n'",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Tr es una herramienta rápida y eficiente para transformar caracteres en Bash. Para transformaciones más complejas basadas en patrones, considera usar sed o awk.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar tr vs sed?",
+      "answer": "Tr es ideal para traducciones simples carácter por carácter o eliminación de caracteres. Sed es mejor para reemplazos basados en patrones y expresiones regulares."
+    },
+    {
+      "question": "¿Cómo elimino todos los espacios de un string?",
+      "answer": "Usa: echo \"$string\" | tr -d ' ' para eliminar espacios. Para reemplazar múltiples espacios por uno: tr -s ' '"
+    },
+    {
+      "question": "¿Puedo usar tr con rangos de caracteres Unicode?",
+      "answer": "Tr funciona mejor con caracteres ASCII. Para Unicode, considera usar sed o perl con expresiones regulares Unicode."
+    }
+  ]
+}

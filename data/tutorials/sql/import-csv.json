@@ -1,0 +1,42 @@
+{
+  "id": "import-csv",
+  "title": "Importar CSV",
+  "introduction": "Importar archivos CSV a MySQL es una tarea común para cargar datos masivos desde hojas de cálculo, sistemas externos o archivos generados por procesos ETL. MySQL ofrece herramientas eficientes para realizar esta operación.",
+  "sections": [
+    {
+      "title": "LOAD DATA INFILE básico",
+      "content": "LOAD DATA INFILE es el método más rápido para importar grandes volúmenes de datos CSV directamente en una tabla MySQL.",
+      "code": "LOAD DATA INFILE '/ruta/archivo.csv'\nINTO TABLE empleados\nFIELDS TERMINATED BY ','\nENCLOSED BY '\"'\nLINES TERMINATED BY '\\n'\nIGNORE 1 ROWS\n(nombre, apellido, email, departamento_id, salario);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Opciones de formato CSV",
+      "content": "Se pueden especificar diferentes delimitadores, caracteres de escape y manejo de valores nulos según el formato del archivo CSV.",
+      "code": "LOAD DATA INFILE '/ruta/datos.csv'\nINTO TABLE productos\nFIELDS TERMINATED BY ';'\nENCLOSED BY '\"'\nESCAPED BY '\\\\'\nLINES TERMINATED BY '\\r\\n'\nIGNORE 1 ROWS\n(nombre, @precio, @stock)\nSET \n    precio = REPLACE(@precio, ',', '.'),\n    stock = IF(@stock = '', 0, @stock);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Importar desde el cliente",
+      "content": "Cuando el archivo está en el cliente (no en el servidor), se usa LOAD DATA LOCAL INFILE para leer el archivo desde la máquina local.",
+      "code": "LOAD DATA LOCAL INFILE 'C:/Users/usuario/datos.csv'\nINTO TABLE clientes\nFIELDS TERMINATED BY ','\nENCLOSED BY '\"'\nLINES TERMINATED BY '\\n'\nIGNORE 1 ROWS\n(nombre, email, telefono, ciudad);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Manejo de errores en importación",
+      "content": "Se pueden configurar opciones para manejar errores, como IGNORE para ignorar líneas problemáticas o REPLACE para sobrescribir registros duplicados.",
+      "code": "LOAD DATA INFILE '/ruta/datos.csv'\nINTO TABLE empleados\nREPLACE\nFIELDS TERMINATED BY ','\nENCLOSED BY '\"'\nLINES TERMINATED BY '\\n'\nIGNORE 1 ROWS\n(id, nombre, apellido, email)\nSET fecha_importacion = NOW();",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "LOAD DATA INFILE es la herramienta más eficiente para importar archivos CSV masivos en MySQL, ofreciendo gran flexibilidad en el formato y manejo de datos.",
+  "faq": [
+    {
+      "question": "¿Qué permisos se necesitan para LOAD DATA INFILE?",
+      "answer": "Se necesita el permiso FILE en MySQL, y el archivo debe tener permisos de lectura para el usuario del servidor MySQL."
+    },
+    {
+      "question": "¿Cuál es la diferencia entre INFILE y LOCAL INFILE?",
+      "answer": "INFILE lee el archivo desde el servidor MySQL. LOCAL INFILE lee el archivo desde la máquina del cliente que ejecuta la consulta."
+    }
+  ]
+}

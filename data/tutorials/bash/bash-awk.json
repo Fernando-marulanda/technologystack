@@ -1,0 +1,52 @@
+{
+  "id": "bash-awk",
+  "title": "Awk",
+  "introduction": "Awk es un lenguaje de procesamiento de datos y un patrón de coincidencia. En este tutorial aprenderás a usar awk para manipular columnas de texto, realizar cálculos y generar reportes.",
+  "sections": [
+    {
+      "title": "Uso básico de awk",
+      "content": "Awk procesa archivos línea por línea, dividiendo cada línea en campos.",
+      "code": "#!/bin/bash\n\n# Crear archivo de ejemplo\ncat << 'EOF' > ventas.txt\nJuan,Ventas,5000\nMaría,Marketing,4500\nCarlos,Tecnología,6000\nAna,Ventas,5500\nPedro,Marketing,4000\nEOF\n\n# Mostrar primera columna\ncat ventas.txt | awk -F',' '{print $1}'\n\n# Mostrar primera y tercera columna\ncat ventas.txt | awk -F',' '{print $1, $3}'\n\n# Contar líneas\ncat ventas.txt | awk '{count++} END {print count}'\n\n# Sumar columna\ncat ventas.txt | awk -F',' '{sum+=$3} END {print \"Total:\", sum}'",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Patrones y acciones",
+      "content": "Awk permite ejecutar acciones cuando se cumplen patrones específicos.",
+      "code": "#!/bin/bash\n\n# Patrón de búsqueda\ncat ventas.txt | awk -F',' '$2 == \"Ventas\" {print $1, $3}'\n\n# Condición numérica\ncat ventas.txt | awk -F',' '$3 > 5000 {print $1, $3}'\n\n# Patrón de expresión regular\ncat ventas.txt | awk -F',' '/María|Ana/ {print $1, $2}'\n\n# Patrón BEGIN y END\ncat ventas.txt | awk -F',' 'BEGIN {print \"Reporte de ventas\"} {print $1, \":\", $3} END {print \"Fin del reporte\"}'\n\n# Ejemplo práctico: analizar log\necho -e \"ERROR 10:30\\nINFO 10:31\\nERROR 10:32\\nINFO 10:33\" | awk '$1 == \"ERROR\" {print $2, \"- Error detectado\"}'",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Variables y cálculos en awk",
+      "content": "Awk tiene variables integradas y soporta expresiones matemáticas.",
+      "code": "#!/bin/bash\n\n# Variables integradas\necho \"Hola Mundo\" | awk '{print NR, NF, $0}'\n# NR: número de línea, NF: número de campos, $0: línea completa\n\n# Calcular promedio\ncat ventas.txt | awk -F',' '{sum+=$3; count++} END {print \"Promedio:\", sum/count}'\n\n# Encontrar máximo y mínimo\ncat ventas.txt | awk -F',' 'NR==1 {max=$3; min=$3} $3>max {max=$3} $3<min {min=$3} END {print \"Max:\", max, \"Min:\", min}'\n\n# Calcular porcentaje\ncat ventas.txt | awk -F',' '{total+=$3} {print $1, $3/total*100 \"%\"}'\n\n# Ejemplo práctico: estadísticas de archivos\nls -la | awk 'NR>1 {total+=$5; count++} END {print \"Archivos:\", count, \"Tamaño promedio:\", total/count}'",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Funciones de awk",
+      "content": "Awk ofrece funciones integradas para manipular cadenas, números y más.",
+      "code": "#!/bin/bash\n\n# Funciones de cadena\necho \"Hola Mundo\" | awk '{print length($0)}'\necho \"hola mundo\" | awk '{print toupper($0)}'\necho \"HOLA MUNDO\" | awk '{print tolower($0)}'\necho \"  texto  \" | awk '{gsub(/^[[:space:]]+|[[:space:]]+$/, \"\"); print}'\n\n# Funciones numéricas\necho \"3.14159\" | awk '{print int($1)}'\necho \"-5\" | awk '{print sqrt($1*$1)}'\necho \"2\" | awk '{print exp($1)}'\n\n# Funciones de formato\ncat ventas.txt | awk -F',' '{printf \"%-10s %-15s %6d\\n\", $1, $2, $3}'\n\n# Ejemplo práctico: reporte formateado\ncat << 'EOF' | awk -F'|' '{printf \"%-20s | %10s | %5s\\n\", $1, $2, $3}'\nProducto|Precio|Stock\nLaptop|999|15\nMouse|25|150\nTeclado|50|75\nMonitor|300|20\nEOF",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Awk con pipes y archivos",
+      "content": "Combina awk con otros comandos para crear flujos de procesamiento potentes.",
+      "code": "#!/bin/bash\n\n# Awk con pipes\necho -e \"1\\n2\\n3\\n4\\n5\" | awk '{sum+=$1} END {print \"Suma:\", sum}'\n\n# Awk con find para analizar archivos\nfind . -name \"*.sh\" -exec awk '{print FILENAME, NR, NF}' {} +\n\n# Awk para procesar salida de comandos\nps aux | awk 'NR>1 {sum+=$4} END {print \"CPU total:\", sum \"%\"}'\n\n# Awk para generar CSV\necho -e \"Juan 25 Madrid\\nMaría 30 Barcelona\" | awk '{print $1 \",\" $2 \",\" $3}'\n\n# Ejemplo práctico: analizar Uso de disco\ndf -h | awk 'NR>1 {print $5, $6}' | awk -F'%' '{print $2, \"usa\" $1 \"%\"}'\n\n# Awk con expresiones regulares\necho -e \"abc123\\ndef456\\nghi789\" | awk '/[0-9]/ {print}'",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Awk es extremadamente poderoso para procesar y analizar datos de texto. Con sus patrones, acciones y funciones integradas, puedes crear reportes complejos y transformar datos de forma eficiente.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre awk y sed?",
+      "answer": "Sed es ideal para ediciones de texto línea por línea. Awk es mejor para procesamiento de datos estructurados (columnas), cálculos y generación de reportes. Awk es esencialmente un lenguaje de programación completo."
+    },
+    {
+      "question": "¿Cómo manejo espacios en campos con awk?",
+      "content": "Usa -F con regex: awk -F'[[:space:]]+' para dividir por espacios. O usa $0 para trabajar con la línea completa y procesar manualmente."
+    },
+    {
+      "question": "¿Puedo definir mis propias funciones en awk?",
+      "answer": "Sí, awk permite definir funciones con 'function nombre(params) { ... }'. Esto es útil para reutilizar lógica de procesamiento."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "foreign-keys",
+  "title": "Llaves foráneas",
+  "introduction": "Las llaves foráneas establecen relaciones entre tablas y garantizan la integridad referencial. Aseguran que los valores en una tabla correspondan a registros existentes en otra tabla.",
+  "sections": [
+    {
+      "title": "Definir una FOREIGN KEY",
+      "content": "Una FOREIGN KEY referencia la PRIMARY KEY de otra tabla, creando un vínculo entre ambas. MySQL verifica que los valores insertados existan en la tabla referenciada.",
+      "code": "CREATE TABLE pedidos (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    usuario_id INT,\n    fecha DATE DEFAULT (CURRENT_DATE),\n    total DECIMAL(10, 2),\n    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)\n);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "ON DELETE y ON UPDATE",
+      "content": "ON DELETE y ON UPDATE definen qué ocurre con los registros hijos cuando se modifica o elimina el registro padre. Las opciones más comunes son CASCADE, SET NULL y RESTRICT.",
+      "code": "CREATE TABLE detalles_pedido (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    pedido_id INT,\n    producto_id INT,\n    cantidad INT NOT NULL,\n    FOREIGN KEY (pedido_id) REFERENCES pedidos(id)\n        ON DELETE CASCADE\n        ON UPDATE CASCADE,\n    FOREIGN KEY (producto_id) REFERENCES productos(id)\n        ON DELETE RESTRICT\n        ON UPDATE CASCADE\n);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Agregar FOREIGN KEY a tabla existente",
+      "content": "Puedes agregar llaves foráneas a una tabla ya creada usando ALTER TABLE. Es importante verificar que los datos existentes cumplan la restricción antes de agregarla.",
+      "code": "ALTER TABLE pedidos\nADD CONSTRAINT fk_pedidos_usuario\nFOREIGN KEY (usuario_id) REFERENCES usuarios(id)\nON DELETE SET NULL\nON UPDATE CASCADE;\n\n-- Eliminar una FOREIGN KEY\nALTER TABLE pedidos DROP FOREIGN KEY fk_pedidos_usuario;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Opciones de acción en cascada",
+      "content": "CASCADE propaga los cambios, SET NULL establece NULL, RESTRICT impide la modificación, y NO ACTION es similar a RESTRICT pero se evalúa al final de la transacción.",
+      "code": "CREATE TABLE comentarios (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    usuario_id INT,\n    pedido_id INT,\n    texto TEXT,\n    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)\n        ON DELETE CASCADE,\n    FOREIGN KEY (pedido_id) REFERENCES pedidos(id)\n        ON DELETE SET NULL\n);",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Las llaves foráneas son esenciales para mantener la integridad de los datos entre tablas relacionadas. Elige cuidadosamente las acciones ON DELETE y ON UPDATE según la lógica de tu aplicación.",
+  "faq": [
+    {
+      "question": "¿Qué pasa si intento insertar un valor que no existe en la tabla referenciada?",
+      "answer": "MySQL generará un error y la inserción no se realizará, ya que violaría la restricción de integridad referencial."
+    },
+    {
+      "question": "¿Las FOREIGN KEY afectan el rendimiento?",
+      "answer": "Pueden afectar ligeramente las operaciones de escritura debido a las verificaciones, pero mejoran la integridad de los datos, lo cual generalmente compensa."
+    }
+  ]
+}

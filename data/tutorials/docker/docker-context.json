@@ -1,0 +1,42 @@
+{
+  "id": "docker-context",
+  "title": "Docker Context: Gestión de Múltiples Hosts",
+  "introduction": "Docker Context permite gestionar múltiples entornos Docker desde una sola máquina local. Puedes alternar entre el daemon Docker local, instancias de Docker Desktop y hosts remotos de forma sencilla. Esto es ideal para administrar servidores de producción, entornos de staging y configuraciones de desarrollo diferentes.",
+  "sections": [
+    {
+      "title": "Crear y listar contextos",
+      "content": "Docker viene con un contexto predeterminado que apunta al daemon local. Puedes crear nuevos contextos para diferentes hosts remotos o configuraciones de Docker Desktop. Cada contexto almacena la conexión, el nombre y los metadatos del entorno.",
+      "code": "# Listar contextos existentes\ndocker context ls\n\n# Ver contexto actual\ndocker context show\n\n# Crear contexto para host remoto\ndocker context create servidor_prod \\\n  --docker \"host=ssh://usuario@192.168.1.100\"\n\n# Crear contexto con TLS\ndocker context create mi_tls_context \\\n  --docker \"host=tcp://192.168.1.200:2376,ca=/path/ca.pem,cert=/path/cert.pem,key=/path/key.pem\"\n\n# Ver detalles de un contexto\ndocker context inspect servidor_prod",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usar contextos",
+      "content": "Puedes alternar entre contextos usando docker context use o especificar un contexto para un solo comando con docker --context. Esto te permite trabajar con diferentes hosts sin cambiar configuraciones permanentemente.",
+      "code": "# Cambiar contexto permanentemente\ndocker context use servidor_prod\n\n# Usar contexto para un solo comando\ndocker --context servidor_prod ps\n\n# Ejecutar comando en contexto específico\ndocker --context localhost images\n\n# Verificar contexto activo\ndocker context ls\n\n# Ejecutar docker compose en contexto remoto\ndocker --context servidor_prod compose up -d",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Contextos en Docker Compose",
+      "content": "Docker Compose soporta el uso de contextos para desplegar aplicaciones en hosts remotos. Puedes especificar el contexto en el archivo de configuración o usar variables de entorno. Esto simplifica la gestión de múltiples entornos de despliegue.",
+      "code": "# Usar contexto con docker compose\ndocker --context servidor_prod compose up -d\n\n# Configurar contexto en compose.yaml\n# Agregar en la raíz del archivo:\n# x-docker-context: servidor_prod\n\n# Variable de entorno para contexto\nexport DOCKER_CONTEXT=servidor_prod\ndocker compose ps\n\n# Cambiar entre entornos\ndocker context use development\ndocker compose up -d\n\ndocker context use production\ndocker compose up -d",
+      "codeLanguage": "yaml"
+    },
+    {
+      "title": "Gestión y eliminación de contextos",
+      "content": "Puedes eliminar contextos que ya no necesitas, pero no puedes eliminar el contexto activo. Es importante gestionar los contextos para mantener una lista limpia y organizada de tus entornos Docker. Puedes renombrar contextos para mejor organización.",
+      "code": "# Eliminar contexto\ndocker context rm servidor_old\n\n# Renombrar contexto\ndocker context update --name nuevo_nombre servidor_old\n\n# Verificar eliminación\ndocker context ls\n\n# No puedes eliminar contexto activo\ndocker context rm default  # Error\n\n# Cambiar a otro contexto primero\ndocker context use default\ndocker context rm servidor_old",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Docker Context es una herramienta poderosa para gestionar múltiples entornos Docker desde una sola máquina. Te permite alternar entre hosts locales y remotos de forma sencilla, simplificando la administración de servidores de producción y entornos de desarrollo. Mantén tus contextos organizados y actualizados.",
+  "faq": [
+    {
+      "question": "¿Cómo me conecto a un host remoto con Docker Context?",
+      "answer": "Necesitas SSH configurado entre tu máquina local y el host remoto. Usa docker context create con la opción host=ssh://usuario@host para crear un contexto que se conecte vía SSH."
+    },
+    {
+      "question": "¿Puedo tener múltiples contextos activos?",
+      "answer": "No, solo puedes tener un contexto activo a la vez. Para ejecutar comandos en diferentes contextos, usa docker --context nombre_contexto para cada comando específico."
+    }
+  ]
+}

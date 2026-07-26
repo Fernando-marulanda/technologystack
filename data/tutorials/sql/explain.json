@@ -1,0 +1,42 @@
+{
+  "id": "explain",
+  "title": "EXPLAIN",
+  "introduction": "EXPLAIN es una herramienta fundamental para analizar y optimizar consultas SQL. Muestra el plan de ejecución que el optimizador de la base de datos utiliza, revelando información sobre tablas, índices y operaciones de cada paso.",
+  "sections": [
+    {
+      "title": "Uso básico de EXPLAIN",
+      "content": "EXPLAIN se coloca antes de una consulta SELECT para ver cómo el optimizador planea ejecutarla, mostrando tablas visitadas, tipos de acceso y filas estimadas.",
+      "code": "EXPLAIN SELECT e.nombre, e.apellido, d.nombre AS departamento\nFROM empleados e\nINNER JOIN departamentos d ON e.departamento_id = d.id\nWHERE e.salario > 50000;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "EXPLAIN ANALYZE",
+      "content": "EXPLAIN ANALYZE ejecuta la consulta y muestra el plan real junto con estadísticas de ejecución, incluyendo tiempos y número de filas procesadas.",
+      "code": "EXPLAIN ANALYZE\nSELECT p.nombre, COUNT(v.id) AS total_ventas\nFROM productos p\nLEFT JOIN ventas v ON p.id = v.producto_id\nWHERE v.fecha >= '2025-01-01'\nGROUP BY p.id\nHAVING total_ventas > 100\nORDER BY total_ventas DESC;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Tipos de acceso en EXPLAIN",
+      "content": "Los tipos de acceso indican cómo MySQL lee las filas: ALL (escaneo completo), index (escaneo de índice), ref (búsqueda por referencia) y const (acceso directo por constante).",
+      "code": "EXPLAIN SELECT * FROM empleados WHERE departamento_id = 5;\n\nEXPLAIN SELECT * FROM empleados WHERE id = 100;\n\nEXPLAIN SELECT * FROM empleados WHERE nombre LIKE 'Juan%';",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Analizar el uso de índices",
+      "content": "EXPLAIN muestra qué índices se utilizan y cuándo no se usan, ayudando a identificar consultas que necesitan índices adicionales.",
+      "code": "EXPLAIN SELECT * FROM empleados WHERE apellido = 'Garcia' AND salario > 40000;\n\nEXPLAIN SELECT * FROM pedidos\nWHERE cliente_id = 10 AND fecha BETWEEN '2025-01-01' AND '2025-12-31';",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "EXPLAIN es una herramienta indispensable para cualquier desarrollador o administrador de bases de datos que desee optimizar el rendimiento de sus consultas SQL.",
+  "faq": [
+    {
+      "question": "¿Qué significa 'type: ALL' en EXPLAIN?",
+      "answer": "Significa que se realiza un escaneo completo de la tabla, lo cual es ineficiente para tablas grandes. Se debe crear un índice apropiado para mejorar el rendimiento."
+    },
+    {
+      "question": "¿Cuál es la diferencia entre EXPLAIN y EXPLAIN ANALYZE?",
+      "answer": "EXPLAIN muestra el plan estimado sin ejecutar la consulta. EXPLAIN ANALYZE ejecuta la consulta y muestra el plan real con estadísticas de ejecución."
+    }
+  ]
+}

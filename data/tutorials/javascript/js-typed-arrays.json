@@ -1,0 +1,46 @@
+{
+  "id": "js-typed-arrays",
+  "title": "Typed Arrays en JavaScript",
+  "introduction": "Typed Arrays son estructuras de datos que permiten trabajar con datos binarios de forma eficiente. Son fundamentales para WebGL, procesamiento de audio/video, manipulación de imágenes y comunicaciones con el servidor en formato binario.",
+  "sections": [
+    {
+      "title": "ArrayBuffer y DataView",
+      "content": "ArrayBuffer representa un bloque de memoria binaria de tamaño fijo. DataView permite leer y escribir diferentes tipos de datos en ese buffer, proporcionando control fino sobre cómo se interpretan los bytes.",
+      "code": "// Crear un ArrayBuffer de 16 bytes\nconst buffer = new ArrayBuffer(16);\nconsole.log(buffer.byteLength); // 16\n\n// DataView para leer/escribir diferentes tipos\ndataView = new DataView(buffer);\n\n// Escribir diferentes tipos de datos\ndataView.setInt8(0, 42); // byte 0: entero de 8 bits\ndataView.setUint8(1, 255); // byte 1: sin signo de 8 bits\ndataView.setInt16(2, 1000); // bytes 2-3: entero de 16 bits\ndataView.setFloat32(4, 3.14); // bytes 4-7: float de 32 bits\ndataView.setFloat64(8, 2.718281828); // bytes 8-15: float de 64 bits\n\n// Leer los datos\nconsole.log(dataView.getInt8(0)); // 42\nconsole.log(dataView.getUint8(1)); // 255\nconsole.log(dataView.getInt16(2)); // 1000\nconsole.log(dataView.getFloat32(4)); // 3.140000104904175 (precisión limitada)\nconsole.log(dataView.getFloat64(8)); // 2.718281828\n\n// Ver los bytes raw\nconst bytes = new Uint8Array(buffer);\nconsole.log([...bytes]); // [42, 255, 232, 3, 64, 73, 15, 204, ...]",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Typed Arrays específicos",
+      "content": "JavaScript ofrece múltiples Typed Arrays para diferentes tipos de datos: Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array. Cada uno tiene un tamaño de elemento fijo y rangos específicos.",
+      "code": "// Int8Array - Enteros de 8 bits con signo (-128 a 127)\nconst int8 = new Int8Array([100, -50, 127, -128]);\nconsole.log(int8); // Int8Array [100, -50, 127, -128]\nconsole.log(int8.BYTES_PER_ELEMENT); // 1\n\n// Uint8Array - Enteros de 8 bits sin signo (0 a 255)\nconst uint8 = new Uint8Array([0, 128, 255]);\nconsole.log(uint8); // Uint8Array [0, 128, 255]\n\n// Float32Array - Flotantes de 32 bits\nconst float32 = new Float32Array([3.14, 2.718, 1.414]);\nconsole.log(float32); // Float32Array [3.140000104904175, 2.7180001735687256, 1.4140000343322754]\n\n// Uint8Array para datos de imagen (RGBA)\nconst pixel = new Uint8Array(4); // 4 componentes: R, G, B, A\npixel[0] = 255; // Rojo\npixel[1] = 128; // Verde\npixel[2] = 0; // Azul\npixel[3] = 255; // Alpha (opaco)\nconsole.log(`RGBA: ${pixel[0]}, ${pixel[1]}, ${pixel[2]}, ${pixel[3]}`);\n\n// Crear desde ArrayBuffer\nconst buf2 = new ArrayBuffer(8);\nconst vista1 = new Float32Array(buf2); // 2 floats de 32 bits\nconst vista2 = new Float64Array(buf2); // 1 float de 64 bits\n\nvista1[0] = 3.14;\nconsole.log(vista2[0]); // Comparten la misma memoria\n\n// Métodos de array (map, filter, reduce)\nconst numeros = new Float64Array([1, 2, 3, 4, 5]);\nconst dobles = new Float64Array(numeros.map(n => n * 2));\nconsole.log([...dobles]); // [2, 4, 6, 8, 10]\n\nconst suma = numeros.reduce((acc, n) => acc + n, 0);\nconsole.log(suma); // 15",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Conversión entre Typed Arrays y otros formatos",
+      "content": "Typed Arrays se pueden convertir a y desde strings, arrays, ArrayBuffer y otros formatos. Esto es esencial para transmitir datos binarios, almacenarlos o procesarlos en diferentes formatos.",
+      "code": "// Uint8Array a/from string\nconst encoder = new TextEncoder(); // UTF-8\nconst decoder = new TextDecoder('utf-8');\n\nconst texto = '¡Hola Mundo! 🌍';\nconst bytesTexto = encoder.encode(texto);\nconsole.log(bytesTexto); // Uint8Array de bytes UTF-8\nconsole.log(decoder.decode(bytesTexto)); // '¡Hola Mundo! 🌍'\n\n// Uint8Array a/from Base64\nfunction uint8ToBase64(bytes) {\n  let binary = '';\n  for (let i = 0; i < bytes.length; i++) {\n    binary += String.fromCharCode(bytes[i]);\n  }\n  return btoa(binary);\n}\n\nfunction base64ToUint8(base64) {\n  const binary = atob(base64);\n  const bytes = new Uint8Array(binary.length);\n  for (let i = 0; i < binary.length; i++) {\n    bytes[i] = binary.charCodeAt(i);\n  }\n  return bytes;\n}\n\nconst datos = new Uint8Array([72, 111, 108, 97]); // 'Hola'\nconst base64 = uint8ToBase64(datos);\nconsole.log(base64); // 'SG9sYQ=='\nconst restaurado = base64ToUint8(base64);\nconsole.log([...restaurado]); // [72, 111, 108, 97]\n\n// Uint8Array a/from hexadecimal\nfunction uint8ToHex(bytes) {\n  return [...bytes].map(b => b.toString(16).padStart(2, '0')).join('');\n}\n\nfunction hexToUint8(hex) {\n  const bytes = new Uint8Array(hex.length / 2);\n  for (let i = 0; i < hex.length; i += 2) {\n    bytes[i / 2] = parseInt(hex.substring(i, i + 2), 16);\n  }\n  return bytes;\n}\n\nconst hash = new Uint8Array([0xDE, 0xAD, 0xBE, 0xEF]);\nconsole.log(uint8ToHex(hash)); // 'deadbeef'\nconsole.log([...hexToUint8('deadbeef')]); // [222, 173, 190, 239]",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Procesamiento de imagen con Typed Arrays",
+      "content": "Typed Arrays son esenciales para manipular píxeles de imágenes. Cada píxel se representa como 4 bytes (RGBA), y puedes modificar los colores, aplicar filtros y crear efectos directamente sobre el buffer de datos.",
+      "code": "// Crear imagen y manipular píxeles\nconst canvas = document.createElement('canvas');\nconst ctx = canvas.getContext('2d');\ncanvas.width = 200;\ncanvas.height = 200;\n\n// Dibujar algo en el canvas\nctx.fillStyle = '#3498db';\nctx.fillRect(0, 0, 200, 200);\n\n// Obtener datos de píxeles como Uint8ClampedArray\nconst imageData = ctx.getImageData(0, 0, 200, 200);\nconst pixels = imageData.data; // Uint8ClampedArray\n\nconsole.log(`Total bytes: ${pixels.length}`); // 200*200*4 = 160000\nconsole.log(`Píxeles: ${pixels.length / 4}`); // 40000\n\n// Leer un píxel específico (píxel 10,10)\nconst indice = (10 * 200 + 10) * 4;\nconst r = pixels[indice];\nconst g = pixels[indice + 1];\nconst b = pixels[indice + 2];\nconst a = pixels[indice + 3];\nconsole.log(`Pixel (10,10): RGBA(${r}, ${g}, ${b}, ${a})`);\n\n// Aplicar filtro de escala de grises\nfunction escalaDeGrises(pixels) {\n  for (let i = 0; i < pixels.length; i += 4) {\n    const promedio = (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3;\n    pixels[i] = promedio; // R\n    pixels[i + 1] = promedio; // G\n    pixels[i + 2] = promedio; // B\n    // Alpha (i + 3) no se modifica\n  }\n}\n\n// Invertir colores\nfunction invertirColores(pixels) {\n  for (let i = 0; i < pixels.length; i += 4) {\n    pixels[i] = 255 - pixels[i]; // R\n    pixels[i + 1] = 255 - pixels[i + 1]; // G\n    pixels[i + 2] = 255 - pixels[i + 2]; // B\n  }\n}\n\n// Aplicar filtro\nescalaDeGrises(pixels);\nctx.putImageData(imageData, 0, 0);\n\n// Guardar imagen\n// canvas.toBlob(blob => { ... }, 'image/png');\nconsole.log('Filtro aplicado al canvas');",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Typed Arrays son la puerta de entrada al trabajo con datos binarios en JavaScript. Son fundamentales para WebGL, procesamiento multimedia, comunicaciones de red en formato binario y análisis de datos de baja nivel. Dominar ArrayBuffer, DataView y los diferentes tipos de Typed Array te permite crear aplicaciones de alto rendimiento.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar Typed Arrays en lugar de arrays normales?",
+      "answer": "Usa Typed Arrays cuando trabajas con datos binarios (imágenes, audio, video), cuando necesitas eficiencia de memoria y rendimiento, o cuando interacts con APIs que requieren datos binarios como WebGL. Para datos de aplicación general, los arrays normales son más flexibles."
+    },
+    {
+      "question": "¿Typed Arrays son endian-aware?",
+      "answer": "Sí, pero depende de cómo los crees. Los Typed Arrays usan el endianness del sistema (little-endian o big-endian). DataView permite especificar el endianness explícitamente con el parámetro littleEndian, lo que es esencial para protocolos de red."
+    },
+    {
+      "question": "¿Se pueden transferir Typed Arrays entre workers?",
+      "answer": "Sí, usando transfer() o structuredClone(). El transfer mueve la propiedad del ArrayBuffer sin copiar datos (más eficiente), mientras structuredClone crea una copia completa. Usa transfer() cuando el ArrayBuffer ya no se usará en el thread original."
+    }
+  ]
+}

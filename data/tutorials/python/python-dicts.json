@@ -1,0 +1,52 @@
+{
+  "id": "python-dicts",
+  "title": "Diccionarios en Python",
+  "introduction": "Los diccionarios almacenan pares clave-valor y son una de las estructuras de datos más utilizadas en Python. En este tutorial aprenderás a crear, manipular y usar diccionarios de forma efectiva.",
+  "sections": [
+    {
+      "title": "Crear y acceder a diccionarios",
+      "content": "Los diccionarios se definen con llaves {}. Cada par clave-valor está separado por dos puntos. Las claves deben ser inmutables (strings, números, tuplas).",
+      "code": "# Crear diccionarios\npersona = {\n    'nombre': 'Carlos',\n    'edad': 30,\n    'ciudad': 'Madrid'\n}\n\n# Acceder por clave\nprint(persona['nombre'])           # Carlos\nprint(persona.get('email', 'N/A')) # N/A (valor por defecto)\n\n# Verificar existencia\nprint('nombre' in persona)  # True\nprint('email' in persona)   # False\n\n# Modificar y agregar\npersona['edad'] = 31           # Modificar\npersona['email'] = 'carlos@email.com'  # Agregar\nprint(persona)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Métodos de diccionarios",
+      "content": "Python ofrece muchos métodos para trabajar con diccionarios: obtener claves, valores, pares, actualizar y eliminar elementos.",
+      "code": "inventario = {\n    'manzanas': 50,\n    'plátanos': 30,\n    'naranjas': 25,\n    'uvas': 15\n}\n\n# Obtener claves y valores\nprint(f'Frutas: {list(inventario.keys())}')\nprint(f'Cantidades: {list(inventario.values())}')\nprint(f'Items: {list(inventario.items())}')\n\n# Actualizar múltiples valores\ninventario.update({'manzanas': 60, 'peras': 20})\nprint(f'Actualizado: {inventario}')\n\n# Eliminar elementos\neliminado = inventario.pop('uvas')\nprint(f'Eliminado: {eliminado}')\n\n# Establecer valor por defecto\ninventario.setdefault('kiwis', 0)\nprint(f'Con kiwis: {inventario}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Diccionarios anidados",
+      "content": "Los diccionarios pueden contener otros diccionarios, creando estructuras de datos jerárquicas complejas como bases de datos en memoria.",
+      "code": "escuela = {\n    'grupoA': {\n        'alumnos': [\n            {'nombre': 'Ana', 'nota': 9},\n            {'nombre': 'Luis', 'nota': 7}\n        ],\n        'profesor': 'Sr. García'\n    },\n    'grupoB': {\n        'alumnos': [\n            {'nombre': 'María', 'nota': 8},\n            {'nombre': 'Pedro', 'nota': 6}\n        ],\n        'profesora': 'Sra. López'\n    }\n}\n\n# Acceder a datos anidados\nalumno = escuela['grupoA']['alumnos'][0]\nprint(f'{alumno[\"nombre\"]} tiene nota {alumno[\"nota\"]}')\n\n# Calcular promedio del grupoA\nnotas = [a['nota'] for a in escuela['grupoA']['alumnos']]\npromedio = sum(notas) / len(notas)\nprint(f'Promedio grupoA: {promedio}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Comprensión de diccionarios",
+      "content": "Las comprensiones de diccionarios permiten crear diccionarios de forma concisa a partir de expresiones, similar a las list comprehensions pero para pares clave-valor.",
+      "code": "# Comprensión básica\ncuadrados = {x: x**2 for x in range(1, 6)}\nprint(f'Cuadrados: {cuadrados}')\n\n# Con condición\npares = {x: x**2 for x in range(10) if x % 2 == 0}\nprint(f'Pares al cuadrado: {pares}')\n\n# Transformar un diccionario\nprecios = {'manzana': 1.5, 'plátano': 0.8, 'naranja': 1.2}\nprecios_usd = {k: round(v * 1.1, 2) for k, v in precios.items()}\nprint(f'Precios con IVA: {precios_usd}')\n\n# Invertir diccionario\ninverso = {v: k for k, v in precios.items()}\nprint(f'Inverso: {inverso}')\n\n# Crear diccionario desde dos listas\nclaves = ['nombre', 'edad', 'ciudad']\nvalores = ['Ana', 25, 'Barcelona']\npersona = dict(zip(claves, valores))\nprint(f'Persona: {persona}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Operaciones avanzadas con diccionarios",
+      "content": "Python ofrece operaciones avanzadas como fusionar diccionarios, contar elementos y agrupar datos que son esenciales para el análisis de datos.",
+      "code": "# Fusionar diccionarios (Python 3.9+)\nbase = {'a': 1, 'b': 2}\nextra = {'b': 3, 'c': 4}\nfusionado = base | extra\nprint(f'Fusionado: {fusionado}')  # {'a': 1, 'b': 3, 'c': 4}\n\n# Contar elementos\ntexto = 'hola mundo hola python hola'\npalabras = texto.split()\nconteo = {}\npalabra in palabras:\n    conteo[palabra] = conteo.get(palabra, 0) + 1\nprint(f'Conteo: {conteo}')\n\n# Usar defaultdict\nfrom collections import defaultdict\n\ngrupos = defaultdict(list)\nproductos = [\n    ('electrónica', 'laptop'),\n    ('electrónica', 'mouse'),\n    ('ropa', 'camisa'),\n    ('ropa', 'pantalón')\n]\n\nfor categoria, producto in productos:\n    grupos[categoria].append(producto)\n\nprint(f'Grupos: {dict(grupos)}')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Los diccionarios son esenciales en Python para representar datos estructurados. Ya sabes crearlos, manipularlos y usar comprensiones para transformarlos de forma eficiente.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar diccionario vs clase?",
+      "answer": "Usa diccionarios para datos simples y temporales. Usa clases cuando necesites comportamiento (métodos), validación de datos o cuando el objeto tenga una identidad clara."
+    },
+    {
+      "question": "¿Cómo ordeno un diccionario?",
+      "answer": "Usa sorted(dict.items()) para obtener pares ordenados. Para crear un nuevo diccionario ordenado: dict(sorted(mi_dict.items())). Los diccionarios modernos mantienen el orden de inserción."
+    },
+    {
+      "question": "¿Puedo usar listas como claves?",
+      "answer": "No, las claves deben ser inmutables (hashable). Usa tuplas en su lugar: (1, 2) como clave en lugar de [1, 2]. Las listas pueden ser valores sin problemas."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "view-logs",
+  "title": "Cómo consultar logs",
+  "introduction": "Los logs son el registro de eventos del sistema y son fundamentales para diagnosticar problemas. En este tutorial aprenderás a usar journalctl y los archivos de log tradicionales en Linux.",
+  "sections": [
+    {
+      "title": "Usar journalctl",
+      "content": "journalctl es la herramienta moderna para consultar logs del sistema. Muestra todos los logs del systemd journal de forma predeterminada.",
+      "code": "journalctl",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Filtrar logs por servicio",
+      "content": "Puedes filtrar logs de un servicio específico con la opción -u, o buscar por texto con -g.",
+      "code": "journalctl -u nginx\njournalctl -u sshd --since \"hace 1 hora\"\njournalctl -g \"error\" --no-pager",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Logs en /var/log",
+      "content": "Los logs tradicionales se almacenan en /var/log. Los más importantes son syslog (logs del sistema), auth.log (autenticación) y kern.log (kernel).",
+      "code": "ls /var/log/\nsudo tail -f /var/log/syslog\nsudo cat /var/log/auth.log | head -50",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Niveles de severidad",
+      "content": "Los logs se clasifican por niveles: emerg, alert, crit, err, warning, notice, info y debug. Puedes filtrar por nivel en journalctl.",
+      "code": "journalctl -p err --no-pager\njournalctl -p warning..err",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Saber consultar logs te permite diagnosticar problemas rápidamente. Usa journalctl para logs modernos y /var/log para logs de aplicaciones tradicionales.",
+  "faq": [
+    {"question": "¿Cómo ver logs en tiempo real?", "answer": "Usa journalctl -f para seguir los logs en vivo, similar a tail -f."},
+    {"question": "¿Los logs consumen mucho espacio?", "answer": "Puedes limpiar logs antiguos con journalctl --vacuum-size=500M para limitar el tamaño a 500MB."}
+  ]
+}

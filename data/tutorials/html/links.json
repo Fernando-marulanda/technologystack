@@ -1,0 +1,52 @@
+{
+  "id": "links",
+  "title": "Enlaces",
+  "introduction": "Los enlaces son uno de los elementos más fundamentales de la web, permitiendo la navegación entre páginas y recursos. Aprenderás a crear enlaces de diferentes tipos y a configurar su comportamiento con atributos importantes.",
+  "sections": [
+    {
+      "title": "Enlaces básicos con <a>",
+      "content": "La etiqueta <a> (anchor) crea hipervínculos a otras páginas, archivos o ubicaciones dentro de la misma página. El atributo href define la URL de destino. Los enlaces pueden apuntar a recursos absolutos o relativos según la ubicación del archivo enlazado.",
+      "code": "<!-- Enlace absoluto -->\n<a href=\"https://www.ejemplo.com\">Visitar Ejemplo</a>\n\n<!-- Enlace relativo -->\n<a href=\"about.html\">Acerca de</a>\n<a href=\"pages/contacto.html\">Contacto</a>\n\n<!-- Enlace a archivo descendente -->\n<a href=\"images/foto.jpg\">Ver imagen</a>\n\n<!-- Enlace a archivo ascendente -->\n<a href=\"../index.html\">Volver al inicio</a>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Abrir enlaces en nueva pestaña",
+      "content": "El atributo target controla dónde se abre el enlace. El valor _blank abre el enlace en una nueva pestaña o ventana. Siempre debes incluir rel=\"noopener noreferrer\" cuando uses target=\"_blank\" por razones de seguridad, para evitar que la página de destino tenga acceso al objeto window de tu sitio.",
+      "code": "<!-- Abrir en nueva pestaña de forma segura -->\n<a href=\"https://www.ejemplo.com\"\n   target=\"_blank\"\n   rel=\"noopener noreferrer\">\n  Ejemplo (nueva pestaña)\n</a>\n\n<!-- Otros valores de target -->\n<a href=\"frame.html\" target=\"_self\">Misma pestaña (default)</a>\n<a href=\"frame.html\" target=\"_parent\">Frame padre</a>\n<a href=\"frame.html\" target=\"_top\">Ventana completa</a>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Enlaces de correo y teléfono",
+      "content": "Los protocolos mailto: y tel: permiten crear enlaces que abren el cliente de correo o la aplicación de teléfono del usuario. Puedes prellenar campos del correo como asunto, destinatarios y cuerpo del mensaje usando parámetros especiales.",
+      "code": "<!-- Enlace de correo electrónico -->\n<a href=\"mailto:info@ejemplo.com\">Enviar correo</a>\n\n<!-- Con asunto y cuerpo prellenados -->\n<a href=\"mailto:info@ejemplo.com?subject=Consulta&body=Hola,%20me%20gustaría%20hacer%20una%20consulta.\">\n  Correo con asunto prellenado\n</a>\n\n<!-- Con copia y copia oculta -->\n<a href=\"mailto:info@ejemplo.com?cc=admin@ejemplo.com&bcc=secret@ejemplo.com\">\n  Correo con copia\n</a>\n\n<!-- Enlace telefónico -->\n<a href=\"tel:+34612345678\">Llamar: 612 345 678</a>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Anclas y enlaces internos",
+      "content": "Los anclajes permiten enlazar a secciones específicas dentro de la misma página. Primero se asigna un id al elemento de destino, luego se referencia con # seguido del id. Esto es muy útil para páginas largas con tablas de contenido o secciones múltiples.",
+      "code": "<!-- Tabla de contenido con anclas internas -->\n<nav>\n  <h2>Contenido</h2>\n  <ul>\n    <li><a href=\"#introduccion\">Introducción</a></li>\n    <li><a href=\"#metodos\">Métodos</a></li>\n    <li><a href=\"#resultados\">Resultados</a></li>\n    <li><a href=\"#conclusiones\">Conclusiones</a></li>\n  </ul>\n</nav>\n\n<section id=\"introduccion\">\n  <h2>Introducción</h2>\n  <p>Contenido de la introducción...</p>\n</section>\n\n<section id=\"metodos\">\n  <h2>Métodos</h2>\n  <p>Contenido de los métodos...</p>\n</section>\n\n<!-- Enlace al inicio de la página -->\n<a href=\"#\">Volver arriba</a>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Descarga de archivos y enlaces especiales",
+      "content": "El atributo download en la etiqueta <a> fuerza la descarga de un archivo en lugar de navegar a él. También puedes enlazar a archivos PDF, documentos y otros recursos. El navegador determinará cómo manejar cada tipo de archivo según su configuración.",
+      "code": "<!-- Forzar descarga de archivo -->\n<a href=\"documentos/manual.pdf\" download=\"manual-usuario.pdf\">\n  Descargar Manual (PDF)\n</a>\n\n<!-- Descarga con nombre personalizado -->\n<a href=\"datos/usuarios.csv\" download=\"exportar-usuarios.csv\">\n  Descargar lista de usuarios\n</a>\n\n<!-- Enlace que apunta a un archivo PDF -->\n<a href=\"docs/terminos.pdf\" target=\"_blank\">\n  Ver Términos y Condiciones\n</a>\n\n<!-- Enlace a archivo de imagen -->\n<a href=\"images/foto-grande.jpg\">\n  <img src=\"images/foto-miniatura.jpg\" alt=\"Miniatura de la foto\">\n</a>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "Los enlaces son esenciales para la navegación web. Recuerda siempre usar atributos rel con target=\"_blank\" por seguridad, usar textos descriptivos en los enlaces (nunca 'haz clic aquí') y verificar que todos los enlaces funcionen correctamente.",
+  "faq": [
+    {
+      "question": "¿Por qué debo usar rel='noopener noreferrer' con target='_blank'?",
+      "answer": "Sin este atributo, la página de destino podría ejecutar JavaScript que acceda a tu ventana mediante window.opener. Esto representa un riesgo de seguridad llamado reverse tabnapping. noopener cierra esa referencia."
+    },
+    {
+      "question": "¿Cuál es la diferencia entre URL absoluta y relativa?",
+      "answer": "Una URL absoluta incluye el dominio completo (https://ejemplo.com/pagina.html), mientras que una relativa solo incluye la ruta desde la ubicación actual del archivo (pagina.html o ../pagina.html)."
+    },
+    {
+      "question": "¿Cómo hago enlaces accesibles para lectores de pantalla?",
+      "answer": "Usa textos descriptivos en lugar de 'haz clic aquí'. Si el enlace no tiene texto visible, usa aria-label o el atributo aria-describedby para describir el destino."
+    }
+  ]
+}

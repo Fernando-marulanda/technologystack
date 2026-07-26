@@ -1,0 +1,46 @@
+{
+  "id": "security-command-injection",
+  "title": "Prevención de Command Injection",
+  "introduction": "Command Injection permite a atacantes ejecutar comandos del sistema operativo a través de tu aplicación. Es extremadamente peligrosa porque compromete todo el servidor. Aprende a prevenirlo en Python.",
+  "sections": [
+    {
+      "title": "El peligro de subprocess con shell=True",
+      "content": "Nunca uses shell=True con entrada del usuario. Esto permite inyección directa de comandos del sistema operativo.",
+      "code": "import subprocess\nimport shlex\n\n# PELIGROSO - NUNCA HACER ESTO\ndef ping_inseguro(host):\n    # Si host = '8.8.8.8; rm -rf /', ejecuta comandos maliciosos\n    resultado = subprocess.run(\n        f'ping -c 1 {host}',  # INYECCION DE COMANDOS\n        shell=True,\n        capture_output=True,\n        text=True\n    )\n    return resultado.stdout\n\n# SEGURO - Usar lista de argumentos\ndef ping_seguro(host):\n    # Validar host\n    import re\n    if not re.match(r'^[a-zA-Z0-9\\.\\-]+$', host):\n        raise ValueError('Host inválido')\n    \n    resultado = subprocess.run(\n        ['ping', '-c', '1', host],  # Lista de argumentos\n        capture_output=True,\n        text=True,\n        timeout=10\n    )\n    return resultado.stdout\n\n# Ejemplo de uso seguro\ntry:\n    print(ping_seguro('8.8.8.8'))\nexcept Exception as e:\n    print(f'Error: {e}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Validación de inputs para comandos",
+      "content": "Implementa whitelist de caracteres permitidos y valida todos los inputs antes de pasarlos a comandos del sistema.",
+      "code": "import re\nimport shlex\nfrom typing import Optional\n\nclass ValidadorComandos:\n    \"\"\"Validador de inputs para comandos del sistema\"\"\"\n    \n    # Patrones permitidos por tipo\n    PATRONES = {\n        'hostname': r'^[a-zA-Z0-9\\.\\-]+$',\n        'ip': r'^(\\d{1,3}\\.){3}\\d{1,3}$',\n        'archivo': r'^[a-zA-Z0-9_\\.\\-\\/]+$',\n        'puerto': r'^\\d{1,5}$',\n        'usuario': r'^[a-zA-Z0-9_]+$'\n    }\n    \n    @staticmethod\n    def validar(valor: str, tipo: str) -> bool:\n        patron = ValidadorComandos.PATRONES.get(tipo)\n        if not patron:\n            return False\n        return bool(re.match(patron, valor))\n    \n    @staticmethod\n    def escape_shell(valor: str) -> str:\n        \"\"\"Escapa un valor para uso seguro en shell\"\"\"\n        return shlex.quote(valor)\n    \n    @staticmethod\n    def longitud_maxima(valor: str, maximo: int = 255) -> bool:\n        return len(valor) <= maximo\n\n# Ejemplo de uso\ndef ejecutar_comando_seguro(comando: str, host: str) -> Optional[str]:\n    # Validar host\n    if not ValidadorComandos.validar(host, 'hostname'):\n        raise ValueError(f'Host inválido: {host}')\n    \n    if not ValidadorComandos.longitud_maxima(host):\n        raise ValueError('Host demasiado largo')\n    \n    # Comandos permitidos (whitelist)\n    comandos_permitidos = ['ping', 'traceroute', 'nslookup', 'dig']\n    if comando not in comandos_permitidos:\n        raise ValueError(f'Comando no permitido: {comando}')\n    \n    # Ejecutar con lista de argumentos\n    import subprocess\n    resultado = subprocess.run(\n        [comando, host],\n        capture_output=True,\n        text=True,\n        timeout=30\n    )\n    return resultado.stdout if resultado.returncode == 0 else None\n\n# Probar\ntry:\n    resultado = ejecutar_comando_seguro('ping', '8.8.8.8')\n    print(f'Resultado: {resultado[:100]}...' if resultado else 'Sin resultado')\nexcept Exception as e:\n    print(f'Error: {e}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Uso seguro de subprocess",
+      "content": "Configura subprocess con las opciones de seguridad adecuadas: sin shell, con timeouts y capturando errores.",
+      "code": "import subprocess\nimport os\nfrom pathlib import Path\n\ndef ejecutar_seguro(comando: list, directorio_trabajo: str = None,\n                     timeout: int = 30) -> dict:\n    \"\"\"Ejecuta un comando de forma segura\"\"\"\n    # Validar que el directorio existe\n    if directorio_trabajo:\n        dir_path = Path(directorio_trabajo)\n        if not dir_path.exists() or not dir_path.is_dir():\n            raise ValueError('Directorio de trabajo inválido')\n        directorio_trabajo = str(dir_path.resolve())\n    \n    # Configurar entorno limpio (sin variables heredadas peligrosas)\n    entorno_limpio = {\n        'PATH': '/usr/bin:/bin:/usr/sbin:/sbin',\n        'HOME': os.path.expanduser('~'),\n        'LANG': 'en_US.UTF-8'\n    }\n    \n    try:\n        resultado = subprocess.run(\n            comando,\n            capture_output=True,\n            text=True,\n            timeout=timeout,\n            cwd=directorio_trabajo,\n            env=entorno_limpio,\n            # Restricciones adicionales\n            preexec_fn=os.setsid if os.name != 'nt' else None\n        )\n        \n        return {\n            'exito': resultado.returncode == 0,\n            'stdout': resultado.stdout,\n            'stderr': resultado.stderr,\n            'codigo': resultado.returncode\n        }\n    except subprocess.TimeoutExpired:\n        return {'exito': False, 'error': 'Timeout alcanzado'}\n    except FileNotFoundError:\n        return {'exito': False, 'error': 'Comando no encontrado'}\n    except Exception as e:\n        return {'exito': False, 'error': str(e)}\n\n# Ejemplo de uso seguro\nresultado = ejecutar_seguro(['ls', '-la', '/tmp'], timeout=10)\nif resultado['exito']:\n    print(f'Salida: {resultado[\"stdout\"][:200]}')\nelse:\n    print(f'Error: {resultado.get(\"error\", resultado[\"stderr\"])}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Alternativas seguras a comandos del sistema",
+      "content": "Prefiere bibliotecas de Python nativas sobre ejecutar comandos del sistema. Son más seguras y portables.",
+      "code": "import os\nimport shutil\nfrom pathlib import Path\nfrom datetime import datetime\n\n# EN VEZ DE: os.system('ls -la')\ndef listar_archivos_seguro(directorio: str) -> list:\n    \"\"\"Lista archivos de forma segura sin shell\"\"\"\n    ruta = Path(directorio)\n    if not ruta.exists():\n        raise FileNotFoundError(f'Directorio no encontrado: {directorio}')\n    \n    archivos = []\n    for item in ruta.iterdir():\n        stat = item.stat()\n        archivos.append({\n            'nombre': item.name,\n            'tipo': 'directorio' if item.is_dir() else 'archivo',\n            'tamano': stat.st_size,\n            'modificado': datetime.fromtimestamp(stat.st_mtime).isoformat()\n        })\n    return archivos\n\n# EN VEZ DE: os.system('cp archivo destino')\ndef copiar_archivo_seguro(origen: str, destino: str) -> bool:\n    \"\"\"Copia archivos de forma segura\"\"\"\n    ruta_origen = Path(origen)\n    ruta_destino = Path(destino)\n    \n    if not ruta_origen.exists():\n        raise FileNotFoundError(f'Origen no encontrado: {origen}')\n    \n    # Verificar que no se sobreescribe un directorio\n    if ruta_destino.exists() and ruta_destino.is_dir():\n        raise ValueError('El destino es un directorio existente')\n    \n    shutil.copy2(ruta_origen, ruta_destino)\n    return True\n\n# EN VEZ DE: os.system('find / -name \"*.log\"')\ndef buscar_archivos_seguro(directorio: str, extension: str) -> list:\n    \"\"\"Busca archivos de forma segura\"\"\"\n    ruta = Path(directorio)\n    if not ruta.exists():\n        raise FileNotFoundError(f'Directorio no encontrado: {directorio}')\n    \n    archivos = list(ruta.rglob(f'*{extension}'))\n    return [str(archivo) for archivo in archivos]\n\n# Ejemplos de uso\narchivos = listar_archivos_seguro('/tmp')\nprint(f'Archivos encontrados: {len(archivos)}')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Command Injection se previene evitando shell=True, validando inputs con whitelist y usando subprocess con argumentos como lista. Prefiere bibliotecas nativas de Python sobre comandos del sistema.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo usar subprocess?",
+      "answer": "Solo cuando no hay alternativa en bibliotecas Python. Si necesitas un comando del sistema, usa subprocess.run() con shell=False y pasa argumentos como lista."
+    },
+    {
+      "question": "¿shlex.quote() es suficiente para prevenir command injection?",
+      "answer": "shlex.quote() ayuda pero no es perfecta. La mejor práctica es usar shell=False con lista de argumentos. shlex.quote() es un respaldo adicional."
+    },
+    {
+      "question": "¿Cómo detecto command injection en mi código?",
+      "content": "Busca patrones como shell=True, string formatting en comandos, os.system(), y eval()/exec() con input del usuario. Usa herramientas de análisis estático como Bandit."
+    }
+  ]
+}

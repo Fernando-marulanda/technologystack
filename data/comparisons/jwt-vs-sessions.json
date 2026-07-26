@@ -1,0 +1,67 @@
+{
+  "id": "jwt-vs-sessions",
+  "title": "JWT vs Sessions",
+  "category": "Security",
+  "summary": "JWT es stateless y se almacena en el cliente. Sessions son stateful y se guardan en el servidor.",
+  "a": {
+    "name": "JWT",
+    "description": "JSON Web Token - token stateless que contiene payload firmado criptograficamente.",
+    "advantages": [
+      "Stateless - no requiere almacenamiento en servidor",
+      "Escalable horizontalmente sin共享 state",
+      "Funciona entre multiples dominios (CORS-friendly)",
+      "Payload autocontenido (no necesita DB lookup)",
+      "Ideal para微servicios y arquitectura distribuida"
+    ],
+    "disadvantages": [
+      "No se puede revocar facilmente antes de expirar",
+      "Payload visible (solo firmado, no encriptado)",
+      "Tamano del token crece con los claims",
+      "Requiere mecanismos extras para refresh tokens"
+    ]
+  },
+  "b": {
+    "name": "Sessions",
+    "description": "Sesiones del servidor - estado guardado en memoria o base de datos del servidor.",
+    "advantages": [
+      "Revocacion inmediata (eliminar sesion del servidor)",
+      "Datos del usuario siempre actualizados",
+      "Menor tamano en el cookie (solo session ID)",
+      "Control total sobre la sesion desde el servidor",
+      "Mas facil de implementar para aplicaciones monoliticas"
+    ],
+    "disadvantages": [
+      "Stateful - requiere almacenamiento en servidor",
+      "Dificil escalar horizontalmente (necesita shared store)",
+      "Vulnerable a CSRF (Cross-Site Request Forgery)",
+      "Problemas con dominios cruzados",
+      "Overhead de consultas a DB en cada request"
+    ]
+  },
+  "items": [
+    {"aspect": "Almacenamiento", "a": "Cliente (localStorage/cookie)", "b": "Servidor (memoria/Redis/DB)"},
+    {"aspect": "Escalabilidad", "a": "Excelente (sin state)", "b": "Requiere shared store"},
+    {"aspect": "Revocacion", "a": "Dificil (esperar expiracion)", "b": "Inmediata"},
+    {"aspect": "Seguridad", "a": "Firmado, no encriptado", "b": "ID opaco en cookie"},
+    {"aspect": "Latencia", "a": "Sin consultas DB", "b": "1+ consulta DB por request"},
+    {"aspect": "Tamano", "a": "Mayor (payload completo)", "b": "Menor (solo session ID)"},
+    {"aspect": "Multi-dominio", "a": "Natural (Authorization header)", "b": "Dificil (cookies por dominio)"}
+  ],
+  "whenToUseA": "APIs REST,微servicios, aplicaciones con multiples clientes (web, movil, desktop), arquitectura stateless, integraciones entre dominios, cuando la escalabilidad horizontal es prioritaria.",
+  "whenToUseB": "Aplicaciones monoliticas, cuando necesitas revocacion inmediata de sesiones, dashboards administrativos con datos siempre actualizados, cuando el trafico es moderado y no necesitas escalar horizontalmente.",
+  "examples": [
+    {"title": "Estructura JWT", "code": "// Header\n{\"alg\": \"HS256\", \"typ\": \"JWT\"}\n\n// Payload\n{\"sub\": \"1234567890\", \"name\": \"Juan\",\n \"iat\": 1700000000, \"exp\": 1700003600}\n\n// Firma\nHMACSHA256(base64(header) + \".\" + base64(payload), secret)"},
+    {"title": "Session con Express", "code": "const session = require('express-session');\n\napp.use(session({\n  secret: 'mi-secret-key',\n  resave: false,\n  saveUninitialized: false,\n  cookie: { secure: true, maxAge: 3600000 }\n}));\n\n// Acceder a sesion\napp.get('/perfil', (req, res) => {\n  res.json(req.session.user);\n});"}
+  ],
+  "faq": [
+    {"question": "JWT es mas seguro que sessions?", "answer": "Depende. JWT es seguro si se implementa correctamente (HTTPS, secretos fuertes, expiracion corta). Sessions puede ser mas seguro para revocacion inmediata. Ambos son vulnerables si se malconfiguran."},
+    {"question": "Puedo usar JWT con refresh tokens?", "answer": "Si, y es la practica recomendada. El access token JWT tiene corta vida (15 min) y el refresh token (guardado en httpOnly cookie) permite obtener nuevos tokens sin re-autenticar."},
+    {"question": "Cual debo elegir para mi proyecto?", "answer": "APIs y微servicios: JWT. Aplicaciones monoliticas con pocos usuarios: Sessions. Hibrdo: JWT en el API gateway + sessions internas. Considera también librerías como Passport.js que abstraen ambas opciones."}
+  ],
+  "tags": ["authentication", "security", "stateless", "session", "token"],
+  "relatedGlossary": ["jwt", "oauth"],
+  "relatedTools": ["jwt-decoder"],
+  "relatedTutorials": ["security-jwt"],
+  "relatedCheatsheets": [],
+  "relatedPlaygrounds": ["jwt"]
+}

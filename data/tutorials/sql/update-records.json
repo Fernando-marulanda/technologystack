@@ -1,0 +1,42 @@
+{
+  "id": "update-records",
+  "title": "Actualizar registros",
+  "introduction": "Actualizar registros permite modificar datos existentes en una tabla. Es una operación esencial para mantener la información actualizada en la base de datos.",
+  "sections": [
+    {
+      "title": "UPDATE con WHERE",
+      "content": "El comando UPDATE modifica registros existentes. Siempre debes usar la cláusula WHERE para especificar qué registros actualizar, de lo contrario se modificarán todos los registros.",
+      "code": "UPDATE usuarios\nSET telefono = '555-9999'\nWHERE email = 'juan@email.com';",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Actualizar múltiples columnas",
+      "content": "Puedes actualizar varias columnas a la vez separando las asignaciones con comas en la cláusula SET. Esto es más eficiente que hacer múltiples UPDATE.",
+      "code": "UPDATE usuarios\nSET nombre = 'Juan Carlos Pérez',\n    telefono = '555-9999'\nWHERE id = 1;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Actualizar con expresiones",
+      "content": "Puedes usar expresiones en los valores de actualización, como operaciones matemáticas o funciones de cadena, para transformar los datos existentes.",
+      "code": "UPDATE productos\nSET precio = precio * 1.10\nWHERE categoria = 'Electrónica';\n\nUPDATE usuarios\nSET email = CONCAT(nombre, '@nuevodom.com');",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "UPDATE con condiciones múltiples",
+      "content": "Puedes combinar múltiples condiciones en la cláusula WHERE usando AND y OR para actualizar solo los registros que cumplan todos o algunos criterios.",
+      "code": "UPDATE productos\nSET stock = stock - 10\nWHERE categoria = 'Ropa' AND stock > 50;\n\nUPDATE usuarios\nSET estado = 'inactivo'\nWHERE ultimo_acceso < '2024-01-01' OR estado IS NULL;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Ya sabes actualizar registros de forma precisa y segura. En el siguiente tutorial aprenderás a eliminar registros que ya no necesitas.",
+  "faq": [
+    {
+      "question": "¿Qué pasa si ejecuto un UPDATE sin WHERE?",
+      "answer": "Todos los registros de la tabla se actualizarán. Esto generalmente es un error, por eso es fundamental siempre incluir la cláusula WHERE."
+    },
+    {
+      "question": "¿Cómo actualizo con datos de otra tabla?",
+      "content": "Puedes usar UPDATE con JOIN o subconsultas para actualizar registros basándote en datos de otras tablas."
+    }
+  ]
+}

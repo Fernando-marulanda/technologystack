@@ -1,0 +1,42 @@
+{
+  "id": "restore-backup",
+  "title": "Restaurar un backup",
+  "introduction": "Restaurar un backup de MySQL es el proceso de recuperar datos previamente exportados. Es una habilidad crítica para administradores de bases de datos para recuperarse de fallos, errores o para migrar datos entre servidores.",
+  "sections": [
+    {
+      "title": "Restaurar desde archivo SQL",
+      "content": "El método más común es usar el cliente MySQL para importar un archivo de backup creado con mysqldump.",
+      "code": "mysql -u root -p mi_base_de_datos < backup_mi_db.sql",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Restaurar backup comprimido",
+      "content": "Los archivos de backup comprimidos con gzip se pueden restaurar directamente sin descomprimir previamente.",
+      "code": "gunzip < backup_mi_db.sql.gz | mysql -u root -p mi_base_de_datos\n\nzcat backup_mi_db.sql.gz | mysql -u root -p mi_base_de_datos",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Restaurar desde la consola SQL",
+      "content": "También se pueden ejecutar archivos SQL directamente desde la consola de MySQL usando la instrucción SOURCE.",
+      "code": "mysql -u root -p\n\nUSE mi_base_de_datos;\nSOURCE /ruta/backup_mi_db.sql;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Restauración punto a punto",
+      "content": "La restauración punto a punto combina un backup base con los logs binarios para recuperar el estado exacto de un momento específico.",
+      "code": "mysqlbinlog --start-datetime=\"2025-01-15 10:00:00\" \\\n           --stop-datetime=\"2025-01-15 12:00:00\" \\\n           /var/lib/mysql/mysql-bin.000001 | mysql -u root -p",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Restaurar backups es una operación crítica que debe practicarse regularmente para garantizar que los respaldos sean válidos y el equipo esté preparado para emergencias.",
+  "faq": [
+    {
+      "question": "¿Qué hacer si la base de datos ya existe al restaurar?",
+      "answer": "Se puede eliminar la base de datos existente con DROP DATABASE antes de restaurar, o usar --add-drop-database con mysqldump para incluir la sentencia DROP DATABASE en el backup."
+    },
+    {
+      "question": "¿Cuánto tarda en restaurarse un backup grande?",
+      "answer": "Depende del tamaño de la base de datos, el hardware y la complejidad de las tablas. Para bases de datos grandes, se recomienda restaurar en horarios de bajo tráfico."
+    }
+  ]
+}

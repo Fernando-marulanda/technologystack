@@ -1,0 +1,52 @@
+{
+  "id": "semantic-elements",
+  "title": "Elementos Semánticos de HTML",
+  "introduction": "Los elementos semánticos de HTML proporcionan significado estructural al contenido de una página web. Aprender a usarlos correctamente mejora la accesibilidad, el SEO y la mantenibilidad del código.",
+  "sections": [
+    {
+      "title": "¿Qué son los elementos semánticos?",
+      "content": "Los elementos semánticos son etiquetas HTML que describen claramente su propósito tanto al navegador como al desarrollador. A diferencia de un div genérico, un elemento semántico como <header>, <nav> o <article> comunica el rol del contenido que envuelve.",
+      "code": "<!-- Antes: sin semántica -->\n<div class=\"header\">\n  <div class=\"nav\">...</div>\n</div>\n<div class=\"content\">\n  <div class=\"article\">...</div>\n</div>\n\n<!-- Después: con semántica -->\n<header>\n  <nav>...</nav>\n</header>\n<main>\n  <article>...</article>\n</main>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Estructura básica con elementos semánticos",
+      "content": "Un documento HTML bien estructurado utiliza elementos semánticos para definir las regiones principales de la página: encabezado, navegación, contenido principal, secciones laterales y pie de página.",
+      "code": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Mi Página Semántica</title>\n</head>\n<body>\n  <header>\n    <h1>Mi Sitio Web</h1>\n    <nav>\n      <ul>\n        <li><a href=\"#inicio\">Inicio</a></li>\n        <li><a href=\"#acerca\">Acerca</a></li>\n        <li><a href=\"#contacto\">Contacto</a></li>\n      </ul>\n    </nav>\n  </header>\n  <main>\n    <article>\n      <h2>Título del Artículo</h2>\n      <p>Contenido principal del artículo...</p>\n    </article>\n    <aside>\n      <h3>Información adicional</h3>\n      <p>Contenido lateral...</p>\n    </aside>\n  </main>\n  <footer>\n    <p>&copy; 2026 Mi Sitio Web</p>\n  </footer>\n</body>\n</html>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Elementos de contenido `<article>`, `<section>` y `<aside>`",
+      "content": "El elemento <article> representa contenido independiente y autocontenido, como un post de blog o una noticia. El <section> agrupa contenido temático relacionado. El <aside> contiene contenido complementario al contenido principal.",
+      "code": "<article>\n  <header>\n    <h2>Cómo aprender JavaScript</h2>\n    <time datetime=\"2026-07-20\">20 de julio, 2026</time>\n  </header>\n  <section>\n    <h3>Introducción</h3>\n    <p>JavaScript es el lenguaje de la web...</p>\n  </section>\n  <section>\n    <h3>Variaciones y métodos</h3>\n    <p>Existen varias formas de aprender...</p>\n  </section>\n  <aside>\n    <h3>Recursos relacionados</h3>\n    <ul>\n      <li>MDN Web Docs</li>\n      <li>JavaScript.info</li>\n    </ul>\n  </aside>\n  <footer>\n    <p>Autor: María García</p>\n  </footer>\n</article>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Figuras y subtítulos con semántica",
+      "content": "Los elementos <figure> y <figcaption> permiten asociar imágenes o contenido multimedian con una descripción. El elemento <time> define fechas y horas de forma que los navegadores y motores de búsqueda pueden interpretarlas correctamente.",
+      "code": "<figure>\n  <img src=\"diagrama.png\" alt=\"Diagrama de arquitectura web\">\n  <figcaption>\n    Figura 1: Arquitectura de una aplicación web moderna\n  </figcaption>\n</figure>\n\n<figure>\n  <blockquote>\n    <p>La semántica es la diferencia entre un HTML bien estructurado y un montón de divs.</p>\n  </blockquote>\n  <figcaption>— John Doe, <cite>Desarrollo Web Moderno</cite></figcaption>\n</figure>\n\n<p>\n  Publicado el <time datetime=\"2026-07-20T14:30:00\">20 de julio de 2026 a las 14:30</time>\n</p>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Listas de definición con `<dl>`, `<dt>` y `<dd>`",
+      "content": "Las listas de definición son ideales para mostrar pares de términos y sus definiciones, como glosarios, metadatos o información de configuración. Son elementes semánticos que aportan claridad al contenido.",
+      "code": "<dl>\n  <dt>HTML</dt>\n  <dd>Lenguaje de marcado de hipertexto, usado para estructurar el contenido web.</dd>\n\n  <dt>CSS</dt>\n  <dd>Hojas de estilo en cascada, usadas para diseñar la apariencia visual.</dd>\n\n  <dt>JavaScript</dt>\n  <dd>Lenguaje de programación que añade interactividad a las páginas web.</dd>\n</dl>\n\n<h3>Metadatos del artículo</h3>\n<dl>\n  <dt>Autor</dt>\n  <dd>María García</dd>\n  <dt>Fecha de publicación</dt>\n  <dd><time datetime=\"2026-07-20\">20 de julio de 2026</time></dd>\n  <dt>Tiempo de lectura</dt>\n  <dd>5 minutos</dd>\n</dl>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "Los elementos semánticos son fundamentales para crear páginas web accesibles y bien estructuradas. Al usarlos correctamente, mejoramos el SEO, la accesibilidad para lectores de pantalla y la mantenibilidad del código. Siempre elige el elemento semántico más descriptivo para cada parte de tu contenido.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre <div> y <section>?",
+      "answer": "El <div> es un elemento genérico de contenedor que no tiene significado semántico. El <section> representa una sección temática del contenido y debe tener un encabezado. Usa <section> cuando el contenido tiene un tema claro; usa <div> solo para agrupar elementos con fines de estilo."
+    },
+    {
+      "question": "¿Los elementos semánticos mejoran el SEO?",
+      "answer": "Sí. Los motores de búsqueda como Google utilizan la estructura semántica para entender mejor el contenido de la página. Los elementos como <article>, <nav> y <header> ayudan a los rastreadores a identificar las partes importantes del sitio."
+    },
+    {
+      "question": "¿Puedo usar elementos semánticos junto con clases CSS?",
+      "answer": "Absolutamente. Los elementos semánticos se combinan perfectamente con clases CSS para el diseño visual. De hecho, la semántica te permite reducir clases innecesarias, ya que el elemento ya describe su propósito."
+    }
+  ]
+}

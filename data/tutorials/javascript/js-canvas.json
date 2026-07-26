@@ -1,0 +1,46 @@
+{
+  "id": "js-canvas",
+  "title": "Canvas",
+  "introduction": "Canvas es un elemento HTML que permite dibujar gráficos 2D y 3D de forma programática. Es ideal para juegos, visualizaciones de datos, procesamiento de imágenes y gráficos interactivos.",
+  "sections": [
+    {
+      "title": "Configurar Canvas",
+      "content": "Para usar Canvas, necesitas el elemento HTML y su contexto de dibujo (2d o webgl). El contexto proporciona los métodos para dibujar formas, texto e imágenes.",
+      "code": "<canvas id=\"miCanvas\" width=\"800\" height=\"600\"></canvas>\n\n<script>\n// Obtener canvas y contexto\nconst canvas = document.getElementById('miCanvas');\nconst ctx = canvas.getContext('2d');\n\n// Ajustar tamaño al contenedor\nfunction ajustarCanvas() {\n  const contenedor = canvas.parentElement;\n  canvas.width = contenedor.clientWidth;\n  canvas.height = contenedor.clientHeight;\n}\n\najustarCanvas();\nwindow.addEventListener('resize', ajustarCanvas);\n\n// Dibujar un rectángulo\nctx.fillStyle = '#3498db';\nctx.fillRect(50, 50, 200, 100);\n\n// Dibujar borde\nctx.strokeStyle = '#2c3e50';\nctx.lineWidth = 3;\nctx.strokeRect(50, 50, 200, 100);\n</script>",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Formas básicas",
+      "content": "Canvas ofrece métodos para dibujar rectángulos, círculos, líneas, curvas y polígonos. Cada forma puede tener color de relleno y borde diferente.",
+      "code": "const canvas = document.getElementById('miCanvas');\nconst ctx = canvas.getContext('2d');\n\n// Círculo\nctx.beginPath();\nctx.arc(150, 150, 60, 0, Math.PI * 2);\nctx.fillStyle = '#e74c3c';\nctx.fill();\nctx.strokeStyle = '#c0392b';\nctx.lineWidth = 3;\nctx.stroke();\n\n// Línea\nctx.beginPath();\nctx.moveTo(250, 100);\nctx.lineTo(400, 200);\nctx.strokeStyle = '#2ecc71';\nctx.lineWidth = 5;\nctx.lineCap = 'round';\nctx.stroke();\n\n// Triángulo\nctx.beginPath();\nctx.moveTo(500, 100);\nctx.lineTo(600, 200);\nctx.lineTo(400, 200);\nctx.closePath();\nctx.fillStyle = '#f39c12';\nctx.fill();\n\n// Arco\nctx.beginPath();\nctx.arc(700, 150, 50, 0, Math.PI);\nctx.fillStyle = '#9b59b6';\nctx.fill();\n\n// Bordes redondeados\nctx.beginPath();\nctx.roundRect(100, 300, 150, 80, 15);\nctx.fillStyle = '#1abc9c';\nctx.fill();",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Texto e imágenes",
+      "content": "Canvas puede renderizar texto con diferentes fuentes y estilos, así como dibujar imágenes y patrones para crear composiciones complejas.",
+      "code": "const canvas = document.getElementById('miCanvas');\nconst ctx = canvas.getContext('2d');\n\n// Texto\nctx.font = 'bold 36px Arial';\nctx.fillStyle = '#2c3e50';\nctx.textAlign = 'center';\nctx.textBaseline = 'middle';\nctx.fillText('Hola Canvas!', canvas.width / 2, 50);\n\n// Texto con borde\nctx.font = '24px Georgia';\nctx.strokeStyle = '#e74c3c';\nctx.lineWidth = 2;\nctx.strokeText('Texto con borde', 100, 100);\n\n// Textura de degradado\nconst gradiente = ctx.createLinearGradient(0, 0, canvas.width, 0);\ngradiente.addColorStop(0, '#3498db');\ngradiente.addColorStop(0.5, '#e74c3c');\ngradiente.addColorStop(1, '#2ecc71');\nctx.fillStyle = gradiente;\nctx.fillRect(50, 150, 300, 50);\n\n// Imagen\nconst img = new Image();\nimg.onload = () => {\n  // Dibujar imagen completa\n  ctx.drawImage(img, 400, 150, 200, 200);\n  \n  // Recortar porción de imagen\n  ctx.drawImage(img, 0, 0, 100, 100, 600, 150, 100, 100);\n};\nimg.src = '/img/foto.jpg';",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Animación y eventos",
+      "content": "Para animaciones, usa requestAnimationFrame para renderizar a 60fps. Combina con eventos del mouse para crear gráficos interactivos.",
+      "code": "const canvas = document.getElementById('miCanvas');\nconst ctx = canvas.getContext('2d');\n\nlet pelota = { x: 100, y: 100, vx: 3, vy: 2, radio: 20 };\nlet mouse = { x: 0, y: 0 };\n\n// Eventos\ncanvas.addEventListener('mousemove', (e) => {\n  const rect = canvas.getBoundingClientRect();\n  mouse.x = e.clientX - rect.left;\n  mouse.y = e.clientY - rect.top;\n});\n\n// Animación\nfunction animar() {\n  // Limpiar canvas\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n  \n  // Actualizar posición\n  pelota.x += pelota.vx;\n  pelota.y += pelota.vy;\n  \n  // Rebote en bordes\n  if (pelota.x + pelota.radio > canvas.width || pelota.x - pelota.radio < 0) {\n    pelota.vx *= -1;\n  }\n  if (pelota.y + pelota.radio > canvas.height || pelota.y - pelota.radio < 0) {\n    pelota.vy *= -1;\n  }\n  \n  // Dibujar pelota\n  ctx.beginPath();\n  ctx.arc(pelota.x, pelota.y, pelota.radio, 0, Math.PI * 2);\n  ctx.fillStyle = '#e74c3c';\n  ctx.fill();\n  \n  // Dibujar rastro\n  ctx.beginPath();\n  ctx.moveTo(pelota.x, pelota.y);\n  ctx.lineTo(mouse.x, mouse.y);\n  ctx.strokeStyle = 'rgba(0,0,0,0.2)';\n  ctx.lineWidth = 2;\n  ctx.stroke();\n  \n  requestAnimationFrame(animar);\n}\n\nanimar();",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Canvas es una herramienta poderosa para gráficos 2D. Domina las formas básicas, el manejo de texto e imágenes, y las animaciones con requestAnimationFrame. Para gráficos 3D, considera usar WebGL o Three.js.",
+  "faq": [
+    {
+      "question": "¿Canvas vs SVG?",
+      "answer": "Canvas es para gráficos pixel-oriented (juegos, imágenes). SVG es para gráficos vectoriales (diagramas, iconos). Canvas es más rápido para animaciones complejas, SVG es mejor para gráficos interactivos con eventos."
+    },
+    {
+      "question": "¿Cómo hago Canvas responsivo?",
+      "answer": "Ajusta el width y height del canvas al tamaño de su contenedor. Usa CSS para escalar visualmente. Maneja el evento resize para recalcular dimensiones y redibujar."
+    },
+    {
+      "question": "¿Canvas es suitable para visualización de datos?",
+      "answer": "Sí, Canvas es excelente para grandes volúmenes de datos (millones de puntos). Librerías como D3.js con Canvas o Chart.js usan Canvas para gráficos de alto rendimiento."
+    }
+  ]
+}

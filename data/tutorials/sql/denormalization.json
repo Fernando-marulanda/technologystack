@@ -1,0 +1,42 @@
+{
+  "id": "denormalization",
+  "title": "Desnormalización",
+  "introduction": "La desnormalización es la práctica de introducir redundancia deliberada en una base de datos normalizada para mejorar el rendimiento de lecturas. Es una decisión de diseño que equilibra integridad de datos con velocidad de consulta.",
+  "sections": [
+    {
+      "title": "Cuándo desnormalizar",
+      "content": "La desnormalización es beneficiosa cuando las consultas de lectura son frecuentes y lentas debido a múltiples JOINs, o cuando la latencia de lectura es crítica para la aplicación.",
+      "code": "-- Tabla normalizada (requiere JOIN)\nSELECT e.nombre, d.nombre AS departamento, d.ubicacion\nFROM empleados e\nINNER JOIN departamentos d ON e.departamento_id = d.id;\n\n-- Tabla desnormalizada (consulta más rápida)\nSELECT nombre, departamento_nombre, departamento_ubicacion\nFROM empleados_con_departamento;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Técnicas de desnormalización",
+      "content": "Las técnicas más comunes incluyen duplicar columnas, crear tablas resumen, materializar vistas y usar tablas de cache para datos frecuentemente consultados.",
+      "code": "-- Crear tabla resumen para reportes\nCREATE TABLE resumen_ventas_mensuales (\n    anio INT,\n    mes INT,\n    producto_id INT,\n    producto_nombre VARCHAR(100),\n    total_ventas INT,\n    monto_total DECIMAL(12,2),\n    PRIMARY KEY (anio, mes, producto_id)\n);\n\n-- Actualizar periódicamente\nINSERT INTO resumen_ventas_mensuales\nSELECT \n    YEAR(fecha), MONTH(fecha), p.id, p.nombre,\n    COUNT(v.id), SUM(v.monto)\nFROM ventas v\nINNER JOIN productos p ON v.producto_id = p.id\nGROUP BY YEAR(fecha), MONTH(fecha), p.id, p.nombre;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Rendimiento de lectura vs escritura",
+      "content": "La desnormalización mejora la velocidad de lectura pero aumenta la complejidad de las escrituras, ya que se deben mantener actualizadas las columnas redundantes.",
+      "code": "-- Trigger para mantener consistencia en datos desnormalizados\nDELIMITER //\nCREATE TRIGGER trg_after_update_producto\nAFTER UPDATE ON productos\nFOR EACH ROW\nBEGIN\n    IF OLD.nombre <> NEW.nombre THEN\n        UPDATE empleados_con_departamento\n        SET producto_nombre = NEW.nombre\n        WHERE producto_id = NEW.id;\n    END IF;\nEND //\nDELIMITER;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Estrategias de sincronización",
+      "content": "Se deben implementar mecanismos para mantener los datos redundantes sincronizados, como triggers, tareas programadas o procesos ETL.",
+      "code": "-- Actualización programada con Event Scheduler\nCREATE EVENT actualizar_resumen_ventas\nON SCHEDULE EVERY 1 DAY\nSTARTS '2025-01-01 02:00:00'\nDO\nBEGIN\n    TRUNCATE TABLE resumen_ventas_mensuales;\n    INSERT INTO resumen_ventas_mensuales\n    SELECT YEAR(fecha), MONTH(fecha), p.id, p.nombre,\n           COUNT(v.id), SUM(v.monto)\n    FROM ventas v\n    INNER JOIN productos p ON v.producto_id = p.id\n    GROUP BY YEAR(fecha), MONTH(fecha), p.id, p.nombre;\nEND;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "La desnormalización es una herramienta poderosa cuando se aplica estratégicamente, pero debe usarse con cuidado para no comprometer la integridad de los datos.",
+  "faq": [
+    {
+      "question": "¿Cuándo NO debo desnormalizar?",
+      "answer": "No desnormalices si la integridad de datos es crítica, si los datos cambian frecuentemente, o si el sistema es principalmente transaccional (OLTP) con muchas escrituras."
+    },
+    {
+      "question": "¿Puedo combinar normalización y desnormalización?",
+      "answer": "Sí, muchos sistemas usan tablas normalizadas para operaciones transaccionales y tablas desnormalizadas o vistas materializadas para reportes y consultas analíticas."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "systemctl",
+  "title": "Cómo usar systemctl",
+  "introduction": "systemctl es la herramienta principal para gestionar servicios con systemd en Linux moderno. Te permite iniciar, detener, habilitar y consultar el estado de servicios del sistema.",
+  "sections": [
+    {
+      "title": "Ver el estado de un servicio",
+      "content": "El comando status muestra si un servicio está activo, inactivo o fallido, junto con su PID y las últimas líneas de log.",
+      "code": "systemctl status nginx",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Iniciar y detener servicios",
+      "content": "Puedes iniciar un servicio temporalmente con start y detenerlo con stop. Estos cambios no persisten tras un reinicio.",
+      "code": "sudo systemctl start nginx\nsudo systemctl stop nginx",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Habilitar y deshabilitar servicios",
+      "content": "Habilitar un servicio hace que inicie automáticamente al arrancar el sistema. Deshabilitar lo remueve del arranque automático.",
+      "code": "sudo systemctl enable nginx\nsudo systemctl disable nginx",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Listar todas las unidades",
+      "content": "Puedes ver todas las unidades del sistema con list-units, filtrando por tipo como servicios, sockets o timers.",
+      "code": "systemctl list-units --type=service\nsystemctl list-units --type=service --state=running",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "systemctl es esencial para la administración moderna de servicios en Linux. Domina estos comandos básicos para gestionar cualquier servicio.",
+  "faq": [
+    {"question": "¿Cuál es la diferencia entre start y enable?", "answer": "Start inicia el servicio ahora mismo, mientras que enable configura que se inicie automáticamente al arrancar el sistema."},
+    {"question": "¿Cómo ver los logs de un servicio con systemctl?", "answer": "Usa: journalctl -u nombre_del_servicio"}
+  ]
+}

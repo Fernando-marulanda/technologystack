@@ -1,0 +1,46 @@
+{
+  "id": "security-code-review",
+  "title": "Revisión de código seguro",
+  "introduction": "La revisión de código es una de las formas más efectivas de encontrar vulnerabilidades. Aprende a identificar patrones inseguros y usar herramientas de análisis estático.",
+  "sections": [
+    {
+      "title": "Análisis estático con Bandit (Python)",
+      "content": "Bandit analiza código Python en busca de patrones de seguridad comunes como inyección de código y uso inseguro de funciones.",
+      "code": "# Instalar Bandit\npip install bandit\n\n# Escaneo básico\nbandit -r mi_proyecto/\n\n# Escaneo detallado\nbandit -r mi_proyecto/ -ll -ii\n\n# Generar reporte JSON\nbandit -r mi_proyecto/ -f json -o reporte.json\n\n# Escaneo de archivo específico\nbandit archivo.py\n\n# Ejemplo de código vulnerable que Bandit detecta\n# pip install bandit\n# Crear archivo vulnerable\nmkdir -p ejemplo_vulnerable\ncat << 'PYTHON' > ejemplo_vulnerable/app.py\nimport os\nimport subprocess\n\n# Uso inseguro de eval\ndef calcular(expresion):\n    return eval(expresion)  # VULNERABLE\n\n# Uso inseguro de exec\ndef ejecutar(codigo):\n    exec(codigo)  # VULNERABLE\n\n# Command injection\ndef ping(host):\n    os.system(f'ping -c 1 {host}')  # VULNERABLE\n\n# SQL injection\ndef buscar(usuario):\n    query = f\"SELECT * FROM users WHERE name='{usuario}'\"  # VULNERABLE\n    return query\n\n# Hardcoded password\nPASSWORD = 'admin123'  # VULNERABLE\nPYTHON\n\n# Ejecutar Bandit\nbandit -r ejemplo_vulnerable/ -ll",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Análisis con Semgrep",
+      "content": "Semgrep detecta vulnerabilidades con reglas personalizadas y patrones de código en múltiples lenguajes.",
+      "code": "# Instalar Semgrep\npip install semgrep\n\n# Ejecutar con reglas por defecto\nsemgrep --config auto mi_proyecto/\n\n# Reglas para Python\nsemgrep --config p/python mi_proyecto/\n\n# Reglas para JavaScript\nsemgrep --config p/javascript mi_proyecto/\n\n# Reglas OWASP\nsemgrep --config p/owasp-top-ten mi_proyecto/\n\n# Regla personalizada\ncat << 'YAML' > regla_sqli.yaml\nrules:\n  - id: python-sql-injection\n    patterns:\n      - pattern: |\n          $QUERY = f\"...\"\n          $DB.execute($QUERY)\n      - metavariable-pattern:\n          metavariable: $QUERY\n          pattern: |\n            \"... WHERE ...\"\n    message: \"Posible SQL injection con f-string\"\n    languages: [python]\n    severity: ERROR\nYAML\n\n# Usar regla personalizada\nsemgrep --config regla_sqli.yaml mi_proyecto/\n\n# Exportar resultados\nsemgrep --config auto mi_proyecto/ --json > resultados.json",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Revisión manual de código",
+      "content": "Crea una checklist para revisiones manuales de seguridad que complementen las herramientas automáticas.",
+      "code": "# Checklist de revisión de código seguro\n\ncat << 'CHECKLIST' > checklist_seguridad.md\n# Checklist de Seguridad en Código\n\n## Autenticación y Autorización\n- [ ] Contraseñas hasheadas con bcrypt/Argon2\n- [ ] Tokens JWT con expiración\n- [ ] Verificación de permisos en cada endpoint\n- [ ] Mensajes de error genéricos (no revelar info)\n\n## Validación de Entrada\n- [ ] Todo input validado en servidor\n- [ ] Parámetros SQL parametrizados\n- [ ] Sanitización de HTML/output\n- [ ] Límites de longitud implementados\n\n## Cifrado\n- [ ] Datos sensibles cifrados en reposo\n- [ ] TLS 1.2+ en tránsito\n- [ ] Claves no hardcodeadas\n- [ ] Secrets en variables de entorno\n\n## Manejo de Errores\n- [ ] Excepciones no revelan stack trace\n- [ ] Logs no contienen datos sensibles\n- [ ] Errores manejados gracefulmente\n\n## Archivos y Recursos\n- [ ] Path traversal prevenido\n- [ ] Upload de archivos validado\n- [ ] Permisos de archivos restrictivos\n- [ ] Rate limiting implementado\n\n## Dependencias\n- [ ] Dependencias actualizadas\n- [ ] Sin CVEs conocidos\n- [ ] Lock files generados\n- [ ] Dependencias minimizadas\nCHECKLIST\n\necho \"Checklist generada en checklist_seguridad.md\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Integración en CI/CD",
+      "content": "Integra análisis de seguridad en el pipeline de desarrollo para detectar problemas tempranamente.",
+      "code": "# GitHub Actions - Security Scan\n# .github/workflows/security.yml\n\ncat << 'YAML' > .github/workflows/security.yml\nname: Security Scan\n\non: [push, pull_request]\n\njobs:\n  security:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n      \n      - name: Setup Python\n        uses: actions/setup-python@v4\n        with:\n          python-version: '3.11'\n      \n      - name: Install dependencies\n        run: |\n          pip install bandit semgrep safety\n      \n      - name: Run Bandit\n        run: bandit -r . -f json -o bandit-report.json || true\n      \n      - name: Run Semgrep\n        run: semgrep --config auto . --json -o semgrep-report.json || true\n      \n      - name: Check dependencies\n        run: safety check -r requirements.txt --json > safety-report.json || true\n      \n      - name: Upload reports\n        uses: actions/upload-artifact@v3\n        with:\n          name: security-reports\n          path: |\n            bandit-report.json\n            semgrep-report.json\n            safety-report.json\nYAML\n\n# GitLab CI\n# .gitlab-ci.yml\n\ncat << 'YAML' > .gitlab-ci.yml\nsecurity_scan:\n  stage: test\n  image: python:3.11\n  script:\n    - pip install bandit semgrep\n    - bandit -r . -f json -o bandit-report.json\n    - semgrep --config auto . -o semgrep-report.json\n  artifacts:\n    paths:\n      - bandit-report.json\n      - semgrep-report.json\nYAML\n\necho \"Pipeline de seguridad configurado\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "La revisión de código combina herramientas automáticas (Bandit, Semgrep) con revisión manual. Integra el análisis en CI/CD para detectar vulnerabilidades tempranamente.",
+  "faq": [
+    {
+      "question": "¿Automatización o revisión manual?",
+      "answer": "Ambas. La automatización encuentra patrones conocidos rápidamente. La revisión manual detecta lógica de negocio y vulnerabilidades complejas. Combina ambas."
+    },
+    {
+      "question": "¿Cuándo revisar el código?",
+      "answer": "En cada pull request, antes de merge a producción, y después de cambios de seguridad significativos. La revisión continua es la mejor práctica."
+    },
+    {
+      "question": "¿Cuántas vulnerabilidades son aceptables?",
+      "answer": "Cero vulnerabilidades críticas y altas antes de producción. Las vulnerabilidades medias y bajas se documentan y remedian según prioridad."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "python-multiprocessing",
+  "title": "Multiprocessing",
+  "introduction": "El módulo multiprocessing permite ejecutar código en múltiples procesos independientes, superando la limitación del GIL. Es ideal para tareas que requieren mucho procesamiento de CPU.",
+  "sections": [
+    {
+      "title": "Crear procesos",
+      "content": "Los procesos son independientes y tienen su propia memoria. Usa Process con target o hereda de Process para crear procesos personalizados.",
+      "code": "from multiprocessing import Process\nimport os\nimport time\n\ndef tarea_pesada(nombre, segundos):\n    print(f'{nombre} iniciado (PID: {os.getpid()})')\n    time.sleep(segundos)\n    print(f'{nombre} completado')\n\nif __name__ == '__main__':\n    procesos = []\n    for i in range(3):\n        p = Process(target=tarea_pesada, args=(f'Tarea-{i}', 2))\n        procesos.append(p)\n        p.start()\n\n    for p in procesos:\n        p.join()\n\n    print('Todos los procesos completados')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Pool de procesos",
+      "content": "ProcessPoolExecutor gestiona un grupo de procesos automáticamente. Es la forma más práctica de paralelizar tareas CPU-bound en Python.",
+      "code": "from concurrent.futures import ProcessPoolExecutor\nimport math\n\ndef calcular_primos(n):\n    \"\"\"Calcula si un número es primo.\"\"\"\n    if n < 2:\n        return False\n    for i in range(2, int(math.sqrt(n)) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef contar_primos(rango):\n    \"\"\"Cuenta primos en un rango.\"\"\"\n    return sum(1 for n in rango if calcular_primos(n))\n\n# Dividir trabajo entre procesos\nif __name__ == '__main__':\n    rangos = [\n        range(2, 25000),\n        range(25000, 50000),\n        range(50000, 75000),\n        range(75000, 100000)\n    ]\n\n    with ProcessPoolExecutor(max_workers=4) as executor:\n        resultados = list(executor.map(contar_primos, rangos))\n\n    total = sum(resultados)\n    print(f'Total de primos hasta 100,000: {total}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Compartir datos entre procesos",
+      "content": "Los procesos tienen memoria aislada. Para compartir datos, usa Value, Array o Manager que proporcionan objetos compartidos seguros.",
+      "code": "from multiprocessing import Process, Value, Array, Manager\nimport time\n\ndef incrementar_contador(contador, lock):\n    for _ in range(100):\n        with lock:\n            contador.value += 1\n\ndef agregar_elementos(lista_compartida, elementos):\n    for elem in elementos:\n        lista_compartida.append(elem)\n\nif __name__ == '__main__':\n    # Value para compartir un solo valor\n    contador = Value('i', 0)  # 'i' = entero\n    lock = contador.get_lock()\n\n    procesos = []\n    for _ in range(4):\n        p = Process(target=incrementar_contador, args=(contador, lock))\n        procesos.append(p)\n        p.start()\n\n    for p in procesos:\n        p.join()\n\n    print(f'Contador final: {contador.value}')  # 400\n\n    # Manager para compartir objetos complejos\n    with Manager() as manager:\n        lista_compartida = manager.list()\n\n        procesos = []\n        for i in range(3):\n            p = Process(\n                target=agregar_elementos,\n                args=(lista_compartida, [f'elem-{i}-{j}' for j in range(3)])\n            )\n            procesos.append(p)\n            p.start()\n\n        for p in procesos:\n            p.join()\n\n        print(f'Lista compartida: {lista_compartida}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Cola entre procesos",
+      "content": "Queue permite comunicación segura entre procesos usando un patrón productor-consumidor. Es la forma estándar de pasar datos entre procesos.",
+      "code": "from multiprocessing import Process, Queue\nimport time\n\ndef productor(cola, id_productor):\n    for i in range(5):\n        item = f'Productor-{id_productor}-Item-{i}'\n        cola.put(item)\n        print(f'Producido: {item}')\n        time.sleep(0.1)\n    cola.put(None)  # Señal de fin por productor\n\ndef consumidor(cola, id_consumidor):\n    productos_recibidos = 0\n    while True:\n        item = cola.get()\n        if item is None:\n            break\n        print(f'Consumidor-{id_consumidor} procesó: {item}')\n        productos_recibidos += 1\n        time.sleep(0.2)\n    print(f'Consumidor-{id_consumidor} terminó con {productos_recibidos} items')\n\nif __name__ == '__main__':\n    cola = Queue()\n\n    # Lanzar productores y consumidores\n    productores = [\n        Process(target=productor, args=(cola, i)) for i in range(2)\n    ]\n    consumidores = [\n        Process(target=consumidor, args=(cola, i)) for i in range(2)\n    ]\n\n    for p in productores + consumidores:\n        p.start()\n\n    for p in productores + consumidores:\n        p.join()",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Pool con map y apply_async",
+      "content": "Pool ofrece métodos como map, apply_async y starmap para distribuir trabajo entre procesos de forma flexible.",
+      "code": "from multiprocessing import Pool\nimport math\n\ndef calcular_factorial(n):\n    return math.factorial(n)\n\nif __name__ == '__main__':\n    numeros = list(range(1, 21))\n\n    # map: ejecuta en paralelo y retorna en orden\n    with Pool(processes=4) as pool:\n        resultados = pool.map(calcular_factorial, numeros)\n\n    for n, resultado in zip(numeros, resultados):\n        print(f'{n}! = {resultado}')\n\n    # apply_async: retorna objeto AsyncResult\n    with Pool(processes=4) as pool:\n        async_results = []\n        for n in numeros:\n            resultado = pool.apply_async(calcular_factorial, (n,))\n            async_results.append((n, resultado))\n\n        for n, async_result in async_results:\n            print(f'{n}! = {async_result.get(timeout=5)}')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Multiprocessing supera las limitaciones del GIL para tareas CPU-bound. Ya sabes crear procesos, usar Pool, compartir datos y comunicar procesos con Queue.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar multiprocessing vs threading?",
+      "answer": "Usa multiprocessing para tareas CPU-bound (cálculos, procesamiento de datos). Usa threading para tareas de E/S (red, archivos). El GIL hace que threading no sea efectivo para CPU."
+    },
+    {
+      "question": "¿Por qué debo usar if __name__ == '__main__'?",
+      "answer": "En Windows, multiprocessing necesita importar el módulo para crear procesos. Sin esta guarda, los procesos se importarían recursivamente causando un bucle infinito."
+    },
+    {
+      "question": "¿Cuántos procesos debo crear?",
+      "answer": "Generalmente igual al número de CPUs físicas. Más procesos puede causar overhead por cambio de contexto. Usa os.cpu_count() para obtener el número disponible."
+    }
+  ]
+}

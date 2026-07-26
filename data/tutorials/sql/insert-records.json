@@ -1,0 +1,42 @@
+{
+  "id": "insert-records",
+  "title": "Insertar registros",
+  "introduction": "Insertar datos en las tablas es una de las operaciones más fundamentales en SQL. Aprenderás a agregar registros individuales y múltiples a tus tablas de forma eficiente.",
+  "sections": [
+    {
+      "title": "INSERT INTO básico",
+      "content": "El comando INSERT INTO agrega nuevos registros a una tabla. Debes especificar las columnas y los valores que corresponden a cada una de ellas en el mismo orden.",
+      "code": "INSERT INTO usuarios (nombre, email, telefono)\nVALUES ('Juan Pérez', 'juan@email.com', '555-0101');",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Insertar múltiples registros",
+      "content": "Puedes insertar varios registros en una sola sentencia separando cada conjunto de valores con comas. Esto es más eficiente que hacer múltiples INSERT individuales.",
+      "code": "INSERT INTO usuarios (nombre, email, telefono)\nVALUES\n    ('María García', 'maria@email.com', '555-0102'),\n    ('Carlos López', 'carlos@email.com', '555-0103'),\n    ('Ana Martínez', 'ana@email.com', '555-0104');",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "INSERT sin especificar columnas",
+      "content": "Si proporcionas valores para todas las columnas en el orden exacto de la tabla, puedes omitir los nombres de las columnas. Sin embargo, se recomienda siempre especificarlas.",
+      "code": "INSERT INTO usuarios\nVALUES (NULL, 'Pedro Sánchez', 'pedro@email.com', '555-0105', CURRENT_TIMESTAMP);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Verificar datos insertados",
+      "content": "Después de insertar registros, puedes verificar que se guardaron correctamente ejecutando una consulta SELECT sobre la tabla.",
+      "code": "SELECT * FROM usuarios;\nSELECT nombre, email FROM usuarios WHERE nombre = 'Juan Pérez';",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Ahora puedes insertar registros individuales y múltiples en tus tablas. En el siguiente tutorial aprenderás a actualizar registros existentes.",
+  "faq": [
+    {
+      "question": "¿Qué pasa si no inserto un valor en una columna con NOT NULL?",
+      "answer": "MySQL generará un error y la inserción no se realizará. Debes proporcionar un valor para todas las columnas que tengan la restricción NOT NULL."
+    },
+    {
+      "question": "¿Cómo inserto un valor NULL explícitamente?",
+      "answer": "Puedes escribir NULL directamente como valor, siempre que la columna permita valores nulos."
+    }
+  ]
+}

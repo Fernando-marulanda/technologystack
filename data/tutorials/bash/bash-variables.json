@@ -1,0 +1,52 @@
+{
+  "id": "bash-variables",
+  "title": "Variables en Bash",
+  "introduction": "Las variables son contenedores de datos fundamentales en Bash. Aprenderás a declarar, usar y manipular variables de diferentes tipos para almacenar y recuperar información en tus scripts.",
+  "sections": [
+    {
+      "title": "Declarar y usar variables",
+      "content": "En Bash, las variables se asignan sin espacios alrededor del signo igual. No se usa $ para asignar, pero sí para leer el valor.",
+      "code": "# Declarar variables\nnombre=\"Juan\"\nedad=25\n-ciudad=\"Madrid\"\n\n# Usar variables (con $)\necho \"Me llamo $nombre\"\necho \"Tengo $edad años\"\necho \"Vivo en $ciudad\"\n\n# Usar llaves para claridad\nLOGFILE=\"/var/log/app.log\"\necho \"Archivo de log: ${LOGFILE}_backup\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Variables de entorno",
+      "content": "Las variables de entorno están disponibles para todos los procesos. HOME, PATH y USER son ejemplos comunes.",
+      "code": "# Ver variables de entorno comunes\necho \"Home: $HOME\"\necho \"Usuario: $USER\"\necho \"Ruta: $PATH\"\necho \"Shell: $SHELL\"\necho \"Fecha: $DATE\"\necho \"PWD: $PWD\"\necho \"USER: $USER\"\necho \"HOSTNAME: $HOSTNAME\"\n\n# Exportar una variable para que esté disponible en subprocesos\nexport MI_VARIABLE=\"valor_exportado\"\n\n# Ver todas las variables de entorno\nenv\n\n# Establecer variable temporalmente (solo para un comando)\nEDITOR=vim nano archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Variables只读 y de solo lectura",
+      "content": "Puedes proteger variables con readonly para que no puedan ser modificadas, o declarar variables locales dentro de funciones.",
+      "code": "# Variable de solo lectura\nreadonly VERSION=\"1.0.0\"\nVERSION=\"2.0.0\"  # Error: no se puede modificar\n\n# Variables locales (dentro de funciones)\ndemostrar_locales() {\n    local nombre=\"Ana\"\n    local edad=30\n    echo \"Dentro de la función: $nombre, $edad edad\"\n}\ndemostrar_locales\necho \"Fuera: nombre=$nombre, edad=$edad\"  # Están vacías",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Valores por defecto y operaciones con variables",
+      "content": "Bash ofrece formas de establecer valores por defecto y realizar operaciones con los valores de las variables.",
+      "code": "# Valor por defecto si la variable está vacía\necho \"Nombre: ${MI_NOMBRE:-'Anónimo'}\"\n\n# Asignar valor por defecto si está vacía\nMI_NOMBRE=\"${MI_NOMBRE:-'Visitante'}\"\necho \"Nombre: $MI_NOMBRE\"\n\n# Asignar solo si la variable no está definida\nMI_NOMBRE=\"${MI_NOMBRE:='Visitante'}\"\n\n# Mostrar error si está vacía\necho \"Archivo: ${ARCHIVO?Error: ARCHIVO no está definido}\"\n\n# Longitud de una cadena\nTEXTO=\"Hola Mundo\"\necho \"Longitud: ${#TEXTO}\"  # 11\n\n# Subcadenas\nCADENA=\"Hello World\"\necho \"Primeros 5: ${CADENA:0:5}\"  # Hello\necho \"Desde pos 6: ${CADENA:6}\"  # World\n\n# Reemplazo de patrones\nRUTA=\"/home/usuario/docs/archivo.txt\"\necho \"${RUTA/docs/imagenes}\"  # /home/usuario/imagenes/archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Tipos de variables con declare",
+      "content": "El comando declare permite definir el tipo de una variable, como números enteros, arrays o variables de solo lectura.",
+      "code": "# Variable entera\ndeclare -i NUMERO=42\necho \"Número: $NUMERO\"\n\n# Variable de array simple\ndeclare -A COLORES\ncolores[rojo]=\"#FF0000\"\ncolores[verde]=\"#00FF00\"\ncolores[azul]=\"#0000FF\"\necho \"Rojo: ${colores[rojo]}\"\n\n# Variable de solo lectura\ndeclare -r PI=3.14159\n# PI=3.14  # Error\n\n# Variable de entorno exportada\ndeclare -x MI_VAR=\"exportada\"\n\n# Variable de solo lectura (más estricta que readonly)\ndeclare -r CONSTANTE=\"no cambia\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Las variables son la base de cualquier script Bash. Dominar su declaración, uso y tipos te permitirá crear scripts más robustos y mantenibles. En el próximo tutorial veremos condicionales para tomar decisiones en nuestros scripts.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre variable local y variable global en Bash?",
+      "answer": "Una variable local (declarada con 'local' dentro de una función) solo existe dentro de esa función. Una variable global está disponible en todo el script. Usar 'local' evita conflictos de nombres entre funciones."
+    },
+    {
+      "question": "¿Por qué no debo dejar espacios alrededor del signo igual?",
+      "answer": "En Bash, nombre = \"valor\" (con espacios) se interpreta como un comando llamado 'nombre' con argumentos '=' y 'valor', lo que genera un error. Sin espacios (nombre=\"valor\"), Bash lo entiende como asignación de variable."
+    },
+    {
+      "question": "¿Cómo puedo ver todas las variables definidas en mi script?",
+      "answer": "Puedes usar 'set' sin argumentos para ver todas las variables y funciones definidas. También 'env' muestra solo las variables de entorno exportadas."
+    }
+  ]
+}

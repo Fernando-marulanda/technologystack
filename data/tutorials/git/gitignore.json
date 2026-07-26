@@ -1,0 +1,42 @@
+{
+  "id": "gitignore",
+  "title": "Crear un .gitignore",
+  "introduction": "El archivo .gitignore le indica a Git qué archivos y directorios debe ignorar y no rastrear. Es fundamental para mantener fuera del control de versiones archivos de compilación, dependencias y datos sensibles.",
+  "sections": [
+    {
+      "title": "Crear un archivo .gitignore básico",
+      "content": "Crea un archivo .gitignore en la raíz del proyecto con los patrones de archivos que deseas ignorar. Git no rastreará ningún archivo que coincida con estos patrones.",
+      "code": "touch .gitignore\necho \"node_modules/\" >> .gitignore\necho \"*.log\" >> .gitignore\necho \".env\" >> .gitignore",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Patrones comunes de ignorado",
+      "content": "Los patrones pueden incluir nombres de archivos, extensiones, directorios y comodines. Cada línea representa un patrón que Git evaluará.",
+      "code": "node_modules/\nbuild/\n*.log\n.env\n.DS_Store\n.vscode/\n*.tmp",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Patrones de negación",
+      "content": "Puedes usar ! para excluir archivos de un patrón de ignorado. Esto es útil cuando quieres ignorar un directorio pero mantener ciertos archivos dentro de él.",
+      "code": "logs/\n!logs/important.log",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar un .gitignore global",
+      "content": "Puedes configurar un archivo .gitignore global que se aplique a todos tus repositorios. Es útil para archivos del sistema como .DS_Store o archivos de IDE.",
+      "code": "git config --global core.excludesfile ~/.gitignore_global",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Un buen .gitignore es esencial para mantener el repositorio limpio. Usa los templates de GitHub como punto de partida para tu lenguaje o framework.",
+  "faq": [
+    {
+      "question": "¿Puedo ignorar archivos que ya están rastreados?",
+      "answer": "Sí, primero ejecuta 'git rm --cached archivo' para dejar de rastrearlo y luego agrégalo al .gitignore."
+    },
+    {
+      "question": "¿Dónde puedo encontrar plantillas de .gitignore?",
+      "answer": "GitHub tiene una colección completa en github.com/github/gitignore para muchos lenguajes y frameworks."
+    }
+  ]
+}

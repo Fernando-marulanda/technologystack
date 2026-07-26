@@ -1,0 +1,52 @@
+{
+  "id": "python-django",
+  "title": "Django",
+  "introduction": "Django es un framework web completo y robusto para Python. Incluye ORM, admin, autenticación y mucho más. En este tutorial aprenderás a crear tu primera aplicación con Django.",
+  "sections": [
+    {
+      "title": "Crear proyecto Django",
+      "content": "Django usa un proyecto con múltiples apps. Cada app maneja una funcionalidad específica del sistema.",
+      "code": "# Instalar Django\n# pip install django\n\n# Crear proyecto\n# django-admin startproject mi_proyecto\n# cd mi_proyecto\n\n# Crear app\n# python manage.py startapp blog\n\n# Estructura del proyecto:\n# mi_proyecto/\n#     manage.py\n#     mi_proyecto/\n#         __init__.py\n#         settings.py\n#         urls.py\n#         wsgi.py\n#     blog/\n#         __init__.py\n#         admin.py\n#         models.py\n#         views.py\n#         urls.py\n\nprint('Proyecto Django creado correctamente')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Modelos y ORM",
+      "content": "Django tiene un ORM potente que te permite interactuar con la base de datos usando clases Python en lugar de SQL directo.",
+      "code": "from django.db import models\n\n# blog/models.py\n\nclass Categoria(models.Model):\n    nombre = models.CharField(max_length=100)\n    slug = models.SlugField(unique=True)\n    activa = models.BooleanField(default=True)\n\n    class Meta:\n        verbose_name_plural = 'categorias'\n        ordering = ['nombre']\n\n    def __str__(self):\n        return self.nombre\n\nclass Post(models.Model):\n    titulo = models.CharField(max_length=200)\n    slug = models.SlugField(unique=True)\n    contenido = models.TextField()\n    autor = models.ForeignKey('auth.User', on_delete=models.CASCADE)\n    categoria = models.ForeignKey(Categoria, on_delete=models.SET_NULL, null=True)\n    fecha_creacion = models.DateTimeField(auto_now_add=True)\n    fecha_actualizacion = models.DateTimeField(auto_now=True)\n    publicado = models.BooleanField(default=False)\n\n    class Meta:\n        ordering = ['-fecha_creacion']\n\n    def __str__(self):\n        return self.titulo\n\n# Consultas ORM\n# Post.objects.all()\n# Post.objects.filter(publicado=True)\n# Post.objects.get(slug='mi-primer-post')\n# Post.objects.count()\n# Post.objects.select_related('autor', 'categoria')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Vistas y URLs",
+      "content": "Django ofrece vistas basadas en funciones y en clases. Las vistas de clase simplifican operaciones CRUD comunes.",
+      "code": "from django.shortcuts import render, get_object_or_404\nfrom django.http import JsonResponse\nfrom django.views.generic import ListView, DetailView\nfrom .models import Post\n\n# Vista basada en función\ndef lista_posts(request):\n    posts = Post.objects.filter(publicado=True)\n    return render(request, 'blog/lista.html', {'posts': posts})\n\ndef detalle_post(request, slug):\n    post = get_object_or_404(Post, slug=slug, publicado=True)\n    return render(request, 'blog/detalle.html', {'post': post})\n\n# Vista API JSON\ndef api_posts(request):\n    posts = list(Post.objects.filter(publicado=True).values(\n        'titulo', 'contenido', 'fecha_creacion'\n    ))\n    return JsonResponse({'posts': posts})\n\n# Vista basada en clase\nclass PostListView(ListView):\n    model = Post\n    template_name = 'blog/lista.html'\n    context_object_name = 'posts'\n    paginate_by = 10\n\n# blog/urls.py\n# from django.urls import path\n# from . import views\n#\n# urlpatterns = [\n#     path('', views.PostListView.as_view(), name='lista'),\n#     path('<slug:slug>/', views.detalle_post, name='detalle'),\n#     path('api/posts/', views.api_posts, name='api_posts'),\n# ]",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Templates",
+      "content": "Django usa un sistema de templates potente con herencia, tags y filtros personalizados para crear HTML dinámico.",
+      "code": "from django import template\n\nregister = template.Library()\n\n# Filtro personalizado\n@register.filter\ndef formatear_fecha(fecha, formato='%d de %B de %Y'):\n    return fecha.strftime(formato)\n\n@register.filter\ndef truncar_texto(texto, longitud=100):\n    if len(texto) > longitud:\n        return texto[:longitud] + '...'\n    return texto\n\n# Tag personalizado\n@register.simple_tag\ndef total_posts():\n    return Post.objects.filter(publicado=True).count()\n\n# templates/base.html\n\"\"\"\n<!DOCTYPE html>\n<html>\n<head><title>{% block title %}Mi Blog{% endblock %}</title></head>\n<body>\n    <nav>{% include 'nav.html' %}</nav>\n    <main>{% block content %}{% endblock %}</main>\n    <footer>{% include 'footer.html' %}</footer>\n</body>\n</html>\n\"\"\"\n\n# templates/blog/lista.html\n\"\"\"\n{% extends 'base.html' %}\n{% block title %}Posts - {{ block.super }}{% endblock %}\n{% block content %}\n    {% for post in posts %}\n        <article>\n            <h2>{{ post.titulo }}</h2>\n            <p>{{ post.contenido|truncar_texto:200 }}</p>\n            <time>{{ post.fecha_creacion|formatear_fecha }}</time>\n        </article>\n    {% endfor %}\n{% endblock %}\n\"\"\"\n\nprint('Templates Django configurados')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Admin de Django",
+      "content": "Django genera automáticamente un panel de administración para gestionar tus modelos. Es una de las features más poderosas del framework.",
+      "code": "from django.contrib import admin\nfrom .models import Post, Categoria\n\n@admin.register(Categoria)\nclass CategoriaAdmin(admin.ModelAdmin):\n    list_display = ['nombre', 'slug', 'activa']\n    list_filter = ['activa']\n    search_fields = ['nombre']\n    prepopulated_fields = {'slug': ('nombre',)}\n\n@admin.register(Post)\nclass PostAdmin(admin.ModelAdmin):\n    list_display = ['titulo', 'autor', 'categoria', 'publicado', 'fecha_creacion']\n    list_filter = ['publicado', 'categoria', 'fecha_creacion']\n    search_fields = ['titulo', 'contenido']\n    prepopulated_fields = {'slug': ('titulo',)}\n    raw_id_fields = ['autor']\n    date_hierarchy = 'fecha_creacion'\n    ordering = ['-fecha_creacion']\n    list_editable = ['publicado']\n    list_per_page = 20\n\n# Crear superusuario\n# python manage.py createsuperuser\n\n# Ejecutar migraciones\n# python manage.py makemigrations\n# python manage.py migrate\n\n# Acceder al admin\n# http://localhost:8000/admin/\n\nprint('Admin Django configurado')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Django es un framework completo para desarrollo web en Python. Ya sabes crear proyectos, definir modelos, crear vistas, usar templates y configurar el admin. Es ideal para aplicaciones de producción.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar Django vs Flask?",
+      "answer": "Django es mejor para aplicaciones grandes con ORM, admin y autenticación. Flask es mejor para APIs simples, microservicios y proyectos donde quieres control total sobre la arquitectura."
+    },
+    {
+      "question": "¿Django es bueno para APIs REST?",
+      "answer": "Sí, con Django REST Framework. DRF proporciona serializadores, viewsets, autenticación y documentación automática para APIs RESTful profesionales."
+    },
+    {
+      "question": "¿Cómo despliego Django en producción?",
+      "answer": "Usa Gunicorn o uWSGI como servidor WSGI, Nginx como proxy inverso, PostgreSQL como base de datos y Redis para caché. Docker facilita el despliegue."
+    }
+  ]
+}

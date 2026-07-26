@@ -1,0 +1,37 @@
+{
+  "id": "reflog",
+  "title": "Git Reflog",
+  "introduction": "Git Reflog registra todos los movimientos de HEAD y refs en tu repositorio local. Aprenderás a usarlo para recuperar commits perdidos, ramas eliminadas y entender el historial de tu repositorio.",
+  "sections": [
+    {
+      "title": "Ver el Reflog",
+      "content": "El reflog muestra una lista cronológica de todos los cambios en HEAD. Cada entrada tiene un hash, una referencia y una descripción del cambio.",
+      "code": "git reflog\n# Salida类似:\n# abc1234 HEAD@{0}: reset: moving to HEAD~1\ndef5678 HEAD@{1}: commit: feat: nueva funcionalidad",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Recuperar un Commit Perdido",
+      "content": "Si hiciste reset --hard o eliminaste un branch, el reflog te permite encontrar el hash del commit perdido y recuperarlo.",
+      "code": "git reflog\ngit reset --hard def5678",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Recuperar una Rama Eliminada",
+      "content": "Cuando eliminas una rama, sus commits siguen en el reflog hasta que sean recolectados por el garbage collector (normalmente 90 días).",
+      "code": "git reflog\ngit branch feature-recuperada abc1234",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Reflog con Fechas",
+      "content": "Puedes ver el reflog con marcas de tiempo para entender cuándo ocurrió cada cambio. Útil para identificar cambios no deseados recientes.",
+      "code": "git reflog --date=iso\n# O con formato relativo:\ngit reflog --date=relative",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "El reflog es tu red de seguridad en Git. Casi cualquier operación 'destructiva' puede deshacerse usando el reflog, siempre que lo hagas antes de que Git recoja la basura.",
+  "faq": [
+    {"question": "¿El reflog está en el repositorio remoto?", "answer": "No, el reflog es local y solo registra cambios en tu repositorio. No se sincroniza con el remote."},
+    {"question": "¿Cuánto tiempo se conserva el reflog?", "answer": "Las entradas se mantienen 90 días por defecto. Las entradas alcanzadas por garbage collection se eliminan."},
+    {"question": "¿Cómo veo el reflog de una rama específica?", "answer": "Usa 'git reflog show <nombre-rama>' para ver solo los movimientos de esa rama específica."}
+  ]
+}

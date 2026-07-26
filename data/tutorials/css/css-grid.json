@@ -1,0 +1,46 @@
+{
+  "id": "css-grid",
+  "title": "CSS Grid",
+  "introduction": "CSS Grid Layout es un sistema de diseño bidimensional que permite crear layouts complejos con filas y columnas de forma declarativa. Es la herramienta más potente de CSS para maquetar páginas web completas.",
+  "sections": [
+    {
+      "title": "Creando un grid básico",
+      "content": "Para activar CSS Grid, establece display: grid en el contenedor. Luego define las columnas con grid-template-columns y las filas con grid-template-rows. Los elementos hijos se colocan automáticamente en las celdas del grid.",
+      "code": "/* Grid básico de 3 columnas */\n.grid-basico {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;  /* 3 columnas iguales */\n  gap: 1rem;\n}\n\n/* Columnas con diferentes anchos */\n.grid-sidebar {\n  display: grid;\n  grid-template-columns: 250px 1fr;    /* sidebar + contenido */\n  gap: 2rem;\n  min-height: 100vh;\n}\n\n/* repeat() para repetir patrones */\n.grid-galeria {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr); /* 4 columnas iguales */\n  gap: 1.5rem;\n}\n\n/* Usando minmax para columnas responsivas */\n.grid-auto {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));\n  gap: 1rem;\n}\n\n/* Definir filas */\n.grid-layout {\n  display: grid;\n  grid-template-rows: 80px 1fr 60px;    /* header contenido footer */\n  grid-template-columns: 250px 1fr;\n  min-height: 100vh;\n}\n\n/* Nombre de áreas de grid */\n.grid-areas {\n  display: grid;\n  grid-template-areas:\n    \"header  header  header\"\n    \"sidebar main    aside\"\n    \"footer  footer  footer\";\n  grid-template-columns: 200px 1fr 200px;\n  grid-template-rows: 60px 1fr 50px;\n  gap: 0;\n  min-height: 100vh;\n}\n\n.header  { grid-area: header; }\n.sidebar { grid-area: sidebar; }\n.main    { grid-area: main; }\n.aside   { grid-area: aside; }\n.footer  { grid-area: footer; }",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Propiedades de los elementos del grid",
+      "content": "Los elementos del grid pueden posicionarse explícitamente con grid-column y grid-row, o colocarse en áreas nombradas con grid-area. Esto te da control total sobre dónde se ubica cada elemento en la cuadrícula.",
+      "code": "/* Posicionamiento explícito */\n.elemento-destacado {\n  grid-column: 1 / 3;    /* desde la línea 1 hasta la 3 (2 columnas) */\n  grid-row: 1;\n}\n\n/* Ocupar todas las columnas */\n.banner-completo {\n  grid-column: 1 / -1;   /* desde la primera hasta la última columna */\n}\n\n/* Grid area shorthand */\n.hero {\n  grid-area: 1 / 1 / 2 / -1;  /* fila 1, columna 1, hasta la última columna */\n}\n\n/* Ejemplo práctico: tarjeta destacada */\n.grid-productos {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 1rem;\n}\n\n.producto-destacado {\n  grid-column: span 2;   /* ocupa 2 columnas */\n  grid-row: span 2;      /* ocupa 2 filas */\n  background: linear-gradient(135deg, #667eea, #764ba2);\n  color: white;\n}\n\n/* Centrar un elemento en su celda */\n.celda-centrada {\n  display: grid;\n  place-items: center;   /* shorthand para justify + align */\n}\n\n/* Alineación individual */\n.elemento-abajo-derecha {\n  justify-self: end;\n  align-self: end;\n}\n\n/* Cambiar el orden visual */\n@media (max-width: 768px) {\n  .grid-layout {\n    grid-template-columns: 1fr;\n    grid-template-areas:\n      \"header\"\n      \"main\"\n      \"sidebar\"\n      \"footer\";\n  }\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Unidades fr y funcionalidades avanzadas",
+      "content": "La unidad fr (fracción) representa una fracción del espacio disponible en el grid. Junto con minmax(), repeat() y auto-fill/auto-fit, permite crear layouts completamente responsivos sin media queries.",
+      "code": "/* fr: fracción del espacio disponible */\n.layout-fr {\n  display: grid;\n  grid-template-columns: 1fr 3fr;   /* contenido 4 veces más ancho */\n  gap: 1rem;\n}\n\n/* Minmax para límites flexibles */\n.grid-minmax {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\n  gap: 2rem;\n}\n\n/* Columnas de ancho fijo + flexible */\n.grid-sidebar-flex {\n  display: grid;\n  grid-template-columns: minmax(200px, 250px) 1fr;\n  gap: 1.5rem;\n}\n\n/* Grid explícito + implícito */\n.grid-mezcla {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  grid-auto-rows: minmax(100px, auto);  /* filas automáticas */\n  gap: 1rem;\n}\n\n/* Dense packing: rellenar huecos */\n.grid-dense {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  grid-auto-flow: dense;  /* rellena huecos automáticamente */\n  gap: 1rem;\n}\n\n/* Grid con repeat auto-fill vs auto-fit */\n/* auto-fill: mantiene columnas vacías si sobran */\n.grid-auto-fill {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));\n  gap: 1rem;\n}\n\n/* auto-fit: colapsa columnas vacías, estira las existentes */\n.grid-auto-fit {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n  gap: 1rem;\n}\n\n/* Ejemplo: dashboard con paneles */\n.dashboard {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));\n  grid-auto-rows: 200px;\n  gap: 1.5rem;\n  padding: 1.5rem;\n}\n\n.panel-grande {\n  grid-column: span 2;\n  grid-row: span 2;\n}\n\n.panel-estrecho {\n  grid-row: span 2;\n}",
+      "codeLanguage": "css"
+    },
+    {
+      "title": "Grid para layouts completos de página",
+      "content": "CSS Grid brilla cuando se usa para layouts completos de página. Puedes crear estructuras con header, sidebar, contenido principal y footer de forma limpia y mantenible, con transiciones responsivas usando solo CSS.",
+      "code": "/* Layout completo de página */\n.pagina {\n  display: grid;\n  grid-template-areas:\n    \"nav    nav    nav\"\n    \"aside  main   aside-derecha\"\n    \"footer footer footer\";\n  grid-template-columns: 220px 1fr 200px;\n  grid-template-rows: 60px auto 50px;\n  min-height: 100vh;\n  gap: 0;\n}\n\n.nav        { grid-area: nav; }\n.aside      { grid-area: aside; }\n.main       { grid-area: main; padding: 2rem; }\n.aside-derecha { grid-area: aside-derecha; }\n.footer     { grid-area: footer; }\n\n/* Responsive: tablet */\n@media (max-width: 1024px) {\n  .pagina {\n    grid-template-areas:\n      \"nav    nav\"\n      \"aside  main\"\n      \"footer footer\";\n    grid-template-columns: 180px 1fr;\n  }\n}\n\n/* Responsive: móvil */\n@media (max-width: 768px) {\n  .pagina {\n    grid-template-areas:\n      \"nav\"\n      \"main\"\n      \"aside\"\n      \"footer\";\n    grid-template-columns: 1fr;\n  }\n}\n\n/* Header con grid */\n.header-completo {\n  display: grid;\n  grid-template-columns: auto 1fr auto;\n  align-items: center;\n  gap: 1.5rem;\n  padding: 0 2rem;\n  height: 60px;\n  background: #2c3e50;\n  color: white;\n}\n\n/* Galería de imágenes con tamaños variables */\n.galeria-masonry {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));\n  grid-auto-rows: 200px;\n  grid-auto-flow: dense;\n  gap: 0.5rem;\n}\n\n.galeria-masonry .img-grande {\n  grid-column: span 2;\n  grid-row: span 2;\n}\n\n.galeria-masonry .img-ancha {\n  grid-column: span 2;\n}\n\n.galeria-masonry .img-alta {\n  grid-row: span 2;\n}\n\n.galeria-masonry .imagen {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n}",
+      "codeLanguage": "css"
+    }
+  ],
+  "conclusion": "CSS Grid es el sistema de layout más potente de CSS. Con conceptos como fr, minmax(), grid-template-areas y auto-fit, puedes crear layouts complejos y completamente responsivos de forma declarativa y limpia.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar Grid en lugar de Flexbox?",
+      "answer": "Usa Grid cuando necesitas controlar filas Y columnas simultáneamente (layout bidimensional). Usa Flexbox cuando trabajas en una sola dimensión (una fila o una columna) o para alinear elementos dentro de un componente. Grid es ideal para layouts de página, Flexbox para componentes."
+    },
+    {
+      "question": "¿Qué diferencia hay entre auto-fill y auto-fit?",
+      "answer": "auto-fill crea tantas columnas como quepan en el contenedor, manteniendo espacios vacías si sobran. auto-fit colapsa las columnas vacías y estira las existentes para llenar el espacio. La diferencia es visible cuando hay pocas columnas: auto-fit las estira, auto-fill deja espacio vacío."
+    },
+    {
+      "question": "¿Puedo anidar grids?",
+      "answer": "Sí, puedes crear un grid dentro de otro grid. Un elemento que es hijo de un grid y a su vez tiene display: grid, funciona como un sub-grid en términos de comportamiento. También existe la propiedad sub-grid para heredar las líneas del grid padre."
+    }
+  ]
+}

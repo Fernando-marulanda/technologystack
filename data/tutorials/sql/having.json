@@ -1,0 +1,42 @@
+{
+  "id": "having",
+  "title": "HAVING",
+  "introduction": "HAVING filtra resultados después de que GROUP BY ha agrupado los datos. A diferencia de WHERE, que filtra antes de agrupar, HAVING puede usar funciones de agregación en sus condiciones.",
+  "sections": [
+    {
+      "title": "HAVING básico",
+      "content": "HAVING se aplica después de GROUP BY y permite filtrar grupos según condiciones que involucren funciones de agregación, algo que WHERE no puede hacer.",
+      "code": "SELECT categoria, COUNT(*) AS Total\nFROM productos\nGROUP BY categoria\nHAVING COUNT(*) > 5;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "HAVING con funciones de agregación",
+      "content": "Puedes usar cualquier función de agregación en HAVING para filtrar grupos que cumplan condiciones estadísticas específicas.",
+      "code": "SELECT categoria, AVG(precio) AS PrecioPromedio\nFROM productos\nGROUP BY categoria\nHAVING AVG(precio) > 100;\n\nSELECT categoria, SUM(stock) AS StockTotal\nFROM productos\nGROUP BY categoria\nHAVING SUM(stock) > 1000;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "WHERE vs HAVING",
+      "content": "WHERE filtra filas individuales antes de agrupar, mientras que HAVING filtra grupos después de la agrupación. WHERE no puede usar funciones de agregación, HAVING sí.",
+      "code": "-- WHERE filtra filas antes de agrupar\nSELECT categoria, COUNT(*) AS Total\nFROM productos\nWHERE precio > 50\nGROUP BY categoria\nHAVING COUNT(*) > 3;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "HAVING con múltiples condiciones",
+      "content": "Puedes combinar varias condiciones en HAVING usando AND y OR, así como con WHERE. Esto permite crear filtros de grupos más precisos.",
+      "code": "SELECT categoria,\n       COUNT(*) AS Cantidad,\n       AVG(precio) AS PrecioPromedio\nFROM productos\nGROUP BY categoria\nHAVING COUNT(*) > 3 AND AVG(precio) > 80;\n\nSELECT YEAR(fecha_registro) AS Ano,\n       MONTH(fecha_registro) AS Mes,\n       COUNT(*) AS NuevosUsuarios\nFROM usuarios\nGROUP BY YEAR(fecha_registro), MONTH(fecha_registro)\nHAVING COUNT(*) > 10 AND MONTH(fecha_registro) IN (6, 7, 8);",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "HAVING es la herramienta para filtrar resultados agregados. Recuerda: WHERE filtra filas, HAVING filtra grupos. Usa cada uno según la etapa del procesamiento que necesites.",
+  "faq": [
+    {
+      "question": "¿Puedo usar WHERE y HAVING juntos?",
+      "answer": "Sí, es muy común. WHERE filtra las filas antes de agrupar, y luego HAVING filtra los grupos resultantes según condiciones de agregación."
+    },
+    {
+      "question": "¿Es eficiente usar HAVING?",
+      "answer": "HAVING puede ser menos eficiente que WHERE porque procesa los datos después de agrupar. Cuando sea posible, filtra primero con WHERE antes de hacer GROUP BY."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "js-loops",
+  "title": "Bucles y iteración",
+  "introduction": "Los bucles permiten ejecutar código repetidamente. JavaScript ofrece varios tipos de bucles: for, while, do...while, for...in, for...of y métodos de array. Elegir el bucle adecuado depende de tu caso de uso.",
+  "sections": [
+    {
+      "title": "Bucles clásicos",
+      "content": "for, while y do...while son los bucles fundamentales. El bucle for es el más usado cuando conoces el número de iteraciones, mientras que while es útil cuando la condición determina la finalización.",
+      "code": "// Bucle for\nconsole.log('Contando con for:');\nfor (let i = 1; i <= 5; i++) {\n  console.log(`Iteración ${i}`);\n}\n\n// Bucle while\nconsole.log('\\nContando con while:');\nlet contador = 0;\nwhile (contador < 5) {\n  contador++;\n  console.log(`Contador: ${contador}`);\n}\n\n// Bucle do...while (se ejecuta al menos una vez)\nconsole.log('\\nDo...while:');\nlet intentos = 0;\ndo {\n  intentos++;\n  console.log(`Intento ${intentos}`);\n} while (intentos < 3);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "for...of y for...in",
+      "content": "for...of recorre valores iterables (arreglos, strings, Maps, Sets). for...in recorre las propiedades enumerables de un objeto. Son más limpios que los bucles clásicos para ciertos casos.",
+      "code": "// for...of - recorre valores\nconst colores = ['rojo', 'verde', 'azul'];\nfor (const color of colores) {\n  console.log(`Color: ${color}`);\n}\n\n// for...of con strings\nconst palabra = 'Hola';\nfor (const letra of palabra) {\n  console.log(`Letra: ${letra}`);\n}\n\n// for...in - recorre claves de objeto\nconst persona = {\n  nombre: 'Ana',\n  edad: 25,\n  ciudad: 'Madrid'\n};\n\nfor (const clave in persona) {\n  console.log(`${clave}: ${persona[clave]}`);\n}\n\n// Usar hasOwnProperty para evitar propiedades heredadas\nfor (const clave in persona) {\n  if (persona.hasOwnProperty(clave)) {\n    console.log(`${clave}: ${persona[clave]}`);\n  }\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "break y continue",
+      "content": "break detiene el bucle completamente, mientras que continue salta a la siguiente iteración. Ambos son útiles para controlar el flujo dentro de un bucle.",
+      "code": "// break - salir del bucle\nconsole.log('Buscando un número:');\nconst numeros = [4, 8, 15, 16, 23, 42];\nfor (const num of numeros) {\n  if (num === 23) {\n    console.log('¡Encontré 23!');\n    break;\n  }\n  console.log(`Revisando: ${num}`);\n}\n\n// continue - saltar iteración\nconsole.log('\\nNúmeros impares:');\nfor (let i = 1; i <= 10; i++) {\n  if (i % 2 === 0) continue; // Saltar pares\n  console.log(i);\n}\n\n// Labels con bucles anidados\nconsole.log('\\nLabels:');\nfor (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 3; j++) {\n    if (i === 1 && j === 1) break; // Solo sale del bucle interno\n    console.log(`${i},${j}`);\n  }\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Métodos de iteración de arrays",
+      "content": "Los arrays tienen métodos incorporados para iterar: forEach, map, filter, reduce, some, every. Son alternativas funcionales a los bucles tradicionales.",
+      "code": "const frutas = ['manzana', 'plátano', 'naranja', 'uva', 'fresa'];\n\n// forEach - ejecuta una función por cada elemento\nfrutas.forEach((fruta, indice) => {\n  console.log(`${indice + 1}. ${fruta}`);\n});\n\n// map - transforma cada elemento y retorna nuevo array\nconst frutasMayusculas = frutas.map(f => f.toUpperCase());\nconsole.log(frutasMayusculas);\n\n// filter - retorna elementos que cumplen condición\nconst frutasLargas = frutas.filter(f => f.length > 5);\nconsole.log(frutasLargas); // ['plátano', 'naranja']\n\n// reduce - acumula en un solo valor\nconst longitudTotal = frutas.reduce((sum, f) => sum + f.length, 0);\nconsole.log(`Longitud total: ${longitudTotal}`); // 25\n\n// some - ¿alguno cumple?\nconsole.log(frutas.some(f => f.startsWith('n'))); // true\n\n// every - ¿todos cumplen?\nconsole.log(frutas.every(f => f.length > 2)); // true",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Los bucles son herramientas esenciales para repetir tareas. Usa for cuando conozcas el número de iteraciones, while para condiciones complejas, for...of para iterar valores, y los métodos de array para operaciones funcionales sobre colecciones.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar for...of vs forEach?",
+      "answer": "for...of permite usar break, continue y return para salir. forEach no soporta break/continue y siempre recorre todo el array. Usa for...of cuando necesites control sobre la iteración, y forEach para efectos secundarios simples."
+    },
+    {
+      "question": "¿Es while más peligroso que for?",
+      "answer": "Puede serlo si la condición nunca se vuelve falsa, creando un bucle infinito. for es generalmente más seguro porque la inicialización, condición e incremento están en una sola línea visible."
+    },
+    {
+      "question": "¿Puedo anidar métodos de array?",
+      "answer": "Sí, puedes encadenar métodos como map, filter y reduce. Cada uno retorna un nuevo array, permitiendo pipelines de transformación de datos elegantes y legibles."
+    }
+  ]
+}

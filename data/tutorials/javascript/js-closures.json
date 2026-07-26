@@ -1,0 +1,46 @@
+{
+  "id": "js-closures",
+  "title": "Closures",
+  "introduction": "Un closure es cuando una función 'recuerda' las variables de su ámbito exterior aunque esa función se ejecute en un ámbito diferente. Los closures son uno de los conceptos más poderosos de JavaScript.",
+  "sections": [
+    {
+      "title": "¿Qué es un closure?",
+      "content": "Un closure se forma cuando una función interna accede a variables de su función exterior, incluso después de que la función exterior haya terminado de ejecutarse.",
+      "code": "function crearSaludo(saludo) {\n  // La función interna es un closure\n  return function(nombre) {\n    return `${saludo}, ${nombre}!`;\n  };\n}\n\nconst saludarHola = crearSaludo('Hola');\nconst saludarAdios = crearSaludo('Adiós');\n\nconsole.log(saludarHola('Carlos'));    // ¡Hola, Carlos!\nconsole.log(saludarAdios('María'));   // ¡Adiós, María!\n\n// La variable 'saludo' sigue accesible\n// aunque crearSaludo ya terminó",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Closure para encapsular estado",
+      "content": "Los closures permiten crear variables privadas. La función exterior actúa como un contenedor que protege el estado interno del acceso externo directo.",
+      "code": "function crearContador() {\n  let cuenta = 0; // Variable privada\n  \n  return {\n    incrementar() {\n      cuenta++;\n      return cuenta;\n    },\n    decrementar() {\n      cuenta--;\n      return cuenta;\n    },\n    obtener() {\n      return cuenta;\n    }\n  };\n}\n\nconst contador = crearContador();\nconsole.log(contador.incrementar()); // 1\nconsole.log(contador.incrementar()); // 2\nconsole.log(contador.decrementar()); // 1\nconsole.log(contador.obtener());     // 1\n\n// console.log(contador.cuenta); // undefined (no accesible)",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Closure en bucles",
+      "content": "Un caso clásico de closures es el problema de closures en bucles. Cada iteración crea su propio scope con let, mientras que var comparte el mismo scope.",
+      "code": "// Problema con var (closure compartido)\nfor (var i = 0; i < 3; i++) {\n  setTimeout(function() {\n    console.log(`var: ${i}`); // 3, 3, 3\n  }, 100);\n}\n\n// Solución con let (closure por iteración)\nfor (let j = 0; j < 3; j++) {\n  setTimeout(function() {\n    console.log(`let: ${j}`); // 0, 1, 2\n  }, 100);\n}\n\n// Solución con IIFE (cada closure captura su propio i)\nfor (var k = 0; k < 3; k++) {\n  (function(valor) {\n    setTimeout(function() {\n      console.log(`IIFE: ${valor}`); // 0, 1, 2\n    }, 100);\n  })(k);\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Closure práctico: fábrica de funciones",
+      "content": "Los closures son ideales para crear fábricas de funciones que generan funciones personalizadas con comportamiento preconfigurado.",
+      "code": "function crearMultiplicador(factor) {\n  return function(numero) {\n    return numero * factor;\n  };\n}\n\nconst doble = crearMultiplicador(2);\nconst triple = crearMultiplicador(3);\nconst porcentaje = crearMultiplicador(0.15);\n\nconsole.log(doble(5));       // 10\nconsole.log(triple(5));      // 15\nconsole.log(porcentaje(200)); // 30\n\n// Closure para validación\nfunction crearValidador(regex) {\n  return function(texto) {\n    return regex.test(texto);\n  };\n}\n\nconst esEmail = crearValidador(/^[^@]+@[^@]+\\.[^@]+$/);\nconst esTelefono = crearValidador(/^\\d{10}$/);\n\nconsole.log(esEmail('test@email.com'));  // true\nconsole.log(esTelefono('1234567890'));   // true",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Los closures son un patrón fundamental en JavaScript que permite encapsular estado, crear funciones personalizadas y resolver problemas comunes como el comportamiento de variables en bucles. Dominar los closures te convertirá en un programador más eficiente.",
+  "faq": [
+    {
+      "question": "¿Los closures consumen más memoria?",
+      "answer": "Sí, los closures mantienen referencias a las variables de su ámbito exterior, lo que puede impedir que el garbage collector las elimine. En la mayoría de los casos esto no es un problema, pero en aplicaciones con muchos closures grandes, debes ser consciente de ello."
+    },
+    {
+      "question": "¿Qué es una IIFE?",
+      "answer": "IIFE significa 'Immediately Invoked Function Expression'. Es una función que se ejecuta inmediatamente después de ser definida. Se usa para crear un scope aislado y evitar contaminar el scope global."
+    },
+    {
+      "question": "¿Puedo modificar la variable encapsulada por un closure?",
+      "answer": "Depende de cómo se exponga. Si la función exterior retorna objetos con métodos que modifican la variable, sí puedes modificarla indirectamente. Si no hay métodos expuestos, la variable permanece privada."
+    }
+  ]
+}

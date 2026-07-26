@@ -1,0 +1,43 @@
+{
+  "id": "best-practices",
+  "title": "Buenas prácticas con Git",
+  "introduction": "Adoptar buenas prácticas con Git mejora la colaboración y mantiene el historial del proyecto limpio y comprensible. Aprenderás convenciones de mensajes de commit, ramas y archivos .gitignore.",
+  "sections": [
+    {
+      "title": "Mensajes de Commit Conventivos",
+      "content": "Usa el formato Conventional Commits para mensajes claros y consistentes. Incluye un tipo, alcance opcional y descripción concisa del cambio.",
+      "code": "git commit -m \"feat: agrega autenticación con JWT\"\ngit commit -m \"fix: corrige validación del formulario de registro\"\ngit commit -m \"docs: actualiza guía de instalación\"\ngit commit -m \"refactor: extrae lógica de base de datos a servicio separado\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Estructura de Ramas",
+      "content": "Sigue un modelo de ramas como Git Flow o GitHub Flow para mantener el desarrollo organizado. Crea ramas feature desde main para cada tarea.",
+      "code": "git checkout main\ngit checkout -b feature/autenticacion-jwt\ngit checkout -b fix/validacion-formulario\ngit checkout -b release/v2.0.0",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Configurar .gitignore",
+      "content": "El archivo .gitignore evita que archivos generados, sensibles o del sistema se suban al repositorio. Siempre inclúyelo al inicio del proyecto.",
+      "code": "cat > .gitignore << 'EOF'\n# Dependencias\nnode_modules/\n\n# Archivos de sistema\n.DS_Store\nThumbs.db\n\n# Variables de entorno\n.env\n.env.local\n\n# Build\ndist/\nbuild/\n*.log\nEOF\ngit add .gitignore\ngit commit -m \"chore: agrega .gitignore\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Commits Pequeños y Enfocados",
+      "content": "Cada commit debe representar un cambio lógico y completo. Evita commits que mezclen múltiples funcionalidades o correcciones no relacionadas.",
+      "code": "# ✅ Bueno: un commit por funcionalidad\ngit add src/auth/\ngit commit -m \"feat: implementa autenticación JWT\"\n\n# ❌ Malo: múltiples cambios en un commit\ngit add .\ngit commit -m \"varios cambios\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Pull Antes de Push",
+      "content": "Siempre haz pull o fetch+merge antes de push para asegurarte de tener los últimos cambios y evitar conflictos innecesarios.",
+      "code": "git pull origin main --rebase\ngit push origin feature/autenticacion-jwt",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Seguir buenas prácticas facilita la colaboración, reduce conflictos y hace que tu proyecto sea más mantenible a largo plazo.",
+  "faq": [
+    {"question": "¿Qué tipos de commit existen?", "answer": "Los comunes son: feat (nueva función), fix (corrección), docs (documentación), style (formato), refactor, test, chore (tareas)."},
+    {"question": "¿Debo hacer commit de archivos .env?", "answer": "Nunca. Los archivos .env contienen secretos. Agrégalos al .gitignore y usa .env.example como plantilla."},
+    {"question": "¿Cuánto debe durar un branch feature?", "answer": "Lo menos posible. Si dura más de unos días, haz merges frecuentes desde main para evitar conflictos grandes."}
+  ]
+}

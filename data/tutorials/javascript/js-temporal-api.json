@@ -1,0 +1,46 @@
+{
+  "id": "js-temporal-api",
+  "title": "Temporal API en JavaScript",
+  "introduction": "Temporal es una nueva API de fecha y hora que reemplazará a Date. Ofrece inmutabilidad, precisión exacta, soporte de zona horaria y calendarios, y elimina las numerosas trampas de la API Date actual.",
+  "sections": [
+    {
+      "title": "Crear fechas con Temporal",
+      "content": "Temporal ofrece múltiples tipos para diferentes necesidades: PlainDate (solo fecha), PlainTime (solo hora), PlainDateTime (fecha y hora), ZonedDateTime (con zona horaria) y Duration (duración). Todos son inmutables.",
+      "code": "// PlainDate - Solo fecha (sin hora)\nconst hoy = Temporal.Now.plainDateISO();\nconsole.log(hoy.toString()); // '2026-07-24'\nconsole.log(hoy.year); // 2026\nconsole.log(hoy.month); // 7\nconsole.log(hoy.day); // 24\nconsole.log(hoy.dayOfWeek); // 5 (viernes)\n\n// Crear fecha específica\nconst navidad = Temporal.PlainDate.from('2026-12-25');\nconsole.log(navidad.dayOfWeek); // 5 (viernes)\n\n// PlainTime - Solo hora\nconst ahora = Temporal.Now.plainTimeISO();\nconsole.log(ahora.toString()); // '14:30:00.123456789'\nconsole.log(ahora.hour); // 14\nconsole.log(ahora.minute); // 30\nconsole.log(ahora.second); // 0\n\n// PlainDateTime - Fecha y hora\nconst fechaHora = Temporal.PlainDateTime.from('2026-07-24T14:30:00');\nconsole.log(fechaHora.toString()); // '2026-07-24T14:30:00'\n\n// ZonedDateTime - Con zona horaria\nconst enMadrid = Temporal.Now.zonedDateTimeISO();\nconsole.log(enMadrid.toString()); // '2026-07-24T14:30:00+02:00[Europe/Madrid]'\nconsole.log(enMadrid.timeZone); // 'Europe/Madrid'\n\n// En una zona horaria específica\nconst enTokio = Temporal.Now.zonedDateTimeISO('Asia/Tokyo');\nconsole.log(enTokio.toString()); // '2026-07-24T21:30:00+09:00[Asia/Tokyo]'",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Operaciones con fechas (inmutables)",
+      "content": "Todos los objetos Temporal son inmutables. Las operaciones como sumar, restar y comparar crean nuevos objetos en lugar de modificar los existentes. Esto elimina bugs comunes con la API Date.",
+      "code": "const fecha = Temporal.PlainDate.from('2026-07-24');\n\n// Sumar/restar duration\nconst enUnaSemana = fecha.add({ days: 7 });\nconsole.log(enUnaSemana.toString()); // '2026-07-31'\n\nconst haceUnMes = fecha.subtract({ months: 1 });\nconsole.log(haceUnMes.toString()); // '2026-06-24'\n\n// Original sin cambios (inmutabilidad)\nconsole.log(fecha.toString()); // '2026-07-24'\n\n// Operaciones encadenadas\nconst resultado = fecha\n  .add({ years: 1, months: 2, days: 3 })\n  .subtract({ weeks: 1 });\nconsole.log(resultado.toString());\n\n// Duration - Representar duraciones\nconst duracion = Temporal.Duration.from({\n  hours: 2,\n  minutes: 30,\n  seconds: 45\n});\nconsole.log(duracion.toString()); // 'PT2H30M45S'\nconsole.log(duracion.total({ unit: 'minutes' })); // 150.75\n\n// Diferencia entre fechas\nconst fecha1 = Temporal.PlainDate.from('2026-01-15');\nconst fecha2 = Temporal.PlainDate.from('2026-07-24');\n\nconst diff = fecha2.since(fecha1);\nconsole.log(diff.toString()); // 'P190D' (190 días)\nconsole.log(diff.days); // 190\n\nconst diffDetallada = fecha2.since(fecha1, { largestUnit: 'months' });\nconsole.log(diffDetallada.toString()); // 'P6M9D'\nconsole.log(diffDetallada.months); // 6\nconsole.log(diffDetallada.days); // 9",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Manejo de zonas horarias",
+      "content": "Temporal maneja zonas horarias de forma nativa y correcta. Puedes convertir entre zonas, manejar horarios de verano y obtener información de zona sin los problemas de la API Date.",
+      "code": "// Crear en zona horaria específica\nconst cita = Temporal.ZonedDateTime.from({\n  year: 2026,\n  month: 7,\n  day: 24,\n  hour: 15,\n  minute: 0,\n  timeZone: 'Europe/Madrid'\n});\n\nconsole.log(cita.toString()); // '2026-07-24T15:00:00+02:00[Europe/Madrid]'\n\n// Convertir a otra zona horaria\nconst enNuevaYork = cita.withTimeZone('America/New_York');\nconsole.log(enNuevaYork.toString()); // '2026-07-24T09:00:00-04:00[America/New_York]'\n\nconst enTokio = cita.withTimeZone('Asia/Tokyo');\nconsole.log(enTokio.toString()); // '2026-07-24T22:00:00+09:00[Asia/Tokyo]'\n\n// Manejar DST (horario de verano)\nconst antesDST = Temporal.ZonedDateTime.from({\n  year: 2026,\n  month: 3,\n  day: 29,\n  hour: 1,\n  timeZone: 'Europe/Madrid'\n});\n\nconst despuesDST = antesDST.add({ hours: 3 });\nconsole.log(antesDST.toString()); // 01:00 UTC+1\nconsole.log(despuesDST.toString()); // 05:00 UTC+2 (hora de verano)\n\n// Listar zonas horarias disponibles\nconst zonas = Temporal.TimeZone.timeZones();\nconsole.log(`Total zonas: ${zonas.length}`);\nconsole.log(zonas.filter(z => z.startsWith('America/')));\n\n// Obtener offset de zona horaria\nconst zona = Temporal.TimeZone.from('Europe/Madrid');\nconst offset = zona.getOffsetStringForPlainDateTime(\n  Temporal.PlainDateTime.from('2026-07-24T12:00:00')\n);\nconsole.log(offset); // '+02:00'",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Comparación y ordenación",
+      "content": "Temporal proporciona métodos de comparación limpios y consistentes. Los objetos son comparables directamente con los operadores de comparación, y se pueden ordenar arrays de fechas de forma trivial.",
+      "code": "const eventos = [\n  Temporal.PlainDate.from('2026-03-15'),\n  Temporal.PlainDate.from('2026-01-10'),\n  Temporal.PlainedDate.from('2026-12-25'),\n  Temporal.PlainDate.from('2026-07-24'),\n  Temporal.PlainDate.from('2026-06-01')\n];\n\n// Ordenar fechas\nconst ordenadas = [...eventos].sort((a, b) => a.compare(b));\nconsole.log(ordenadas.map(f => f.toString()));\n// ['2026-01-10', '2026-03-15', '2026-06-01', '2026-07-24', '2026-12-25']\n\n// Comparar fechas\nconst fecha1 = Temporal.PlainDate.from('2026-07-24');\nconst fecha2 = Temporal.PlainDate.from('2026-12-25');\n\nconsole.log(fecha1.compare(fecha2)); // -1 (fecha1 es anterior)\nconsole.log(fecha2.compare(fecha1)); // 1 (fecha2 es posterior)\nconsole.log(fecha1.compare(fecha1)); // 0 (iguales)\n\n// Verificar igualdad\nconst copia = Temporal.PlainDate.from('2026-07-24');\nconsole.log(fecha1.equals(copia)); // true\nconsole.log(fecha1 === copia); // false (son objetos diferentes)\n\n// Filtrar eventos futuros\nconst hoy = Temporal.Now.plainDateISO();\nconst futuros = eventos.filter(e => e.compare(hoy) >= 0);\nconsole.log(`Eventos futuros: ${futuros.length}`);\n\n// Encontrar el evento más cercano\nconst masCercano = eventos\n  .filter(e => e.compare(hoy) >= 0)\n  .sort((a, b) => a.compare(b))[0];\n\nconsole.log(`Próximo evento: ${masCercano?.toString()}`);\n\n// Rangos de fechas\nfunction* generarRango(inicio, fin, paso = { days: 1 }) {\n  let actual = inicio;\n  while (actual.compare(fin) <= 0) {\n    yield actual;\n    actual = actual.add(paso);\n  }\n}\n\nconst semana = [...generarRango(\n  Temporal.PlainDate.from('2026-07-20'),\n  Temporal.PlainDate.from('2026-07-26'),\n  { days: 1 }\n)];\n\nconsole.log(semana.map(f => f.toString()));\n// ['2026-07-20', '2026-07-21', ..., '2026-07-26']",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Temporal API es el futuro del manejo de fechas en JavaScript. Su inmutabilidad, soporte de zonas horarias y API limpia eliminan las trampas más comunes de Date. Aunque aún está en proceso de estandarización, ya está disponible en los navegadores más recientes y es recomendable empezar a usarla.",
+  "faq": [
+    {
+      "question": "¿Reemplazará Temporal a Date completamente?",
+      "answer": "Sí, eventualmente. Temporal está diseñado para reemplazar Date, pero Date no se eliminará por razones de compatibilidad. Las nuevas aplicaciones deberían usar Temporal, y el código existente se migrará gradualmente."
+    },
+    {
+      "question": "¿Temporal funciona en todos los navegadores actualmente?",
+      "answer": "Temporal está disponible en Chrome 127+, Firefox 128+ y otros navegadores modernos. Para navegadores más antiguos, puedes usar polyfills como @js-temporal/polyfill que implementan la especificación completa."
+    },
+    {
+      "question": "¿Es Temporal más rápido que Date?",
+      "answer": "Temporal es generalmente más rápido que Date para operaciones complejas porque evita mutaciones. Para operaciones simples, Date puede ser ligeramente más rápido debido a su implementación nativa más antigua. La diferencia es insignificante para la mayoría de casos."
+    }
+  ]
+}

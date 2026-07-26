@@ -1,0 +1,42 @@
+{
+  "id": "bash-functions",
+  "title": "Funciones en Bash",
+  "introduction": "Las funciones permiten reutilizar código y organizar scripts. Aprenderás a definir funciones, usar return, variables locales y manejar argumentos.",
+  "sections": [
+    {
+      "title": "Definir una función",
+      "content": "Puedes definir funciones con la palabra clave function o simplemente con paréntesis. Ambas formas son equivalentes.",
+      "code": "# Forma 1:\nsaludar() {\n  echo \"¡Hola, $1!\"\n}\n\n# Forma 2:\nfunction despedir {\n  echo \"Adiós, $1!\"\n}\n\nsaludar \"Carlos\"\ndespedir \"María\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Variables locales con local",
+      "content": "Usa local para declarar variables dentro de una función. Sin local, la variable sería global y podría causar conflictos.",
+      "code": "calcular() {\n  local RESULTADO=0\n  RESULTADO=$(($1 + $2))\n  echo \"Suma: $RESULTADO\"\n}\ncalcular 5 3\necho \"Fuera: $RESULTADO\"  # Vacío",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Retornar valores con return",
+      "content": "return solo retorna números (0-255). Para retornar strings o datos complejos, usa echo y captura la salida con $().",
+      "code": "# return solo acepta números:\nes_par() {\n  if [ $(($1 % 2)) -eq 0 ]; then\n    return 0  # Éxito (verdadero)\n  else\n    return 1  # Fallo (falso)\n  fi\n}\n\nif es_par 4; then\n  echo \"Es par\"\nfi\n\n# Para retornar strings, usa echo:\nobtener_fecha() {\n  echo \"$(date +%Y-%m-%d)\"\n}\nFECHA=$(obtener_fecha)\necho \"Fecha: $FECHA\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Argumentos de función",
+      "content": "Las funciones reciben argumentos igual que scripts: $1, $2, $#. También puedes usar shift para procesar argumentos uno por uno.",
+      "code": "sumar() {\n  local TOTAL=0\n  while [ $# -gt 0 ]; do\n    TOTAL=$(($TOTAL + $1))\n    shift\n  done\n  echo \"Total: $TOTAL\"\n}\nsumar 10 20 30  # Total: 60",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Función de utilidad completa",
+      "content": "Un ejemplo práctico de función bien estructurada con validación de argumentos y mensajes de error.",
+      "code": "backup() {\n  if [ $# -eq 0 ]; then\n    echo \"Uso: backup <directorio>\"\n    return 1\n  fi\n  if [ ! -d \"$1\" ]; then\n    echo \"Error: '$1' no es un directorio\"\n    return 1\n  fi\n  local FECHA=$(date +%Y%m%d_%H%M%S)\n  tar -czf \"backup_$FECHA.tar.gz\" \"$1\"\n  echo \"Backup creado: backup_$FECHA.tar.gz\"\n  return 0\n}\nbackup /home/usuario",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Las funciones hacen tus scripts más legibles y reutilizables. Usa local para evitar conflictos, return para códigos de estado, y echo para retornar datos.",
+  "faq": [
+    {"question": "¿Qué retorna $?", "answer": "$? contiene el código de salida del último comando ejecutado. 0 significa éxito, cualquier otro valor indica error."},
+    {"question": "¿Puedo exportar funciones?", "answer": "Sí, con export -f mi_funcion. Esto las hace disponibles para subprocesos y scripts hijos."}
+  ]
+}

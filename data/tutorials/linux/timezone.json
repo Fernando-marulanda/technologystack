@@ -1,0 +1,42 @@
+{
+  "id": "timezone",
+  "title": "Cómo configurar timezone",
+  "introduction": "Configurar la zona horaria correcta es importante para logs, cron jobs y aplicaciones que dependen de la hora del sistema. En este tutorial aprenderás a gestionar la timezone en Linux.",
+  "sections": [
+    {
+      "title": "Ver la timezone actual",
+      "content": "Puedes consultar la zona horaria con timedatectl, que muestra la hora, zona horaria y si el reloj está sincronizado con NTP.",
+      "code": "timedatectl",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Listar zonas horarias disponibles",
+      "content": "Antes de cambiar, puedes ver todas las zonas horarias disponibles en el sistema.",
+      "code": "timedatectl list-timezones\n timedatectl list-timezones | grep -i madrid",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Cambiar la zona horaria",
+      "content": "Usa timedatectl set-timezone para establecer la zona horaria de forma persistente.",
+      "code": "sudo timedatectl set-timezone Europe/Madrid",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usar la variable de entorno TZ",
+      "content": "Puedes sobrescribir la timezone temporalmente con la variable de entorno TZ, sin afectar a todo el sistema.",
+      "code": "export TZ=\"America/Mexico_City\"\ndate",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Verificar /etc/timezone",
+      "content": "En algunas distribuciones, la zona horaria se almacena en /etc/timezone. Puedes editarlo directamente si es necesario.",
+      "code": "cat /etc/timezone\nsudo echo \"Europe/Madrid\" > /etc/timezone",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Una timezone correcta garantiza la consistencia horaria en todo el sistema. Siempre verifica con timedatectl después de hacer cambios.",
+  "faq": [
+    {"question": "¿Cómo sincronizar la hora con servidores NTP?", "answer": "Usa: sudo timedatectl set-ntp true para habilitar la sincronización automática."},
+    {"question": "¿Qué pasa si la timezone es incorrecta?", "answer": "Los logs tendrán marcas de tiempo erróneas, los cron jobs se ejecutarán en horas inesperadas y las aplicaciones pueden fallar."}
+  ]
+}

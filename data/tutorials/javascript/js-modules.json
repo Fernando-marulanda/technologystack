@@ -1,0 +1,46 @@
+{
+  "id": "js-modules",
+  "title": "Módulos ES6",
+  "introduction": "Los módulos ES6 permiten dividir el código en archivos separados, cada uno con su propio scope. Promueven la encapsulación, reutilización y mantenibilidad del código en proyectos grandes.",
+  "sections": [
+    {
+      "title": "Crear y usar módulos",
+      "content": "Cada archivo JavaScript puede ser un módulo si se declara con type='module' en el script o se usa la extensión .mjs. Los módulos tienen su propio scope y no contaminan el scope global.",
+      "code": "// archivo: matematicas.js\nconst PI = 3.14159;\n\nfunction sumar(a, b) {\n  return a + b;\n}\n\nfunction restar(a, b) {\n  return a - b;\n}\n\nfunction multiplicar(a, b) {\n  return a * b;\n}\n\nexport { PI, sumar, restar, multiplicar };\n\n// archivo: app.js (usando el módulo)\n// <script type=\"module\" src=\"app.js\"></script>\nimport { PI, sumar, multiplicar } from './matematicas.js';\n\nconsole.log(PI); // 3.14159\nconsole.log(sumar(5, 3)); // 8\nconsole.log(multiplicar(4, 5)); // 20",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Exportación por defecto y nombrada",
+      "content": "Un módulo puede tener un export por defecto (uno por módulo) y múltiples exports nombrados. El export por defecto se importa sin llaves, los nombrados con llaves.",
+      "code": "// archivo: calculadora.js\n\n// Export por defecto\nexport default class Calculadora {\n  sumar(a, b) { return a + b; }\n  restar(a, b) { return a - b; }\n  multiplicar(a, b) { return a * b; }\n  dividir(a, b) {\n    if (b === 0) throw new Error('División por cero');\n    return a / b;\n  }\n}\n\n// Exports nombrados\nexport function formatearNumero(num) {\n  return num.toLocaleString('es-ES');\n}\n\nexport const MAX_DECIMALES = 10;\n\n// archivo: app.js\nimport Calculadora, { formatearNumero, MAX_DECIMALES } from './calculadora.js';\n\nconst calc = new Calculadora();\nconsole.log(calc.sumar(10, 5));\nconsole.log(formatearNumero(1234567));\nconsole.log(MAX_DECIMALES);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Importación dinámica",
+      "content": "La importación dinámica permite cargar módulos bajo demanda usando import(). Esto es útil para lazy loading y código splitting.",
+      "code": "// Importación estática (se carga al inicio)\n// import { analizar } from './analytics.js';\n\n// Importación dinámica (carga bajo demanda)\nlet analizar;\n\nasync function inicializarAnalytics() {\n  const modulo = await import('./analytics.js');\n  analizar = modulo.analizar;\n}\n\n// Lazy loading de componentes\nasync function cargarComponente(nombre) {\n  try {\n    const modulo = await import(`./componentes/${nombre}.js`);\n    return modulo.default;\n  } catch (error) {\n    console.error(`Error cargando ${nombre}:`, error);\n    return null;\n  }\n}\n\n// Uso con eventos\ndocument.querySelector('#btn-reportes')\n  .addEventListener('click', async () => {\n    const { generarReporte } = await import('./reportes.js');\n    generarReporte();\n  });\n\n// Import con condición\nif (window.innerWidth < 768) {\n  const { LayoutMovil } = await import('./layout-movil.js');\n} else {\n  const { LayoutEscritorio } = await import('./layout-escritorio.js');\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Re-exportar módulos",
+      "content": "Puedes re-exportar módulos desde un archivo central para crear una API pública que oculte la estructura interna de tu aplicación.",
+      "code": "// archivo: index.js (punto de entrada)\n\n// Re-exportar todo de un módulo\nexport * from './matematicas.js';\n\n// Re-exportar elementos específicos\nexport { sumar, restar } from './operaciones.js';\n\n// Renombrar exports\nexport { sumar as suma } from './operaciones.js';\n\n// Re-exportar default\nexport { default as Calculadora } from './calculadora.js';\n\n// Crear un namespace\nimport * as Utils from './utilidades.js';\nconsole.log(Utils.formatearFecha(new Date()));\nconsole.log Utils.validarEmail('test@email.com');\n\n// archivo: app.js\nimport { sumar, Calculadora } from './index.js';\n// No necesitas saber la estructura interna de archivos",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Los módulos ES6 son esenciales para organizar código en proyectos JavaScript modernos. Usa exports nombrados para múltiples elementos, export default para la exportación principal, y importación dinámica para lazy loading.",
+  "faq": [
+    {
+      "question": "¿Por qué mis módulos no funcionan en el navegador?",
+      "answer": "Asegúrate de usar type='module' en la etiqueta script. Los módulos ES6 requieren CORS (no funcionan con file://) y el navegador debe soportarlos. También verifica que las rutas de importación tengan la extensión .js."
+    },
+    {
+      "question": "¿Cuál es la diferencia entre import y require?",
+      "answer": "import es la sintaxis ES6 (estándar), es estático y funciona en navegadores y Node.js moderno. require es CommonJS (legacy), dinámico y funciona en Node.js. import es preferido en código nuevo."
+    },
+    {
+      "question": "¿Puedo importar archivos JSON como módulos?",
+      "answer": "Sí, pero depende del entorno. En Node.js puedes usar import datos from './datos.json' con la configuración adecuada. En navegadores necesitas usar fetch para cargar JSON."
+    }
+  ]
+}

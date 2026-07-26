@@ -1,0 +1,46 @@
+{
+  "id": "js-structured-clone",
+  "title": "Structured Clone en JavaScript",
+  "introduction": "structuredClone() crea una copia profunda de un objeto usando el algoritmo de clonación estructurada del navegador. Es superior a JSON.parse(JSON.stringify()) porque soporta tipos como Date, RegExp, Map, Set, ArrayBuffer y más.",
+  "sections": [
+    {
+      "title": "Básicos de structuredClone",
+      "content": "structuredClone() copia profundamente un objeto, preservando el tipo y la estructura de todos los valores anidados. A diferencia de Object.assign() o spread, crea copias completamente independientes del original.",
+      "code": "// Copia profunda simple\nconst original = {\n  nombre: 'María',\n  edad: 30,\n  direccion: {\n    ciudad: 'Madrid',\n    codigoPostal: '28001'\n  },\n  hobbies: ['lectura', 'programación', 'música']\n};\n\nconst copia = structuredClone(original);\n\n// Modificar la copia no afecta al original\ncopia.nombre = 'Carlos';\ncopia.direccion.ciudad = 'Barcelona';\ncopia.hobbies.push('pintura');\n\nconsole.log(original.nombre); // 'María' (sin cambios)\nconsole.log(original.direccion.ciudad); // 'Madrid' (sin cambios)\nconsole.log(original.hobbies.length); // 3 (sin cambios)\n\nconsole.log(copia.nombre); // 'Carlos'\nconsole.log(copia.direccion.ciudad); // 'Barcelona'\nconsole.log(copia.hobbies.length); // 4\n\n// Comparar con JSON (limitado)\nconst obj = {\n  fecha: new Date(),\n  regex: /test/gi,\n  mapa: new Map([['clave', 'valor']]),\n  conjunto: new Set([1, 2, 3])\n};\n\nconst copiaJSON = JSON.parse(JSON.stringify(obj));\nconsole.log(typeof copiaJSON.fecha); // 'string' (pierde tipo Date)\nconsole.log(copiaJSON.regex); // {} (pierde RegExp)\nconsole.log(copiaJSON.mapa); // undefined (pierde Map)\n\nconst copiaEstructurada = structuredClone(obj);\nconsole.log(copiaEstructurada.fecha instanceof Date); // true\nconsole.log(copiaEstructurada.regex instanceof RegExp); // true\nconsole.log(copiaEstructurada.mapa instanceof Map); // true\nconsole.log(copiaEstructurada.conjunto instanceof Set); // true",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Tipos soportados por clonación",
+      "content": "structuredClone soporta una amplia variedad de tipos incluyendo objetos, arrays, Map, Set, Date, RegExp, ArrayBuffer, Typed Arrays, Blob, File, ImageData y más. Esto lo hace ideal para clonar datos complejos de aplicaciones reales.",
+      "code": "// Todos los tipos soportados\nconst datosComplejos = {\n  // Tipos primitivos\n  texto: 'hola',\n  numero: 42,\n  booleano: true,\n  nulo: null,\n  indefinido: undefined,\n  big: 123n,\n  nan: NaN,\n  infinito: Infinity,\n\n  // Objetos especiales\n  fecha: new Date('2026-01-15'),\n  regex: /pattern/gi,\n  error: new Error('test error'),\n  mapa: new Map([['key1', 'value1'], ['key2', 'value2']]),\n  conjunto: new Set([1, 2, 3, 4, 5]),\n\n  // ArrayBuffer y Typed Arrays\n  buffer: new ArrayBuffer(16),\n  uint8: new Uint8Array([1, 2, 3, 4]),\n  float32: new Float32Array([3.14, 2.71]),\n\n  // Estructuras anidadas\n  objetoAnidado: {\n    nivel2: {\n      nivel3: {\n        array: [1, { a: 2 }, [3, 4]],\n        set: new Set(['a', 'b']),\n        map: new Map([['x', new Date()]])\n      }\n    }\n  }\n};\n\nconst clon = structuredClone(datosComplejos);\n\nconsole.log(clon.fecha instanceof Date); // true\nconsole.log(clon.mapa instanceof Map); // true\nconsole.log(clon.conjunto instanceof Set); // true\nconsole.log(clon.uint8 instanceof Uint8Array); // true\nconsole.log(clon.buffer.byteLength); // 16\n\n// Verificar independencia\nclon.mapa.set('key3', 'value3');\nclon.conjunto.add(6);\nclon.uint8[0] = 99;\n\nconsole.log(datosComplejos.mapa.has('key3')); // false\nconsole.log(datosComplejos.conjunto.has(6)); // false\nconsole.log(datosComplejos.uint8[0]); // 1",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Copia parcial con transferencia",
+      "content": "structuredClone soporta transferencia de ArrayBuffer, moviendo la propiedad del buffer sin copiar datos. Esto es eficiente para buffers grandes cuando el original ya no se necesita después de la clonación.",
+      "code": "// Transferencia de ArrayBuffer\nconst bufferOriginal = new ArrayBuffer(1024 * 1024); // 1 MB\nconst vista = new Uint8Array(bufferOriginal);\nvista[0] = 42;\n\n// Clonar con transferencia (mover, no copiar)\nconst clonTransferido = structuredClone(\n  { datos: vista },\n  { transfer: [bufferOriginal] }\n);\n\nconsole.log(clonTransferido.datos[0]); // 42\nconsole.log(bufferOriginal.byteLength); // 0 (buffer transferido)\nconsole.log(clonTransferido.datos.buffer.byteLength); // 1048576\n\n// Copia parcial de objetos grandes\nconst objetoGrande = {\n  metadata: { id: 1, nombre: 'Test' },\n  datos: new Float64Array(10000),\n  configuracion: { tema: 'oscuro' }\n};\n\n// Clonar solo la metadata\nconst soloMetadata = structuredClone(objetoGrande.metadata);\nconsole.log(soloMetadata); // { id: 1, nombre: 'Test' }\n\n// Clonar todo excepto datos pesados\nconst sinDatos = {\n  ...objetoGrande,\n  datos: null // Evitar copiar el array grande\n};\nconst clonLigero = structuredClone(sinDatos);\nconsole.log(clonLigero.datos); // null",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Estructuras de datos con clonación",
+      "content": "structuredClone es ideal para copiar estructuras de datos complejas como grafos, árboles y estructuras con referencias circulares. El algoritmo de clonación detecta las referencias circulares para evitar loops infinitos.",
+      "code": "// Grafo con referencias circulares\nclass Nodo {\n  constructor(nombre) {\n    this.nombre = nombre;\n    this.hijos = [];\n    this.padre = null;\n  }\n\n  agregarHijo(hijo) {\n    this.hijos.push(hijo);\n    hijo.padre = this; // Referencia circular\n  }\n}\n\n// Construir árbol\nconst raiz = new Nodo('Raíz');\nconst hijo1 = new Nodo('Hijo 1');\nconst hijo2 = new Nodo('Hijo 2');\nconst nieto = new Nodo('Nieto 1');\n\nraiz.agregarHijo(hijo1);\nraiz.agregarHijo(hijo2);\nhijo1.agregarHijo(nieto);\n\n// Clonar árbol completo con referencias circulares\nconst clonArbol = structuredClone(raiz);\n\nconsole.log(clonArbol.nombre); // 'Raíz'\nconsole.log(clonArbol.hijos[0].nombre); // 'Hijo 1'\nconsole.log(clonArbol.hijos[0].padre === clonArbol); // true (referencias preservadas)\nconsole.log(clonArbol.hijos[0].hijos[0].padre === clonArbol.hijos[0]); // true\n\n// Verificar independencia\nclonArbol.nombre = 'Clon Raíz';\nclonArbol.hijos[0].nombre = 'Clon Hijo 1';\n\nconsole.log(raiz.nombre); // 'Raíz' (original intacto)\nconsole.log(hijo1.nombre); // 'Hijo 1' (original intacto)\n\n// Estado con estructura compleja\nconst estado = {\n  usuario: { nombre: 'Ana', preferencias: new Map() },\n  historial: new Set(),\n  temporal: new Date()\n};\nestado.usuario.preferencias.set('tema', 'oscuro');\nestado.historial.add('accion1');\n\nconst estadoCopia = structuredClone(estado);\n\n// Modificar copia\nestadoCopia.usuario.preferencias.set('idioma', 'es');\n\nconsole.log(estado.usuario.preferencias.has('idioma')); // false\nconsole.log(estadoCopia.usuario.preferencias.has('idioma')); // true",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "structuredClone() es la forma moderna y confiable de crear copias profundas en JavaScript. Soporta una amplia variedad de tipos nativos, maneja referencias circulares y permite transferencia de buffers. Es superior a JSON.parse(JSON.stringify()) en casi todos los casos y debe ser tu herramienta de elección para clonación de objetos.",
+  "faq": [
+    {
+      "question": "¿structuredClone falla con algún tipo de dato?",
+      "answer": "Sí. No puede clonar funciones, DOM nodes, propiedades con getters/setters, símbolos como claves, o prototipos de clases personalizados. Tampoco puede clonar objetos con constructores personalizados sin un toJSON() personalizado."
+    },
+    {
+      "question": "¿Es structuredClone más rápido que JSON.parse(JSON.stringify())?",
+      "answer": "Para objetos simples, JSON puede ser más rápido. Para objetos con tipos especiales (Date, Map, Set), structuredClone es más rápido porque no necesita conversión intermedia. El rendimiento depende de la complejidad y los tipos del objeto."
+    },
+    {
+      "question": "¿Puedo clonar solo parte de un objeto?",
+      "answer": "No directamente con structuredClone. Primero extrae la parte que quieres clonar, luego aplícale structuredClone(). Por ejemplo: structuredClone(objeto.subobjeto). No hay opción de path filtering en el algoritmo de clonación."
+    }
+  ]
+}

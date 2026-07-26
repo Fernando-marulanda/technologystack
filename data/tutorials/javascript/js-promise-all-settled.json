@@ -1,0 +1,46 @@
+{
+  "id": "js-promise-all-settled",
+  "title": "Promise.allSettled en JavaScript",
+  "introduction": "Promise.allSettled espera a que todas las Promises se resuelvan (ya sea con éxito o error) y retorna un array con el estado de cada una. Es ideal para cuando necesitas el resultado de todas las operaciones sin que una falla detenga el proceso.",
+  "sections": [
+    {
+      "title": "Concepto básico de Promise.allSettled",
+      "content": "A diferencia de Promise.all que se rechaza con el primer error, Promise.allSettled nunca se rechaza. Siempre se resuelve con un array de objetos que contienen el estado ('fulfilled' o 'rejected') y el valor/error de cada Promise.",
+      "code": "const operaciones = [\n  Promise.resolve('Éxito 1'),\n  Promise.reject(new Error('Error 1')),\n  Promise.resolve('Éxito 2'),\n  Promise.reject(new Error('Error 2')),\n  Promise.resolve('Éxito 3')\n];\n\nPromise.allSettled(operaciones).then(resultados => {\n  resultados.forEach((resultado, i) => {\n    if (resultado.status === 'fulfilled') {\n      console.log(`Op ${i + 1}: ✅ ${resultado.value}`);\n    } else {\n      console.log(`Op ${i + 1}: ❌ ${resultado.reason.message}`);\n    }\n  });\n});\n// Op 1: ✅ Éxito 1\n// Op 2: ❌ Error 1\n// Op 3: ✅ Éxito 2\n// Op 4: ❌ Error 2\n// Op 5: ✅ Éxito 3\n\n// Contar éxitos y fallos\nPromise.allSettled(operaciones).then(resultados => {\n  const exitosos = resultados.filter(r => r.status === 'fulfilled');\n  const fallidos = resultados.filter(r => r.status === 'rejected');\n\n  console.log(`Exitosos: ${exitosos.length}`); // 3\n  console.log(`Fallidos: ${fallidos.length}`); // 2\n  console.log(`Tasa de éxito: ${(exitosos.length / resultados.length * 100)}%`); // 60%\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Procesamiento selectivo de resultados",
+      "content": "Promise.allSettled permite procesar resultados de forma selectiva, manejando éxitos y errores por separado. Esto es útil para reportes de procesamiento por lotes donde cada elemento puede fallar independientemente.",
+      "code": "async function procesarLote(items) {\n  const operaciones = items.map(async (item) => {\n    try {\n      // Simular procesamiento que puede fallar\n      if (item.id % 3 === 0) {\n        throw new Error(`Item ${item.id}: Error de validación`);\n      }\n      if (item.id % 5 === 0) {\n        throw new Error(`Item ${item.id}: Timeout`);\n      }\n\n      return {\n        id: item.id,\n        nombre: item.nombre,\n        procesado: true,\n        timestamp: Date.now()\n      };\n    } catch (error) {\n      // Re-lanzar con más contexto\n      throw {\n        id: item.id,\n        nombre: item.nombre,\n        error: error.message,\n        timestamp: Date.now()\n      };\n    }\n  });\n\n  const resultados = await Promise.allSettled(operaciones);\n\n  const exitosos = [];\n  const fallidos = [];\n\n  resultados.forEach(resultado => {\n    if (resultado.status === 'fulfilled') {\n      exitosos.push(resultado.value);\n    } else {\n      fallidos.push(resultado.reason);\n    }\n  });\n\n  return {\n    exitosos,\n    fallidos,\n    estadisticas: {\n      total: items.length,\n      procesados: exitosos.length,\n      fallidos: fallidos.length,\n      tasaExito: ((exitosos.length / items.length) * 100).toFixed(1) + '%'\n    }\n  };\n}\n\n// Ejecutar\nconst items = Array.from({ length: 15 }, (_, i) => ({\n  id: i + 1,\n  nombre: `Item ${i + 1}`\n}));\n\nconst reporte = await procesarLote(items);\nconsole.log('Estadísticas:', reporte.estadisticas);\nconsole.log('Fallidos:', reporte.fallidos.map(f => f.error));",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Patrón de retry parcial",
+      "content": "Promise.allSettled permite implementar un retry inteligente donde solo se reintentan las operaciones que fallaron, manteniendo los éxitos originales. Esto es eficiente para procesamiento de lotes con tasa de error variable.",
+      "code": "async function procesarConRetry(items, maxRetries = 2) {\n  let pendingItems = [...items];\n  const exitosos = [];\n  const fallidosFinales = [];\n\n  for (let intento = 0; intento <= maxRetries; intento++) {\n    console.log(`\nIntento ${intento + 1}: ${pendingItems.length} items pendientes`);\n\n    const operaciones = pendingItems.map(async (item) => {\n      // Simular procesamiento\n      const exito = Math.random() > 0.3; // 70% de éxito\n      if (!exito) {\n        throw new Error(`Fallo en item ${item.id}`);\n      }\n      return { ...item, procesado: true, intento };\n    });\n\n    const resultados = await Promise.allSettled(operaciones);\n\n    pendingItems = [];\n\n    resultados.forEach((resultado, i) => {\n      if (resultado.status === 'fulfilled') {\n        exitosos.push(resultado.value);\n      } else {\n        if (intento < maxRetries) {\n          pendingItems.push(items.find(item =>\n            item.id === items.find(it => it === pendingItems[i])?.id\n          ) || pendingItems[i]);\n        } else {\n          fallidosFinales.push({\n            ...pendingItems[i],\n            error: resultado.reason.message\n          });\n        }\n      }\n    });\n  }\n\n  return {\n    exitosos,\n    fallidos: fallidosFinales,\n    total: items.length\n  };\n}\n\n// Ejecutar con retry\nconst datos = Array.from({ length: 10 }, (_, i) => ({\n  id: i + 1,\n  nombre: `Tarea ${i + 1}`\n}));\n\nconst resultado = await procesarConRetry(datos);\nconsole.log(`\nResultado final: ${resultado.exitosos.length} éxitos, ${resultado.fallidos.length} fallidos`);",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Integración con APIs y servicios",
+      "content": "Promise.allSettled es ideal para consultas múltiples a APIs donde cada consulta puede fallar independientemente. Permite mostrar todos los resultados disponibles sin que una consulta fallida bloquee las demás.",
+      "code": "async function consultarAPIMultiples(endpoints) {\n  const consultas = endpoints.map(async ({ nombre, url, timeout }) => {\n    const controlador = new AbortController();\n    const temporizador = setTimeout(\n      () => controlador.abort(),\n      timeout || 5000\n    );\n\n    try {\n      const respuesta = await fetch(url, {\n        signal: controlador.signal,\n        headers: { 'Accept': 'application/json' }\n      });\n\n      clearTimeout(temporizador);\n\n      if (!respuesta.ok) {\n        throw new Error(`HTTP ${respuesta.status}: ${respuesta.statusText}`);\n      }\n\n      const datos = await respuesta.json();\n      return { nombre, url, datos, exitoso: true };\n    } catch (error) {\n      clearTimeout(temporizador);\n      return {\n        nombre,\n        url,\n        error: error.name === 'AbortError'\n          ? 'Timeout' \n          : error.message,\n        exitoso: false\n      };\n    }\n  });\n\n  const resultados = await Promise.allSettled(consultas);\n\n  return {\n    exitosos: resultados\n      .filter(r => r.status === 'fulfilled' && r.value.exitoso)\n      .map(r => r.value),\n    fallidos: resultados\n      .filter(r => r.status === 'fulfilled' && !r.value.exitoso)\n      .map(r => r.value),\n    erroresSistema: resultados\n      .filter(r => r.status === 'rejected')\n      .map(r => ({ error: r.reason }))\n  };\n}\n\n// Uso\nconst apis = [\n  { nombre: 'Usuarios', url: '/api/usuarios', timeout: 3000 },\n  { nombre: 'Productos', url: '/api/productos', timeout: 3000 },\n  { nombre: 'Pedidos', url: '/api/pedidos', timeout: 3000 },\n  { nombre: 'Inventario', url: '/api/inventario', timeout: 3000 }\n];\n\nconst datos = await consultarAPIMultiples(apis);\nconsole.log(`Éxitos: ${datos.exitosos.length}`);\nconsole.log(`Fallidos: ${datos.fallidos.length}`);\n\n// Mostrar resultados disponibles\nfor (const fuente of datos.exitosos) {\n  console.log(`${fuente.nombre}: ${fuente.datos.length} registros`);\n}\n\n// Reportar errores\nfor (const fuente of datos.fallidos) {\n  console.log(`${fuente.nombre}: ERROR - ${fuente.error}`);\n}",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Promise.allSettled es la herramienta correcta cuando necesitas resultados de todas las Promises sin que una falla afecte a las demás. Es ideal para procesamiento por lotes, consultas a múltiples APIs y escenarios donde la disponibilidad parcial es mejor que nada. Siempre prefierelo sobre Promise.all cuando los errores individuales son esperados.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar Promise.allSettled vs Promise.all?",
+      "answer": "Usa Promise.allSettled cuando los errores individuales son esperados y quieres procesar todos los resultados (éxitos y fallos). Usa Promise.all cuando todas las operaciones son obligatorias y una falla debería detener todo el proceso."
+    },
+    {
+      "question": "¿Promise.allSettled rechaza alguna vez?",
+      "answer": "No. Promise.allSettled siempre se resuelve, incluso si todas las Promises fallan. Retorna un array donde cada elemento indica si se resolvió (fulfilled) o rechazó (rejected). Esto la hace más predecible que Promise.all."
+    },
+    {
+      "question": "¿Se puede usar con un iterable vacío?",
+      "answer": "Sí. Promise.allSettled([]) se resuelve inmediatamente con un array vacío []. Esto es útil cuando la cantidad de operaciones es dinámica y puede ser cero."
+    }
+  ]
+}

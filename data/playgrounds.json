@@ -1,0 +1,555 @@
+[
+  {
+    "id": "html",
+    "title": "HTML Playground",
+    "slug": "html",
+    "description": "Escribe y previsualiza HTML en tiempo real con vista de resultado en iframe.",
+    "category": "Web",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 8l-3 4 3 4M17 8l3 4-3 4M14 4l-4 16\"/></svg>",
+    "language": "html",
+    "defaultCode": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Mi Pagina</title>\n  <style>\n    body { font-family: system-ui; padding: 2rem; }\n    h1 { color: #3B82F6; }\n  </style>\n</head>\n<body>\n  <h1>Hola Mundo</h1>\n  <p>Edita este codigo para ver los cambios.</p>\n</body>\n</html>",
+    "examples": [
+      {"title": "Estructura basica", "code": "<!DOCTYPE html>\n<html>\n<head><title>Mi Pagina</title></head>\n<body>\n  <h1>Hola Mundo</h1>\n</body>\n</html>"},
+      {"title": "Formulario", "code": "<form>\n  <label>Nombre: <input type=\"text\" name=\"nombre\"></label><br><br>\n  <label>Email: <input type=\"email\" name=\"email\"></label><br><br>\n  <button type=\"submit\">Enviar</button>\n</form>"},
+      {"title": "Tabla", "code": "<table border=\"1\">\n  <tr><th>Nombre</th><th>Edad</th></tr>\n  <tr><td>Ana</td><td>25</td></tr>\n  <tr><td>Carlos</td><td>30</td></tr>\n</table>"}
+    ],
+    "relatedTools": ["html-formatter", "html-preview"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["html"]
+  },
+  {
+    "id": "css",
+    "title": "CSS Playground",
+    "slug": "css",
+    "description": "Generadores CSS interactivos: Box Shadow, Gradient, Flexbox, Grid, Transform, Animations, Clip Path.",
+    "category": "Web",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 9h8M8 15h5\"/></svg>",
+    "language": "css",
+    "defaultCode": "body {\n  font-family: system-ui;\n  background: #0B1120;\n  color: white;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-height: 100vh;\n}\n\n.card {\n  background: #1F2937;\n  border-radius: 12px;\n  padding: 2rem;\n  box-shadow: 0 4px 24px rgba(0,0,0,0.3);\n}",
+    "examples": [
+      {"title": "Flexbox center", "code": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-height: 100vh;\n  background: #0B1120;\n}"},
+      {"title": "Grid layout", "code": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 1rem;\n  padding: 1rem;\n}"},
+      {"title": "Animacion", "code": "@keyframes pulse {\n  0%, 100% { transform: scale(1); }\n  50% { transform: scale(1.05); }\n}\n\n.box {\n  animation: pulse 2s infinite;\n  background: #3B82F6;\n  width: 100px;\n  height: 100px;\n  border-radius: 8px;\n}"}
+    ],
+    "relatedTools": ["css-formatter", "css-minifier", "gradient-generator"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["css"]
+  },
+  {
+    "id": "javascript",
+    "title": "JavaScript Playground",
+    "slug": "javascript",
+    "description": "Ejecuta JavaScript en el navegador y ve los resultados al instante.",
+    "category": "Programming",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 9h8M8 15h5\"/></svg>",
+    "language": "javascript",
+    "defaultCode": "// JavaScript Playground\nconst numeros = [1, 2, 3, 4, 5];\n\nconst dobles = numeros.map(n => n * 2);\nconsole.log('Dobles:', dobles);\n\nconst suma = numeros.reduce((acc, n) => acc + n, 0);\nconsole.log('Suma:', suma);\n\nconst pares = numeros.filter(n => n % 2 === 0);\nconsole.log('Pares:', pares);",
+    "examples": [
+      {"title": "Arrays", "code": "const arr = [1, 2, 3, 4, 5];\nconsole.log('Map:', arr.map(x => x * 2));\nconsole.log('Filter:', arr.filter(x => x > 2));\nconsole.log('Reduce:', arr.reduce((a, b) => a + b, 0));"},
+      {"title": "Async/Await", "code": "async function fetchTodo() {\n  const res = await fetch('https://jsonplaceholder.typicode.com/todos/1');\n  const data = await res.json();\n  console.log(data);\n}\nfetchTodo();"},
+      {"title": "DOM", "code": "document.body.innerHTML = '<h1 style=\"color:blue\">Hello!</h1>';"},
+      {"title": "Date", "code": "const now = new Date();\nconsole.log('Fecha:', now.toLocaleDateString('es-ES'));\nconsole.log('Hora:', now.toLocaleTimeString('es-ES'));"}
+    ],
+    "relatedTools": ["js-formatter", "js-minifier"],
+    "relatedTutorials": ["regex-101"],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["json"]
+  },
+  {
+    "id": "json",
+    "title": "JSON Playground",
+    "slug": "json",
+    "description": "Valida, formatea, explora y compara datos JSON con vista de arbol, estadisticas y conversores.",
+    "category": "Data",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 7V4h16v3M9 20h6M12 4v16\"/></svg>",
+    "language": "json",
+    "defaultCode": "{\n  \"nombre\": \"Technology Stack\",\n  \"version\": \"3.0\",\n  \"herramientas\": 116,\n  \"features\": [\n    \"Cheat Sheets\",\n    \"Tutoriales\",\n    \"Glosario\",\n    \"Comparativas\",\n    \"Playgrounds\"\n  ],\n  \"config\": {\n    \"theme\": \"dark\",\n    \"language\": \"es\",\n    \"seo\": true\n  }\n}",
+    "examples": [
+      {"title": "API Response", "code": "{\n  \"status\": 200,\n  \"data\": {\n    \"users\": [\n      {\"id\": 1, \"name\": \"Ana\", \"email\": \"ana@test.com\"},\n      {\"id\": 2, \"name\": \"Carlos\", \"email\": \"carlos@test.com\"}\n    ],\n    \"total\": 2\n  }\n}"},
+      {"title": "Package.json", "code": "{\n  \"name\": \"mi-proyecto\",\n  \"version\": \"1.0.0\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^18.2.0\"\n  }\n}"}
+    ],
+    "relatedTools": ["json-formatter", "json-validator", "json-minifier", "csv-to-json"],
+    "relatedTutorials": ["json-best-practices"],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["json"],
+    "relatedComparisons": ["json-vs-xml"]
+  },
+  {
+    "id": "typescript",
+    "title": "TypeScript Playground",
+    "slug": "typescript",
+    "description": "Escribe y previsualiza TypeScript con formateo y validacion de tipos.",
+    "category": "Programming",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M9 9l3 3-3 3\"/></svg>",
+    "language": "typescript",
+    "defaultCode": "interface Usuario {\n  id: number;\n  nombre: string;\n  email: string;\n  activo: boolean;\n}\n\nconst usuarios: Usuario[] = [\n  { id: 1, nombre: 'Ana', email: 'ana@test.com', activo: true },\n  { id: 2, nombre: 'Carlos', email: 'carlos@test.com', activo: false }\n];\n\nconst activos = usuarios.filter(u => u.activo);\nconsole.log('Activos:', activos);\n\ntype Respuesta<T> = {\n  data: T;\n  status: number;\n};\n\nconst res: Respuesta<Usuario[]> = { data: usuarios, status: 200 };\nconsole.log('Respuesta:', res);",
+    "examples": [
+      {"title": "Generics", "code": "function identity<T>(arg: T): T {\n  return arg;\n}\n\nconsole.log(identity<string>('hola'));\nconsole.log(identity<number>(42));"},
+      {"title": "Utility Types", "code": "interface User {\n  id: number;\n  name: string;\n  email: string;\n}\n\ntype PartialUser = Partial<User>;\ntype ReadonlyUser = Readonly<User>;\n\nconst partial: PartialUser = { name: 'Ana' };\nconsole.log(partial);"},
+      {"title": "Enums", "code": "enum Status {\n  Active = 'ACTIVO',\n  Inactive = 'INACTIVO',\n  Pending = 'PENDIENTE'\n}\n\nconsole.log(Status.Active);"}
+    ],
+    "relatedTools": ["ts-formatter"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["typescript"]
+  },
+  {
+    "id": "regex",
+    "title": "Regex Playground",
+    "slug": "regex",
+    "description": "Prueba expresiones regulares con matching en tiempo real, grupos, capturas, cheatsheet y explicacion.",
+    "category": "Programming",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 4l3 8-3 8M17 4l-3 8 3 8M13 2l-2 20\"/></svg>",
+    "language": "regex",
+    "defaultCode": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+    "examples": [
+      {"title": "Email", "code": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"},
+      {"title": "URL", "code": "https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)"},
+      {"title": "Telefono", "code": "^\\+?[0-9]{1,4}?[-.\\s]?\\(?[0-9]{1,3}?\\)?[-.\\s]?[0-9]{1,4}[-.\\s]?[0-9]{1,4}$"},
+      {"title": "IP Address", "code": "^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"}
+    ],
+    "relatedTools": ["regex-tester"],
+    "relatedTutorials": ["regex-101"],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["regex"]
+  },
+  {
+    "id": "markdown",
+    "title": "Markdown Playground",
+    "slug": "markdown",
+    "description": "Escribe Markdown con vista previa en vivo, toolbar de formatos, TOC y exportar HTML.",
+    "category": "Web",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 5h14v14H5z\"/><path d=\"M8 9h8M8 13h5\"/></svg>",
+    "language": "markdown",
+    "defaultCode": "# Titulo Principal\n\n## Subtitulo\n\nEste es un parrafo con **negrita** y *cursiva*.\n\n### Lista\n- Item 1\n- Item 2\n- Item 3\n\n### Codigo\n```js\nconsole.log('Hello World');\n```\n\n### Enlace\n[GitHub](https://github.com)",
+    "examples": [
+      {"title": "README basico", "code": "# Mi Proyecto\n\nDescripcion breve del proyecto.\n\n## Instalacion\n\n```bash\nnpm install mi-proyecto\n```\n\n## Uso\n\n```js\nimport { algo } from 'mi-proyecto';\n```"},
+      {"title": "Tabla", "code": "| Nombre | Version |\n|--------|----------|\n| Node   | 20.x     |\n| npm    | 10.x     |"}
+    ],
+    "relatedTools": ["markdown-preview"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": []
+  },
+  {
+    "id": "sql",
+    "title": "SQL Playground",
+    "slug": "sql",
+    "description": "Formatea, valida y explica consultas SQL con resaltado de palabras clave y ejemplos.",
+    "category": "Database",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 18h16M7 10h10M7 14h6\"/></svg>",
+    "language": "sql",
+    "defaultCode": "SELECT u.nombre, u.email, COUNT(p.id) as total_posts\nFROM usuarios u\nLEFT JOIN posts p ON u.id = p.usuario_id\nWHERE u.activo = 1\nGROUP BY u.id\nHAVING total_posts > 5\nORDER BY total_posts DESC\nLIMIT 10;",
+    "examples": [
+      {"title": "SELECT basico", "code": "SELECT * FROM usuarios WHERE activo = 1;"},
+      {"title": "JOIN", "code": "SELECT u.nombre, p.titulo\nFROM usuarios u\nINNER JOIN posts p ON u.id = p.usuario_id\nORDER BY p.fecha DESC;"},
+      {"title": "INSERT", "code": "INSERT INTO usuarios (nombre, email, activo)\nVALUES ('Juan', 'juan@test.com', 1);"},
+      {"title": "UPDATE", "code": "UPDATE usuarios\nSET activo = 0\nWHERE ultimo_login < '2025-01-01';"}
+    ],
+    "relatedTools": ["sql-formatter", "sql-beautifier", "sql-generator"],
+    "relatedTutorials": ["sql-joins"],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["sql"]
+  },
+  {
+    "id": "xml",
+    "title": "XML Playground",
+    "slug": "xml",
+    "description": "Escribe, valida y formatea documentos XML con vista de arbol.",
+    "category": "Data",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 6h16M4 18h16M7 3l-4 4 4 4M17 3l4 4-4 4\"/></svg>",
+    "language": "xml",
+    "defaultCode": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<libro>\n  <titulo>Clean Code</titulo>\n  <autor>Robert C. Martin</autor>\n  <anio>2008</anio>\n  <genero>Programacion</genero>\n  <precio currency=\"USD\">39.99</precio>\n</libro>",
+    "examples": [
+      {"title": "RSS Feed", "code": "<?xml version=\"1.0\"?>\n<rss version=\"2.0\">\n  <channel>\n    <title>Mi Blog</title>\n    <item>\n      <title>Post 1</title>\n      <description>Descripcion</description>\n    </item>\n  </channel>\n</rss>"},
+      {"title": "Config XML", "code": "<config>\n  <database>\n    <host>localhost</host>\n    <port>5432</port>\n    <name>mibd</name>\n  </database>\n</config>"}
+    ],
+    "relatedTools": ["xml-formatter", "xml-validator"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["xml"],
+    "relatedComparisons": ["json-vs-xml"]
+  },
+  {
+    "id": "base64",
+    "title": "Base64 Playground",
+    "slug": "base64",
+    "description": "Codifica y decodifica texto en Base64 en tiempo real.",
+    "category": "Encoding",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/></svg>",
+    "language": "text",
+    "defaultCode": "Hola Mundo desde Technology Stack!",
+    "examples": [
+      {"title": "Texto simple", "code": "Hello World"},
+      {"title": "JSON", "code": "{\"name\": \"TechStack\", \"version\": 3}"},
+      {"title": "URL", "code": "https://techstack.example.com/tools"}
+    ],
+    "relatedTools": ["base64"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": []
+  },
+  {
+    "id": "jwt",
+    "title": "JWT Playground",
+    "slug": "jwt",
+    "description": "Decodifica y explora tokens JWT mostrando header, payload, signature, claims y expiracion.",
+    "category": "Security",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>",
+    "language": "text",
+    "defaultCode": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyLCJleHAiOjE3MTYyMzkwMjIsInJvbGUiOiJhZG1pbiIsInBlcm1pc3Npb25zIjpbInJlYWQiLCJ3cml0ZSJdfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+    "examples": [
+      {"title": "JWT basico", "code": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"},
+      {"title": "JWT con roles", "code": "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiYWRtaW4iLCJ1c2VyX2lkIjoxLCJleHAiOjE3MDAwMDAwMDB9.fake_signature_here"}
+    ],
+    "relatedTools": ["jwt-decoder", "jwt-encoder"],
+    "relatedTutorials": ["jwt-explained"],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["jwt"],
+    "relatedComparisons": ["jwt-vs-sessions"]
+  },
+  {
+    "id": "uuid",
+    "title": "UUID Playground",
+    "slug": "uuid",
+    "description": "Genera y valida UUIDs v1, v4 y v7 con validador integrado.",
+    "category": "Utilities",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"/></svg>",
+    "language": "text",
+    "defaultCode": "",
+    "examples": [
+      {"title": "UUID v4", "code": "550e8400-e29b-41d4-a716-446655440000"},
+      {"title": "UUID v1", "code": "f47ac10b-58cc-4372-a567-0e02b2c3d479"}
+    ],
+    "relatedTools": ["uuid-generator", "uuid-validator", "uuid-batch"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["uuid"]
+  },
+  {
+    "id": "python",
+    "title": "Python Playground",
+    "slug": "python",
+    "description": "Escribe y formatea codigo Python con validacion de sintaxis y ejemplos.",
+    "category": "Programming",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2C6.5 2 6 4 6 4v3h6v1H4s-4-.5-4 5 3.5 5.5 3.5 5.5H9v-3s-.2-3 3-3h5s3 0 3-2V4s.5-2-5-2z\"/><circle cx=\"9.5\" cy=\"5.5\" r=\"1\"/></svg>",
+    "language": "python",
+    "defaultCode": "# Python Playground\ndef fibonacci(n):\n    \"\"\"Genera los primeros n numeros de Fibonacci\"\"\"\n    fib = [0, 1]\n    for i in range(2, n):\n        fib.append(fib[i-1] + fib[i-2])\n    return fib[:n]\n\n# Lista por comprension\ncuadrados = [x**2 for x in range(10)]\nprint('Cuadrados:', cuadrados)\n\n# Fibonacci\nprint('Fibonacci:', fibonacci(10))\n\n# Diccionario\ndatos = {'nombre': 'Python', 'version': 3.12, 'año': 1991}\nfor clave, valor in datos.items():\n    print(f'{clave}: {valor}')",
+    "examples": [
+      {"title": "Decoradores", "code": "def timer(func):\n    import time\n    def wrapper(*args, **kwargs):\n        start = time.time()\n        result = func(*args, **kwargs)\n        print(f'Tiempo: {time.time() - start:.4f}s')\n        return result\n    return wrapper\n\n@timer\ndef suma(n):\n    return sum(range(n))\n\nprint(suma(1000000))"},
+      {"title": "Clases", "code": "class Animal:\n    def __init__(self, nombre, sonido):\n        self.nombre = nombre\n        self.sonido = sonido\n    def hablar(self):\n        return f'{self.nombre} dice {self.sonido}'\n\ncat = Animal('Gato', 'Miau')\nprint(cat.hablar())"},
+      {"title": "Lambda", "code": "nums = [1, 2, 3, 4, 5]\ndobles = list(map(lambda x: x * 2, nums))\npares = list(filter(lambda x: x % 2 == 0, nums))\nprint('Dobles:', dobles)\nprint('Pares:', pares)"}
+    ],
+    "relatedTools": ["python-formatter"],
+    "relatedTutorials": ["python-basics"],
+    "relatedCheatsheets": ["python"],
+    "relatedGlossary": ["python"]
+  },
+  {
+    "id": "php",
+    "title": "PHP Playground",
+    "slug": "php",
+    "description": "Escribe y formatea codigo PHP con validacion y ejemplos.",
+    "category": "Programming",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 9c0 0 0 4 4 4s4-4 4-4\"/></svg>",
+    "language": "php",
+    "defaultCode": "<?php\n// PHP Playground\n$nombre = 'Technology Stack';\necho \"Hola desde $nombre!\\n\";\n\n// Array\n$frutas = ['Manzana', 'Pera', 'Naranja', 'Platano'];\necho 'Frutas: ' . implode(', ', $frutas) . \"\\n\";\n\n// Funcion\nfunction factorial(int $n): int {\n    return $n <= 1 ? 1 : $n * factorial($n - 1);\n}\n\necho 'Factorial de 5: ' . factorial(5) . \"\\n\";\n\n// Clase\nclass Persona {\n    public function __construct(\n        private string $nombre,\n        private int $edad\n    ) {}\n    \n    public function saludar(): string {\n        return \"Hola, soy {$this->nombre} y tengo {$this->edad} anos.\";\n    }\n}\n\n$ana = new Persona('Ana', 25);\necho $ana->saludar() . \"\\n\";\n?>",
+    "examples": [
+      {"title": "Array functions", "code": "<?php\n$nums = [3, 1, 4, 1, 5, 9, 2, 6];\nsort($nums);\necho 'Ordenado: ' . implode(', ', $nums) . \"\\n\";\necho 'Unique: ' . implode(', ', array_unique($nums)) . \"\\n\";\necho 'Reverse: ' . implode(', ', array_reverse($nums)) . \"\\n\";\n?>"},
+      {"title": "PDO Database", "code": "<?php\ntry {\n    $pdo = new PDO('sqlite::memory:');\n    $pdo->exec('CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT)');\n    $pdo->exec(\"INSERT INTO users (name) VALUES ('Ana')\");\n    $stmt = $pdo->query('SELECT * FROM users');\n    while ($row = $stmt->fetch()) {\n        echo $row['name'] . \"\\n\";\n    }\n} catch (PDOException $e) {\n    echo 'Error: ' . $e->getMessage();\n}\n?>"}
+    ],
+    "relatedTools": ["php-formatter"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": ["php"],
+    "relatedGlossary": ["php"]
+  },
+  {
+    "id": "bash",
+    "title": "Bash Playground",
+    "slug": "bash",
+    "description": "Escribe y documenta comandos Bash con explicacion y ejemplos.",
+    "category": "DevOps",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M6 12l4 4 4-4\"/></svg>",
+    "language": "bash",
+    "defaultCode": "#!/bin/bash\n# Bash Playground\n\n# Variables\nNOMBRE=\"TechStack\"\nVERSION=3\necho \"Bienvenido a $NOMBRE v$VERSION\"\n\n# Arrays\nFRUTAS=(\"manzana\" \"pera\" \"naranja\")\nfor fruta in \"${FRUTAS[@]}\"; do\n  echo \"Fruta: $fruta\"\ndone\n\n# Funciones\nsaludar() {\n  local nombre=$1\n  echo \"Hola, $nombre!\"\n}\n\nsaludar \"Mundo\"",
+    "examples": [
+      {"title": "Find files", "code": "# Buscar archivos por extension\nfind . -name \"*.js\" -type f\n\n# Buscar archivos modificados en las ultimas 24h\nfind . -mtime -1 -type f\n\n# Buscar y ejecutar\nfind . -name \"*.log\" -exec rm {} \\;"},
+      {"title": "Git workflow", "code": "# Workflow Git completo\ngit add -a\ngit commit -m \"feat: nueva funcionalidad\"\ngit push origin main\n\n# Branch nuevo\ngit checkout -b feature/nueva-func\ngit add -a\ngit commit -m \"feat: implementar nueva-func\"\ngit push -u origin feature/nueva-func"},
+      {"title": "Procesamiento texto", "code": "# Contar lineas de codigo\nwc -l *.js *.css\n\n# Buscar en archivos\ngrep -r \"TODO\" src/\n\n# Ordenar y unicos\nsort file.txt | uniq -c | sort -rn\n\n# Reemplazar texto\nsed -i 's/old/new/g' file.txt"}
+    ],
+    "relatedTools": ["bash-tester"],
+    "relatedTutorials": ["bash-scripting"],
+    "relatedCheatsheets": ["bash"],
+    "relatedGlossary": ["bash"]
+  },
+  {
+    "id": "powershell",
+    "title": "PowerShell Playground",
+    "slug": "powershell",
+    "description": "Escribe y documenta scripts de PowerShell con formateo y ejemplos.",
+    "category": "DevOps",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 12l4 4M8 8l4 4\"/></svg>",
+    "language": "powershell",
+    "defaultCode": "# PowerShell Playground\n\n# Variables\n$nombre = \"TechStack\"\n$version = 3\nWrite-Host \"Bienvenido a $nombre v$version\"\n\n# Array\n$numeros = 1..5\n$cuadrados = $numeros | ForEach-Object { $_ * $_ }\nWrite-Host \"Cuadrados: $($cuadrados -join ', ')\"\n\n# Funcion\nfunction Get-Saludo {\n    param(\n        [string]$Nombre,\n        [int]$Edad = 0\n    )\n    return \"Hola $Nombre! Tienes $Edad anos.\"\n}\n\nGet-Saludo -Nombre \"Mundo\" -Edad 25",
+    "examples": [
+      {"title": "Get-Process", "code": "# Listar procesos\nGet-Process | Sort-Object CPU -Descending | Select-Object -First 10 Name, CPU, WorkingSet\n\n# Buscar proceso\nGet-Process -Name \"*chrome*\" | Stop-Process -Force"},
+      {"title": "File operations", "code": "# Leer archivo\nGet-Content .\\archivo.txt\n\n# Buscar archivos\nGet-ChildItem -Path . -Recurse -Filter \"*.js\" | Select-Object FullName, Length\n\n# Comprimir\nCompress-Archive -Path .\\carpeta -DestinationPath .\\archive.zip"}
+    ],
+    "relatedTools": ["powershell-tester"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": ["powershell"],
+    "relatedGlossary": ["powershell"]
+  },
+  {
+    "id": "yaml",
+    "title": "YAML Playground",
+    "slug": "yaml",
+    "description": "Formatea, valida y convierte YAML a JSON en tiempo real.",
+    "category": "Data",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M12 5l-4 7h8l-4 7\"/></svg>",
+    "language": "yaml",
+    "defaultCode": "# Configuracion del servidor\nserver:\n  host: localhost\n  port: 8080\n  debug: true\n\ndatabase:\n  driver: postgresql\n  connection:\n    host: db.example.com\n    port: 5432\n    name: mi_base_datos\n    user: admin\n    password: secret\n\n# Lista de servicios\nservices:\n  - name: api\n    port: 3000\n    replicas: 3\n  - name: web\n    port: 80\n    replicas: 2",
+    "examples": [
+      {"title": "Docker Compose", "code": "version: '3.8'\nservices:\n  web:\n    build: .\n    ports:\n      - \"3000:3000\"\n    environment:\n      - NODE_ENV=production\n    depends_on:\n      - db\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_DB: miapp\n      POSTGRES_PASSWORD: secret\n    volumes:\n      - pgdata:/var/lib/postgresql/data\nvolumes:\n  pgdata:"},
+      {"title": "Kubernetes", "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: mi-app\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: mi-app\n  template:\n    metadata:\n      labels:\n        app: mi-app\n    spec:\n      containers:\n      - name: app\n        image: mi-app:latest\n        ports:\n        - containerPort: 8080"}
+    ],
+    "relatedTools": ["yaml-formatter"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["yaml"]
+  },
+  {
+    "id": "cron",
+    "title": "Cron Playground",
+    "slug": "cron",
+    "description": "Edita expresiones cron con explicacion en tiempo real y proximas ejecuciones.",
+    "category": "DevOps",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>",
+    "language": "cron",
+    "defaultCode": "# Minuto Hora Dia Mes DiaSemana Comando\n0 2 * * * /usr/bin/backup.sh\n*/5 * * * * /usr/bin/check-health.sh\n0 9 * * 1-5 /usr/bin/daily-report.sh\n30 18 * * 0 /usr/bin/weekly-summary.sh",
+    "examples": [
+      {"title": "Tareas diarias", "code": "# Backup diario a las 2am\n0 2 * * * /scripts/backup.sh\n\n# Limpieza de cache cada hora\n0 * * * * /scripts/clear-cache.sh\n\n# Reporte semanal los lunes a las 9am\n0 9 * * 1 /scripts/weekly-report.sh"},
+      {"title": "Monitoreo", "code": "# Check cada 5 minutos\n*/5 * * * * /scripts/health-check.sh\n\n# Alerta si disco > 90%\n*/15 * * * * /scripts/disk-alert.sh\n\n# SSL cert check diario\n0 8 * * * /scripts/ssl-check.sh"}
+    ],
+    "relatedTools": ["cron-generator"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": ["linux"],
+    "relatedGlossary": ["cron"]
+  },
+  {
+    "id": "dockerfile",
+    "title": "Dockerfile Playground",
+    "slug": "dockerfile",
+    "description": "Escribe Dockerfiles con explicacion linea por linea y mejores practicas.",
+    "category": "DevOps",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><path d=\"M6 10h2M10 10h2M14 10h2M18 10h2M6 14h12\"/></svg>",
+    "language": "dockerfile",
+    "defaultCode": "# Dockerfile Playground\nFROM node:20-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --only=production\nCOPY . .\nRUN npm run build\n\nFROM node:20-alpine\nWORKDIR /app\nCOPY --from=builder /app/dist ./dist\nCOPY --from=builder /app/node_modules ./node_modules\nEXPOSE 3000\nCMD [\"node\", \"dist/index.js\"]",
+    "examples": [
+      {"title": "Node.js app", "code": "FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --only=production\nCOPY . .\nEXPOSE 3000\nUSER node\nCMD [\"node\", \"server.js\"]"},
+      {"title": "Python app", "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nEXPOSE 8000\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\"]"}
+    ],
+    "relatedTools": ["dockerfile-linter"],
+    "relatedTutorials": ["docker-basics"],
+    "relatedCheatsheets": ["docker"],
+    "relatedGlossary": ["docker"]
+  },
+  {
+    "id": "gitignore",
+    "title": ".gitignore Playground",
+    "slug": "gitignore",
+    "description": "Genera archivos .gitignore automaticamente seleccionando tecnologias.",
+    "category": "DevOps",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 3h18v18H3z\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>",
+    "language": "gitignore",
+    "defaultCode": "# Dependencies\nnode_modules/\n\n# Build output\ndist/\nbuild/\n\n# Environment\n.env\n.env.local\n\n# Logs\n*.log\n\n# OS\n.DS_Store\nThumbs.db",
+    "examples": [
+      {"title": "Node.js", "code": "node_modules/\ndist/\n.env\n.env.local\ncoverage/\n*.log\n.DS_Store\nThumbs.db"},
+      {"title": "Python", "code": "__pycache__/\n*.pyc\n*.pyo\n.env\nvenv/\n.venv/\n*.egg-info/\ndist/\nbuild/\n.pytest_cache/"}
+    ],
+    "relatedTools": ["gitignore-generator"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": ["git"],
+    "relatedGlossary": ["git"]
+  },
+  {
+    "id": "openapi",
+    "title": "OpenAPI Playground",
+    "slug": "openapi",
+    "description": "Escribe y documenta especificaciones OpenAPI/Swagger con validacion.",
+    "category": "API",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4\"/></svg>",
+    "language": "openapi",
+    "defaultCode": "openapi: 3.0.3\ninfo:\n  title: API de Ejemplo\n  version: 1.0.0\n  description: Una API REST de ejemplo\npaths:\n  /usuarios:\n    get:\n      summary: Listar usuarios\n      responses:\n        '200':\n          description: Lista de usuarios\n          content:\n            application/json:\n              schema:\n                type: array\n                items:\n                  $ref: '#/components/schemas/Usuario'\ncomponents:\n  schemas:\n    Usuario:\n      type: object\n      properties:\n        id:\n          type: integer\n        nombre:\n          type: string\n        email:\n          type: string",
+    "examples": [
+      {"title": "CRUD Completo", "code": "openapi: 3.0.3\ninfo:\n  title: Users API\n  version: 1.0.0\npaths:\n  /users:\n    get:\n      summary: Listar\n      responses:\n        '200':\n          description: OK\n    post:\n      summary: Crear\n      requestBody:\n        content:\n          application/json:\n            schema:\n              $ref: '#/components/schemas/User'\n      responses:\n        '201':\n          description: Creado"}
+    ],
+    "relatedTools": [],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["openapi"]
+  },
+  {
+    "id": "toml",
+    "title": "TOML Playground",
+    "slug": "toml",
+    "description": "Escribe y valida archivos TOML con formateo en tiempo real.",
+    "category": "Data",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M7 9h4M7 13h6\"/></svg>",
+    "language": "toml",
+    "defaultCode": "# Configuracion TOML\n[project]\nname = \"mi-proyecto\"\nversion = \"1.0.0\"\nauthors = [\n  \"Juan Perez <juan@example.com>\",\n  \"Ana Garcia <ana@example.com>\"\n]\n\n[database]\nhost = \"localhost\"\nport = 5432\ndbname = \"miapp\"\n\n[database.options]\nssl = true\ntimeout = 30\n\n[[servers]]\nname = \"web-1\"\nip = \"192.168.1.10\"\n\n[[servers]]\nname = \"db-1\"\nip = \"192.168.1.20\"",
+    "examples": [
+      {"title": "Cargo.toml", "code": "[package]\nname = \"mi-app\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\nserde = { version = \"1.0\", features = [\"derive\"] }\ntokio = { version = \"1\", features = [\"full\"] }\n\n[dev-dependencies]\nassert_cmd = \"2.0\""},
+      {"title": "pyproject.toml", "code": "[project]\nname = \"mi-proyecto\"\nversion = \"1.0.0\"\nrequires-python = \">=3.10\"\n\n[tool.pytest]\ntestpaths = [\"tests\"]\n\n[tool.mypy]\nstrict = true"}
+    ],
+    "relatedTools": ["toml-parser"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["toml"]
+  },
+  {
+    "id": "ini",
+    "title": "INI Playground",
+    "slug": "ini",
+    "description": "Escribe y valida archivos de configuracion INI con formateo.",
+    "category": "Data",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M7 9h10M7 13h6\"/></svg>",
+    "language": "ini",
+    "defaultCode": "; Configuracion INI\n[general]\napp_name = Technology Stack\nversion = 3.0\ndebug = true\nlog_level = info\n\n[database]\nhost = localhost\nport = 5432\ndbname = techstack\nuser = admin\npassword = secret\n\n[cache]\ndriver = redis\nhost = 127.0.0.1\nport = 6379\nttl = 3600",
+    "examples": [
+      {"title": "php.ini", "code": "[PHP]\ndisplay_errors = On\nerror_reporting = E_ALL\nupload_max_filesize = 10M\npost_max_size = 10M\nmemory_limit = 256M\nmax_execution_time = 30"},
+      {"title": "nginx.conf", "code": "[server]\nlisten = 80\nserver_name = example.com\nroot = /var/www/html\n\n[location /]\ntry_files = $uri $uri/ =404\n\n[location ~* \\.(css|js)]\nexpires = 30d"}
+    ],
+    "relatedTools": ["ini-parser"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["ini"]
+  },
+  {
+    "id": "csv",
+    "title": "CSV Playground",
+    "slug": "csv",
+    "description": "Convierte CSV a JSON, XML y tablas en tiempo real.",
+    "category": "Data",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18M3 15h18M9 3v18M15 3v18\"/></svg>",
+    "language": "csv",
+    "defaultCode": "nombre,email,edad,ciudad\nAna Perez,ana@test.com,25,Madrid\nCarlos Lopez,carlos@test.com,30,Barcelona\nMaria Garcia,maria@test.com,28,Valencia\nPedro Martin,pedro@test.com,35,Sevilla",
+    "examples": [
+      {"title": "Productos", "code": "id,nombre,precio,stock,categoria\n1,Laptop,999.99,50,Electronica\n2,Mouse,29.99,200,Accesorios\n3,Teclado,79.99,150,Accesorios\n4,Monitor,349.99,75,Electronica\n5,Webcam,59.99,100,Accesorios"},
+      {"title": "Ventas", "code": "fecha,producto,cantidad,total\n2025-01-15,Laptop,2,1999.98\n2025-01-16,Mouse,5,149.95\n2025-01-17,Monitor,1,349.99\n2025-01-18,Teclado,3,239.97"}
+    ],
+    "relatedTools": ["csv-to-json", "json-to-csv"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["csv"]
+  },
+  {
+    "id": "color-lab",
+    "title": "Color Lab",
+    "slug": "color-lab",
+    "description": "Conversor de colores HEX/RGB/HSL/HSV/CMYK, generador de paletas, contraste WCAG y gradientes.",
+    "category": "Design",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"8\" r=\"2\" fill=\"currentColor\"/><circle cx=\"8\" cy=\"14\" r=\"2\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"14\" r=\"2\" fill=\"currentColor\"/></svg>",
+    "language": "color",
+    "defaultCode": "#3B82F6",
+    "examples": [],
+    "relatedTools": ["color-converter", "gradient-generator", "contrast-checker"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["hex-color", "rgb", "hsl"]
+  },
+  {
+    "id": "diff-viewer",
+    "title": "Diff Viewer",
+    "slug": "diff-viewer",
+    "description": "Compara dos textos lado a lado o inline para ver diferencias.",
+    "category": "Utilities",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 3v18M3 12h18\"/><path d=\"M8 8l-4 4 4 4M16 8l4 4-4 4\"/></svg>",
+    "language": "diff",
+    "defaultCode": "function sumar(a, b) {\n  return a + b;\n}\n---\nfunction sumar(a, b) {\n  if (b === 0) throw new Error('Division por cero');\n  return a / b;\n}",
+    "examples": [
+      {"title": "Bug fix", "code": "function dividir(a, b) {\n  return a / b;\n}\n---\nfunction dividir(a, b) {\n  if (b === 0) throw new Error('Division por cero');\n  return a / b;\n}"},
+      {"title": "Refactor", "code": "const users = [];\nfor (let i = 0; i < data.length; i++) {\n  if (data[i].active) {\n    users.push(data[i]);\n  }\n}\n---\nconst users = data.filter(user => user.active);"}
+    ],
+    "relatedTools": ["diff-tool"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": []
+  },
+  {
+    "id": "svg",
+    "title": "SVG Playground",
+    "slug": "svg",
+    "description": "Escribe y previsualiza graficos SVG con editor y optimizacion.",
+    "category": "Design",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><path d=\"M21 15l-5-5L5 21\"/></svg>",
+    "language": "svg",
+    "defaultCode": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\">\n  <defs>\n    <linearGradient id=\"grad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" style=\"stop-color:#3B82F6\" />\n      <stop offset=\"100%\" style=\"stop-color:#8B5CF6\" />\n    </linearGradient>\n  </defs>\n  <circle cx=\"100\" cy=\"100\" r=\"80\" fill=\"url(#grad)\" />\n  <text x=\"100\" y=\"110\" text-anchor=\"middle\" fill=\"white\" font-size=\"24\" font-family=\"system-ui\">SVG</text>\n</svg>",
+    "examples": [
+      {"title": "Icono", "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3B82F6\" stroke-width=\"2\">\n  <path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"/>\n</svg>"},
+      {"title": "Grafico barras", "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\">\n  <rect x=\"20\" y=\"120\" width=\"40\" height=\"60\" fill=\"#3B82F6\" rx=\"4\"/>\n  <rect x=\"80\" y=\"80\" width=\"40\" height=\"100\" fill=\"#8B5CF6\" rx=\"4\"/>\n  <rect x=\"140\" y=\"40\" width=\"40\" height=\"140\" fill=\"#EC4899\" rx=\"4\"/>\n  <rect x=\"200\" y=\"60\" width=\"40\" height=\"120\" fill=\"#10B981\" rx=\"4\"/>\n  <rect x=\"260\" y=\"100\" width=\"40\" height=\"80\" fill=\"#F59E0B\" rx=\"4\"/>\n</svg>"}
+    ],
+    "relatedTools": ["svg-optimizer"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["svg"]
+  },
+  {
+    "id": "unicode",
+    "title": "Unicode Playground",
+    "slug": "unicode",
+    "description": "Explora caracteres Unicode: ASCII, UTF-8, UTF-16, emojis, escapes y analisis detallado.",
+    "category": "Encoding",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><circle cx=\"9\" cy=\"9\" r=\"1\" fill=\"currentColor\"/><circle cx=\"15\" cy=\"9\" r=\"1\" fill=\"currentColor\"/></svg>",
+    "language": "unicode",
+    "defaultCode": "Hola Mundo! Emojis: 🚀❤️🎉 Latin: é ñ ü Japonese: こんにちは",
+    "examples": [
+      {"title": "Emojis", "code": "😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃 😊 😇 🥰 😍 🤩 😘 😗 😚 😙 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🤫 🤔 🤐 🤨 😐 😶 😏 😒 🙄 😬 🤥 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🥵 🥶 🥴 😵 🤯 🤠 🥳 😎 🤓 🧐 😕 😟 🙁 ☹️ 😮 😯 😲 😳 🥺 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡"},
+      {"title": "Simbolos", "code": "© ® ™ ° ± × ÷ ≠ ≈ ≤ ≥ ∞ π Σ Δ Ω α β γ δ ε λ μ σ φ ψ ω ♠ ♣ ♥ ♦ ♪ ♫ ☀ ☁ ☂ ★ ☆ ☎ ✈ ✉ ✓ ✗ ✂ ⌚ ⏰ ⏱ ⏲ ⏳"},
+      {"title": "Flechas", "code": "← ↑ → ↓ ↕ ↗ ↘ ↙ ↚ ↛ ⇐ ⇑ ⇓ ⇒ ⇔ ⇵ ⇶ ⇷ ⇸ ⇹ ⇺ ⇻ ⇼ ⇽ ⇾ ⇿ ⟰ ⟱ ⟴ ⟵ ⟶ ⟷ ⟸ ⟹ ⟺ ⟻ ⟼ ⟽ ⟾ ⟿"}
+    ],
+    "relatedTools": ["unicode-converter"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["unicode"]
+  },
+  {
+    "id": "ascii",
+    "title": "ASCII Playground",
+    "slug": "ascii",
+    "description": "Genera arte ASCII, convierte texto y explora la tabla de caracteres ASCII.",
+    "category": "Encoding",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16M4 19h16M8 9h8M8 15h8\"/></svg>",
+    "language": "ascii",
+    "defaultCode": " _   _      _ _       \n| | | | ___| | | ___  \n| |_| |/ _ \\ | |/ _ \\ \n|  _  |  __/ | | (_) |\n|_| |_|\\___|_|_|\\___/ \n                      \n  ____              _                 \n / ___|___  _ __ __| | ___ _ __   ___ \n| |   / _ \\| '__/ _` |/ _ \\ '_ \\ / _ \\\n| |__| (_) | | | (_| |  __/ | | |  __/\n \\____\\___/|_|  \\__,_|\\___|_| |_|\\___|",
+    "examples": [
+      {"title": "Cara", "code": "  .-\"\"\"\"\"\"\"-.\n.'    ___    '.\n/    /   \\    \\\n|   | o o |    |\n|    \\   /     |\n \\    `-'    /\n  '.         .'\n    `-.___.-'"},
+      {"title": "Caja", "code": "┌──────────────────┐\n│  Hello World!    │\n│  Technology      │\n│  Stack v3.0      │\n└──────────────────┘"},
+      {"title": "Grafico", "code": "  10 |         *\n   8 |       *   *\n   6 |     *       *\n   4 |   *           *\n   2 | *               *\n   0 +------------------\n     Jan Feb Mar Apr May"}
+    ],
+    "relatedTools": ["ascii-art"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["ascii"]
+  },
+  {
+    "id": "url",
+    "title": "URL Encoder/Decoder",
+    "slug": "url",
+    "description": "Codifica y decodifica URLs con percent-encoding en tiempo real.",
+    "category": "Encoding",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></svg>",
+    "language": "text",
+    "defaultCode": "https://ejemplo.com/buscar?q=hola mundo&lang=es&tag=web dev",
+    "examples": [
+      {"title": "Query params", "code": "https://api.example.com/search?q=hello world&limit=10&offset=0"},
+      {"title": "Espacios", "code": "https://ejemplo.com/ruta con espacios/archivo的名字.txt"}
+    ],
+    "relatedTools": ["url-encoder"],
+    "relatedTutorials": [],
+    "relatedCheatsheets": [],
+    "relatedGlossary": ["url"]
+  }
+]

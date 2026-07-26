@@ -1,0 +1,43 @@
+{
+  "id": "delete-files",
+  "title": "Cómo eliminar archivos",
+  "introduction": "Eliminar archivos correctamente es importante para mantener el sistema limpio y liberar espacio. En este tutorial aprenderás a usar rm, rmdir y herramientas de recuperación para una eliminación segura.",
+  "sections": [
+    {
+      "title": "Eliminar archivos con rm",
+      "content": "rm es el comando principal para eliminar archivos en Linux. A diferencia de Windows, los archivos eliminados con rm van directamente al basurero y no se pueden recuperar fácilmente.",
+      "code": "# Eliminar un archivo\nrm archivo.txt\n\n# Eliminar múltiples archivos\nrm archivo1.txt archivo2.txt archivo3.txt\n\n# Eliminar usando comodines\nrm *.jpg\n\n# Eliminar con confirmación\nrm -i archivo.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar directorios con rmdir y rm",
+      "content": "rmdir elimina directorios vacíos de forma segura. Para eliminar directorios con contenido necesitas rm -r. Ten cuidado con rm -rf ya que elimina todo sin confirmación.",
+      "code": "# Eliminar directorio vacío\nrmdir directorio_vacio\n\n# Eliminar directorio y su contenido\nrm -r directorio/\n\n# Eliminar directorio vacío (alternativa)\nrm -d directorio_vacio\n\n# Eliminar todo sin confirmación (PRECAUCIÓN)\nrm -rf directorio/\n\n# Eliminar archivos que coincidan con un patrón\nrm -r /var/cache/*",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminación segura de archivos",
+      "content": "Cuando necesitas eliminar archivos de forma segura para que no puedan ser recuperados, puedes usar herramientas como shred que sobrescribe el archivo múltiples veces antes de eliminarlo.",
+      "code": "# Sobrescribir archivo antes de eliminarlo\nshred -vfz -n 5 archivo_secreto.txt\n\n# Sobrescribir sin eliminar\nshred -vz -n 3 archivo_importante.txt\n\n# Eliminar archivo de forma segura con wipe\nsudo apt install wipe\nwipe -f archivo_sensible.txt\n\n# Verificar que el archivo fue eliminado\nls -la archivo_secreto.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Eliminar archivos antiguos automáticamente",
+      "content": "Puedes usar find combinado con rm para eliminar archivos antiguos automáticamente. Esto es útil para limpiar logs, cachés y archivos temporales periódicamente.",
+      "code": "# Eliminar archivos más antiguos que 7 días\nfind /var/log -name '*.log' -mtime +7 -exec rm -f {} \\;\n\n# Eliminar archivos vacíos\nfind /var/tmp -type f -empty -exec rm -f {} \\;\n\n# Eliminar archivos .tmp en /tmp\nfind /tmp -name '*.tmp' -mtime +1 -exec rm -f {} \\;\n\n# Script de limpieza automática\necho '#!/bin/bash\nfind /var/log -name \"*.log\" -mtime +30 -exec rm -f {} \\;\nfind /tmp -type f -mtime +7 -exec rm -f {} \\;' | sudo tee /usr/local/bin/cleanup.sh",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Evitar eliminación accidental",
+      "content": "Linux ofrece varias formas de proteger archivos importantes contra eliminación accidental, incluyendo el bit inmutable y aliases para confirmar comandos peligrosos.",
+      "code": "# Proteger archivo con bit inmutable (requiere sudo)\nsudo chattr +i archivo_importante.txt\n\n# Intentar eliminar archivo inmutable (fallará)\nrm archivo_importante.txt\n\n# Remover bit inmutable para modificar\nsudo chattr -i archivo_importante.txt\n\n# Crear alias de seguridad en .bashrc\necho 'alias rm=\"rm -i\"' >> ~/.bashrc\nsource ~/.bashrc",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Siempre ten cuidado al usar rm, especialmente con la opción -rf. Usa rm -i para confirmar eliminaciones, shread para eliminación segura y el bit inmutable para proteger archivos críticos.",
+  "faq": [
+    {"question": "¿Puedo recuperar archivos eliminados con rm?", "answer": "No directamente. rm elimina archivos permanentemente en Linux. Existen herramientas de recuperación como testdisk o extundelete pero no son 100% garantizadas. Siempre haz copias de seguridad."},
+    {"question": "¿Es seguro usar rm -rf /?", "answer": "Nunca ejecutes rm -rf / ya que eliminará todo el sistema operativo. Algunas distribuciones modernas protegen contra esto, pero no debes depender de esa protección."},
+    {"question": "¿Cómo elimino archivos que no puedo borrar por permisos?", "answer": "Usa sudo para eliminar archivos que requieren permisos de root. Si el archivo tiene bit inmutable, primero usa sudo chattr -i para removerlo. Para nombres raros usa find con -inum para eliminar por inode."}
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "python-variables",
+  "title": "Variables y tipos de datos",
+  "introduction": "Las variables son contenedores para almacenar datos en Python. En este tutorial aprenderás a crear variables, los diferentes tipos de datos disponibles y cómo manipularlos eficientemente.",
+  "sections": [
+    {
+      "title": "Crear variables",
+      "content": "En Python no necesitas declarar el tipo de una variable. Simplemente asigna un valor con el operador igual y Python infiere el tipo automáticamente.",
+      "code": "nombre = 'Carlos'\nedad = 28\naltura = 1.75\nestudiante = True\n\nprint(type(nombre))    # <class 'str'>\nprint(type(edad))      # <class 'int'>\nprint(type(altura))    # <class 'float'>\nprint(type(estudiante)) # <class 'bool'>",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Tipos de datos numéricos",
+      "content": "Python distingue entre números enteros (int) y decimales (float). A diferencia de otros lenguajes, los enteros en Python tienen precisión arbitraria, lo que permite trabajar con números enormes.",
+      "code": "# Enteros\na = 42\nb = -10\nc = 1_000_000  # Guiones bajos para legibilidad\n\n# Decimales\npi = 3.14159\navogadro = 6.022e23  # Notación científica\n\n# Operaciones numéricas\nprint(f'Suma: {a + b}')\nprint(f'División: {a / 3}')\nprint(f'Entera: {a // 3}')\nprint(f'Módulo: {a % 5}')\nprint(f'Potencia: {2 ** 10}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Cadenas de texto (strings)",
+      "content": "Las cadenas de texto son uno de los tipos más utilizados en Python. Pueden definirse con comillas simples, dobles o triples, y admiten muchas operaciones útiles.",
+      "code": "mensaje = 'Hola Python'\nlargo = 'Programación'\nmultilinea = \"\"\"Esta es una\ncadena multilinea\"\"\"\n\n# Métodos útiles\nprint(mensaje.upper())       # HOLA PYTHON\nprint(mensaje.lower())       # hola python\nprint(mensaje.replace('Hola', 'Adiós'))\nprint('Python' in mensaje)   # True\n\n# f-strings (formato moderno)\nnombre = 'María'\nedad = 25\nprint(f'{nombre} tiene {edad} años')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Booleanos y valores None",
+      "content": "Los booleanos solo tienen dos valores: True y False. El valor None representa la ausencia de un valor y es el equivalente a null en otros lenguajes.",
+      "code": "activo = True\ndesactivado = False\nresultado = None\n\n# Los booleanos se comportan como números en operaciones\nprint(True + True)    # 2\nprint(True * 10)      # 10\nprint(False + 5)      # 5\n\n# Verificar None\nif resultado is None:\n    print('No hay resultado disponible')\n\n# Operadores lógicos\nx = 15\nprint(x > 10 and x < 20)  # True\nprint(x > 20 or x < 10)   # False\nprint(not False)            # True",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Conversión de tipos",
+      "content": "A veces necesitas convertir un tipo de dato a otro. Python proporciona funciones integradas para realizar estas conversiones de forma sencilla.",
+      "code": "# Conversión a entero\nnum_texto = '42'\nnum_entero = int(num_texto)\nprint(num_entero + 8)  # 50\n\n# Conversión a decimal\nnum_decimal = float('3.14')\nprint(num_decimal * 2)  # 6.28\n\n# Conversión a texto\nprecio = 19.99\nprint(f'El precio es ${precio}')\n\n# Conversión a booleano\nprint(bool(0))      # False\nprint(bool(''))     # False\nprint(bool(1))      # True\nprint(bool('hola')) # True",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Ahora dominas las variables y tipos de datos fundamentales de Python. Practica con estos conceptos antes de pasar a las estructuras de control del lenguaje.",
+  "faq": [
+    {
+      "question": "¿Qué tipo de dato debo usar para dinero?",
+      "answer": "Nunca uses float para dinero debido a errores de precisión flotante. Usa la clase Decimal del módulo decimal o almacena los valores como enteros (centavos)."
+    },
+    {
+      "question": "¿Cuál es la diferencia entre ' ' y \" \" en Python?",
+      "answer": "Funcionalmente son idénticas. La convención es usar comillas simples para cadenas simples y dobles para cadenas que contienen apóstrofos. Para cadenas multilinea usa tripletes."
+    },
+    {
+      "question": "¿Puedo cambiar el tipo de una variable después de asignarla?",
+      "answer": "Sí, Python es un lenguaje de tipado dinámico. Puedes reasignar una variable a un valor de cualquier tipo sin problemas: x = 5 luego x = 'texto'."
+    }
+  ]
+}

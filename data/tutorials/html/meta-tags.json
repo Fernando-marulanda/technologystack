@@ -1,0 +1,52 @@
+{
+  "id": "meta-tags",
+  "title": "Meta etiquetas",
+  "introduction": "Las meta etiquetas proporcionan información metadata sobre el documento HTML que no es visible para el usuario pero es crucial para navegadores, motores de búsqueda y redes sociales. Aprenderás a configurar tu página correctamente con las meta etiquetas esenciales.",
+  "sections": [
+    {
+      "title": "Meta charset y viewport",
+      "content": "El charset UTF-8 es esencial para que caracteres especiales como tildes y ñ se muestren correctamente. El viewport controla cómo se escala la página en dispositivos móviles, y es obligatorio para diseño responsive moderno. Sin viewport, los navegadores móviles renderizarán la página como si fuera de escritorio.",
+      "code": "<head>\n  <!-- Charset: siempre primero -->\n  <meta charset=\"UTF-8\">\n\n  <!-- Viewport para diseño responsive -->\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n  <!-- Viewport con opciones avanzadas -->\n  <meta name=\"viewport\"\n        content=\"width=device-width,\n                 initial-scale=1.0,\n                 minimum-scale=0.5,\n                 maximum-scale=2.0,\n                 user-scalable=yes\">\n</head>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Descripción y robots",
+      "content": "La meta description es fundamental para SEO, ya que es el texto que aparece en los resultados de búsqueda. Los meta robots controlan cómo los motores de búsqueda indexan y rastrean tu página. index/noindex controla la indexación, follow/nofollow controla el seguimiento de enlaces.",
+      "code": "<head>\n  <!-- Descripción para buscadores -->\n  <meta name=\"description\"\n        content=\"Aprende HTML desde cero con este tutorial completo y práctico. Incluye ejemplos de código y ejercicios.\">\n\n  <!-- Robots: control de indexación -->\n  <meta name=\"robots\" content=\"index, follow\">\n  <meta name=\"robots\" content=\"noindex, nofollow\">\n  <meta name=\"robots\" content=\"noindex, follow\">\n  <meta name=\"robots\" content=\"index, nofollow\">\n\n  <!-- Robots específicos por motor -->\n  <meta name=\"googlebot\" content=\"index, follow\">\n  <meta name=\"bingbot\" content=\"index\">\n\n  <!-- Prevención de indexación en staging -->\n  <meta name=\"robots\" content=\"noindex, nofollow, noarchive, nosnippet\">\n</head>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Meta etiquetas para redes sociales (Open Graph)",
+      "content": "Open Graph (OG) es un protocolo de Facebook que controla cómo se muestra tu contenido cuando se comparte en redes sociales. Twitter tiene su propio sistema con etiquetas twitter:. Estas meta etiquetas son esenciales para que tus enlaces se vean atractivos al compartirse en redes sociales.",
+      "code": "<head>\n  <!-- Open Graph (Facebook, LinkedIn, etc.) -->\n  <meta property=\"og:title\" content=\"Aprende HTML desde Cero\">\n  <meta property=\"og:description\" content=\"Tutorial completo de HTML con ejemplos prácticos y ejercicios.\">\n  <meta property=\"og:image\" content=\"https://ejemplo.com/imagen-compartir.jpg\">\n  <meta property=\"og:image:width\" content=\"1200\">\n  <meta property=\"og:image:height\" content=\"630\">\n  <meta property=\"og:url\" content=\"https://ejemplo.com/tutorial-html\">\n  <meta property=\"og:type\" content=\"article\">\n  <meta property=\"og:locale\" content=\"es_ES\">\n  <meta property=\"og:site_name\" content=\"Mi Blog de Tecnología\">\n\n  <!-- Twitter Cards -->\n  <meta name=\"twitter:card\" content=\"summary_large_image\">\n  <meta name=\"twitter:site\" content=\"@usuario\">\n  <meta name=\"twitter:creator\" content=\"@autor\">\n  <meta name=\"twitter:title\" content=\"Aprende HTML desde Cero\">\n  <meta name=\"twitter:description\" content=\"Tutorial completo de HTML.\">\n  <meta name=\"twitter:image\" content=\"https://ejemplo.com/imagen-twitter.jpg\">\n</head>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Favicon y iconos de dispositivo",
+      "content": "Los favicons son los pequeños iconos que aparecen en la pestaña del navegador y en marcadores. HTML5 permite definir múltiples formatos y tamaños para diferentes dispositivos y contexts. El atributo rel establece el tipo de icono y sizes indica las dimensiones disponibles.",
+      "code": "<head>\n  <!-- Favicon clásico -->\n  <link rel=\"icon\" href=\"favicon.ico\" type=\"image/x-icon\">\n  <link rel=\"shortcut icon\" href=\"favicon.ico\">\n\n  <!-- Favicon moderno en SVG -->\n  <link rel=\"icon\" href=\"icono.svg\" type=\"image/svg+xml\">\n\n  <!-- Múltiples tamaños PNG -->\n  <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"icono-16.png\">\n  <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"icono-32.png\">\n  <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"icono-48.png\">\n\n  <!-- Apple Touch Icon para iOS -->\n  <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"icono-apple.png\">\n\n  <!-- Manifest para PWA -->\n  <link rel=\"manifest\" href=\"manifest.json\">\n\n  <!-- Color de la barra de tema en Android -->\n  <meta name=\"theme-color\" content=\"#1a73e8\">\n\n  <!-- Tile de Windows -->\n  <meta name=\"msapplication-TileColor\" content=\"#1a73e8\">\n  <meta name=\"msapplication-TileImage\" content=\"icono-tile.png\">\n</head>",
+      "codeLanguage": "html"
+    },
+    {
+      "title": "Meta etiquetas avanzadas",
+      "content": "Existen meta etiquetas adicionales para configuraciones avanzadas como la codificación de idioma, el autor, las palabras clave (aunque ya no son relevantes para SEO), y directivas de caché. También puedes controlar el comportamiento del navegador con meta http-equiv para redirecciones y refresh.",
+      "code": "<head>\n  <!-- Información del documento -->\n  <meta name=\"author\" content=\"Ana García\">\n  <meta name=\"generator\" content=\"VS Code\">\n  <meta name=\"keywords\" content=\"HTML, tutorial, aprendizaje, web\">\n  <meta name=\"application-name\" content=\"Mi Aplicación\">\n  <meta name=\"color-scheme\" content=\"light dark\">\n\n  <!-- HTTP-Equiv: comportamiento del navegador -->\n  <meta http-equiv=\"refresh\" content=\"30; url=nueva-pagina.html\">\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n\n  <!-- Redirección con JavaScript como alternativa -->\n  <noscript>\n    <meta http-equiv=\"refresh\" content=\"0; url=nueva-pagina.html\">\n  </noscript>\n\n  <!-- CSP básico -->\n  <meta http-equiv=\"Content-Security-Policy\"\n        content=\"default-src 'self'; script-src 'self' https://ejemplo.com\">\n\n  <!-- Preconexiones para rendimiento -->\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"dns-prefetch\" href=\"https://cdn.ejemplo.com\">\n</head>",
+      "codeLanguage": "html"
+    }
+  ],
+  "conclusion": "Las meta etiquetas son fundamentales para el correcto funcionamiento y visibilidad de tu página web. Siempre incluye charset, viewport, description y favicon. Para presencia en redes sociales, configura Open Graph y Twitter Cards. Revisa regularmente que tus meta etiquetas estén actualizadas.",
+  "faq": [
+    {
+      "question": "¿Qué tan larga debe ser la meta description?",
+      "answer": "Idealmente entre 150-160 caracteres. Los motores de búsqueda truncan las descripciones más largas. Debe ser concisa, descriptiva y contener las palabras clave principales de la página."
+    },
+    {
+      "question": "¿Las meta keywords aún son importantes para SEO?",
+      "answer": "No. Google y la mayoría de motores de búsqueda han dejado de usar las meta keywords como factor de indexación. No pierdas tiempo en ellas, enfócate en contenido de calidad y meta description."
+    },
+    {
+      "question": "¿Por qué viewport es tan importante para diseño responsive?",
+      "answer": "Sin viewport, los navegadores móviles renderizan la página a 980px de ancho y luego la reducen, haciendo el texto ilegable. Viewport le dice al navegador que use el ancho real del dispositivo como base para el diseño."
+    }
+  ]
+}

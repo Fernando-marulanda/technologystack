@@ -1,0 +1,52 @@
+{
+  "id": "bash-conditionals",
+  "title": "Condicionales en Bash",
+  "introduction": "Los condicionales permiten que tus scripts tomen decisiones basadas en condiciones específicas. En este tutorial aprenderás a usar if, else, elif y case para controlar el flujo de ejecución.",
+  "sections": [
+    {
+      "title": "Estructura if-else básica",
+      "content": "La sentencia if verifica una condición y ejecuta código si es verdadera. Else ejecuta código si es falsa.",
+      "code": "#!/bin/bash\n\nedad=18\n\nif [ $edad -ge 18 ]; then\n    echo \"Eres mayor de edad\"\nelse\n    echo \"Eres menor de edad\"\nfi",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Condiciones con elif",
+      "content": "Elif permite verificar múltiples condiciones en una misma estructura condicional.",
+      "code": "puntuacion=85\n\nif [ $puntuacion -ge 90 ]; then\n    echo \"Excelente\"\nelif [ $puntuacion -ge 80 ]; then\n    echo \"Muy bien\"\nelif [ $puntuacion -ge 70 ]; then\n    echo \"Bien\"\nelif [ $puntuacion -ge 60 ]; then\n    echo \"Suficiente\"\nelse\n    echo \"Reprobado\"\nfi",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Operadores de comparación numérica",
+      "content": "Bash ofrece diferentes operadores para comparar números en las sentencias condicionales.",
+      "code": "a=10\nb=20\n\n# Operadores de comparación\nif [ $a -eq $b ]; then echo \"$a es igual a $b\"; fi\nif [ $a -ne $b ]; then echo \"$a no es igual a $b\"; fi\nif [ $a -gt $b ]; then echo \"$a es mayor que $b\"; fi\nif [ $a -ge $b ]; then echo \"$a es mayor o igual que $b\"; fi\nif [ $a -lt $b ]; then echo \"$a es menor que $b\"; fi\nif [ $a -le $b ]; then echo \"$a es menor o igual que $b\"; fi\n\n# Operadores en forma C-like (( ))\nif (( a > b )); then echo \"$a es mayor que $b\"; fi\nif (( a < b )); then echo \"$a es menor que $b\"; fi\nif (( a == b )); then echo \"$a es igual a $b\"; fi",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Comparación de cadenas y archivos",
+      "content": "Bash permite comparar cadenas de texto y verificar la existencia de archivos con diferentes operadores.",
+      "code": "# Comparación de cadenas\nstr1=\"hola\"\nstr2=\"mundo\"\n\nif [ \"$str1\" = \"$str2\" ]; then echo \"Cadenas iguales\"; fi\nif [ \"$str1\" != \"$str2\" ]; then echo \"Cadenas diferentes\"; fi\nif [ -z \"$str1\" ]; then echo \"str1 está vacía\"; fi\nif [ -n \"$str1\" ]; then echo \"str1 no está vacía\"; fi\n\n# Pruebas de archivos\narchivo=\"/etc/passwd\"\n\nif [ -f \"$archivo\" ]; then echo \"$archivo es un archivo regular\"; fi\nif [ -d \"/home\" ]; then echo \"/home es un directorio\"; fi\nif [ -r \"$archivo\" ]; then echo \"$archivo es legible\"; fi\nif [ -w \"$archivo\" ]; then echo \"$archivo es escribible\"; fi\nif [ -x \"/bin/bash\" ]; then echo \"/bin/bash es ejecutable\"; fi\nif [ -s \"$archivo\" ]; then echo \"$archivo tiene contenido\"; fi",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Sentencia case (switch)",
+      "content": "La sentencia case permite comparar un valor contra múltiples patrones, similar al switch de otros lenguajes.",
+      "code": "dia=\"lunes\"\n\n# Uso básico de case\ncase $dia in\n    lunes|martes|jueves|viernes)\n        echo \"Es día laborable\"\n        ;;\n    miercoles)\n        echo \"Miércoles, mitad de semana\"\n        ;;\n    sabado|domingo)\n        echo \"Es fin de semana\"\n        ;;\n    *)\n        echo \"Día no válido\"\n        ;;\nesac\n\n# Ejemplo práctico: analizar extensión de archivo\narchivo=\"documento.pdf\"\n\nextensao=\"${archivo##*.}\"\ncase $extensao in\n    txt|md)\n        echo \"Archivo de texto\"\n        ;;\n    jpg|png|gif)\n        echo \"Imagen\"\n        ;;\n    pdf)\n        echo \"Documento PDF\"\n        ;;\n    *)\n        echo \"Tipo desconocido\"\n        ;;\nesac",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los condicionales son herramientas poderosas para controlar el flujo de tus scripts. Con if, elif, else y case, puedes tomar decisiones complejas basadas en múltiples condiciones. En el próximo tutorial aprenderemos sobre bucles para repetir tareas.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre [ ] y [[ ]] en Bash?",
+      "answer": "[ ] es el comando test tradicional de Unix. [[ ]] es una extensión de Bash que ofrece más funcionalidades, como expresiones regulares con =~ y manejo mejor de cadenas con espacios. Se recomienda usar [[ ]] en Bash puro."
+    },
+    {
+      "question": "¿Cómo puedo combinar múltiples condiciones?",
+      "answer": "Puedes usar && (AND) para combinar condiciones que deben ser ambas verdaderas, y || (OR) para condiciones donde al menos una debe ser verdadera. Ejemplo: if [ $a -gt 0 ] && [ $a -lt 10 ]"
+    },
+    {
+      "question": "¿Cuándo usar case en lugar de if?",
+      "answer": "Usa case cuando necesitas comparar una variable contra múltiples valores estáticos o patrones. Es más limpio y legible que múltiples elif para ese propósito."
+    }
+  ]
+}

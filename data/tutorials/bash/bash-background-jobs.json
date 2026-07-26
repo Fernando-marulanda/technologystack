@@ -1,0 +1,46 @@
+{
+  "id": "bash-background-jobs",
+  "title": "Trabajos en segundo plano",
+  "introduction": "Los trabajos en segundo plano permiten ejecutar procesos sin bloquear la terminal. En este tutorial aprenderás a gestionar procesos en background, monitorear su estado y controlarlos.",
+  "sections": [
+    {
+      "title": "Ejecutar comandos en background",
+      "content": "Puedes ejecutar comandos en segundo plano usando & al final del comando.",
+      "code": "#!/bin/bash\n\n# Ejecutar en background con &\nsleep 10 &\necho \"PID del proceso: $!\"\n\n# Ejecutar múltiples procesos en background\nfor i in {1..5}; do\n    sleep $((i * 2)) &\n    echo \"Proceso $i con PID: $!\"\ndone\n\n# Esperar a que terminen todos\necho \"Esperando a que terminen los procesos...\"\nwait\necho \"Todos los procesos terminaron\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Gestionar trabajos con jobs",
+      "content": "El comando jobs muestra los procesos en background de la sesión actual.",
+      "code": "#!/bin/bash\n\n# Listar trabajos en background\njobs\n\n# Listar con PID\njobs -l\n\n# Listar solo PIDs\njobs -p\n\n# Traer al foreground\njobs %1\n\n# Enviar al background (después de Ctrl+Z)\n# bg %1\n\n# Ejemplo práctico\necho \"Iniciando procesos...\"\nsleep 30 &\nsleep 45 &\nsleep 60 &\necho \"Trabajos en background:\"\njobs -l",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Esperar procesos con wait",
+      "content": "El comando wait espera a que terminen los procesos en background.",
+      "code": "#!/bin/bash\n\n# Esperar a todos los procesos\nsleep 5 &\nsleep 10 &\nwait\necho \"Todos terminaron\"\n\n# Esperar a un proceso específico\nsleep 15 &\nPID=$!\necho \"Esperando proceso $PID...\"\nwait $PID\necho \"Proceso $PID terminó\"\n\n# Esperar con timeout\nwait -n 10 2>/dev/null  # Espera máximo 10 segundos\n\n# Ejemplo práctico: backup paralelo\nfunction backup_directorio() {\n    local dir=$1\n    echo \"Iniciando backup de $dir...\"\n    tar -czf \"/backup/${dir##*/}.tar.gz\" \"$dir\" 2>/dev/null\n    echo \"Backup de $dir completado\"\n}\n\nbackup_directorio /home &\nbackup_directorio /etc &\nbackup_directorio /var &\n\necho \"Esperando backups...\"\nwait\necho \"Todos los backups completados\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Monitorear procesos",
+      "content": "Puedes monitorear el estado de los procesos en background.",
+      "code": "#!/bin/bash\n\n# Verificar si un proceso está corriendo\nis_running() {\n    local pid=$1\n    kill -0 $pid 2>/dev/null\n    return $?\n}\n\n# Ejemplo de uso\nsleep 100 &\nPID=$!\n\nif is_running $PID; then\n    echo \"Proceso $PID está corriendo\"\nfi\n\n# Monitorear hasta que termine\nwhile is_running $PID; do\n    echo \"Proceso $PID sigue corriendo...\"\n    sleep 2\ndone\necho \"Proceso $PID terminó\"\n\n# Usar pgrep para encontrar procesos\npgrep -f \"mi_script.sh\"\n\n# Ejemplo práctico: monitor de servicios\nfunction monitor_servicio() {\n    local servicio=$1\n    while true; do\n        if systemctl is-active --quiet \"$servicio\"; then\n            echo \"[$(date +\"%H:%M:%S\")] $servicio activo\"\n        else\n            echo \"[$(date +\"%H:%M:%S\")] $servicio inactivo - reiniciando...\"\n            sudo systemctl restart \"$servicio\"\n        fi\n        sleep 60\n    done\n}",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Los trabajos en segundo plano son esenciales para ejecutar tareas largas sin bloquear la terminal. Con &, jobs, wait y monitoreo, puedes gestionar múltiples procesos de forma efectiva.",
+  "faq": [
+    {
+      "question": "¿Cómo detengo un proceso en background?",
+      "answer": "Usa 'kill PID' para terminar un proceso específico. También puedes usar 'kill %N' donde N es el número del trabajo visto con jobs."
+    },
+    {
+      "question": "¿Cómo evito que un proceso termine al cerrar la terminal?",
+      "answer": "Usa nohup comando & o disown. nohup redirige la salida a nohup.out y disown elimina el proceso de la tabla de trabajos de la shell."
+    },
+    {
+      "question": "¿Cuál es la diferencia entre & y nohup?",
+      "answer": "& ejecuta el proceso en background pero puede terminar si cierras la terminal. nohup hace que el proceso ignore la señal SIGHUP y continúe ejecutándose."
+    }
+  ]
+}

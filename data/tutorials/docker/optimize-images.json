@@ -1,0 +1,42 @@
+{
+  "id": "optimize-images",
+  "title": "Optimizar imágenes",
+  "introduction": "Optimizar las imágenes Docker reduce su tamaño, mejora la velocidad de despliegue y aumenta la seguridad. En este tutorial aprenderás técnicas prácticas para crear imágenes más pequeñas y eficientes sin sacrificar funcionalidad.",
+  "sections": [
+    {
+      "title": "Usar imágenes base mínimas",
+      "content": "Las imágenes Alpine son extremadamente pequeñas (5MB) comparadas con imágenes estándar (200MB+). Usa alpine o slim como base cuando sea posible para reducir drásticamente el tamaño.",
+      "code": "# En lugar de:\nFROM node:18\n\n# Usa:\nFROM node:18-alpine\n\n# O para Python:\nFROM python:3.11-slim",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "Combinar instrucciones RUN",
+      "content": "Cada instrucción RUN crea una capa. Combina múltiples comandos en un solo RUN para reducir el número de capas y el tamaño total de la imagen. Limpia cachés en la misma capa.",
+      "code": "RUN apt-get update && \\\n    apt-get install -y --no-install-recommends curl git && \\\n    rm -rf /var/lib/apt/lists/*\n\nRUN pip install --no-cache-dir -r requirements.txt",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "El .dockerignore efectivo",
+      "content": "Un buen .dockerignore reduce el contexto de construcción y evita copiar archivos innecesarios como node_modules, .git y archivos de configuración de desarrollo.",
+      "code": "# .dockerignore completo\nnode_modules\nnpm-debug.log\n.git\n.gitignore\n.env\n.env.*\nDockerfile\ndocker-compose*.yml\nREADME.md\n.vscode\n.idea\ncoverage\n.nyc_output\ntests",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Multi-stage para optimización final",
+      "content": "Las construcciones multi-stage son la técnica más poderosa para optimización. Separan las herramientas de construcción del runtime final, resultando en imágenes mínimas.",
+      "code": "FROM node:18-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM node:18-alpine\nWORKDIR /app\nCOPY --from=builder /app/dist ./dist\nCOPY --from=builder /app/node_modules ./node_modules\nEXPOSE 3000\nCMD [\"node\", \"dist/server.js\"]",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "Verificar el tamaño de las imágenes",
+      "content": "Inspecciona el tamaño de tus imágenes y compara para medir la efectividad de tus optimizaciones. Docker history muestra el peso de cada capa.",
+      "code": "docker images --format \"{{.Repository}}:{{.Tag}} {{.Size}}\"\ndocker history mi-app:optimized\ndocker system df\ndocker image inspect mi-app:optimized --format '{{.Size}}'",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Las imágenes optimizadas son más rápidas de desplegar, más seguras y consumen menos recursos. Implementa estas técnicas en cada Dockerfile que escribas.",
+  "faq": [
+    {"question": "¿Alpine es siempre la mejor opción?", "answer": "No siempre. Algunas librerías C pueden tener problemas con Alpine. Para esos casos usa las imágenes -slim como alternativa."},
+    {"question": "¿Cómo reduzco el tamaño de una imagen existente?", "answer": "Reescribe el Dockerfile aplicando multi-stage, combinando RUNs, usando Alpine y creando un .dockerignore efectivo."}
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "python-attrs",
+  "title": "attrs",
+  "introduction": "attrs es una libreria que crea clases de datos de forma declarativa y potente. Ofrece mas funcionalidades que dataclasses como validacion automatica, serializacion y creacion de clases con una sola linea.",
+  "sections": [
+    {
+      "title": "Crear clases con attrs",
+      "content": "attrs ofrece varias formas de crear clases: el decorador @attr.s, la funcion attrs() y la macro @attrs. Cada una tiene sus ventajas.",
+      "code": "import attr\n\n# Decorador class-based\n@attr.s\nclass Persona:\n    nombre = attr.ib(type=str)\n    edad = attr.ib(type=int)\n    email = attr.ib(type=str)\n\n# Usar\np = Persona(nombre='Ana', edad=25, email='ana@email.com')\nprint(p)\n# Persona(nombre='Ana', edad=25, email='ana@email.com')\n\n# Comparacion automatica\np2 = Persona(nombre='Ana', edad=25, email='ana@email.com')\nprint(p == p2)  # True\n\n# Clase mas concisa con @attrs\n@attrs\nclass Punto:\n    x: float = attrib()\n    y: float = attrib()\n\npunto = Punto(3.0, 4.0)\nprint(punto)  # Punto(x=3.0, y=4.0)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Atributos con opciones avanzadas",
+      "content": "attrs ofrece opciones detalladas para cada atributo: valores por defecto, validacion, exclusiones y comportamiento personalizado.",
+      "code": "import attr\nfrom attr import validators\n\n@attr.s\nclass Producto:\n    nombre = attr.ib(validator=validators.instance_of(str))\n    precio = attr.ib(validator=[validators.instance_of(float), validators.gt(0)])\n    stock = attr.ib(default=0, validator=validators.instance_of(int))\n    activo = attr.ib(default=True)\n\n    def esta_disponible(self):\n        return self.activo and self.stock > 0\n\n# Crear producto valido\nprod = Producto(nombre='Laptop', precio=999.99, stock=10)\nprint(f'{prod.nombre}: ${prod.precio} (Stock: {prod.stock})')\nprint(f'Disponible: {prod.esta_disponible()}')\n\n# Validadores automaticos\n# precio=0 lanzaria ValueError (gt=0)\n# precio='abc' lanzaria TypeError (instance_of(float))\n\n# Atributos con hash y frozen\n@attr.s(frozen=True, hash=True)\nclass Identificador:\n    valor: str = attr.ib()\n    tipo: str = attr.ib(default='uuid')\n\nid1 = Identificador('abc-123')\nid2 = Identificador('abc-123')\nprint(f'Iguales: {id1 == id2}')  # True\nprint(f'Mismo hash: {hash(id1) == hash(id2)}')  # True",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Serializacion con attrs",
+      "content": "attrs puede convertir objetos a diccionarios y JSON automaticamente. Esto es util para APIs y almacenamiento de datos.",
+      "code": "import attr\nimport json\nfrom attr import asdict\nfrom typing import List, Optional\n\n@attr.s\nclass Direccion:\n    calle = attr.ib(type=str)\n    ciudad = attr.ib(type=str)\n    codigo_postal = attr.ib(type=str)\n\n@attr.s\nclass Empleado:\n    id = attr.ib(type=int)\n    nombre = attr.ib(type=str)\n    email = attr.ib(type=str)\n    direccion = attr.ib(default=None)\n    habilidades = attr.ib(factory=list)\n\n# Crear empleado\nempleado = Empleado(\n    id=1,\n    nombre='Ana Garcia',\n    email='ana@empresa.com',\n    direccion=Direccion('Calle Mayor 1', 'Madrid', '28001'),\n    habilidades=['Python', 'SQL', 'Docker']\n)\n\n# Convertir a diccionario\nempleado_dict = asdict(empleado)\nprint(json.dumps(empleado_dict, indent=2, ensure_ascii=False))\n\n# Convertir desde diccionario\ndatos = {\n    'id': 2,\n    'nombre': 'Carlos Lopez',\n    'email': 'carlos@empresa.com',\n    'habilidades': ['JavaScript', 'React']\n}\nempleado2 = Empleado(**datos)\nprint(f'Empleado: {empleado2.nombre}')",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "attrs vs dataclasses",
+      "content": "attrs es mas antiguo y funcional que dataclasses. Ofrece validacion, serializacion y mas control. dataclasses es mas simple y parte de la estandar.",
+      "code": "import attr\nfrom dataclasses import dataclass\n\n# attrs con validacion\ndef validar_edad(instance, attribute, value):\n    if value < 0 or value > 150:\n        raise ValueError(f'Edad invalida: {value}')\n\n@attr.s\nclass PersonaAttrs:\n    nombre = attr.ib(type=str)\n    edad = attr.ib(validator=validar_edad)\n\n# dataclass sin validacion nativa\n@dataclass\nclass PersonaDataclass:\n    nombre: str\n    edad: int\n\n# attrs tiene mas funcionalidades:\n# - Validacion integrada\n# - Convertidores automaticos\n# - Slots nativos\n# - Hashing personalizado\n# - Metodos de instancia automaticos\n\n# Ejemplo de convertidor\ndef a_mayusculas(valor):\n    return valor.upper()\n\n@attr.s\nclass Configuracion:\n    nombre = attr.ib(converter=a_mayusculas)\n    valor = attr.ib()\n\nconfig = Configuracion(nombre='mi_config', valor=42)\nprint(config.nombre)  # MI_CONFIG (convertido automaticamente)",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Patrones avanzados con attrs",
+      "content": "attrs soporta patrones avanzados como clases inmutables, constructores personalizados y metadata para herramientas externas.",
+      "code": "import attr\nfrom typing import Any, Dict\n\n# Clase inmutable con slots\n@attr.s(frozen=True, slots=True)\nclass Configuracion:\n    host = attr.ib(type=str, default='localhost')\n    puerto = attr.ib(type=int, default=8000)\n    debug = attr.ib(type=bool, default=False)\n\n    def url(self) -> str:\n        protocolo = 'https' if not self.debug else 'http'\n        return f'{protocolo}://{self.host}:{self.puerto}'\n\nconfig = Configuracion(host='api.ejemplo.com', puerto=443)\nprint(config.url())  # https://api.ejemplo.com:443\n\n# Metadata para herramientas externas\n@attr.s\nclass CampoAPI:\n    nombre = attr.ib(\n        type=str,\n        metadata={'json_key': 'user_name', 'max_length': 100}\n    )\n    email = attr.ib(\n        type=str,\n        metadata={'json_key': 'user_email', 'required': True}\n    )\n\ndef obtener_metadata(cls):\n    \"\"\"Extrae metadata de los campos.\"\"\"\n    for field in attr.fields(cls):\n        print(f'{field.name}: {field.metadata}')\n\nobtener_metadata(CampoAPI)\n\n# Factory personalizado\ndef crear_lista_vacia():\n    return []\n\n@attr.s\nclass Cache:\n    datos = attr.ib(factory=crear_lista_vacia)\n    max_tamano = attr.ib(default=100)\n\ncache = Cache()\nprint(f'Cache vacia: {cache.datos}')",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "attrs es una libreria potente para crear clases de datos. Ya sabes crear clases, usar validacion, serializar datos y aplicar patrones avanzados. Es una alternativa solida a dataclasses.",
+  "faq": [
+    {
+      "question": "attrs vs dataclasses, cual elegir?",
+      "answer": "Para nuevos proyectos simples, usa dataclasses (viene con Python). Para validacion, serializacion y mas control, usa attrs. Ambos son excelentes."
+    },
+    {
+      "question": "Es attrs compatible con Pydantic?",
+      "answer": "Si, Pydantic soporta attrs nativamente. Puedes usar clases attrs como modelos de Pydantic para validacion automatica en APIs."
+    },
+    {
+      "question": "attrs sigue mantenido?",
+      "answer": "Si, attrs esta activamente mantenido y es la base de muchos proyectos populares. Ofrece funcionalidades que dataclasses aun no tiene."
+    }
+  ]
+}

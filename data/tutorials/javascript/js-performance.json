@@ -1,0 +1,46 @@
+{
+  "id": "js-performance",
+  "title": "Optimización de rendimiento",
+  "introduction": "El rendimiento es crucial para la experiencia del usuario. JavaScript ofrece múltiples técnicas para optimizar la velocidad de ejecución, reducir el uso de memoria y mejorar la carga de la aplicación.",
+  "sections": [
+    {
+      "title": "Medir rendimiento",
+      "content": "Antes de optimizar, necesitas medir. JavaScript ofrece la Performance API y las DevTools del navegador para identificar cuellos de botella.",
+      "code": "// Performance API\nconst inicio = performance.now();\n\n// Operación a medir\nfor (let i = 0; i < 1000000; i++) {\n  Math.sqrt(i);\n}\n\nconst fin = performance.now();\nconsole.log(`Duración: ${(fin - inicio).toFixed(2)}ms`);\n\n// Marcas y medidas\nperformance.mark('inicio-carga');\nawait cargarDatos();\nperformance.mark('fin-carga');\nperformance.measure('carga-datos', 'inicio-carga', 'fin-carga');\n\nconst medida = performance.getEntriesByName('carga-datos')[0];\nconsole.log(`Carga: ${medida.duration}ms`);\n\n// User Timing API para métricas personalizadas\nfunction medirRendimiento(nombre, fn) {\n  const inicio = performance.now();\n  const resultado = fn();\n  const fin = performance.now();\n  \n  performance.measure(nombre, {\n    start: inicio,\n    end: fin\n  });\n  \n  return resultado;\n}\n\n// Uso\nmedirRendimiento('ordenar-array', () => {\n  array Grande.sort((a, b) => a - b);\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Optimización de bucles",
+      "content": "Los bucles son a menudo los puntos más críticos de rendimiento. Elegir el tipo correcto y minimizar operaciones dentro del bucle mejora significativamente.",
+      "code": "// ❌ LENTO: buscar con indexOf dentro de forEach\nconst array1 = [1, 2, 3, 4, 5];\nconst array2 = [3, 4, 5, 6, 7];\nconst comunes = [];\narray1.forEach(item => {\n  if (array2.indexOf(item) !== -1) { // O(n²)\n    comunes.push(item);\n  }\n});\n\n// ✅ RÁPIDO: usar Set para búsqueda O(1)\nconst set2 = new Set(array2);\nconst comunes2 = array1.filter(item => set2.has(item)); // O(n)\n\n// ❌ LENTO: concatenar arrays con push en bucle\nlet resultado = [];\nfor (let i = 0; i < 1000; i++) {\n  resultado.push(i); // Reasignación de memoria\n}\n\n// ✅ RÁPIDO: pre-asignar tamaño\nconst resultado2 = new Array(1000);\nfor (let i = 0; i < 1000; i++) {\n  resultado2[i] = i;\n}\n\n// ❌ LENTO: string concatenation\nlet html = '';\nfor (let i = 0; i < 10000; i++) {\n  html += `<div>${i}</div>`; // Crea nueva string cada vez\n}\n\n// ✅ RÁPIDO: usar array y join\nconst partes = [];\nfor (let i = 0; i < 10000; i++) {\n  partes.push(`<div>${i}</div>`);\n}\nconst html2 = partes.join('');\n\n// ✅ Aún mejor: DocumentFragment para DOM\nconst fragment = document.createDocumentFragment();\nfor (let i = 0; i < 10000; i++) {\n  const div = document.createElement('div');\n  div.textContent = i;\n  fragment.appendChild(div);\n}\ndocument.body.appendChild(fragment); // Una sola reflow",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Lazy loading y code splitting",
+      "content": "Cargar solo lo que el usuario necesita en el momento reduce el tiempo de carga inicial. Lazy loading aplica a imágenes, componentes y módulos JavaScript.",
+      "code": "// Lazy loading de imágenes\nconst observer = new IntersectionObserver((entries) => {\n  entries.forEach(entry => {\n    if (entry.isIntersecting) {\n      const img = entry.target;\n      img.src = img.dataset.src;\n      img.classList.add('cargada');\n      observer.unobserve(img);\n    }\n  });\n});\n\ndocument.querySelectorAll('img[data-src]').forEach(img => {\n  observer.observe(img);\n});\n\n// Dynamic imports (code splitting)\nasync function cargarPagina(pagina) {\n  try {\n    const modulo = await import(`./paginas/${pagina}.js`);\n    return modulo.default;\n  } catch (error) {\n    console.error(`Error cargando ${pagina}:`, error);\n    return null;\n  }\n}\n\n// Route-based splitting\nconst rutas = {\n  inicio: () => import('./paginas/Inicio.js'),\n  about: () => import('./paginas/About.js'),\n  contacto: () => import('./paginas/Contacto.js')\n};\n\nasync function navegarA(ruta) {\n  const modulo = await rutas[ruta]();\n  modulo.render();\n}\n\n// Prefetch de módulos\nfunction prefetch(url) {\n  const link = document.createElement('link');\n  link.rel = 'prefetch';\n  link.href = url;\n  document.head.appendChild(link);\n}",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Optimización de memoria",
+      "content": "Gestionar la memoria correctamente previene memory leaks y mejora el rendimiento. Usa WeakMap, object pooling y evita retener referencias innecesarias.",
+      "code": "// ❌ Memory leak: event listener no removido\nclass Componente {\n  constructor() {\n    this.datos = new Array(10000).fill('*');\n    window.addEventListener('resize', this.onResize);\n  }\n  \n  onResize() {\n    console.log('Resize');\n  }\n  \n  // ✅ SIEMPRE remover listeners al destruir\n  destruir() {\n    window.removeEventListener('resize', this.onResize);\n    this.datos = null;\n  }\n}\n\n// WeakMap para datos privados sin retener referencias\nconst datosPrivados = new WeakMap();\n\nclass Usuario {\n  constructor(nombre) {\n    this.nombre = nombre;\n    datosPrivados.set(this, { password: 'secreto' });\n  }\n  \n  getContrasena() {\n    return datosPrivados.get(this).password;\n  }\n}\n\n// WeakRef para caché sin retener objetos grandes\nconst cache = new Map();\n\nfunction cacheConWeakRef(key, factory) {\n  if (cache.has(key)) {\n    const ref = cache.get(key);\n    const obj = ref.deref();\n    if (obj !== undefined) return obj;\n  }\n  const obj = factory();\n  cache.set(key, new WeakRef(obj));\n  return obj;\n}\n\n// Object pooling para objetos reutilizados\nconst pool = [];\nfunction obtenerDelPool() {\n  return pool.pop() || {};\n}\nfunction devolverAlPool(obj) {\n  Object.keys(obj).forEach(k => delete obj[k]);\n  pool.push(obj);\n}\n\n// ❌ Evitar: closures que retienen todo\nfunction crearFunciones() {\n  const grande = new Array(1000000).fill('*');\n  \n  return {\n    // Esta función retiene 'grande' innecesariamente\n    getLongitud: () => grande.length\n  };\n}\n\n// ✅ Mejor: solo retener lo necesario\nfunction crearFuncionesMejor() {\n  const grande = new Array(1000000).fill('*');\n  const longitud = grande.length;\n  grande.length = 0; // Liberar memoria\n  \n  return { getLongitud: () => longitud };\n}",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Optimizar el rendimiento requiere medir primero, luego optimizar. Enfócate en los cuellos de botella reales: bucles lentos, operaciones de DOM excesivas, y memory leaks. Usa lazy loading para mejorar tiempos de carga y gestiona la memoria correctamente.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo optimizar?",
+      "answer": "Optimiza cuando tengas un problema medible de rendimiento, no antes. El código prematuramente optimizado es difícil de leer. Mide, identifica el cuello de botella, optimiza, y mide de nuevo."
+    },
+    {
+      "question": "¿Qué es reflow y repaint?",
+      "answer": "Reflow es cuando el navegador recalcula la posición y geometría de los elementos. repaint es cuando redibuja los pixels. Reflow es más costoso. Minimiza reflows agrupando cambios de DOM y usando requestAnimationFrame."
+    },
+    {
+      "question": "¿Web Workers mejoran el rendimiento?",
+      "answer": "Sí, para tareas pesadas como procesamiento de datos, cálculos matemáticos o manipulación de imágenes. Los Workers ejecutan en un thread separado, manteniendo la UI responsive."
+    }
+  ]
+}

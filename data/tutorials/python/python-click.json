@@ -1,0 +1,52 @@
+{
+  "id": "python-click",
+  "title": "Click",
+  "introduction": "Click es una libreria para crear interfaces de linea de comandos (CLI) en Python. Ofrece una API decoradora intuitiva para crear comandos, subcomandos y opciones. En este tutorial aprenderas a crear CLIs profesionales.",
+  "sections": [
+    {
+      "title": "Crear tu primer CLI",
+      "content": "Click usa decoradores para definir comandos. El decorador @click.command convierte una funcion en un comando de terminal.",
+      "code": "import click\n\n@click.command()\n@click.option('--nombre', prompt='Tu nombre', help='Nombre del usuario')\n@click.option('--color', default='azul', help='Color favorito')\ndef saludar(nombre, color):\n    \"\"\"Saluda al usuario con su color favorito.\"\"\"\n    click.echo(f'Hola, {nombre}! Tu color favorito es {color}.')\n\nif __name__ == '__main__':\n    saludar()\n\n# Ejecutar:\n# python cli.py\n# python cli.py --nombre Ana\n# python cli.py --nombre Ana --color verde",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Subcomandos",
+      "content": "Click permite crear CLIs con multiples subcomandos, similar a git con git add, git commit, etc.",
+      "code": "import click\n\n@click.group()\ndef cli():\n    \"\"\"Gestor de tareas CLI.\"\"\"\n    pass\n\n@cli.command()\n@click.argument('tarea')\n@click.option('--prioridad', '-p', default='media', type=click.Choice(['baja', 'media', 'alta']))\ndef agregar(tarea, prioridad):\n    \"\"\"Agrega una nueva tarea.\"\"\"\n    click.echo(f'Tarea agregada: {tarea} (Prioridad: {prioridad})')\n\n@cli.command()\n@click.argument('tarea_id', type=int)\ndef completar(tarea_id):\n    \"\"\"Marca una tarea como completada.\"\"\"\n    click.echo(f'Tarea {tarea_id} completada')\n\n@cli.command()\n@click.option('--completadas', is_flag=True, help='Mostrar solo completadas')\ndef listar(completadas):\n    \"\"\"Lista todas las tareas.\"\"\"\n    estado = 'completadas' if completadas else 'pendientes'\n    click.echo(f'Mostrando tareas {estado}')\n\n# Agregar comandos al grupo\ncli.add_command(agregar)\ncli.add_command(completar)\ncli.add_command(listar)\n\nif __name__ == '__main__':\n    cli()\n\n# Ejecutar:\n# python tareas.py agregar 'Comprar leche' -p alta\n# python tareas.py completar 1\n# python tareas.py listar --completadas",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Tipos de datos y validacion",
+      "content": "Click valida automaticamente los argumentos y opciones. Puedes usar tipos predefinidos o crear validadores personalizados.",
+      "code": "import click\nfrom pathlib import Path\n\n@click.command()\n@click.argument('archivo', type=click.Path(exists=True))\n@click.option('--lineas', type=int, default=10, help='Numero de lineas a mostrar')\n@click.option('--formato', type=click.Choice(['json', 'csv', 'texto']), default='texto')\n@click.option('--verbose', '-v', is_flag=True, help='Modo verboso')\n@click.option('--output', type=click.File('w'), default='-', help='Archivo de salida')\ndef leer_archivo(archivo, lineas, formato, verbose, output):\n    \"\"\"Lee y muestra un archivo con diferentes formatos.\"\"\"\n    if verbose:\n        click.echo(f'Leyendo {archivo}...')\n\n    click.echo(f'Formato: {formato}')\n    click.echo(f'Mostrando {lineas} lineas')\n\n    # click.Path valida que el archivo exista\n    # click.Choice limita las opciones\n    # click.File abre archivos automaticamente\n\n@click.command()\n@click.password_option()  # Input seguro para contrasenas\ndef crear_usuario(password):\n    \"\"\"Crea un usuario con contrasena segura.\"\"\"\n    click.echo(f'Usuario creado con contrasena de {len(password)} caracteres')\n\nif __name__ == '__main__':\n    leer_archivo()",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Grupos anidados y estructura",
+      "content": "Puedes anidar grupos de comandos para crear CLIs jerarquicos como docker o kubectl.",
+      "code": "import click\n\n@click.group()\ndef db():\n    \"\"\"Gestion de base de datos.\"\"\"\n    pass\n\n@db.group()\ndef migrate():\n    \"\"\"Migraciones de la base de datos.\"\"\"\n    pass\n\n@migrate.command()\n@click.argument('nombre')\ndef crear(nombre):\n    \"\"\"Crea una nueva migracion.\"\"\"\n    click.echo(f'Migracion {nombre} creada')\n\n@migrate.command('aplicar')\n@click.option('--dry-run', is_flag=True)\ndef aplicar(dry_run):\n    \"\"\"Aplica migraciones pendientes.\"\"\"\n    if dry_run:\n        click.echo('Simulando migraciones...')\n    else:\n        click.echo('Aplicando migraciones...')\n\n@db.command()\n@click.option('--force', is_flag=True, help='Confirmar sin preguntar')\ndef limpiar(force):\n    \"\"\"Limpia la base de datos.\"\"\"\n    if force or click.confirm('Esto eliminara todos los datos. Continuar?'):\n        click.echo('Base de datos limpiada')\n    else:\n        click.echo('Operacion cancelada')\n\n# Registrar grupo principal\n@click.group()\ndef cli():\n    \"\"\"CLI de gestion del proyecto.\"\"\"\n    pass\n\ncli.add_command(db)\n\nif __name__ == '__main__':\n    cli()\n\n# Ejecutar:\n# python app.py db migrate crear add_users\n# python app.py db migrate aplicar --dry-run\n# python app.py db limpiar --force",
+      "codeLanguage": "python"
+    },
+    {
+      "title": "Progress bars y confirmaciones",
+      "content": "Click ofrece progress bars, confirmaciones y colores para crear CLIs interactivas y amigables.",
+      "code": "import click\nimport time\n\n@click.command()\n@click.argument('total', type=int, default=100)\ndef procesar(total):\n    \"\"\"Procesa elementos con barra de progreso.\"\"\"\n    click.echo('Procesando elementos...')\n    with click.progressbar(range(total), label='Progreso') as bar:\n        for i in bar:\n            time.sleep(0.01)  # Simular trabajo\n    click.echo(f'\\nCompletado: {total} elementos procesados')\n\n@click.command()\ndef configurar():\n    \"\"\"Asistente de configuracion interactivo.\"\"\"\n    click.echo(click.style('Configuracion del proyecto', fg='green', bold=True))\n\n    nombre = click.prompt('Nombre del proyecto', type=str)\n    puerto = click.prompt('Puerto', type=int, default=8000)\n    debug = click.confirm('Activar modo debug?', default=False)\n\n    click.echo(f'\\nConfiguracion:')\n    click.echo(click.style(f'  Nombre: {nombre}', fg='yellow'))\n    click.echo(click.style(f'  Puerto: {puerto}', fg='yellow'))\n    click.echo(click.style(f'  Debug: {debug}', fg='yellow'))\n\n    if click.confirm('Guardar configuracion?'):\n        click.echo(click.style('Configuracion guardada', fg='green'))\n    else:\n        click.echo(click.style('Cancelado', fg='red'))\n\nif __name__ == '__main__':\n    procesar()",
+      "codeLanguage": "python"
+    }
+  ],
+  "conclusion": "Click es la forma estandar de crear CLIs en Python. Ya sabes crear comandos, subcomandos, opciones, validaciones y interfaces interactivas. Es ideal para herramientas de desarrollo y scripts de produccion.",
+  "faq": [
+    {
+      "question": "Click vs argparse?",
+      "answer": "Click es mas declarativo, tiene mejor ecosistema y maneja automaticamente opciones comunes. argparse es parte de la estandar pero mas verboso. Click es la recomendacion moderna."
+    },
+    {
+      "question": "Como distribuyo mi CLI?",
+      "answer": "Crea un pyproject.toml con [project.scripts] para definir puntos de entrada. Despues instala con pip install -e . y tu CLI estara disponible globalmente."
+    },
+    {
+      "question": "Click funciona con Windows?",
+      "answer": "Si, Click funciona en todas las plataformas. Maneja automaticamente la compatibilidad entre sistemas operativos."
+    }
+  ]
+}

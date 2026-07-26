@@ -1,0 +1,46 @@
+{
+  "id": "js-shared-memory",
+  "title": "Shared Memory en JavaScript",
+  "introduction": "SharedArrayBuffer permite que múltiples Web Workers compartan la misma región de memoria. Esto es fundamental para el procesamiento paralelo de alto rendimiento, como cálculos matemáticos pesados y procesamiento de datos en tiempo real.",
+  "sections": [
+    {
+      "title": "SharedArrayBuffer básico",
+      "content": "SharedArrayBuffer es similar a ArrayBuffer pero puede ser compartido entre hilos de ejecución. Cuando un worker modifica los datos, el cambio es visible inmediatamente en todos los workers que comparten el buffer.",
+      "code": "// main.js - Hilo principal\nconst compartido = new SharedArrayBuffer(1024);\nconst vista = new Int32Array(compartido);\n\n// Inicializar datos\nvista[0] = 0; // Contador compartido\n\n// Crear workers que comparten la memoria\nconst worker1 = new Worker('worker1.js');\nconst worker2 = new Worker('worker2.js');\n\n// Enviar el mismo buffer a ambos workers\nworker1.postMessage({ buffer: compartido });\nworker2.postMessage({ buffer: compartido });\n\n// Escuchar resultados\nworker1.onmessage = (e) => {\n  console.log('Worker 1 completó. Contador:', vista[0]);\n};\nworker2.onmessage = (e) => {\n  console.log('Worker 2 completó. Contador:', vista[0]);\n};",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Worker con memoria compartida",
+      "content": "Los workers que reciben un SharedArrayBuffer pueden leer y escribir directamente en la memoria compartida. Esto elimina la sobrecarga de copiar datos con postMessage(), pero requiere sincronización para evitar condiciones de carrera.",
+      "code": "// worker1.js\nself.onmessage = (evento) => {\n  const { buffer } = evento.data;\n  const vista = new Int32Array(buffer);\n\n  // Incrementar el contador 1000 veces\n  for (let i = 0; i < 1000; i++) {\n    vista[0] = Atomics.add(vista, 0, 1);\n  }\n\n  self.postMessage('Completado');\n};",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Atomics para sincronización",
+      "content": "La API Atomics proporciona operaciones atómicas para sincronizar acceso a SharedArrayBuffer. Estas operaciones garantizan que las lecturas y escrituras sean indivisibles, previniendo condiciones de carrera entre workers.",
+      "code": "// Operaciones atómicas con SharedArrayBuffer\nconst buffer = new SharedArrayBuffer(64);\nconst vista = new Int32Array(buffer);\n\n// Atomics.store - Escritura atómica\nAtomics.store(vista, 0, 42);\nconsole.log(Atomics.load(vista, 0)); // 42\n\n// Atomics.add - Suma atómica\nAtomics.add(vista, 0, 10); // vista[0] = 42 + 10 = 52\nconsole.log(Atomics.load(vista, 0)); // 52\n\n// Atomics.compareExchange - CAS (Compare and Swap)\nconst antiguo = Atomics.compareExchange(vista, 0, 52, 100);\nconsole.log(antiguo); // 52 (valor anterior)\nconsole.log(Atomics.load(vista, 0)); // 100 (nuevo valor)\n\n// Si el valor no coincide, no cambia\nconst noCambio = Atomics.compareExchange(vista, 0, 52, 200);\nconsole.log(noCambio); // 100 (valor actual, no 52)\nconsole.log(Atomics.load(vista, 0)); // 100 (sin cambios)\n\n// Atomics.exchange - Intercambio atómico\nconst anterior = Atomics.exchange(vista, 0, 0);\nconsole.log(anterior); // 100\nconsole.log(Atomics.load(vista, 0)); // 0\n\n// Atomics.wait y Atomics.notify - Sincronización de hilos\nconst compartido2 = new SharedArrayBuffer(4);\nconst vista2 = new Int32Array(compartido2);\n\n// En un worker: esperar a que vista2[0] cambie\n// Atomics.wait(vista2, 0, 0); // Espera mientras vista2[0] === 0\n\n// En otro worker: notificar\n// Atomics.store(vista2, 0, 1);\n// Atomics.notify(vista2, 0, 1); // Despierta 1 hilo",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Patrones de concurrencia",
+      "content": "SharedArrayBuffer y Atomics permiten implementar patrones de concurrencia como productor-consumidor, semáforos y colas de mensajes lock-free, que son fundamentales para el procesamiento paralelo eficiente.",
+      "code": "// Semáforo con SharedArrayBuffer\nclass Semaforo {\n  constructor(valorInicial = 1) {\n    this.buffer = new SharedArrayBuffer(4);\n    this.vista = new Int32Array(this.buffer);\n    Atomics.store(this.vista, 0, valorInicial);\n  }\n\n  async adquirir() {\n    while (true) {\n      const valor = Atomics.load(this.vista, 0);\n      if (valor > 0) {\n        const antiguo = Atomics.compareExchange(this.vista, 0, valor, valor - 1);\n        if (antiguo === valor) return;\n      }\n      // Esperar antes de reintentar\n      await new Promise(r => setTimeout(r, 0));\n    }\n  }\n\n  liberar() {\n    Atomics.add(this.vista, 0, 1);\n  }\n}\n\n// Cola lock-free simple\nclass ColaLockFree {\n  constructor(capacidad) {\n    this.capacidad = capacidad;\n    this.buffer = new SharedArrayBuffer(capacidad * 4 + 8);\n    this.vista = new Int32Array(this.buffer);\n    // vista[0] = cabeza (lectura)\n    // vista[1] = cola (escritura)\n  }\n\n  encolar(valor) {\n    const cola = Atomics.load(this.vista, 1);\n    const nuevaCola = (cola + 1) % this.capacidad;\n\n    if (nuevaCola === Atomics.load(this.vista, 0)) {\n      return false; // Cola llena\n    }\n\n    Atomics.store(this.vista, 2 + cola, valor);\n    Atomics.store(this.vista, 1, nuevaCola);\n    return true;\n  }\n\n  desencolar() {\n    const cabeza = Atomics.load(this.vista, 0);\n\n    if (cabeza === Atomics.load(this.vista, 1)) {\n      return undefined; // Cola vacía\n    }\n\n    const valor = Atomics.load(this.vista, 2 + cabeza);\n    Atomics.store(this.vista, 0, (cabeza + 1) % this.capacidad);\n    return valor;\n  }\n}\n\n// Ejemplo de uso\nconst semaforo = new Semaforo(3); // Máximo 3 workers simultáneos\n\nasync function tareaWorker(id) {\n  await semaforo.adquirir();\n  console.log(`Worker ${id} entró`);\n  await new Promise(r => setTimeout(r, 1000));\n  console.log(`Worker ${id} salió`);\n  semaforo.liberar();\n}\n\n// Lanzar 5 workers (solo 3 entrarán a la vez)\nPromise.all([\n  tareaWorker(1),\n  tareaWorker(2),\n  tareaWorker(3),\n  tareaWorker(4),\n  tareaWorker(5)\n]);",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "SharedArrayBuffer es la herramienta clave para el procesamiento paralelo de alto rendimiento en JavaScript. Combinado con Atomics, permite crear estructuras de datos thread-safe y patrones de concurrencia eficientes. Es esencial para aplicaciones que requieren cálculos pesados como juegos, análisis de datos y procesamiento multimedia.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar SharedArrayBuffer en lugar de ArrayBuffer?",
+      "answer": "Usa SharedArrayBuffer cuando necesitas compartir datos entre múltiples Web Workers sin copiar. Si solo trabajas en un hilo, ArrayBuffer es más simple. SharedArrayBuffer es ideal para procesamiento paralelo, simulaciones y cálculos matemáticos pesados."
+    },
+    {
+      "question": "¿SharedArrayBuffer es seguro para ejecutar código malicioso?",
+      "answer": "No. SharedArrayBuffer se puede usar para crear side-channel attacks (ataques laterales). Por eso los navegadores requieren headers de seguridad específicos: Cross-Origin-Opener-Policy y Cross-Origin-Embedder-Policy. Estos headers establecen un aislamiento estricto entre orígenes."
+    },
+    {
+      "question": "¿Cuántos workers pueden compartir el mismo SharedArrayBuffer?",
+      "answer": "No hay un límite definido por la especificación. Sin embargo, el rendimiento puede degradarse con muchos workers争riendo por la misma memoria. Para la mayoría de casos prácticos, entre 4 y 16 workers es un rango razonable."
+    }
+  ]
+}

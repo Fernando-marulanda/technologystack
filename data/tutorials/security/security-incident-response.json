@@ -1,0 +1,46 @@
+{
+  "id": "security-incident-response",
+  "title": "Respuesta a incidentes",
+  "introduction": "Un plan de respuesta a incidentes es esencial para minimizar el impacto de brechas de seguridad. Aprende a detectar, contener y recuperarse de incidentes de seguridad.",
+  "sections": [
+    {
+      "title": "Detección y clasificación de incidentes",
+      "content": "Identifica y clasifica incidentes por severidad para priorizar la respuesta adecuadamente.",
+      "code": "#!/bin/bash\n# Script de detección de incidentes\n\nLOG_AUTH=/var/log/auth.log\nLOG_SECURE=/var/log/secure\nREPORT=/tmp/incident-report-$(date +%Y%m%d).txt\n\necho \"=== Reporte de Incidentes - $(date) ===\" > \"$REPORT\"\necho \"\" >> \"$REPORT\"\n\n# Detectar intentos de login fallidos\nFALLIDOS=$(grep -c 'Failed password' $LOG_AUTH 2>/dev/null || echo 0)\necho \"Intentos de login fallidos: $FALLIDOS\" >> \"$REPORT\"\nif [ \"$FALLIDOS\" -gt 50 ]; then\n    echo \"  SEVERIDAD: ALTA\" >> \"$REPORT\"\nfi\n\n# Detectar logins exitosos desde IPs inusuales\nLOGINS=$(grep 'Accepted' $LOG_AUTH | awk '{print $11}' | sort | uniq -c | sort -rn | head -10)\necho \"\\nTop IPs de login:\" >> \"$REPORT\"\necho \"$LOGINS\" >> \"$REPORT\"\n\n# Detectar uso de sudo\nSUDO_USOS=$(grep 'COMMAND=' $LOG_AUTH | awk -F'COMMAND=' '{print $2}' | sort | uniq -c | sort -rn | head -10)\necho \"\\nComandos sudo más usados:\" >> \"$REPORT\"\necho \"$SUDO_USOS\" >> \"$REPORT\"\n\n# Detectar cambios en archivos críticos\nCAMBIOS=$(find /etc -mmin -60 -type f 2>/dev/null | head -20)\necho \"\\nArchivos /etc modificados en la última hora:\" >> \"$REPORT\"\necho \"$CAMBIOS\" >> \"$REPORT\"\n\n# Detectar procesos sospechosos\nPROCESOS=$(ps aux | awk '$11 ~ /nc|ncat|socat|python.*http|perl.*socket/ {print $0}')\necho \"\\nProcesos potencialmente sospechosos:\" >> \"$REPORT\"\necho \"$PROCESOS\" >> \"$REPORT\"\n\ncat \"$REPORT\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Contención de incidentes",
+      "content": "Actúa rápidamente para contener el incidente y prevenir mayor daño mientras investigas.",
+      "code": "#!/bin/bash\n# Script de contención de incidentes\n\nACTION=$1\nTARGET=$2\n\ncase $ACTION in\n    bloquear_ip)\n        echo \"Bloqueando IP: $TARGET\"\n        sudo iptables -A INPUT -s \"$TARGET\" -j DROP\n        sudo ufw deny from \"$TARGET\"\n        echo \"IP $TARGET bloqueada\"\n        ;;\n    \n    desactivar_usuario)\n        echo \"Desactivando usuario: $TARGET\"\n        sudo passwd -l \"$TARGET\"\n        sudo chsh -s /usr/sbin/nologin \"$TARGET\"\n        echo \"Usuario $TARGET desactivado\"\n        ;;\n    \n    aislar_servidor)\n        echo \"Aislando servidor del tráfico externo...\"\n        sudo iptables -P INPUT DROP\n        sudo iptables -P OUTPUT DROP\n        sudo iptables -A INPUT -i lo -j ACCEPT\n        sudo iptables -A OUTPUT -o lo -j ACCEPT\n        # Mantener solo SSH para administración\n        sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT\n        sudo iptables -A OUTPUT -p tcp --sport 22 -j ACCEPT\n        echo \"Servidor aislado. Solo SSH permitido.\"\n        ;;\n    \n    detener_servicio)\n        echo \"Deteniendo servicio: $TARGET\"\n        sudo systemctl stop \"$TARGET\"\n        echo \"Servicio $TARGET detenido\"\n        ;;\n    \n   *)\n        echo \"Uso: $0 {bloquear_ip|desactivar_usuario|aislar_servidor|detener_servicio} <target>\"\n        ;;\nesac",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Recolección de evidencias",
+      "content": "Preserva evidencias de forma forense para análisis posterior sin alterar el estado del sistema.",
+      "code": "#!/bin/bash\n# Script de recolección de evidencias forenses\n\nCASO=$1\nEVIDENCIA=\"/evidencia/$CASO/$(date +%Y%m%d_%H%M%S)\"\nmkdir -p \"$EVIDENCIA\"\n\necho \"=== Recolección de Evidencias - Caso: $CASO ===\"\n\n# 1. Información del sistema\necho \"[1/8] Recopilando información del sistema...\"\nuname -a > \"$EVIDENCIA/uname.txt\"\nhostname > \"$EVIDENCIA/hostname.txt\"\ndate > \"$EVIDENCIA/date.txt\"\nuptime > \"$EVIDENCIA/uptime.txt\"\n\n# 2. Procesos en ejecución\necho \"[2/8] Capturando procesos...\"\nps auxww > \"$EVIDENCIA/processes.txt\"\n\n# 3. Conexiones de red\necho \"[3/8] Capturando conexiones de red...\"\nss -tulnp > \"$EVIDENCIA/network_connections.txt\"\nnetstat -tulnp > \"$EVIDENCIA/netstat.txt\"\n\n# 4. Usuarios logueados\necho \"[4/8] Capturando usuarios...\"\nw > \"$EVIDENCIA/who.txt\"\nlast -50 > \"$EVIDENCIA/lastlog.txt\"\n\n# 5. Archivos modificados recientemente\necho \"[5/8] Buscando archivos modificados...\"\nfind / -mtime -1 -type f 2>/dev/null > \"$EVIDENCIA/recent_files.txt\"\n\n# 6. Log\necho \"[6/8] Copiando logs...\"\ncp /var/log/auth.log \"$EVIDENCIA/\" 2>/dev/null\ncp /var/log/syslog \"$EVIDENCIA/\" 2>/dev/null\n\n# 7. Hashes de integridad\necho \"[7/8] Calculando hashes...\"\nfind /usr/bin /usr/sbin -type f -exec sha256sum {} \\; > \"$EVIDENCIA/binary_hashes.txt\"\n\n# 8. Cadena de bloques de disco\necho \"[8/8] Capturando estado de disco...\"\ndf -h > \"$EVIDENCIA/disk_usage.txt\"\nlsblk > \"$EVIDENCIA/block_devices.txt\"\n\n# Calcular hash del directorio de evidencias\ntar czf - \"$EVIDENCIA\" | sha256sum > \"$EVIDENCIA/checksum.txt\"\n\necho \"Evidencias recolectadas en: $EVIDENCIA\"\necho \"Hash de verificación: $(cat $EVIDENCIA/checksum.txt)\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Plan de recuperación",
+      "content": "Restaura el sistema a un estado seguro después de contener el incidente.",
+      "code": "#!/bin/bash\n# Script de recuperación post-incidente\n\necho \"=== Fase de Recuperación ===\"\n\n# 1. Verificar que el incidente está contenido\necho \"[1/6] Verificando contención...\"\nif sudo iptables -L INPUT -n | grep -q DROP; then\n    echo \"  Firewall activo\"\nelse\n    echo \"  ADVERTENCIA: Verificar firewall\"\nfi\n\n# 2. Restaurar desde backup\necho \"[2/6] Restaurando desde backup...\"\nBACKUP_ULTIMO=$(ls -td /backups/* | head -1)\nif [ -n \"$BACKUP_ULTIMO\" ]; then\n    echo \"  Usando backup: $BACKUP_ULTIMO\"\n    # sudo rsync -av \"$BACKUP_ULTIMO/\" /\nelse\n    echo \"  No se encontraron backups\"\nfi\n\n# 3. Cambiar credenciales comprometidas\necho \"[3/6] Cambiando credenciales...\"\nfor user in $(getent passwd | awk -F: '$3 >= 1000 {print $1}'); do\n    echo \"  Cambiando contraseña de: $user\"\n    # sudo passwd \"$user\"\ndone\n\n# 4. Actualizar sistema\necho \"[4/6] Actualizando sistema...\"\nsudo apt update && sudo apt upgrade -y\n\n# 5. Verificar integridad\necho \"[5/6] Verificando integridad...\"\nsudo aide --check 2>/dev/null || echo \"  AIDE no configurado\"\n\n# 6. Restablecer servicios\necho \"[6/6] Restableciendo servicios...\"\nsudo systemctl start nginx 2>/dev/null\nsudo systemctl start apache2 2>/dev/null\n\necho \"Recuperación completada. Verificar logs manualmente.\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "La respuesta a incidentes sigue cuatro fases: detección, contención, erradicación y recuperación. Ten un plan documentado y practícalo regularmente.",
+  "faq": [
+    {
+      "question": "¿Cuánto tiempo debo tardar en responder a un incidente?",
+      "answer": "Los incidentes críticos requieren respuesta inmediata (< 1 hora). Establece SLAs por severidad: crítica (1h), alta (4h), media (24h), baja (72h)."
+    },
+    {
+      "question": "¿Debo apagar el servidor ante un ataque?",
+      "answer": "No inmediatamente. Primero aísla de la red para preservar evidencias. Apagar puede borrar evidencia en memoria volátil. Captura evidencia primero."
+    },
+    {
+      "question": "¿Cómo comunico un incidente a usuarios afectados?",
+      "answer": "Sigue tu plan de comunicación: notifica a legal/PR primero, luego a usuarios si hay datos comprometidos. Cumple con notificaciones obligatorias (GDPR: 72 horas)."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "sign-commits",
+  "title": "Firmar commits",
+  "introduction": "Firmar commits con GPG verifica tu identidad y garantiza que los cambios no fueron alterados. Aprenderás a configurar GPG, firmar commits y verificar firmas existentes.",
+  "sections": [
+    {
+      "title": "Configurar GPG Key",
+      "content": "Primero necesitas generar una clave GPG si no tienes una. Luego configúrala en Git para que firme automáticamente los commits.",
+      "code": "gpg --full-generate-key\ngpg --list-secret-keys --keyid-format=long\n# Copiar el ID de la clave (después de rsa4096/)\ngit config --global user.signingkey ABC123DEF456\ngit config --global commit.gpgsign true",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Firmar un Commit",
+      "content": "Con la configuración anterior, todos los commits se firman automáticamente. También puedes firmar un commit específico con el flag -S mayúsculo.",
+      "code": "git commit -S -m \"feat: agrega autenticación GPG\"\n# Verificar que el commit está firmado:\ngit log --show-signature -1",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Usar --signoff",
+      "content": "El flag --signoff agrega tu nombre y email al final del mensaje de commit, indicando que estás de acuerdo con la licencia del proyecto.",
+      "code": "git commit --signoff -m \"fix: corrige vulnerabilidad de seguridad\"\n# Agrega al final del mensaje:\n# Signed-off-by: Juan Pérez <juan@email.com>",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Verificar Firmas de Commits",
+      "content": "Puedes verificar la autenticidad de los commits firmados en un repositorio. Esto es especialmente útil en código abierto.",
+      "code": "git log --show-signature --oneline -5\n# Para verificar un commit específico:\ngit verify-commit abc1234",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Firmar commits es una práctica de seguridad esencial. La firma GPG garantiza la autenticidad e integridad del código, especialmente en proyectos colaborativos.",
+  "faq": [
+    {"question": "¿Qué hago si pierdo mi clave GPG?", "answer": "Genera una nueva clave y configúrala en Git. Los commits firmados con la clave anterior seguirán verificables si conservas la clave pública."},
+    {"question": "¿GitHub muestra los commits firmados?", "answer": "Sí, GitHub muestra un badge verde 'Verified' junto a los commits firmados con GPG configurado."},
+    {"question": "¿Cómo firmo todos los commits automáticamente?", "answer": "Ejecuta 'git config --global commit.gpgsign true' para habilitar la firma automática de todos los commits."}
+  ]
+}

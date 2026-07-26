@@ -1,0 +1,48 @@
+{
+  "id": "create-tables",
+  "title": "Crear tablas",
+  "introduction": "Las tablas son la estructura fundamental donde se almacenan los datos en una base de datos relacional. En este tutorial aprenderás a definir tablas con sus columnas y tipos de datos.",
+  "sections": [
+    {
+      "title": "Sintaxis básica de CREATE TABLE",
+      "content": "El comando CREATE TABLE permite definir una nueva tabla especificando el nombre de cada columna, su tipo de datos y restricciones adicionales como NOT NULL o DEFAULT.",
+      "code": "CREATE TABLE usuarios (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    nombre VARCHAR(100) NOT NULL,\n    email VARCHAR(150) NOT NULL UNIQUE,\n    telefono VARCHAR(20),\n    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Tipos de datos numéricos",
+      "content": "MySQL ofrece varios tipos de datos numéricos. INTEGER para enteros, DECIMAL para números con decimales precisos, FLOAT para decimales de precisión simple y BIGINT para enteros grandes.",
+      "code": "CREATE TABLE productos (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    nombre VARCHAR(200) NOT NULL,\n    precio DECIMAL(10, 2) NOT NULL,\n    stock INT DEFAULT 0,\n    peso FLOAT,\n    codigo_grande BIGINT\n);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Tipos de datos de texto y fecha",
+      "content": "Para textos se usa VARCHAR para cadenas de longitud variable, TEXT para textos largos. Para fechas, DATE almacena solo la fecha, DATETIME incluye hora, y TIMESTAMP se actualiza automáticamente.",
+      "code": "CREATE TABLE articulos (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    titulo VARCHAR(255) NOT NULL,\n    contenido TEXT,\n    fecha_publicacion DATE,\n    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP\n);",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Verificar tablas existentes",
+      "content": "Puedes listar todas las tablas de la base de datos actual con SHOW TABLES y ver la estructura de una tabla específica con DESCRIBE.",
+      "code": "SHOW TABLES;\nDESCRIBE usuarios;\nSHOW COLUMNS FROM usuarios;",
+      "codeLanguage": "sql"
+    },
+    {
+      "title": "Eliminar y modificar tablas",
+      "content": "DROP TABLE elimina una tabla completamente. ALTER TABLE permite modificar la estructura de una tabla existente, como agregar o eliminar columnas.",
+      "code": "DROP TABLE articulos;\nDROP TABLE IF EXISTS articulos;\nALTER TABLE usuarios ADD COLUMN direccion VARCHAR(255);\nALTER TABLE usuarios DROP COLUMN telefono;",
+      "codeLanguage": "sql"
+    }
+  ],
+  "conclusion": "Ya puedes crear tablas con diferentes tipos de datos y estructuras. En los siguientes tutoriales aprenderás a insertar, consultar y manipular los datos de estas tablas.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre CHAR y VARCHAR?",
+      "answer": "CHAR tiene una longitud fija y es más rápido para datos de tamaño uniforme, mientras que VARCHAR solo ocupa el espacio necesario para el texto almacenado."
+    },
+    {
+      "question": "¿Qué es AUTO_INCREMENT?",
+      "answer": "Es una propiedad que genera automáticamente un número secuencial único para cada nuevo registro insertado en la tabla."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "bash-grep",
+  "title": "Grep",
+  "introduction": "Grep es una herramienta fundamental para buscar patrones en texto. En este tutorial aprenderás a usar grep para filtrar líneas de archivos y salida de comandos usando expresiones regulares.",
+  "sections": [
+    {
+      "title": "Uso básico de grep",
+      "content": "Grep busca un patrón en archivos o entrada estándar y muestra las líneas que coinciden.",
+      "code": "#!/bin/bash\n\n# Buscar palabra en archivo\ngrep \"root\" /etc/passwd\n\n# Buscar en múltiples archivos\ngrep \"error\" *.log\n\n# Buscar recursivamente\ngrep -r \"function\" /ruta/directorio/\n\n# Ignorar mayúsculas/minúsculas\ngrep -i \"error\" archivo.txt\n\n# Mostrar número de línea\ngrep -n \"root\" /etc/passwd\n\n# Contar coincidencias\ngrep -c \"error\" /var/log/syslog",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Expresiones regulares con grep",
+      "content": "Grep soporta expresiones regulares para patrones de búsqueda más complejos.",
+      "code": "#!/bin/bash\n\n# Crear archivo de ejemplo\ncat << 'EOF' > emails.txt\nJuan: juan@email.com\nMaría: maria.lopez@empresa.es\nCarlos: carlos123@dominio.org\nSoporte: soporte@ejemplo.com\nPedro: pedro@sub.dominio.net\nEOF\n\n# Buscar patrones con regex básica\ngrep -E \"^[A-Z]\" emails.txt  # Líneas que empiezan con mayúscula\n\n# Buscar direcciones de email\ngrep -E \"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}\" emails.txt\n\n# Buscar líneas vacías\ngrep -n '^$' archivo.txt\n\n# Buscar líneas con espacios al inicio\ngrep -n '^\\s' archivo.txt\n\n# Buscar dígitos\ngrep -E \"[0-9]+\" archivo.txt\n\n# Buscar con comodinos\ngrep -E \"error.*failed\" log.txt",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Opciones avanzadas de grep",
+      "content": "Grep ofrece muchas opciones para refinar la búsqueda y el formato de salida.",
+      "code": "#!/bin/bash\n\n# Invertir coincidencias (mostrar NO coincidentes)\ngrep -v \"root\" /etc/passwd\n\n# Mostrar contexto (líneas antes y después)\ngrep -B 2 -A 2 \"error\" log.txt  # 2 antes, 2 después\n\n# Buscar palabras completas\ngrep -w \"root\" /etc/passwd  # No \"username\"\n\n# Usar archivo de patrones\ncat << 'EOF' > patrones.txt\nerror\nfail\nwarning\nEOF\ngrep -f patrones.txt log.txt\n\n# Salida con colores\ngrep --color=auto \"root\" /etc/passwd\n\n# Limitar resultados\ngrep -m 5 \"error\" log.txt  # Solo primeras 5 coincidencias\n\n# Buscar en salida de otro comando\nps aux | grep \"[n]ginx\"  # Filtra el propio proceso grep",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "grep con pipes y comandos",
+      "content": "Combina grep con otros comandos para crear flujos de procesamiento potentes.",
+      "code": "#!/bin/bash\n\n# Buscar procesos\ngrep -E \"^root|^daemon\" /etc/passwd\n\n# Encontrar archivos que contienen un texto\ngrep -rl \"TODO\" /ruta/proyecto/\n\n# Buscar y extraer con contextoe\ngrep -A 5 \"function\" script.sh\n\n# Contar archivos por extensión\nfind . -name \"*.sh\" | wc -l\n\n# Ejemplo práctico: analizar logs\ncat << 'EOF' > /tmp/app.log\n2024-01-15 10:30:00 INFO Servicio iniciado\n2024-01-15 10:31:00 ERROR Fallo de conexión a DB\n2024-01-15 10:32:00 INFO Reconectando...\n2024-01-15 10:33:00 WARN Memoria baja (80%)\n2024-01-15 10:34:00 ERROR Timeout en petición\n2024-01-15 10:35:00 INFO Servicio estable\nEOF\n\n# Contar errores\necho \"Errores: $(grep -c 'ERROR' /tmp/app.log)\"\n\n# Mostrar solo errores con contexto\ngrep -B 1 -A 1 \"ERROR\" /tmp/app.log",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "egrep y fgrep",
+      "content": "egrep es equivalente a grep -E (regex extendida) y fgrep es equivalente a grep -F (literal).",
+      "code": "#!/bin/bash\n\n# fgrep: búsqueda literal (más rápido para patrones simples)\nfgrep \"root\" /etc/passwd\n\n# egrep: regex extendida\negrep \"root|daemon\" /etc/passwd\n\n# Diferencias en manejo de caracteres especiales\necho \"hola.mundo\" | fgrep \".\"  # Busca literalmente \"hola.mundo\"\necho \"hola.mundo\" | egrep \".\"  # Busca cualquier carácter\n\n# Ejemplo práctico: validar formato\ncat << 'EOF' > usuarios.txt\njuan@email.com\nmaria@empresa.es\n123abc@dominio.com\nsoporte@\n@ejemplo.com\npedro@sub.dominio.net\nEOF\n\n# Filtrar emails válidos\ngrep -E \"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\\\.[a-zA-Z]{2,}$\" usuarios.txt",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Grep es una herramienta indispensable para cualquier usuario de Bash. Con expresiones regulares y sus múltiples opciones, puedes buscar y filtrar texto de forma precisa y eficiente.",
+  "faq": [
+    {
+      "question": "¿Cuándo usar grep vs ag o ripgrep?",
+      "answer": "grep es universal y está en todos los sistemas. ag (The Silver Searcher) y ripgrep son más rápidos para búsquedas recursivas en grandes codebases. Para scripts portables, usa grep."
+    },
+    {
+      "question": "¿Cómo busco un patrón literal sin interpretar regex?",
+      "answer": "Usa grep -F (o fgrep) para búsqueda literal. También puedes escapar caracteres especiales con \\: grep 'error\\.' archivo.log"
+    },
+    {
+      "question": "¿Cómo puedo excluir directorios en una búsqueda recursiva?",
+      "answer": "Usa --exclude-dir: grep -r --exclude-dir='.git' \"pattern\" . o --exclude para archivos: --exclude='*.log'"
+    }
+  ]
+}

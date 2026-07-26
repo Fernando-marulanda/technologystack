@@ -1,0 +1,42 @@
+{
+  "id": "docker-postgres",
+  "title": "Ejecutar PostgreSQL en Docker",
+  "introduction": "PostgreSQL es un sistema de bases de datos object-relational de código abierto conocido por su fiabilidad, robustez y características avanzadas. Ejecutar PostgreSQL en Docker te permite tener entornos de base de datos consistentes y portátiles, ideal para desarrollo y producción.",
+  "sections": [
+    {
+      "title": "Ejecutar PostgreSQL básico",
+      "content": "Para ejecutar PostgreSQL en Docker, necesitas especificar la contraseña del usuario postgres usando POSTGRES_PASSWORD. PostgreSQL usa el directorio /var/lib/postgresql/data para almacenar los datos. Es recomendable siempre usar volúmenes para persistencia.",
+      "code": "# Ejecutar PostgreSQL\ndocker run --name mi_postgres \\\n  -e POSTGRES_PASSWORD=mi_password \\\n  -p 5432:5432 \\\n  -d postgres:14\n\n# Conectar a PostgreSQL\ndocker exec -it mi_postgres psql -U postgres\n\n# Ejecutar comando SQL\ndocker exec mi_postgres psql -U postgres -c \"\\l\"\n\n# Verificar estado\ndocker ps\ndocker logs mi_postgres",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Variables de entorno y configuración",
+      "content": "PostgreSQL soporta múltiples variables de entorno para configurar la instancia. Puedes crear bases de datos iniciales, usuarios personalizados y establecer caracteres específicos. Estas variables son esenciales para configurar tu entorno.",
+      "code": "# Ejecutar con configuración completa\ndocker run --name mi_postgres \\\n  -e POSTGRES_PASSWORD=mi_password \\\n  -e POSTGRES_DB=mibase \\\n  -e POSTGRES_USER=mi_usuario \\\n  -e POSTGRES_INITDB_ARGS=\"--encoding=UTF-8 --lc-collate=C --lc-ctype=C\" \\\n  -e PGDATA=/var/lib/postgresql/data/pgdata \\\n  -p 5432:5432 \\\n  -d postgres:14\n\n# Verificar configuración\ndocker exec mi_postgres psql -U mi_usuario -d mibase -c \"\\conninfo\"\n\n# Listar bases de datos\ndocker exec mi_postgres psql -U postgres -c \"\\l\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Scripts de inicialización",
+      "content": "PostgreSQL ejecuta automáticamente scripts SQL y shell que se encuentren en /docker-entrypoint-initdb.d al iniciar por primera vez. Esto es ideal para crear esquemas iniciales, datos de prueba o configuraciones específicas.",
+      "code": "# Crear directorio de scripts\nmkdir -p ./init-scripts\n\n# Crear script SQL\necho \"CREATE TABLE usuarios (id SERIAL PRIMARY KEY, nombre VARCHAR(100));\" > ./init-scripts/01-schema.sql\necho \"INSERT INTO usuarios (nombre) VALUES ('Juan'), ('Maria');\" > ./init-scripts/02-data.sql\n\n# Ejecutar PostgreSQL con scripts de inicialización\ndocker run --name mi_postgres \\\n  -e POSTGRES_PASSWORD=mi_password \\\n  -e POSTGRES_DB=mibase \\\n  -v ./init-scripts:/docker-entrypoint-initdb.d \\\n  -p 5432:5432 \\\n  -d postgres:14\n\n# Verificar que los scripts se ejecutaron\ndocker exec mi_postgres psql -U postgres -d mibase -c \"\\dt\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Instalar y usar pgAdmin",
+      "content": "pgAdmin es la herramienta de administración más popular para PostgreSQL. Puedes ejecutar pgAdmin en Docker junto con tu base de datos para tener una interfaz web completa para gestionar tus bases de datos.",
+      "code": "# Ejecutar pgAdmin en Docker\ndocker run --name pgadmin \\\n  -e PGADMIN_DEFAULT_EMAIL=admin@admin.com \\\n  -e PGADMIN_DEFAULT_PASSWORD=admin \\\n  -p 5050:80 \\\n  -d dpage/pgadmin4\n\n# Crear red para ambos contenedores\ndocker network create pg_network\n\n# Ejecutar PostgreSQL en la red\ndocker run --name mi_postgres \\\n  --network pg_network \\\n  -e POSTGRES_PASSWORD=mi_password \\\n  -v postgres_data:/var/lib/postgresql/data \\\n  -d postgres:14\n\n# Ejecutar pgAdmin en la misma red\ndocker run --name pgadmin \\\n  --network pg_network \\\n  -e PGADMIN_DEFAULT_EMAIL=admin@admin.com \\\n  -e PGADMIN_DEFAULT_PASSWORD=admin \\\n  -p 5050:80 \\\n  -d dpage/pgadmin4\n\n# Acceder a pgAdmin en http://localhost:5050",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "PostgreSQL en Docker es una solución profesional para bases de datos robustas y escalables. Siempre usa volúmenes para persistencia, scripts de inicialización para esquemas iniciales, y considera pgAdmin para una gestión visual. PostgreSQL es ideal para aplicaciones que requieren características avanzadas de bases de datos.",
+  "faq": [
+    {
+      "question": "¿Cómo me conecto a PostgreSQL desde otro contenedor?",
+      "answer": "Usa la dirección del host o el nombre del servicio en Docker Compose. Ejemplo: psql -U mi_usuario -d mibase -h mi_postgres -p 5432. Asegúrate de que ambos contenedores estén en la misma red."
+    },
+    {
+      "question": "¿Cómo hago backup de mi base de datos PostgreSQL?",
+      "answer": "Usa: docker exec mi_postgres pg_dump -U postgres mi_base_datos > backup.sql. Para restaurar: docker exec -i mi_postgres psql -U postgres mi_base_datos < backup.sql."
+    }
+  ]
+}

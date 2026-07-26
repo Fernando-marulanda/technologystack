@@ -1,0 +1,52 @@
+{
+  "id": "bash-functions",
+  "title": "Funciones en Bash",
+  "introduction": "Las funciones permiten organizar tu código en bloques reutilizables. Aprenderás a crear funciones con parámetros, valores de retorno y a usar variables locales para evitar conflictos.",
+  "sections": [
+    {
+      "title": "Definir y llamar funciones",
+      "content": "Las funciones en Bash se definen con la palabra clave function o con paréntesis. Se llaman simplemente escribiendo su nombre.",
+      "code": "#!/bin/bash\n\n# Definir función con la palabra clave function\nfunction saludar() {\n    echo \"¡Hola, $1! Bienvenido a Bash.\"\n}\n\n# Definir función con paréntesis\nfunction despedir() {\n    echo \"Adiós, $1. ¡Hasta luego!\"\n}\n\n# Llamar a las funciones\nsaludar \"Carlos\"\ndespedir \"María\"\n\n# Función sin parámetros\nfunction fecha_actual() {\n    echo \"Fecha: $(date +\"%Y-%m-%d %H:%M:%S\")\"\n}\n\nfecha_actual",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Parámetros y argumentos",
+      "content": "Las funciones reciben argumentos posicionales igual que los scripts. $1, $2, etc. representan cada argumento.",
+      "code": "#!/bin/bash\n\n# Función con múltiples parámetros\nfunction calcular() {\n    local operacion=$1\n    local num1=$2\n    local num2=$3\n    \n    case $operacion in\n        suma)\n            echo $((num1 + num2))\n            ;;\n        resta)\n            echo $((num1 - num2))\n            ;;\n        multiplicacion)\n            echo $((num1 * num2))\n            ;;\n        division)\n            if [ $num2 -ne 0 ]; then\n                echo $((num1 / num2))\n            else\n                echo \"Error: División por cero\"\n            fi\n            ;;\n        *)\n            echo \"Operación no válida\"\n            ;;\n    esac\n}\n\n# Uso\necho \"Suma: $(calcular suma 10 5)\"\necho \"Resta: $(calcular resta 10 5)\"\necho \"Multiplicación: $(calcular multiplicacion 10 5)\"\necho \"División: $(calcular division 10 5)\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Valores de retorno y return",
+      "content": "Las funciones pueden retornar valores usando return (solo 0-255) o echo para resultados más grandes.",
+      "code": "#!/bin/bash\n\n# Usando return para código de salida\nfunction es_par() {\n    local numero=$1\n    if [ $((numero % 2)) -eq 0 ]; then\n        return 0  # Verdadero (éxito)\n    else\n        return 1  # Falso (error)\n    fi\n}\n\n# Usando el valor de retorno\nif es_par 4; then\n    echo \"4 es par\"\nfi\n\nif ! es_par 7; then\n    echo \"7 no es par\"\nfi\n\n# Usando echo para retornar valores grandes\nfunction factorial() {\n    local n=$1\n    local resultado=1\n    \n    for ((i=2; i<=n; i++)); do\n        resultado=$((resultado * i))\n    done\n    \n    echo $resultado\n}\n\n# Capturar el valor retornado\nresultado=$(factorial 5)\necho \"Factorial de 5: $resultado\"",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Variables locales",
+      "content": "Usa 'local' para declarar variables dentro de funciones y evitar conflictos con variables globales.",
+      "code": "#!/bin/bash\n\n# Variable global\nglobal_var=\"Soy global\"\n\nfunction demostrarlocales() {\n    # Variable local - solo existe dentro de la función\n    local local_var=\"Soy local\"\n    local contador=0\n    \n    # Modificar variable global (funciona pero no es recomendable)\n    global_var=\"Modificada por función\"\n    \n    echo \"Dentro de la función:\"\n    echo \"  local_var: $local_var\"\n    echo \"  global_var: $global_var\"\n    echo \"  contador: $contador\"\n}\n\ndemostrarlocales\n\necho \"\\nFuera de la función:\"\necho \"  global_var: $global_var\"\necho \"  local_var: $local_var\"  # Vacía\n\n# Ejemplo práctico: función con variables locales\nfunction calcular_estadisticas() {\n    local numeros=(\"$@\")\n    local suma=0\n    local contador=0\n    local promedio\n    \n    for num in \"${numeros[@]}\"; do\n        suma=$((suma + num))\n        ((contador++))\n    done\n    \n    promedio=$((suma / contador))\n    \n    echo \"Suma: $suma\"\n    echo \"Contador: $contador\"\n    echo \"Promedio: $promedio\"\n}\n\ncalcular_estadisticas 10 20 30 40 50",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Funciones recursivas",
+      "content": "Bash soporta recursión, pero ten cuidado con los límites de profundidad de pila.",
+      "code": "#!/bin/bash\n\n# Factorial recursivo\nfunction factorial_recursivo() {\n    local n=$1\n    \n    if [ $n -le 1 ]; then\n        echo 1\n    else\n        local previo=$(factorial_recursivo $((n - 1)))\n        echo $((n * previo))\n    fi\n}\n\necho \"Factorial de 5: $(factorial_recursivo 5)\"\n\n# Fibonacci recursivo (con memoización básica)\ndeclare -A memo\nfunction fibonacci() {\n    local n=$1\n    \n    if [ $n -le 1 ]; then\n        echo $n\n        return\n    fi\n    \n    if [ -n \"${memo[$n]}\" ]; then\n        echo \"${memo[$n]}\"\n        return\n    fi\n    \n    local a=$(fibonacci $((n - 1)))\n    local b=$(fibonacci $((n - 2)))\n    local resultado=$((a + b))\n    memo[$n]=$resultado\n    \n    echo $resultado\n}\n\necho \"Fibonacci(10): $(fibonacci 10)\"",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Las funciones son esenciales para crear scripts organizados y reutilizables. Con parámetros, valores de retorno y variables locales, puedes construir módulos de código complejos. En el próximo tutorial veremos arreglos para manejar colecciones de datos.",
+  "faq": [
+    {
+      "question": "¿Cuál es la diferencia entre return y echo en funciones?",
+      "answer": "return solo puede retornar valores del 0 al 255 y se usa para indicar éxito/error. echo retorna cualquier cadena de texto que capture el llamador con $(). Para valores grandes, usa echo en lugar de return."
+    },
+    {
+      "question": "¿Por qué debo usar 'local' en las funciones?",
+      "answer": "'local' crea variables que solo existen dentro de la función, evitando conflictos con variables globales o de otras funciones. Sin 'local', una variable con el mismo nombre sobrescribiría la global."
+    },
+    {
+      "question": "¿Puedo pasar arrays como parámetros a funciones?",
+      "answer": "No directamente como arrays. Debes pasar los elementos individuales y reconstruir el array dentro de la función usando local array=(\"$@\"). También puedes pasar el nombre del array y usar eval para acceder a él."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {"id":"cs-linux","title":"Linux Cheat Sheet PDF","description":"Comandos esenciales de Linux en una página de referencia rápida.","category":"CheatSheets","format":"PDF","size":"245 KB","downloads":320},
+  {"id":"cs-git","title":"Git Cheat Sheet PDF","description":"Flujos de trabajo, ramas, merge y comandos avanzados de Git.","category":"CheatSheets","format":"PDF","size":"198 KB","downloads":280},
+  {"id":"cs-docker","title":"Docker Cheat Sheet PDF","description":"Imágenes, contenedores, redes y Docker Compose en una hoja.","category":"CheatSheets","format":"PDF","size":"210 KB","downloads":250},
+  {"id":"cs-kubernetes","title":"Kubernetes Cheat Sheet PDF","description":"kubectl, pods, deployments, services y debugging rápidos.","category":"CheatSheets","format":"PDF","size":"230 KB","downloads":190},
+  {"id":"cs-nmap","title":"Nmap Cheat Sheet PDF","description":"Escaneo de red, detección de servicios y vulnerabilidades.","category":"CheatSheets","format":"PDF","size":"180 KB","downloads":170},
+  {"id":"tpl-docker","title":"Docker Compose Template","description":"Plantilla base para proyectos con Node.js, PostgreSQL y Redis.","category":"Plantillas","format":"YAML","size":"2 KB","downloads":410},
+  {"id":"tpl-node","title":"Node.js Project Template","description":"Estructura de proyecto Node.js con Express, ESLint y testing.","category":"Plantillas","format":"ZIP","size":"12 KB","downloads":350},
+  {"id":"tpl-react","title":"React Project Template","description":"Starter kit con React 18, Vite, TypeScript y TailwindCSS.","category":"Plantillas","format":"ZIP","size":"15 KB","downloads":300},
+  {"id":"sn-http","title":"HTTP Request Snippets","description":"Curl, fetch, axios y requests en Python para cada método HTTP.","category":"Snippets","format":"TXT","size":"8 KB","downloads":220},
+  {"id":"sn-git","title":"Git Workflow Snippets","description":"Flujos comunes: feature branch, hotfix, release y cherry-pick.","category":"Snippets","format":"TXT","size":"5 KB","downloads":200},
+  {"id":"sc-bash","title":"Bash Scripts Pack","description":"Scripts útiles: backup, monitoreo, deploy y limpieza automática.","category":"Scripts","format":"ZIP","size":"18 KB","downloads":180},
+  {"id":"sc-python","title":"Python Scripts Pack","description":"Utilidades: file organizer, API tester, log parser y más.","category":"Scripts","format":"ZIP","size":"22 KB","downloads":160},
+  {"id":"wl-common","title":"Common Passwords Wordlist","description":"Lista de contraseñas comunes para testing de seguridad (educativo).","category":"Wordlists","format":"TXT","size":"120 KB","downloads":140},
+  {"id":"wl-subdomains","title":"Subdomain Wordlist","description":"Lista de subdominios comunes para enumeración en pentesting.","category":"Wordlists","format":"TXT","size":"85 KB","downloads":120}
+]

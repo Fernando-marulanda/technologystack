@@ -1,0 +1,42 @@
+{
+  "id": "install-git",
+  "title": "Instalar Git",
+  "introduction": "Git es el sistema de control de versiones distribuido más utilizado en el mundo. En este tutorial aprenderás a instalar Git en diferentes sistemas operativos y a verificar que la instalación se realizó correctamente.",
+  "sections": [
+    {
+      "title": "Instalar Git en Linux",
+      "content": "En distribuciones basadas en Debian o Ubuntu, puedes instalar Git utilizando el gestor de paquetes apt. En Fedora o CentOS se usa yum o dnf.",
+      "code": "sudo apt update && sudo apt install git -y",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Instalar Git en macOS",
+      "content": "En macOS puedes instalar Git mediante Homebrew, que es el gestor de paquetes más popular para Mac. También puedes instalarlo desde la página oficial de Git.",
+      "code": "brew install git",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Instalar Git en Windows",
+      "content": "En Windows puedes utilizar winget desde la terminal de PowerShell o CMD para instalar Git de forma sencilla. También está disponible el instalador gráfico desde git-scm.com.",
+      "code": "winget install Git.Git",
+      "codeLanguage": "bash"
+    },
+    {
+      "title": "Verificar la instalación",
+      "content": "Una vez instalado Git, es recomendable verificar que se instaló correctamente consultando la versión instalada. Esto confirma que Git está disponible en el PATH del sistema.",
+      "code": "git --version",
+      "codeLanguage": "bash"
+    }
+  ],
+  "conclusion": "Ya tienes Git instalado en tu sistema. El siguiente paso es configurar tu identidad de usuario para que aparezca en cada commit que realices.",
+  "faq": [
+    {
+      "question": "¿Qué versión de Git debo instalar?",
+      "answer": "Se recomienda siempre instalar la última versión estable disponible para obtener las funciones más recientes y correcciones de seguridad."
+    },
+    {
+      "question": "¿Puedo tener varias versiones de Git instaladas?",
+      "answer": "Sí, pero generalmente no es necesario. Es mejor mantener Git actualizado a la última versión estable."
+    }
+  ]
+}

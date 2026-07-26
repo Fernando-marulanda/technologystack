@@ -1,0 +1,46 @@
+{
+  "id": "js-mutation-observer",
+  "title": "Mutation Observer",
+  "introduction": "Mutation Observer detecta cambios en el DOM: cuando se añaden, eliminan o modifican nodos. Es la forma moderna y eficiente de reaccionar a cambios en la estructura del DOM, reemplazando los eventos DOMNodeRemoved obsoletos.",
+  "sections": [
+    {
+      "title": "Básico de Mutation Observer",
+      "content": "Un Mutation Observer observa un elemento y sus descendientes, ejecutando un callback cuando ocurren mutaciones como cambios de atributos, texto o estructura.",
+      "code": "// Crear observer\nconst observer = new MutationObserver((mutations) => {\n  mutations.forEach(mutation => {\n    console.log('Tipo de mutación:', mutation.type);\n    \n    if (mutation.type === 'childList') {\n      console.log('Nodos añadidos:', mutation.addedNodes.length);\n      console.log('Nodos eliminados:', mutation.removedNodes.length);\n    }\n    \n    if (mutation.type === 'attributes') {\n      console.log('Atributo cambiado:', mutation.attributeName);\n      console.log('Nuevo valor:', mutation.target.getAttribute(mutation.attributeName));\n    }\n  });\n});\n\n// Observar elemento\nconst contenedor = document.querySelector('#mi-contenedor');\n\nobserver.observe(contenedor, {\n  childList: true,     // Observar adición/eliminación de hijos\n  attributes: true,    // Observar cambios de atributos\n  subtree: true,       // Observar todos los descendientes\n  characterData: true  // Observar cambios de texto\n});\n\n// Dejar de observar\n// observer.disconnect();",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Detectar cambios específicos",
+      "content": "Puedes filtrar las mutaciones para reaccionar solo a cambios específicos, como la adición de ciertos elementos o cambios en atributos particulares.",
+      "code": "// Observar solo adición de elementos con clase específica\nconst observerEspecífico = new MutationObserver((mutations) => {\n  mutations.forEach(mutation => {\n    mutation.addedNodes.forEach(node => {\n      if (node.nodeType === Node.ELEMENT_NODE) {\n        if (node.classList.contains('notificacion')) {\n          mostrarNotificacion(node.textContent);\n        }\n        if (node.tagName === 'IMG') {\n          lazyLoadImagen(node);\n        }\n      }\n    });\n    \n    mutation.removedNodes.forEach(node => {\n      if (node.nodeType === Node.ELEMENT_NODE) {\n        if (node.classList.contains('modal')) {\n          restaurarScroll();\n        }\n      }\n    });\n  });\n});\n\nobserverEspecífico.observe(document.body, {\n  childList: true,\n  subtree: true\n});\n\n// Observar cambios de atributo específicos\nconst observerAtributos = new MutationObserver((mutations) => {\n  mutations.forEach(mutation => {\n    const elemento = mutation.target;\n    \n    if (mutation.attributeName === 'class') {\n      const clases = Array.from(elemento.classList);\n      if (clases.includes('activo')) {\n        elemento.focus();\n      }\n    }\n    \n    if (mutation.attributeName === 'data-estado') {\n      const estado = elemento.dataset.estado;\n      actualizarUI(elemento, estado);\n    }\n  });\n});\n\nobserverAtributos.observe(document.querySelector('#formulario'), {\n  attributes: true,\n  attributeFilter: ['class', 'data-estado']\n});",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Sincronizar con estado externo",
+      "content": "Mutation Observer es útil para sincronizar el DOM con estado externo, detectar cambios de terceros y mantener la UI actualizada.",
+      "code": "// Sincronizar input con estado\nclass SincronizadorInput {\n  constructor(input, callback) {\n    this.input = input;\n    this.callback = callback;\n    \n    this.observer = new MutationObserver((mutations) => {\n      mutations.forEach(mutation => {\n        if (mutation.type === 'characterData' || \n            mutation.type === 'childList') {\n          this.callback(this.input.textContent);\n        }\n      });\n    });\n    \n    this.observer.observe(this.input, {\n      characterData: true,\n      childList: true,\n      subtree: true\n    });\n  }\n  \n  destruir() {\n    this.observer.disconnect();\n  }\n}\n\n// Detectar cambios en contenido dinámico\ndefault function observarContenido(selector) {\n  const elementos = document.querySelectorAll(selector);\n  const observadores = new Map();\n  \n  elementos.forEach(el => {\n    const observer = new MutationObserver((mutations) => {\n      const cambio = mutations.some(m => \n        m.type === 'childList' || m.type === 'characterData'\n      );\n      \n      if (cambio) {\n        const nuevoContenido = el.innerHTML;\n        el.dispatchEvent(new CustomEvent('contenido-cambiado', {\n          detail: { contenido: nuevoContenido }\n        }));\n      }\n    });\n    \n    observer.observe(el, {\n      childList: true,\n      subtree: true,\n      characterData: true\n    });\n    \n    observadores.set(el, observer);\n  });\n  \n  return {\n    destruir() {\n      observadores.forEach(obs => obs.disconnect());\n    }\n  };\n}\n\n// Uso\nconst sync = observarContenido('.editable');\ndocument.querySelector('.editable')\n  .addEventListener('contenido-cambiado', (e) => {\n    console.log('Contenido actualizado:', e.detail.contenido);\n    // Guardar en servidor\n  });",
+      "codeLanguage": "javascript"
+    },
+    {
+      "title": "Performance y buenas prácticas",
+      "content": "Mutation Observer es eficiente pero debe usarse correctamente. Observa el elemento más pequeño posible, desconecta cuando no sea necesario, y filtra mutaciones irrelevantes.",
+      "code": "// ❌ MAL: Observar todo el body\nnew MutationObserver(callback).observe(document.body, {\n  childList: true, subtree: true\n});\n\n// ✅ BIEN: Observar solo el contenedor relevante\nnew MutationObserver(callback).observe(\n  document.querySelector('#lista-especifica'),\n  { childList: true }\n);\n\n// Manejar batch de mutaciones\nconst observer = new MutationObserver(\n  debounce((mutations) => {\n    console.log(`${mutations.length} mutaciones procesadas`);\n    actualizarUI();\n  }, 100)\n);\n\n// Usar MutationRecord para efficiency\nconst observerEficiente = new MutationObserver((mutations) => {\n  // Las mutaciones ya están en orden\n  const nodosAñadidos = new Set();\n  const nodosEliminados = new Set();\n  \n  mutations.forEach(m => {\n    m.addedNodes.forEach(n => nodosAñadidos.add(n));\n    m.removedNodes.forEach(n => nodosEliminados.add(n));\n  });\n  \n  // Procesar una sola vez cada nodo\n  nodosAñadidos.forEach(n => procesarNuevo(n));\n  nodosEliminados.forEach(n => procesarEliminado(n));\n});\n\n// Lifecycle: desconectar al destruir componente\nclass Componente {\n  constructor() {\n    this.observer = new MutationObserver(this.onMutacion.bind(this));\n    this.observer.observe(this.elemento, { childList: true });\n  }\n  \n  onMutacion(mutations) {\n    // Manejar cambios\n  }\n  \n  destruir() {\n    this.observer.disconnect(); // ¡Importante!\n  }\n}",
+      "codeLanguage": "javascript"
+    }
+  ],
+  "conclusion": "Mutation Observer es la herramienta moderna para reaccionar a cambios en el DOM. Es más eficiente que los eventos obsoletos y proporciona información detallada sobre cada cambio. Úsalo para detectar contenido dinámico, sincronizar estado y mantener la UI actualizada.",
+  "faq": [
+    {
+      "question": "¿Mutation Observer vs polling?",
+      "answer": "Mutation Observer es asíncrono y solo se ejecuta cuando hay cambios reales. Polling (setInterval verificando) es ineficiente y consume CPU innecesariamente. Siempre usa Mutation Observer para detectar cambios en el DOM."
+    },
+    {
+      "question": "¿Puedo observar nodos de Shadow DOM?",
+      "answer": "Sí, puedes crear un MutationObserver dentro de un Shadow Root para observar cambios en su contenido. El observador creado fuera no puede ver dentro del Shadow DOM."
+    },
+    {
+      "question": "¿Las mutaciones se ejecutan en lote?",
+      "answer": "Sí, el navegador agrupa múltiples cambios cercanos en un solo callback con múltiples MutationRecords. Esto mejora el rendimiento pero debes procesar todas las mutaciones en el callback."
+    }
+  ]
+}

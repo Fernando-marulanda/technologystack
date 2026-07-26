@@ -1,0 +1,42 @@
+{
+  "id": "docker-best-practices",
+  "title": "Buenas Prácticas con Docker",
+  "introduction": "Seguir las mejores prácticas de Docker te ayuda a crear imágenes más ligeras, seguras y mantenibles. Desde multi-stage builds hasta la optimización de capas, estas prácticas mejoran el rendimiento, la seguridad y la experiencia de desarrollo con contenedores.",
+  "sections": [
+    {
+      "title": "Multi-stage builds",
+      "content": "Los multi-stage builds permiten crear imágenes de producción más ligeras separando las etapas de compilación y ejecución. Solo copias los artefactos necesarios a la imagen final, reduciendo significativamente el tamaño y la superficie de ataque.",
+      "code": "# Multi-stage build para Node.js\nFROM node:20-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM node:20-alpine AS production\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --only=production\nCOPY --from=builder /app/dist ./dist\nEXPOSE 3000\nCMD [\"node\", \"dist/index.js\"]\n\n# Multi-stage para Python\nFROM python:3.11 AS builder\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --user -r requirements.txt\n\nFROM python:3.11-slim\nWORKDIR /app\nCOPY --from=builder /root/.local /root/.local\nCOPY . .\nENV PATH=/root/.local/bin:$PATH\nCMD [\"python\", \"app.py\"]",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "Optimización de capas",
+      "content": "Docker construye imágenes en capas. Cada instrucción crea una nueva capa. Para optimizar, ordena las instrucciones de menos a más cambiante y combina comandos relacionados. Esto reduce el tamaño de la imagen y mejora la velocidad de build.",
+      "code": "# Mal ejemplo - múltiples capas\nFROM ubuntu\nRUN apt-get update\nRUN apt-get install -y curl\nRUN apt-get install -y git\nRUN rm -rf /var/lib/apt/lists/*\n\n# Buen ejemplo - capas optimizadas\nFROM ubuntu\nRUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\n    curl \\n    git \\n    && rm -rf /var/lib/apt/lists/*\n\n# Usar .dockerignore\n# node_modules\n# .git\n# *.md\n# .env\n# docker-compose*.yml",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "Seguridad en contenedores",
+      "content": "La seguridad es crítica en Docker. Evita ejecutar como root, usa usuarios no privilegiados, escanea vulnerabilidades y mantén las imágenes actualizadas. Implementa secretos correctamente y revisa las imágenes antes de usarlas.",
+      "code": "# No ejecutar como root\nFROM node:20-alpine\nRUN addgroup -g 1001 -S appgroup && \\n    adduser -S appuser -u 1001 -G appgroup\nWORKDIR /app\nCOPY --chown=appuser:appgroup . .\nUSER appuser\n\n# Escanear vulnerabilidades\ndocker scout cves mi_imagen:latest\n\n# Usar imágenes oficiales\nFROM postgres:14-alpine  # Oficial\nFROM mi_usuario/postgres  # No oficial - verificar\n\n# No exponer puertos innecesarios\nEXPOSE 3000\n# No exponer: EXPOSE 22, 3306, 5432\n\n# Verificar integridad\ndocker inspect mi_imagen",
+      "codeLanguage": "dockerfile"
+    },
+    {
+      "title": "Gestión de dependencias y caché",
+      "content": "Docker cachea capas para acelerar builds. Para aprovecharlo, copia archivos de dependencias primero y el código después. Esto evita reinstalar dependencias en cada cambio de código, reduciendo tiempos de build significativamente.",
+      "code": "# Node.js - copiar package.json primero\nFROM node:20-alpine\nWORKDIR /app\n\n# Copiar dependencias primero (se cachea)\nCOPY package*.json ./\nRUN npm ci --only=production\n\n# Copiar código después (se invalida con cambios)\nCOPY . .\n\n# Python - copiar requirements.txt primero\nFROM python:3.11-slim\nWORKDIR /app\n\n# Copiar requirements.txt primero\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\n# Copiar código después\nCOPY . .\n\n# Usar --no-cache-dir en pip\n# Usar npm ci en lugar de npm install",
+      "codeLanguage": "dockerfile"
+    }
+  ],
+  "conclusion": "Las mejores prácticas de Docker incluyen multi-stage builds para imágenes ligeras, optimización de capas para builds rápidos, seguridad desde el inicio y gestión inteligente de caché. Implementar estas prácticas mejora significativamente la calidad de tus imágenes y la experiencia de desarrollo.",
+  "faq": [
+    {
+      "question": "¿Cuándo debo usar multi-stage builds?",
+      "answer": "Siempre que tengas una etapa de compilación (como transpilar TypeScript, compilar Go, o instalar dependencias de desarrollo). Los multi-stage builds reducen el tamaño de la imagen final y mejoran la seguridad."
+    },
+    {
+      "question": "¿Cómo reduzco el tamaño de mis imágenes Docker?",
+      "answer": "Usa imágenes base ligeras (Alpine), multi-stage builds, .dockerignore para excluir archivos innecesarios, y combina comandos RUN para reducir capas. También elimina caché y archivos temporales."
+    }
+  ]
+}
