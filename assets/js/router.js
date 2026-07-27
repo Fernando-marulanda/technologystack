@@ -7,7 +7,7 @@
 import { JSONLoader } from './json-loader.js';
 import { updateSEO } from './seo.js';
 
-const SITE = 'https://techstack.example.com';
+const SITE = 'https://technologystacks.netlify.app';
 const DEFAULT_SEO = {
   title: 'Technology Stack - Herramientas Gratuitas para Desarrolladores',
   description: 'La mejor plataforma de herramientas gratuitas, cheatsheets y utilidades para desarrolladores, DevOps y ciberseguridad.',

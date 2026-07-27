@@ -14,7 +14,7 @@ export function init() {
     <div class="glass-panel p-6 max-w-2xl mx-auto">
       <div class="form-group mb-4">
         <label class="form-label">Texto o URL</label>
-        <textarea id="qrcg-input" class="form-control" rows="3" placeholder="Escribe un texto o pega una URL...">https://techstack.example.com</textarea>
+        <textarea id="qrcg-input" class="form-control" rows="3" placeholder="Escribe un texto o pega una URL...">https://technologystacks.netlify.app</textarea>
       </div>
       <div class="grid gap-4 sm:grid-cols-3 mb-4">
         <div class="form-group">

@@ -184,7 +184,7 @@
     "examples": [
       {"title": "Texto simple", "code": "Hello World"},
       {"title": "JSON", "code": "{\"name\": \"TechStack\", \"version\": 3}"},
-      {"title": "URL", "code": "https://techstack.example.com/tools"}
+      {"title": "URL", "code": "https://technologystacks.netlify.app/tools"}
     ],
     "relatedTools": ["base64"],
     "relatedTutorials": [],

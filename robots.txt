@@ -4,4 +4,4 @@ Disallow: /assets/css/
 Disallow: /assets/js/
 Disallow: /data/
 
-Sitemap: https://techstack.example.com/sitemap.xml
+Sitemap: https://technologystacks.netlify.app/sitemap.xml

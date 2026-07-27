@@ -3,7 +3,7 @@
  * Actualiza meta tags dinamicamente al navegar entre paginas internas.
  * Actualiza title, description, canonical, OG y Twitter cards.
  */
-const SITE = 'https://techstack.example.com';
+const SITE = 'https://technologystacks.netlify.app';
 const DEFAULT = {
   title: 'Technology Stack - Herramientas Gratuitas para Desarrolladores',
   description: 'La mejor plataforma de herramientas gratuitas, cheatsheets y utilidades para desarrolladores, DevOps y ciberseguridad.',
